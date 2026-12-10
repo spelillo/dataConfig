@@ -1,0 +1,56 @@
+# dataConfig — Project Brain
+
+This is the starting point for anyone—human or AI—working on dataConfig. It explains where authoritative context lives and how to preserve continuity across product architecting and development.
+
+## Start here
+
+1. Read this file.
+2. Read [README.md](./README.md) for the repository introduction.
+3. Read the [Product Architecting Sessions archive](./00_architecting_sessions/README.md) for the historical reasoning behind product direction and decisions.
+4. Read relevant current-state context files before changing product, architecture, or implementation documents.
+
+## Product architecting history
+
+The 00_architecting_sessions directory is the durable archive of product and architecture discussions.
+
+- Session 001 — [Birth](./00_architecting_sessions/001-birth.md) records the initial product vision and reasoning established December 10, 2026.
+- Session records are historical and preserve what was discussed at that point in time.
+- Do not treat every idea in a session as an approved requirement. Respect the status labels inside each record.
+- When a later session changes an earlier decision, preserve the earlier session and document the change in the newer session.
+
+## Current product direction
+
+- Synthetic data generation is the primary product.
+- Reusable customer-managed configurations are the foundation.
+- One industry-independent generation engine powers specialized dataset/industry branches.
+- Quality, quantity, and quickness are the primary competitive objectives.
+- AI assists with configuration and review; deterministic programmatic logic primarily generates and validates records.
+- Historical data is optional and may inform generation quality.
+- Complete business environment generation is a future expansion, not an initial requirement.
+
+For nuance, rationale, proposals, and open questions, read Session 001 rather than relying on this short summary.
+
+## Current-state documents versus historical records
+
+- 00_architecting_sessions/: historical records of architecting discussions.
+- 01_product/: current product definition, requirements, customer/use-case understanding, business model, and roadmap.
+- 02_research/: external research, customer discovery, competitor analysis, technical research, and cost analysis.
+- 03_design/: user flows, wireframes, design system, and prototypes.
+- 04_architecture/: current system design, data model, generation engine, API design, and architecture decisions.
+- 05_development/: implementation specifications, tasks, and code organization.
+- 06_quality/: testing, validation, and security practices.
+- 07_delivery/: deployment, monitoring, releases, and operations.
+- 08_growth/: pricing, feedback, analytics, and launch.
+- _shared/: cross-project principles, standards, agent roles, tool registry, financial constraints, and decision log.
+
+The session archive explains **why**. Current-state documents define **what is currently approved or planned**. Implementation specifications define **how a particular piece of work should be built**.
+
+## Working rules
+
+- Do not start coding based only on a broad vision discussion.
+- Do not silently promote proposals or assumptions into requirements.
+- Keep product decisions, technical decisions, and implementation details distinct.
+- Prefer simple, maintainable, cost-conscious solutions unless requirements justify added complexity.
+- Preserve traceability: product requirements and architecture decisions should reference the architecting session(s) that support them.
+- Update current-state documents when decisions are approved; do not rely on session notes alone as the operational specification.
+- When uncertain, identify the uncertainty and ask for clarification rather than inventing a decision.
