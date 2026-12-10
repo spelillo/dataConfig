@@ -14,6 +14,7 @@ This is the starting point for anyone—human or AI—working on dataConfig. It 
 The 00_architecting_sessions directory is the durable archive of product and architecture discussions.
 
 - Session 001 — [Birth](./00_architecting_sessions/001-birth.md) records the initial product vision and reasoning established December 10, 2026.
+- Session 002 — [The Library, Workbench, and Generation Program](./00_architecting_sessions/002-the-library-workbench-and-generation-program.md) records the central knowledge architecture, Customer workflow, configuration setup, contribution review, Generation Program, and export-format direction established December 10, 2026.
 - Session records are historical and preserve what was discussed at that point in time.
 - Do not treat every idea in a session as an approved requirement. Respect the status labels inside each record.
 - When a later session changes an earlier decision, preserve the earlier session and document the change in the newer session.
@@ -27,8 +28,15 @@ The 00_architecting_sessions directory is the durable archive of product and arc
 - AI assists with configuration and review; deterministic programmatic logic primarily generates and validates records.
 - Historical data is optional and may inform generation quality.
 - Complete business environment generation is a future expansion, not an initial requirement.
+- The Library is the persistent, structured knowledge base of dataConfig and is independent of any particular AI model or agent.
+- dave is the librarian/brain algorithm that interprets Customer requests and retrieves relevant knowledge from The Library.
+- donationCenter receives Customer knowledge contributions; donny reviews them and routes recommendations to a human verifier for final approval.
+- The Workbench is the configuration workspace. The Generation Program executes approved generation requests as part of the Workbench workflow.
+- Configuration setup has three conceptual entry paths: industry templates, importing an existing schema/table, and building from scratch with dave.
+- In the defined import flow, Synthetic Replacement ON means selected values are replaced locally before approved transformed data is submitted; OFF means schema-only upload and no row data.
+- Customer approval is required before generation begins.
 
-For nuance, rationale, proposals, and open questions, read Session 001 rather than relying on this short summary.
+For nuance, rationale, proposals, and open questions, read the architecting session records rather than relying on this short summary.
 
 ## Current-state documents versus historical records
 
@@ -54,3 +62,4 @@ The session archive explains **why**. Current-state documents define **what is c
 - Preserve traceability: product requirements and architecture decisions should reference the architecting session(s) that support them.
 - Update current-state documents when decisions are approved; do not rely on session notes alone as the operational specification.
 - When uncertain, identify the uncertainty and ask for clarification rather than inventing a decision.
+- When the user explicitly writes **FEATURE SPEC**, capture the idea in a dedicated Feature Specifications section at the bottom of the current session record, assign a stable FS identifier, and preserve it for later implementation planning.
