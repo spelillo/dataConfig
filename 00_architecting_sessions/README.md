@@ -7,6 +7,7 @@ This directory is the durable record of dataConfig's product and architecture di
 | Session | Title | Focus | Record |
 |---|---|---|---|
 | 001 | Birth | Product identity, configuration philosophy, generation engine, industry branches, historical data, AI, and future business environments | [001 — Birth](./001-birth.md) |
+| 002 | The Library, Workbench, and Generation Program | Central knowledge architecture, Customer workflow, configuration setup, contribution review, Generation Program, and export formats | [002 — The Library, Workbench, and Generation Program](./002-the-library-workbench-and-generation-program.md) |
 
 ## How to use this archive
 
@@ -16,6 +17,10 @@ This directory is the durable record of dataConfig's product and architecture di
 - When a session produces approved decisions, carry them into the appropriate living documents under 01_product, 04_architecture, and _shared.
 - Link requirements, architecture decisions, and development tasks back to the session(s) that motivated them.
 - Before implementation, review the relevant session records and current-state documents together.
+
+## How feature specifications are captured
+
+When the user explicitly writes the all-caps callout **FEATURE SPEC**, capture that idea in a dedicated Feature Specifications section at the bottom of the current session record. Assign a stable identifier (FS-001, FS-002, etc.) and preserve the idea for later requirements and implementation work. A feature specification is not automatically an approved technical design.
 
 ## Suggested format for future sessions
 
@@ -27,5 +32,6 @@ This directory is the durable record of dataConfig's product and architecture di
 6. Open questions.
 7. Implications for product, architecture, design, and development.
 8. Links to documents updated as a result.
+9. Feature specifications at the bottom of the session record.
 
 Session notes should capture the substance of the discussion—not merely a short summary or list of conclusions.
