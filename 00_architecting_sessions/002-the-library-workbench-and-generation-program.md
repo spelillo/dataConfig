@@ -50,10 +50,10 @@ The central knowledge base is now described through a library metaphor. This is 
 Use these names and capitalization consistently:
 
 - **The Library** — the expansive, persistent, structured knowledge base of dataConfig.
-- **dave** — lowercase; the librarian, also referred to as “The Brain (an algorithm).” dave receives requests and knows where and what to look for in The Library.
-- **Customers** — capital C; the people or organizations who come to The Library to make data requests.
-- **donationCenter** — camelcase; a special office where Customers can contribute knowledge to The Library.
-- **donny** — lowercase; an algorithm in donationCenter that reads and reviews donations, researches similarities in The Library, and recommends whether and where a contribution should be added.
+- **dave** — the librarian, also referred to as “The Brain" (an algorithm), dave receives requests and knows where and what to look for in The Library.
+- **Customers** — the people or organizations who come to The Library to make data requests.
+- **donationCenter** — a special office where Customers can contribute knowledge to The Library.
+- **donny** — an algorithm in donationCenter that reads and reviews donations, researches similarities in The Library, and recommends whether and where a contribution should be added.
 - **The Workbench** — the workspace where configurations are assembled, reviewed, refined, and approved.
 - **Generation Program** — the program within The Workbench that builds, validates, packages, and delivers generated data.
 
