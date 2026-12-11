@@ -25,6 +25,7 @@
 > 4. Review the specific upstream or cross-stage files needed to understand this topic:
 >    [List relevant file paths, or identify the key file in another folder.]
 > 5. Check the decision log and existing documentation for approved decisions, constraints, unresolved questions, and work already completed.
+> 6. Read `command_center/data/project.json` before beginning. Review its repository tree and documented file/folder connections. Open the relevant connected files in the Command Center map (or their repository Markdown sources) to understand upstream/downstream context. Treat the Markdown documents as authoritative; the Command Center is the navigational representation of that knowledge.
 >
 > Use the repository as the project source of truth. Build on established work; do not repeat questions already answered or reopen settled decisions without a clear reason. Distinguish approved decisions from proposals and unresolved items. Identify contradictions or missing context before relying on it.
 >
@@ -74,13 +75,20 @@
 >
 > Update only files affected by this session. Preserve existing approved content and history. If a decision changes, record what changed and why rather than silently overwriting the earlier decision.
 >
-> C. UPDATE COMMAND CENTER INFORMATION
+> C. RECONCILE THE COMMAND CENTER
 >
-> The AI-PVDLC Command Center is currently an architectural plan, not a completed or operational interface. Its intended direction is a portable repository-based interface using an HTML presentation layer and separate structured project data, with no mandatory Vercel account, database, or AI API usage.
+> The repository-based Command Center is implemented in `command_center/`. Its structured repository map and documented connections are maintained in `command_center/data/project.json`; the interface is in `command_center/index.html`.
 >
-> Record any Command Center decisions, requirements, data-model implications, interface concepts, or workflow changes from this session in the appropriate architecture/specification documents.
+> Before changing the map, inspect the current JSON and compare it with the actual repository tree and the Markdown files changed during this session.
 >
-> Only update actual Command Center HTML, JSON, or other implementation files if they already exist and are part of the repository. Do not invent files, pretend the Command Center has been built, or claim that its live status has changed. Keep planned functionality clearly distinguished from implemented functionality.
+> After updating the session record and affected project documentation:
+> - Update `command_center/data/project.json` so its folder/file tree reflects the current repository. Add, rename, or remove entries when the actual repository changes.
+> - Reconcile the `connections` array with the actual documented relationships affected by this session. Add or revise connections only when supported by explicit project documentation or approved decisions. Each connection must identify its source and destination and provide a useful tooltip explaining the relationship.
+> - Preserve valid existing connections that remain accurate. Remove or revise connections that have become inaccurate. Do not invent dependencies simply to make the map look complete.
+> - Keep the JSON valid and ensure file paths and raw-file URLs point to the correct repository paths.
+> - Update `command_center/index.html` only when the interface itself needs a change; ordinary repository-map updates should normally require only the JSON file.
+>
+> The Command Center is a navigational representation of repository knowledge, not a separate source of truth. Markdown remains authoritative. The map must agree with the repository and must never replace or silently override its documentation.
 >
 > D. CHECK PROJECT CONSISTENCY
 >
@@ -113,7 +121,7 @@
 >
 > ---
 >
-> **Session closeout standard:** The Markdown session record is the detailed historical record. Existing project documents hold the current approved knowledge. The Command Center, once implemented, will present structured project state; it must not become a separate source of truth.
+> **Session operating standard:** At session start, inspect the Command Center's repository map and relevant file connections before doing substantive work. At session close, update the Markdown record and affected project documents first, then reconcile the Command Center tree and connections to match those repository changes. Validate the JSON and commit/push all related updates together. Markdown remains the source of truth; the Command Center is its navigational representation.
 >
 > ---
 >
