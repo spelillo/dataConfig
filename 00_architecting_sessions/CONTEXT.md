@@ -6,4 +6,4 @@ Sessions are chronological and cumulative: newer sessions override older decisio
 
 Architecting defines what dataConfig is, what it should do, its baseline definitions and parameters, and how its major conceptual components relate. It does not perform market validation, detailed UX design, implementation technology selection, or coding.
 
-See [Session 004](004-product-and-architecture-baseline.md) for the current stage model and architectural gap register.
+See [Session 004](004-product-and-architecture-baseline.md) for the product baseline, lifecycle model, and architectural gap register. See [Session 005](005-ai-pvdlc-framework-and-command-center-direction.md) for the current AI-PVDLC framework and Command Center direction, session operating workflow, and revised roadmap. **Session 006 is the Command Center build; Gap Analysis is now Session 007.**
