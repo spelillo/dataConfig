@@ -29,6 +29,8 @@
 >
 > Use the repository as the project source of truth. Build on established work; do not repeat questions already answered or reopen settled decisions without a clear reason. Distinguish approved decisions from proposals and unresolved items. Identify contradictions or missing context before relying on it.
 >
+> **FEATURE SPEC instruction:** When the user explicitly says **FEATURE SPEC**, treat the related idea or request as a feature specification they want preserved for development. Capture it during the session, clarify its intent and behavior as needed, and retain the user's stated details. Do not treat the phrase as a request to implement the feature immediately. Ensure the feature specification is documented in this session's Markdown record at closeout, with unresolved design questions clearly identified. This is a documentation convention for capturing desired product features, not a separate AI-PVDLC lifecycle method.
+>
 > For this session, we will focus on:
 > [Describe the intended discussion and scope.]
 >
@@ -66,6 +68,9 @@
 > - Next steps and recommended next session.
 > - "What future sessions need to know": the essential context a future AI should carry forward without rereading the entire conversation.
 > - Relevant repository file paths and references.
+> - Every item the user explicitly marked **FEATURE SPEC**, documented as a distinct, clearly titled feature specification within the session record. Preserve the user's intent and stated details; include purpose, expected behavior, workflows, permissions or boundaries, architectural implications, dependencies, and unresolved questions where applicable. Do not invent answers or imply that a feature has been implemented or approved beyond what the session established.
+>
+> **FEATURE SPEC closeout requirement:** Treat each explicit FEATURE SPEC designation in the conversation as an instruction to document that feature in this session's Markdown file so it can inform future development. Do not omit it from the session record. Update other repository files only when the feature was approved and those files genuinely need to reflect the decision; otherwise preserve it as a proposed feature specification for later evaluation. FEATURE SPEC is a documentation convention, not a new AI-PVDLC framework method.
 >
 > Preserve meaningful reasoning and specifics. Do not turn important decisions into vague summaries. Do not present suggestions as approved decisions.
 >
