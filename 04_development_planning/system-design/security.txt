@@ -1,0 +1,11 @@
+Five documents every custom software project needs before launch:
+
+Security Rules – How the app handles user input, and how passwords/credentials are stored securely (e.g., kept in a vault, never in the code).
+
+Login Rules – Who can sign in, how long sessions last, and what permissions each user role has once they’re logged in.
+
+Data Rules – What client information the app stores, how it’s processed, and when it’s deleted. This varies by country and must comply with regulations like GDPR and CCPA.
+
+Threat Map – A documented map of potential entry points where someone could break in, identified and penetration tested before any clients use the app.
+
+Launch Checklist – Proof that all the above protections were actually built and verified before launch.
