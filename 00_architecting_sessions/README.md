@@ -13,9 +13,9 @@ This directory is the durable record of dataConfig's product and architecture di
 
 ## Current direction and next session
 
-Session 004 closed the initial clarity and roadmap-building phase. It consolidated the product baseline, clarified the repository lifecycle, established logical modularity as a guiding principle, and recorded the major architectural gaps.
+Session 004 closed the initial clarity and roadmap-building phase. Session 005 was an impromptu architecture session that established the AI-PVDLC framework and Command Center direction, and added permanent session operating prompts to the root README.
 
-**Next: Session 005 — Gap Analysis.** The goal is to review the gap register, identify missing areas and overlaps, examine dependencies, and establish a deliberate order for the detailed architecture sessions. The preliminary roadmap is recorded in Session 004 and may be refined during Session 005.
+**Next: Session 006 — AI-PVDLC Command Center Build.** The goal is to implement the initial repository-based HTML interface and structured data foundation. The previously planned Gap Analysis session is now Session 007, and the remaining planned architecture sessions have been shifted forward by two numbers.
 
 ## How to use this archive
 
@@ -44,3 +44,24 @@ When the user explicitly writes the all-caps callout **FEATURE SPEC**, capture t
 9. Feature specifications at the bottom of the session record, when applicable.
 
 Session notes should capture the substance of the discussion—not merely a short summary or list of conclusions.
+
+
+## Revised roadmap
+
+- **006 — AI-PVDLC Command Center Build**
+- **007 — Gap Analysis**
+- **008 — Configuration Model & Management**
+- **009 — Library Architecture & Knowledge Acquisition**
+- **010 — dave & Intelligence Architecture**
+- **011 — Library Contribution & Governance**
+- **012 — Generation Engine Architecture**
+- **013 — Validation, Repair & Quality**
+- **014 — Historical Data & Privacy-Preserving Profiling**
+- **015 — Workbench Architecture & Workflow**
+- **016 — Generation Program & Execution Orchestration**
+- **017 — Storage, History & Delivery**
+- **018 — Security, Identity & Tenant Architecture**
+- **019 — Platform Infrastructure & Integration**
+- **Later — Platform-Wide Architecture Review**
+
+Session 005 and Session 006 were inserted ahead of the original planned sequence. The original Gap Analysis and subsequent planned sessions therefore move forward by two numbers. See Session 005 for the reasoning and updated sequence.
