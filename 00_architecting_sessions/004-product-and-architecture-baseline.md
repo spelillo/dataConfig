@@ -166,3 +166,34 @@ Session 004 is complete because its intended clarity work has been accomplished:
 - A preliminary roadmap is available for the next sessions.
 
 **Session 004 is closed. Session 005 begins the gap-analysis work.**
+
+
+---
+
+## Roadmap update — December 11, 2026
+
+**This addendum preserves the original Session 004 roadmap as a historical record while documenting the revised sequence established in Session 005.**
+
+Two sessions were inserted before the original planned Gap Analysis:
+
+- **Session 005 — AI-PVDLC Framework & Command Center Direction** (completed).
+- **Session 006 — AI-PVDLC Command Center Build** (next).
+
+As a result, the original planned sessions from Gap Analysis onward move forward by two numbers:
+
+- Session 007 — Gap Analysis.
+- Session 008 — Configuration Model & Management.
+- Session 009 — Library Architecture & Knowledge Acquisition.
+- Session 010 — dave & Intelligence Architecture.
+- Session 011 — Library Contribution & Governance.
+- Session 012 — Generation Engine Architecture.
+- Session 013 — Validation, Repair & Quality.
+- Session 014 — Historical Data & Privacy-Preserving Profiling.
+- Session 015 — Workbench Architecture & Workflow.
+- Session 016 — Generation Program & Execution Orchestration.
+- Session 017 — Storage, History & Delivery.
+- Session 018 — Security, Identity & Tenant Architecture.
+- Session 019 — Platform Infrastructure & Integration.
+- Later review — Platform-Wide Architecture Review.
+
+The original roadmap above is retained to preserve what was planned at the close of Session 004. Session 005 is the current record of the decision to insert these sessions and revise the numbering.
