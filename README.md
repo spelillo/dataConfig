@@ -1,3 +1,122 @@
+> # ⚠️ DO NOT DELETE — AI-PVDLC SESSION OPERATING INSTRUCTIONS
+>
+> These instructions define the standard way to start and close AI-assisted working sessions in this repository. Keep this section at the very top of the README. The project description and product documentation begin immediately after this section and should be maintained separately.
+>
+> ---
+>
+> ## 1. Session starter prompt
+>
+> Copy this prompt at the beginning of each new session. Replace the bracketed placeholders.
+>
+> ```text
+> A NEW AI-PVDLC WORKING SESSION HAS STARTED.
+>
+> PROJECT: dataConfig
+> SESSION NUMBER: [Session number]
+> LIFECYCLE FOLDER: [00, 01, 02, etc. — folder name]
+> SESSION TOPIC: [What we will discuss]
+> SESSION OBJECTIVE: [What we want to accomplish]
+>
+> We are working within the AI-PVDLC framework. Before beginning the discussion:
+>
+> 1. Read the repository README and root CONTEXT.md.
+> 2. Read the applicable AI-PVDLC instructions, shared standards, and session procedures.
+> 3. Review the relevant files and previous session records in [specified lifecycle folder].
+> 4. Review the specific upstream or cross-stage files needed to understand this topic:
+>    [List relevant file paths, or identify the key file in another folder.]
+> 5. Check the decision log and existing documentation for approved decisions, constraints, unresolved questions, and work already completed.
+>
+> Use the repository as the project source of truth. Build on established work; do not repeat questions already answered or reopen settled decisions without a clear reason. Distinguish approved decisions from proposals and unresolved items. Identify contradictions or missing context before relying on it.
+>
+> For this session, we will focus on:
+> [Describe the intended discussion and scope.]
+>
+> First, briefly confirm the relevant context you found, the prior decisions that constrain this work, and your understanding of the objective. Then begin the session. Do not drift into unrelated lifecycle stages.
+> ```
+>
+> ---
+>
+> ## 2. Session ender prompt
+>
+> Copy this prompt when the session is complete. The purpose is to turn the conversation into durable project knowledge and prepare the next session.
+>
+> ```text
+> THIS IS THE END OF THIS AI-PVDLC WORKING SESSION.
+>
+> PROJECT: dataConfig
+> SESSION NUMBER: [Session number]
+> LIFECYCLE FOLDER: [Folder number and name]
+> SESSION TOPIC: [Session topic]
+>
+> Consolidate the work from this session into the repository. Treat this as a formal knowledge-management and project documentation closeout, not a short conversational recap.
+>
+> A. CREATE THE SESSION RECORD
+>
+> Create a complete Markdown session document in the appropriate lifecycle folder, following the existing naming conventions and session-document style.
+>
+> Include:
+> - Session number, date, title, lifecycle stage, and objective.
+> - Executive summary and outcomes.
+> - Important discussion, analysis, findings, and alternatives considered.
+> - Decisions made, with rationale and status (approved, proposed, or unresolved).
+> - New or changed requirements, specifications, principles, and constraints.
+> - Open questions, risks, assumptions, and incomplete work.
+> - Dependencies and implications for other lifecycle stages.
+> - Next steps and recommended next session.
+> - "What future sessions need to know": the essential context a future AI should carry forward without rereading the entire conversation.
+> - Relevant repository file paths and references.
+>
+> Preserve meaningful reasoning and specifics. Do not turn important decisions into vague summaries. Do not present suggestions as approved decisions.
+>
+> B. UPDATE EXISTING PROJECT KNOWLEDGE
+>
+> Identify which existing files genuinely need updates, such as CONTEXT.md, decision logs, lifecycle documentation, requirements, roadmaps, architecture specifications, or shared standards.
+>
+> Update only files affected by this session. Preserve existing approved content and history. If a decision changes, record what changed and why rather than silently overwriting the earlier decision.
+>
+> C. UPDATE COMMAND CENTER INFORMATION
+>
+> The AI-PVDLC Command Center is currently an architectural plan, not a completed or operational interface. Its intended direction is a portable repository-based interface using an HTML presentation layer and separate structured project data, with no mandatory Vercel account, database, or AI API usage.
+>
+> Record any Command Center decisions, requirements, data-model implications, interface concepts, or workflow changes from this session in the appropriate architecture/specification documents.
+>
+> Only update actual Command Center HTML, JSON, or other implementation files if they already exist and are part of the repository. Do not invent files, pretend the Command Center has been built, or claim that its live status has changed. Keep planned functionality clearly distinguished from implemented functionality.
+>
+> D. CHECK PROJECT CONSISTENCY
+>
+> Check that the session record and affected project files:
+> - Agree with existing approved decisions, or explicitly document a change.
+> - Use correct lifecycle folder names and file paths.
+> - Identify upstream/downstream dependencies.
+> - Preserve unresolved questions rather than guessing answers.
+> - Do not duplicate existing records unnecessarily.
+>
+> E. VALIDATE AND SAVE
+>
+> Review the final Markdown and any modified structured files for completeness, valid formatting, and accurate references.
+>
+> If repository write access is available, save the files and commit/push them to the appropriate branch. If write access is unavailable, provide the complete files and exact paths for manual upload. Never claim a change was saved, committed, or pushed unless it actually succeeded.
+>
+> F. FINAL CLOSEOUT REPORT
+>
+> Report:
+> 1. Session document created and its path.
+> 2. Existing files updated and why.
+> 3. New decisions and their status.
+> 4. Open questions and outstanding work.
+> 5. Command Center planning or implementation files changed, if any.
+> 6. Whether repository changes were successfully committed/pushed.
+> 7. Recommended next session and the files it should reference.
+>
+> The goal is that no important decision, requirement, constraint, rationale, or unresolved question remains only in the conversation. Future sessions must be able to continue from the repository's documented state.
+> ```
+>
+> ---
+>
+> **Session closeout standard:** The Markdown session record is the detailed historical record. Existing project documents hold the current approved knowledge. The Command Center, once implemented, will present structured project state; it must not become a separate source of truth.
+>
+> ---
+>
 # dataConfig
 
 # Business-Specific Synthetic Data Generation
