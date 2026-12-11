@@ -26,6 +26,6 @@ A local static server is used only so the browser can load the JSON manifest. Th
 
 The interface loads selected Markdown/text files from the repository's public raw-file URLs. The JSON manifest stores paths and navigation metadata, not duplicate Markdown content.
 
-## Keeping the map current
+## Published site\n\nThe Command Center is published through GitHub Pages:\n\n- Main site: https://spelillo.github.io/dataConfig/ (redirects to the Command Center).\n- Direct Command Center path: https://spelillo.github.io/dataConfig/command_center/\n\nThe repository-root `index.html` provides the redirect. The interface itself remains in this folder.\n\n## Keeping the map current
 
 When repository folders or files change, update `data/project.json` to reflect the actual repository tree. Keep relationship tooltips grounded in the relevant `CONTEXT.md` files and approved project documentation.

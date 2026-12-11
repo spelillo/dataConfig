@@ -10,9 +10,9 @@
   "root_files": [
     {
       "type": "file",
-      "name": "README.md",
-      "path": "README.md",
-      "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/README.md"
+      "name": "AGENTS.md",
+      "path": "AGENTS.md",
+      "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/AGENTS.md"
     },
     {
       "type": "file",
@@ -22,29 +22,66 @@
     },
     {
       "type": "file",
-      "name": "AGENTS.md",
-      "path": "AGENTS.md",
-      "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/AGENTS.md"
+      "name": "index.html",
+      "path": "index.html",
+      "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/index.html"
+    },
+    {
+      "type": "file",
+      "name": "README.md",
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/README.md"
     }
   ],
   "nodes": [
     {
       "type": "folder",
-      "name": "00_architecting_sessions",
-      "path": "00_architecting_sessions",
+      "name": "_shared",
+      "path": "_shared",
       "children": [
         {
           "type": "file",
-          "name": "README.md",
-          "path": "00_architecting_sessions/README.md",
-          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/README.md"
+          "name": "agent-roles.md",
+          "path": "_shared/agent-roles.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/_shared/agent-roles.md"
         },
         {
           "type": "file",
-          "name": "CONTEXT.md",
-          "path": "00_architecting_sessions/CONTEXT.md",
-          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/CONTEXT.md"
+          "name": "decision-log.md",
+          "path": "_shared/decision-log.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/_shared/decision-log.md"
         },
+        {
+          "type": "file",
+          "name": "financial-constraints.md",
+          "path": "_shared/financial-constraints.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/_shared/financial-constraints.md"
+        },
+        {
+          "type": "file",
+          "name": "product-principles.md",
+          "path": "_shared/product-principles.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/_shared/product-principles.md"
+        },
+        {
+          "type": "file",
+          "name": "technical-standards.md",
+          "path": "_shared/technical-standards.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/_shared/technical-standards.md"
+        },
+        {
+          "type": "file",
+          "name": "tool-registry.md",
+          "path": "_shared/tool-registry.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/_shared/tool-registry.md"
+        }
+      ]
+    },
+    {
+      "type": "folder",
+      "name": "00_architecting_sessions",
+      "path": "00_architecting_sessions",
+      "children": [
         {
           "type": "file",
           "name": "001-birth.md",
@@ -74,6 +111,18 @@
           "name": "005-ai-pvdlc-framework-and-command-center-direction.md",
           "path": "00_architecting_sessions/005-ai-pvdlc-framework-and-command-center-direction.md",
           "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/005-ai-pvdlc-framework-and-command-center-direction.md"
+        },
+        {
+          "type": "file",
+          "name": "CONTEXT.md",
+          "path": "00_architecting_sessions/CONTEXT.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/CONTEXT.md"
+        },
+        {
+          "type": "file",
+          "name": "README.md",
+          "path": "00_architecting_sessions/README.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/README.md"
         }
       ]
     },
@@ -84,15 +133,15 @@
       "children": [
         {
           "type": "file",
-          "name": "CONTEXT.md",
-          "path": "01_product/CONTEXT.md",
-          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/CONTEXT.md"
-        },
-        {
-          "type": "file",
           "name": "business-model.md",
           "path": "01_product/business-model.md",
           "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/business-model.md"
+        },
+        {
+          "type": "file",
+          "name": "CONTEXT.md",
+          "path": "01_product/CONTEXT.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/CONTEXT.md"
         },
         {
           "type": "file",
@@ -138,34 +187,62 @@
       "path": "02_research",
       "children": [
         {
-          "type": "file",
-          "name": "CONTEXT.md",
-          "path": "02_research/CONTEXT.md",
-          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/02_research/CONTEXT.md"
-        },
-        {
           "type": "folder",
           "name": "competitors",
           "path": "02_research/competitors",
-          "children": []
+          "children": [
+            {
+              "type": "file",
+              "name": ".gitkeep",
+              "path": "02_research/competitors/.gitkeep",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/02_research/competitors/.gitkeep"
+            }
+          ]
         },
         {
           "type": "folder",
           "name": "cost-analysis",
           "path": "02_research/cost-analysis",
-          "children": []
+          "children": [
+            {
+              "type": "file",
+              "name": ".gitkeep",
+              "path": "02_research/cost-analysis/.gitkeep",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/02_research/cost-analysis/.gitkeep"
+            }
+          ]
         },
         {
           "type": "folder",
           "name": "customer-discovery",
           "path": "02_research/customer-discovery",
-          "children": []
+          "children": [
+            {
+              "type": "file",
+              "name": ".gitkeep",
+              "path": "02_research/customer-discovery/.gitkeep",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/02_research/customer-discovery/.gitkeep"
+            }
+          ]
         },
         {
           "type": "folder",
           "name": "technology",
           "path": "02_research/technology",
-          "children": []
+          "children": [
+            {
+              "type": "file",
+              "name": ".gitkeep",
+              "path": "02_research/technology/.gitkeep",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/02_research/technology/.gitkeep"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "CONTEXT.md",
+          "path": "02_research/CONTEXT.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/02_research/CONTEXT.md"
         }
       ]
     },
@@ -175,16 +252,16 @@
       "path": "03_design",
       "children": [
         {
-          "type": "file",
-          "name": "CONTEXT.md",
-          "path": "03_design/CONTEXT.md",
-          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/CONTEXT.md"
-        },
-        {
           "type": "folder",
           "name": "design-systems",
           "path": "03_design/design-systems",
           "children": [
+            {
+              "type": "file",
+              "name": ".gitkeep",
+              "path": "03_design/design-systems/.gitkeep",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/design-systems/.gitkeep"
+            },
             {
               "type": "file",
               "name": "CONTEXT.md",
@@ -200,6 +277,12 @@
           "children": [
             {
               "type": "file",
+              "name": ".gitkeep",
+              "path": "03_design/prototypes/.gitkeep",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/prototypes/.gitkeep"
+            },
+            {
+              "type": "file",
               "name": "CONTEXT.md",
               "path": "03_design/prototypes/CONTEXT.md",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/prototypes/CONTEXT.md"
@@ -211,6 +294,12 @@
           "name": "user-flows",
           "path": "03_design/user-flows",
           "children": [
+            {
+              "type": "file",
+              "name": ".gitkeep",
+              "path": "03_design/user-flows/.gitkeep",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/user-flows/.gitkeep"
+            },
             {
               "type": "file",
               "name": "CONTEXT.md",
@@ -226,11 +315,23 @@
           "children": [
             {
               "type": "file",
+              "name": ".gitkeep",
+              "path": "03_design/wireframes/.gitkeep",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/.gitkeep"
+            },
+            {
+              "type": "file",
               "name": "CONTEXT.md",
               "path": "03_design/wireframes/CONTEXT.md",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/CONTEXT.md"
             }
           ]
+        },
+        {
+          "type": "file",
+          "name": "CONTEXT.md",
+          "path": "03_design/CONTEXT.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/CONTEXT.md"
         }
       ]
     },
@@ -239,12 +340,6 @@
       "name": "04_development_planning",
       "path": "04_development_planning",
       "children": [
-        {
-          "type": "file",
-          "name": "CONTEXT.md",
-          "path": "04_development_planning/CONTEXT.md",
-          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/04_development_planning/CONTEXT.md"
-        },
         {
           "type": "folder",
           "name": "api-design",
@@ -287,7 +382,14 @@
           "type": "folder",
           "name": "decisions",
           "path": "04_development_planning/decisions",
-          "children": []
+          "children": [
+            {
+              "type": "file",
+              "name": ".gitkeep",
+              "path": "04_development_planning/decisions/.gitkeep",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/04_development_planning/decisions/.gitkeep"
+            }
+          ]
         },
         {
           "type": "folder",
@@ -332,6 +434,12 @@
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/04_development_planning/system-design/specification.md"
             }
           ]
+        },
+        {
+          "type": "file",
+          "name": "CONTEXT.md",
+          "path": "04_development_planning/CONTEXT.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/04_development_planning/CONTEXT.md"
         }
       ]
     },
@@ -341,34 +449,62 @@
       "path": "05_development",
       "children": [
         {
-          "type": "file",
-          "name": "CONTEXT.md",
-          "path": "05_development/CONTEXT.md",
-          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/05_development/CONTEXT.md"
-        },
-        {
           "type": "folder",
           "name": "backend",
           "path": "05_development/backend",
-          "children": []
+          "children": [
+            {
+              "type": "file",
+              "name": ".gitkeep",
+              "path": "05_development/backend/.gitkeep",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/05_development/backend/.gitkeep"
+            }
+          ]
         },
         {
           "type": "folder",
           "name": "frontend",
           "path": "05_development/frontend",
-          "children": []
+          "children": [
+            {
+              "type": "file",
+              "name": ".gitkeep",
+              "path": "05_development/frontend/.gitkeep",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/05_development/frontend/.gitkeep"
+            }
+          ]
         },
         {
           "type": "folder",
           "name": "specifications",
           "path": "05_development/specifications",
-          "children": []
+          "children": [
+            {
+              "type": "file",
+              "name": ".gitkeep",
+              "path": "05_development/specifications/.gitkeep",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/05_development/specifications/.gitkeep"
+            }
+          ]
         },
         {
           "type": "folder",
           "name": "tasks",
           "path": "05_development/tasks",
-          "children": []
+          "children": [
+            {
+              "type": "file",
+              "name": ".gitkeep",
+              "path": "05_development/tasks/.gitkeep",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/05_development/tasks/.gitkeep"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "CONTEXT.md",
+          "path": "05_development/CONTEXT.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/05_development/CONTEXT.md"
         }
       ]
     },
@@ -377,6 +513,32 @@
       "name": "06_quality",
       "path": "06_quality",
       "children": [
+        {
+          "type": "folder",
+          "name": "security",
+          "path": "06_quality/security",
+          "children": [
+            {
+              "type": "file",
+              "name": ".gitkeep",
+              "path": "06_quality/security/.gitkeep",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/06_quality/security/.gitkeep"
+            }
+          ]
+        },
+        {
+          "type": "folder",
+          "name": "test-results",
+          "path": "06_quality/test-results",
+          "children": [
+            {
+              "type": "file",
+              "name": ".gitkeep",
+              "path": "06_quality/test-results/.gitkeep",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/06_quality/test-results/.gitkeep"
+            }
+          ]
+        },
         {
           "type": "file",
           "name": "CONTEXT.md",
@@ -388,18 +550,6 @@
           "name": "data-validation.md",
           "path": "06_quality/data-validation.md",
           "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/06_quality/data-validation.md"
-        },
-        {
-          "type": "folder",
-          "name": "security",
-          "path": "06_quality/security",
-          "children": []
-        },
-        {
-          "type": "folder",
-          "name": "test-results",
-          "path": "06_quality/test-results",
-          "children": []
         },
         {
           "type": "file",
@@ -428,6 +578,32 @@
       "path": "07_delivery",
       "children": [
         {
+          "type": "folder",
+          "name": "operations",
+          "path": "07_delivery/operations",
+          "children": [
+            {
+              "type": "file",
+              "name": ".gitkeep",
+              "path": "07_delivery/operations/.gitkeep",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/07_delivery/operations/.gitkeep"
+            }
+          ]
+        },
+        {
+          "type": "folder",
+          "name": "releases",
+          "path": "07_delivery/releases",
+          "children": [
+            {
+              "type": "file",
+              "name": ".gitkeep",
+              "path": "07_delivery/releases/.gitkeep",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/07_delivery/releases/.gitkeep"
+            }
+          ]
+        },
+        {
           "type": "file",
           "name": "CONTEXT.md",
           "path": "07_delivery/CONTEXT.md",
@@ -444,18 +620,6 @@
           "name": "monitoring.md",
           "path": "07_delivery/monitoring.md",
           "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/07_delivery/monitoring.md"
-        },
-        {
-          "type": "folder",
-          "name": "operations",
-          "path": "07_delivery/operations",
-          "children": []
-        },
-        {
-          "type": "folder",
-          "name": "releases",
-          "path": "07_delivery/releases",
-          "children": []
         }
       ]
     },
@@ -465,28 +629,49 @@
       "path": "08_growth",
       "children": [
         {
-          "type": "file",
-          "name": "CONTEXT.md",
-          "path": "08_growth/CONTEXT.md",
-          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/08_growth/CONTEXT.md"
-        },
-        {
           "type": "folder",
           "name": "analytics",
           "path": "08_growth/analytics",
-          "children": []
+          "children": [
+            {
+              "type": "file",
+              "name": ".gitkeep",
+              "path": "08_growth/analytics/.gitkeep",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/08_growth/analytics/.gitkeep"
+            }
+          ]
         },
         {
           "type": "folder",
           "name": "customer-feedback",
           "path": "08_growth/customer-feedback",
-          "children": []
+          "children": [
+            {
+              "type": "file",
+              "name": ".gitkeep",
+              "path": "08_growth/customer-feedback/.gitkeep",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/08_growth/customer-feedback/.gitkeep"
+            }
+          ]
         },
         {
           "type": "folder",
           "name": "launch",
           "path": "08_growth/launch",
-          "children": []
+          "children": [
+            {
+              "type": "file",
+              "name": ".gitkeep",
+              "path": "08_growth/launch/.gitkeep",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/08_growth/launch/.gitkeep"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "CONTEXT.md",
+          "path": "08_growth/CONTEXT.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/08_growth/CONTEXT.md"
         },
         {
           "type": "file",
@@ -498,44 +683,33 @@
     },
     {
       "type": "folder",
-      "name": "_shared",
-      "path": "_shared",
+      "name": "command_center",
+      "path": "command_center",
       "children": [
         {
-          "type": "file",
-          "name": "decision-log.md",
-          "path": "_shared/decision-log.md",
-          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/_shared/decision-log.md"
+          "type": "folder",
+          "name": "data",
+          "path": "command_center/data",
+          "children": [
+            {
+              "type": "file",
+              "name": "project.json",
+              "path": "command_center/data/project.json",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/command_center/data/project.json"
+            }
+          ]
         },
         {
           "type": "file",
-          "name": "product-principles.md",
-          "path": "_shared/product-principles.md",
-          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/_shared/product-principles.md"
+          "name": "index.html",
+          "path": "command_center/index.html",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/command_center/index.html"
         },
         {
           "type": "file",
-          "name": "technical-standards.md",
-          "path": "_shared/technical-standards.md",
-          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/_shared/technical-standards.md"
-        },
-        {
-          "type": "file",
-          "name": "agent-roles.md",
-          "path": "_shared/agent-roles.md",
-          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/_shared/agent-roles.md"
-        },
-        {
-          "type": "file",
-          "name": "financial-constraints.md",
-          "path": "_shared/financial-constraints.md",
-          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/_shared/financial-constraints.md"
-        },
-        {
-          "type": "file",
-          "name": "tool-registry.md",
-          "path": "_shared/tool-registry.md",
-          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/_shared/tool-registry.md"
+          "name": "README.md",
+          "path": "command_center/README.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/command_center/README.md"
         }
       ]
     }
