@@ -114,6 +114,12 @@
         },
         {
           "type": "file",
+          "name": "006-ai-pvdlc-command-center-build.md",
+          "path": "00_architecting_sessions/006-ai-pvdlc-command-center-build.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/006-ai-pvdlc-command-center-build.md"
+        },
+        {
+          "type": "file",
           "name": "CONTEXT.md",
           "path": "00_architecting_sessions/CONTEXT.md",
           "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/CONTEXT.md"
