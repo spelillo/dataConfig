@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>dataConfig — Command Center</title>
+<style>
+:root{color-scheme:dark;--bg:#050505;--red:#a92126;--redline:#d34a4a;--muted:#888;--line:#777;--panel:#0d0d0d}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:#ddd;font-family:Inter,Arial,sans-serif}
+body{overflow:hidden}.topbar{height:58px;border-bottom:1px solid #242424;display:flex;align-items:center;justify-content:space-between;padding:0 20px;gap:16px}
+.brand{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:#aaa;white-space:nowrap}
+.search-wrap{position:relative;width:min(340px,48vw)}#search{width:100%;background:#101010;border:1px solid #333;border-radius:3px;color:#eee;padding:9px 12px;font-size:12px;outline:none}#search:focus{border-color:#777}
+.results{position:absolute;right:0;top:42px;width:100%;max-height:330px;overflow:auto;background:#111;border:1px solid #383838;z-index:20;display:none}.results.show{display:block}.results button{width:100%;border:0;border-bottom:1px solid #252525;background:transparent;color:#ccc;text-align:left;padding:10px 12px;font-size:11px;cursor:pointer}.results button:hover{background:#222;color:white}.results small{display:block;color:#777;margin-top:3px;font-size:9px}
+#stage{height:calc(100vh - 86px);min-height:560px;position:relative;overflow:hidden;background:#050505}
+#links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#links .edge{fill:none;stroke:#888;stroke-width:.85;opacity:.26;pointer-events:stroke;cursor:help}#links .edge.foundation{stroke:#777;opacity:.42;stroke-width:1.05}#links .edge.return{stroke-dasharray:4 5;opacity:.5}#links .edge:hover{opacity:.95;stroke:#ccc;stroke-width:1.5}
+.bubble{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:var(--red);border:1px solid var(--redline);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;padding:9px;line-height:1.2;box-shadow:0 0 22px #9f20201b;transition:filter .15s,transform .15s;overflow-wrap:anywhere;word-break:break-word}
+.bubble:hover{filter:brightness(1.25);transform:translate(-50%,-50%) scale(1.06)}
+.bubble.core{width:116px;height:116px;font-size:25px;font-weight:700;letter-spacing:.04em}.bubble.core small{font-size:9px;font-weight:400;color:#f2bcbc;margin-top:4px;letter-spacing:0}
+.bubble.branch{width:70px;height:70px;font-size:12px;font-weight:650}.bubble.branch small{font-size:9px;font-weight:400;color:#f2bcbc;margin-top:4px}
+.bubble.folder{width:96px;height:96px;background:#1a1011;border-color:#873338;color:#e6d6d6;font-size:10px;padding:12px}
+.bubble.file{width:82px;height:82px;background:#101010;border-color:#604044;color:#cdbcbc;font-size:9px;padding:11px}
+.bubble.file:hover,.bubble.folder:hover{background:#301416;border-color:#d65a5a;color:#fff}
+.zoom-label{position:absolute;left:20px;top:17px;color:#999;font-size:11px;letter-spacing:.12em;text-transform:uppercase;max-width:60%;line-height:1.5}
+.back{position:absolute;right:18px;top:14px;background:#111;border:1px solid #383838;color:#bbb;padding:8px 12px;font-size:10px;cursor:pointer;border-radius:3px}.back:hover{color:white;border-color:#777}
+#panel{position:absolute;right:0;top:0;bottom:0;width:min(440px,88vw);background:var(--panel);border-left:1px solid #333;z-index:12;display:none;flex-direction:column;box-shadow:-16px 0 40px #000a}#panel.open{display:flex}
+.panel-head{padding:16px;border-bottom:1px solid #292929;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.panel-title{font-size:13px;color:#eee;line-height:1.4;overflow-wrap:anywhere}.panel-path{font-size:10px;color:#777;margin-top:6px;line-height:1.5;overflow-wrap:anywhere;word-break:break-word}.close{flex:none;background:#151515;border:1px solid #444;color:#aaa;padding:6px 10px;cursor:pointer;border-radius:3px;font-size:10px}
+#file-content{padding:18px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;font:11px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;color:#c6c6c6}
+#tooltip{position:absolute;z-index:10;display:none;max-width:270px;background:#191919;border:1px solid #555;color:#ccc;padding:9px 11px;font-size:10px;line-height:1.55;pointer-events:none;box-shadow:0 5px 20px #000}
+.status{height:28px;border-top:1px solid #222;padding:7px 18px;color:#666;font-size:9px;letter-spacing:.02em}
+.loading{color:#888;font-size:11px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+@media(max-width:650px){.topbar{padding:0 12px}.brand{font-size:10px}.search-wrap{width:52vw}#stage{min-height:600px}.bubble.core{width:88px;height:88px;font-size:20px}.bubble.branch{width:57px;height:57px;font-size:10px}.bubble.folder{width:83px;height:83px;font-size:9px}.bubble.file{width:72px;height:72px;font-size:8px}.zoom-label{max-width:50%;font-size:9px}.back{font-size:9px;padding:7px 9px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="brand">dataConfig <span style="color:#555">/</span> Command Center</div><div class="search-wrap"><input id="search" type="search" placeholder="Search folders and files…" autocomplete="off" aria-label="Search repository"><div id="results" class="results"></div></div></header>
+<main id="stage"><svg id="links" viewBox="0 0 1000 700" preserveAspectRatio="none"></svg><div id="overview"></div><div id="zoom" hidden></div><div id="tooltip"></div><aside id="panel"><div class="panel-head"><div style="min-width:0"><div id="panel-title" class="panel-title"></div><div id="panel-path" class="panel-path"></div></div><button id="close" class="close">Close</button></div><div id="file-content"></div></aside><div id="loading" class="loading">Loading repository map…</div></main>
+<footer id="status" class="status">Repository overview</footer>
+<script>
+(async()=>{
+const $=id=>document.getElementById(id),stage=$('stage'),svg=$('links'),overview=$('overview'),zoom=$('zoom'),panel=$('panel'),tooltip=$('tooltip');
+let data,allItems=[],currentStack=[];
+try{const res=await fetch('./data/project.json');if(!res.ok)throw new Error('Could not load project.json');data=await res.json()}catch(err){$('loading').textContent='Unable to load project data. Open this folder through a local static server.';return}
+$('loading').remove();
+const children=n=>n.children||[];
+function flatten(nodes,parent=''){for(const n of nodes){allItems.push({...n,parent});if(n.type==='folder')flatten(children(n),n.path)}}
+flatten(data.nodes);allItems.push(...data.root_files.map(n=>({...n,parent:''})));
+function find(path){return allItems.find(n=>n.path===path)}
+function nameFor(n){return n.name.replace(/_/g,' ')}
+function addLine(x1,y1,x2,y2,desc,kind='dependency'){const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',`M${x1} ${y1} L${x2} ${y2}`);p.setAttribute('class','edge '+kind);p.dataset.tip=desc;svg.appendChild(p)}
+function drawOverview(){
+svg.innerHTML='';overview.innerHTML='';zoom.hidden=true;overview.hidden=false;panel.classList.remove('open');
+const pos={'00_architecting_sessions':[50,50],'01_product':[13,50],'02_research':[28,22],'03_design':[50,14],'04_development_planning':[72,22],'05_development':[87,50],'06_quality':[76,81],'06a_remediation':[55,88],'07_delivery':[32,82],'08_growth':[12,20],'_shared':[91,80]};
+const labels={'00_architecting_sessions':['00','Architecting'],'01_product':['01','Product'],'02_research':['02','Research'],'03_design':['03','Design'],'04_development_planning':['04','Planning'],'05_development':['05','Development'],'06_quality':['06','Quality'],'06a_remediation':['06a','Remediation'],'07_delivery':['07','Delivery'],'08_growth':['08','Growth'],'_shared':['Shared','Resources']};
+const map=new Map();
+for(const n of data.nodes){const [x,y]=pos[n.path];map.set(n.path,[x*10,y*7]);}
+for(const c of data.connections){const a=map.get(c.from),b=map.get(c.to);if(a&&b)addLine(a[0],a[1],b[0],b[1],c.tooltip,c.kind==='foundation'?'foundation':c.kind==='return'?'return':'dependency')}
+for(const n of data.nodes){const [x,y]=pos[n.path],lab=labels[n.path]||[n.name,''];const b=document.createElement('button');b.className='bubble '+(n.path==='00_architecting_sessions'?'core':'branch');b.style.left=x+'%';b.style.top=y+'%';b.innerHTML='';const strong=document.createElement('span');strong.textContent=lab[0];b.appendChild(strong);if(lab[1]){const small=document.createElement('small');small.textContent=lab[1];b.appendChild(small)}b.addEventListener('click',()=>enter(n.path));overview.appendChild(b)}
+$('status').textContent='Repository overview · Select a bubble to explore its folders and files';
+}
+function drawZoom(path){
+const node=find(path);if(!node||node.type!=='folder')return;
+currentStack.push(path);overview.hidden=true;zoom.hidden=false;zoom.innerHTML='';svg.innerHTML='';panel.classList.remove('open');
+const title=document.createElement('div');title.className='zoom-label';title.textContent=path;zoom.appendChild(title);
+const back=document.createElement('button');back.className='back';back.textContent='← '+(currentStack.length>1?'Parent folder':'Repository overview');back.onclick=goBack;zoom.appendChild(back);
+const center=document.createElement('button');center.className='bubble core';center.style.cssText='left:50%;top:50%;width:124px;height:124px;font-size:16px';center.textContent=node.name;zoom.appendChild(center);
+const items=children(node),count=items.length;
+if(!count){const msg=document.createElement('div');msg.style.cssText='position:absolute;left:50%;top:70%;transform:translateX(-50%);font-size:10px;color:#666';msg.textContent='No files or subfolders yet';zoom.appendChild(msg)}
+const radius=count>7?36:count>4?33:29;
+items.forEach((item,i)=>{const angle=-Math.PI/2+(2*Math.PI*i/Math.max(count,1)),x=50+Math.cos(angle)*radius,y=50+Math.sin(angle)*radius;const b=document.createElement('button');b.className='bubble '+(item.type==='folder'?'folder':'file');b.style.left=x+'%';b.style.top=y+'%';b.textContent=item.name;b.title=item.path;b.addEventListener('click',()=>item.type==='folder'?drawZoom(item.path):openFile(item));zoom.appendChild(b);addLine(500,350,x*10,y*7,item.type==='folder'?'Contains subfolder: '+item.path:'Contains file: '+item.path,'dependency')});
+$('status').textContent=path+' · '+items.length+' direct items · Select a bubble to open it';
+}
+function enter(path){currentStack=[];drawZoom(path)}
+function goBack(){if(currentStack.length>1){currentStack.pop();const p=currentStack.pop();drawZoom(p)}else{currentStack=[];drawOverview()}}
+async function openFile(file){
+$('panel-title').textContent=file.name;$('panel-path').textContent=file.path;$('file-content').textContent='Loading file…';panel.classList.add('open');
+try{const r=await fetch(file.url);if(!r.ok)throw new Error('HTTP '+r.status);const text=await r.text();$('file-content').textContent=text.trim()?text:'This file is currently empty.'}
+catch(e){$('file-content').textContent='Unable to load this file from GitHub.\n\n'+e.message+'\n\nOpen the file directly: '+file.url}
+}
+function searchResults(q){const matches=allItems.filter(n=>(n.path+' '+n.name).toLowerCase().includes(q)).slice(0,35);const box=$('results');box.innerHTML='';if(!q){box.classList.remove('show');return}for(const n of matches){const b=document.createElement('button');b.textContent=n.name;const sm=document.createElement('small');sm.textContent=n.path;b.appendChild(sm);b.addEventListener('click',()=>{box.classList.remove('show');$('search').value='';if(n.type==='folder')enter(n.path);else openFile(n)});box.appendChild(b)}if(!matches.length){const b=document.createElement('button');b.textContent='No matching repository items';b.disabled=true;box.appendChild(b)}box.classList.add('show')}
+$('search').addEventListener('input',e=>searchResults(e.target.value.trim().toLowerCase()));
+$('search').addEventListener('keydown',e=>{if(e.key==='Escape')$('results').classList.remove('show');if(e.key==='Enter'){const first=$('results').querySelector('button:not(:disabled)');if(first)first.click()}});
+document.addEventListener('click',e=>{if(!e.target.closest('.search-wrap'))$('results').classList.remove('show')});
+$('close').addEventListener('click',()=>panel.classList.remove('open'));
+svg.addEventListener('mousemove',e=>{const p=e.target.closest('.edge');if(!p){tooltip.style.display='none';return}tooltip.textContent=p.dataset.tip;tooltip.style.display='block';const r=stage.getBoundingClientRect();tooltip.style.left=Math.max(8,Math.min(e.clientX-r.left+12,r.width-285))+'px';tooltip.style.top=Math.max(8,Math.min(e.clientY-r.top+12,r.height-95))+'px'});
+svg.addEventListener('mouseleave',()=>tooltip.style.display='none');
+drawOverview();
+})();
+</script>
+</body></html>

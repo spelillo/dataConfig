@@ -1,0 +1,659 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "name": "dataConfig",
+    "repository": "spelillo/dataConfig",
+    "branch": "main",
+    "description": "Repository map for the dataConfig AI-PVDLC workspace.",
+    "source_of_truth": "Markdown files in this repository"
+  },
+  "root_files": [
+    {
+      "type": "file",
+      "name": "README.md",
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/README.md"
+    },
+    {
+      "type": "file",
+      "name": "CONTEXT.md",
+      "path": "CONTEXT.md",
+      "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/CONTEXT.md"
+    },
+    {
+      "type": "file",
+      "name": "AGENTS.md",
+      "path": "AGENTS.md",
+      "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/AGENTS.md"
+    }
+  ],
+  "nodes": [
+    {
+      "type": "folder",
+      "name": "00_architecting_sessions",
+      "path": "00_architecting_sessions",
+      "children": [
+        {
+          "type": "file",
+          "name": "README.md",
+          "path": "00_architecting_sessions/README.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/README.md"
+        },
+        {
+          "type": "file",
+          "name": "CONTEXT.md",
+          "path": "00_architecting_sessions/CONTEXT.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/CONTEXT.md"
+        },
+        {
+          "type": "file",
+          "name": "001-birth.md",
+          "path": "00_architecting_sessions/001-birth.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/001-birth.md"
+        },
+        {
+          "type": "file",
+          "name": "002-the-library-workbench-and-generation-program.md",
+          "path": "00_architecting_sessions/002-the-library-workbench-and-generation-program.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/002-the-library-workbench-and-generation-program.md"
+        },
+        {
+          "type": "file",
+          "name": "003-generation-validation-privacy-and-platform-direction.md",
+          "path": "00_architecting_sessions/003-generation-validation-privacy-and-platform-direction.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/003-generation-validation-privacy-and-platform-direction.md"
+        },
+        {
+          "type": "file",
+          "name": "004-product-and-architecture-baseline.md",
+          "path": "00_architecting_sessions/004-product-and-architecture-baseline.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/004-product-and-architecture-baseline.md"
+        },
+        {
+          "type": "file",
+          "name": "005-ai-pvdlc-framework-and-command-center-direction.md",
+          "path": "00_architecting_sessions/005-ai-pvdlc-framework-and-command-center-direction.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/005-ai-pvdlc-framework-and-command-center-direction.md"
+        }
+      ]
+    },
+    {
+      "type": "folder",
+      "name": "01_product",
+      "path": "01_product",
+      "children": [
+        {
+          "type": "file",
+          "name": "CONTEXT.md",
+          "path": "01_product/CONTEXT.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/CONTEXT.md"
+        },
+        {
+          "type": "file",
+          "name": "business-model.md",
+          "path": "01_product/business-model.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/business-model.md"
+        },
+        {
+          "type": "file",
+          "name": "problem-definition.md",
+          "path": "01_product/problem-definition.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/problem-definition.md"
+        },
+        {
+          "type": "file",
+          "name": "requirements.md",
+          "path": "01_product/requirements.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/requirements.md"
+        },
+        {
+          "type": "file",
+          "name": "roadmap.md",
+          "path": "01_product/roadmap.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roadmap.md"
+        },
+        {
+          "type": "file",
+          "name": "target-customers.md",
+          "path": "01_product/target-customers.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/target-customers.md"
+        },
+        {
+          "type": "file",
+          "name": "use-cases.md",
+          "path": "01_product/use-cases.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/use-cases.md"
+        },
+        {
+          "type": "file",
+          "name": "vision.md",
+          "path": "01_product/vision.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/vision.md"
+        }
+      ]
+    },
+    {
+      "type": "folder",
+      "name": "02_research",
+      "path": "02_research",
+      "children": [
+        {
+          "type": "file",
+          "name": "CONTEXT.md",
+          "path": "02_research/CONTEXT.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/02_research/CONTEXT.md"
+        },
+        {
+          "type": "folder",
+          "name": "competitors",
+          "path": "02_research/competitors",
+          "children": []
+        },
+        {
+          "type": "folder",
+          "name": "cost-analysis",
+          "path": "02_research/cost-analysis",
+          "children": []
+        },
+        {
+          "type": "folder",
+          "name": "customer-discovery",
+          "path": "02_research/customer-discovery",
+          "children": []
+        },
+        {
+          "type": "folder",
+          "name": "technology",
+          "path": "02_research/technology",
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "folder",
+      "name": "03_design",
+      "path": "03_design",
+      "children": [
+        {
+          "type": "file",
+          "name": "CONTEXT.md",
+          "path": "03_design/CONTEXT.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/CONTEXT.md"
+        },
+        {
+          "type": "folder",
+          "name": "design-systems",
+          "path": "03_design/design-systems",
+          "children": [
+            {
+              "type": "file",
+              "name": "CONTEXT.md",
+              "path": "03_design/design-systems/CONTEXT.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/design-systems/CONTEXT.md"
+            }
+          ]
+        },
+        {
+          "type": "folder",
+          "name": "prototypes",
+          "path": "03_design/prototypes",
+          "children": [
+            {
+              "type": "file",
+              "name": "CONTEXT.md",
+              "path": "03_design/prototypes/CONTEXT.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/prototypes/CONTEXT.md"
+            }
+          ]
+        },
+        {
+          "type": "folder",
+          "name": "user-flows",
+          "path": "03_design/user-flows",
+          "children": [
+            {
+              "type": "file",
+              "name": "CONTEXT.md",
+              "path": "03_design/user-flows/CONTEXT.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/user-flows/CONTEXT.md"
+            }
+          ]
+        },
+        {
+          "type": "folder",
+          "name": "wireframes",
+          "path": "03_design/wireframes",
+          "children": [
+            {
+              "type": "file",
+              "name": "CONTEXT.md",
+              "path": "03_design/wireframes/CONTEXT.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/CONTEXT.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "folder",
+      "name": "04_development_planning",
+      "path": "04_development_planning",
+      "children": [
+        {
+          "type": "file",
+          "name": "CONTEXT.md",
+          "path": "04_development_planning/CONTEXT.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/04_development_planning/CONTEXT.md"
+        },
+        {
+          "type": "folder",
+          "name": "api-design",
+          "path": "04_development_planning/api-design",
+          "children": [
+            {
+              "type": "file",
+              "name": "CONTEXT.md",
+              "path": "04_development_planning/api-design/CONTEXT.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/04_development_planning/api-design/CONTEXT.md"
+            },
+            {
+              "type": "file",
+              "name": "specification.md",
+              "path": "04_development_planning/api-design/specification.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/04_development_planning/api-design/specification.md"
+            }
+          ]
+        },
+        {
+          "type": "folder",
+          "name": "database-design",
+          "path": "04_development_planning/database-design",
+          "children": [
+            {
+              "type": "file",
+              "name": "CONTEXT.md",
+              "path": "04_development_planning/database-design/CONTEXT.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/04_development_planning/database-design/CONTEXT.md"
+            },
+            {
+              "type": "file",
+              "name": "specification.md",
+              "path": "04_development_planning/database-design/specification.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/04_development_planning/database-design/specification.md"
+            }
+          ]
+        },
+        {
+          "type": "folder",
+          "name": "decisions",
+          "path": "04_development_planning/decisions",
+          "children": []
+        },
+        {
+          "type": "folder",
+          "name": "generation-engine",
+          "path": "04_development_planning/generation-engine",
+          "children": [
+            {
+              "type": "file",
+              "name": "CONTEXT.md",
+              "path": "04_development_planning/generation-engine/CONTEXT.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/04_development_planning/generation-engine/CONTEXT.md"
+            },
+            {
+              "type": "file",
+              "name": "specification.md",
+              "path": "04_development_planning/generation-engine/specification.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/04_development_planning/generation-engine/specification.md"
+            }
+          ]
+        },
+        {
+          "type": "folder",
+          "name": "system-design",
+          "path": "04_development_planning/system-design",
+          "children": [
+            {
+              "type": "file",
+              "name": "CONTEXT.md",
+              "path": "04_development_planning/system-design/CONTEXT.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/04_development_planning/system-design/CONTEXT.md"
+            },
+            {
+              "type": "file",
+              "name": "security.txt",
+              "path": "04_development_planning/system-design/security.txt",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/04_development_planning/system-design/security.txt"
+            },
+            {
+              "type": "file",
+              "name": "specification.md",
+              "path": "04_development_planning/system-design/specification.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/04_development_planning/system-design/specification.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "folder",
+      "name": "05_development",
+      "path": "05_development",
+      "children": [
+        {
+          "type": "file",
+          "name": "CONTEXT.md",
+          "path": "05_development/CONTEXT.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/05_development/CONTEXT.md"
+        },
+        {
+          "type": "folder",
+          "name": "backend",
+          "path": "05_development/backend",
+          "children": []
+        },
+        {
+          "type": "folder",
+          "name": "frontend",
+          "path": "05_development/frontend",
+          "children": []
+        },
+        {
+          "type": "folder",
+          "name": "specifications",
+          "path": "05_development/specifications",
+          "children": []
+        },
+        {
+          "type": "folder",
+          "name": "tasks",
+          "path": "05_development/tasks",
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "folder",
+      "name": "06_quality",
+      "path": "06_quality",
+      "children": [
+        {
+          "type": "file",
+          "name": "CONTEXT.md",
+          "path": "06_quality/CONTEXT.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/06_quality/CONTEXT.md"
+        },
+        {
+          "type": "file",
+          "name": "data-validation.md",
+          "path": "06_quality/data-validation.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/06_quality/data-validation.md"
+        },
+        {
+          "type": "folder",
+          "name": "security",
+          "path": "06_quality/security",
+          "children": []
+        },
+        {
+          "type": "folder",
+          "name": "test-results",
+          "path": "06_quality/test-results",
+          "children": []
+        },
+        {
+          "type": "file",
+          "name": "testing-strategy.md",
+          "path": "06_quality/testing-strategy.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/06_quality/testing-strategy.md"
+        }
+      ]
+    },
+    {
+      "type": "folder",
+      "name": "06a_remediation",
+      "path": "06a_remediation",
+      "children": [
+        {
+          "type": "file",
+          "name": "CONTEXT.md",
+          "path": "06a_remediation/CONTEXT.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/06a_remediation/CONTEXT.md"
+        }
+      ]
+    },
+    {
+      "type": "folder",
+      "name": "07_delivery",
+      "path": "07_delivery",
+      "children": [
+        {
+          "type": "file",
+          "name": "CONTEXT.md",
+          "path": "07_delivery/CONTEXT.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/07_delivery/CONTEXT.md"
+        },
+        {
+          "type": "file",
+          "name": "deployment.md",
+          "path": "07_delivery/deployment.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/07_delivery/deployment.md"
+        },
+        {
+          "type": "file",
+          "name": "monitoring.md",
+          "path": "07_delivery/monitoring.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/07_delivery/monitoring.md"
+        },
+        {
+          "type": "folder",
+          "name": "operations",
+          "path": "07_delivery/operations",
+          "children": []
+        },
+        {
+          "type": "folder",
+          "name": "releases",
+          "path": "07_delivery/releases",
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "folder",
+      "name": "08_growth",
+      "path": "08_growth",
+      "children": [
+        {
+          "type": "file",
+          "name": "CONTEXT.md",
+          "path": "08_growth/CONTEXT.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/08_growth/CONTEXT.md"
+        },
+        {
+          "type": "folder",
+          "name": "analytics",
+          "path": "08_growth/analytics",
+          "children": []
+        },
+        {
+          "type": "folder",
+          "name": "customer-feedback",
+          "path": "08_growth/customer-feedback",
+          "children": []
+        },
+        {
+          "type": "folder",
+          "name": "launch",
+          "path": "08_growth/launch",
+          "children": []
+        },
+        {
+          "type": "file",
+          "name": "pricing.md",
+          "path": "08_growth/pricing.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/08_growth/pricing.md"
+        }
+      ]
+    },
+    {
+      "type": "folder",
+      "name": "_shared",
+      "path": "_shared",
+      "children": [
+        {
+          "type": "file",
+          "name": "decision-log.md",
+          "path": "_shared/decision-log.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/_shared/decision-log.md"
+        },
+        {
+          "type": "file",
+          "name": "product-principles.md",
+          "path": "_shared/product-principles.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/_shared/product-principles.md"
+        },
+        {
+          "type": "file",
+          "name": "technical-standards.md",
+          "path": "_shared/technical-standards.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/_shared/technical-standards.md"
+        },
+        {
+          "type": "file",
+          "name": "agent-roles.md",
+          "path": "_shared/agent-roles.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/_shared/agent-roles.md"
+        },
+        {
+          "type": "file",
+          "name": "financial-constraints.md",
+          "path": "_shared/financial-constraints.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/_shared/financial-constraints.md"
+        },
+        {
+          "type": "file",
+          "name": "tool-registry.md",
+          "path": "_shared/tool-registry.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/_shared/tool-registry.md"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "00_architecting_sessions",
+      "to": "01_product",
+      "kind": "foundation",
+      "tooltip": "The architecting archive records the product vision and decisions that the Product stage translates into current product definition."
+    },
+    {
+      "from": "00_architecting_sessions",
+      "to": "02_research",
+      "kind": "foundation",
+      "tooltip": "Architecting records establish the product concept; Research tests its assumptions against market and customer evidence."
+    },
+    {
+      "from": "00_architecting_sessions",
+      "to": "03_design",
+      "kind": "foundation",
+      "tooltip": "Architecting records provide conceptual direction. Design turns product and research foundations into a testable experience."
+    },
+    {
+      "from": "00_architecting_sessions",
+      "to": "04_development_planning",
+      "kind": "foundation",
+      "tooltip": "Architecting records preserve conceptual decisions; Development Planning translates approved direction and design outputs into technical specifications."
+    },
+    {
+      "from": "00_architecting_sessions",
+      "to": "05_development",
+      "kind": "foundation",
+      "tooltip": "Development work traces back to approved product, design, and technical planning decisions."
+    },
+    {
+      "from": "00_architecting_sessions",
+      "to": "06_quality",
+      "kind": "foundation",
+      "tooltip": "The architecting archive remains part of the project context; Quality verifies the developed product against approved requirements and constraints."
+    },
+    {
+      "from": "00_architecting_sessions",
+      "to": "06a_remediation",
+      "kind": "foundation",
+      "tooltip": "Remediation findings and fixes should remain traceable to the project's documented decisions and requirements."
+    },
+    {
+      "from": "00_architecting_sessions",
+      "to": "07_delivery",
+      "kind": "foundation",
+      "tooltip": "Delivery follows the release conditions established by project planning and quality evidence."
+    },
+    {
+      "from": "00_architecting_sessions",
+      "to": "08_growth",
+      "kind": "foundation",
+      "tooltip": "Growth decisions build on the original product direction and later evidence from real users and operations."
+    },
+    {
+      "from": "01_product",
+      "to": "02_research",
+      "kind": "dependency",
+      "tooltip": "Research tests the Product-stage proposition against market, industry, customer, competitor, and demand evidence."
+    },
+    {
+      "from": "02_research",
+      "to": "03_design",
+      "kind": "dependency",
+      "tooltip": "Design translates the Product and Research foundations into the intended experience and design language."
+    },
+    {
+      "from": "03_design",
+      "to": "04_development_planning",
+      "kind": "dependency",
+      "tooltip": "Development Planning formalizes technical scaffolding after Design has produced a coherent, testable representation."
+    },
+    {
+      "from": "04_development_planning",
+      "to": "05_development",
+      "kind": "dependency",
+      "tooltip": "Development implements the approved technical plans and product specifications."
+    },
+    {
+      "from": "05_development",
+      "to": "06_quality",
+      "kind": "dependency",
+      "tooltip": "Completed development work moves into Quality for independent verification while the product remains in TEST."
+    },
+    {
+      "from": "06_quality",
+      "to": "06a_remediation",
+      "kind": "dependency",
+      "tooltip": "Quality findings requiring changes are routed to Remediation with evidence, severity, and reproduction details."
+    },
+    {
+      "from": "06a_remediation",
+      "to": "06_quality",
+      "kind": "return",
+      "tooltip": "After a fix, affected checks and necessary regression tests return to Quality for verification."
+    },
+    {
+      "from": "06_quality",
+      "to": "07_delivery",
+      "kind": "dependency",
+      "tooltip": "Public release follows successful Development and Quality exit criteria; Quality does not itself authorize launch."
+    },
+    {
+      "from": "07_delivery",
+      "to": "08_growth",
+      "kind": "dependency",
+      "tooltip": "Growth begins after initial release and real-user adoption, using feedback, analytics, support patterns, and operating evidence."
+    },
+    {
+      "from": "_shared",
+      "to": "00_architecting_sessions",
+      "kind": "cross-cutting",
+      "tooltip": "Shared decision and standards documents provide cross-project context; detailed rationale remains in the architecting archive."
+    }
+  ]
+}
