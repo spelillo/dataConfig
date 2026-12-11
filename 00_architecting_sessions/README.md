@@ -8,6 +8,7 @@ This directory is the durable record of dataConfig's product and architecture di
 |---|---|---|---|
 | 001 | Birth | Product identity, configuration philosophy, generation engine, industry branches, historical data, AI, and future business environments | [001 — Birth](./001-birth.md) |
 | 002 | The Library, Workbench, and Generation Program | Central knowledge architecture, Customer workflow, configuration setup, contribution review, Generation Program, and export formats | [002 — The Library, Workbench, and Generation Program](./002-the-library-workbench-and-generation-program.md) |
+| 003 | Generation, Validation, Privacy, and Platform Direction | Generation scope and scale, relationship-first generation, independent validation, reproducibility, history and replication, privacy, storage, security, historical profiling, interface sequencing, and future development workflow | [003 — Generation, Validation, Privacy, and Platform Direction](./003-generation-validation-privacy-and-platform-direction.md) |
 
 ## How to use this archive
 
