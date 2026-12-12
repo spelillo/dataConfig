@@ -26,6 +26,18 @@ This file tracks current decisions at a concise level. Detailed discussion and r
 | P-013 | Explicit Customer approval is required before the Generation Program begins generation. | Agreed direction | [Session 002](../00_architecting_sessions/002-the-library-workbench-and-generation-program.md) |
 | P-014 | In the defined import workflow, Synthetic Replacement ON means local replacement before approved upload; OFF means schema-only upload with no row data. | Agreed product behavior; implementation and privacy verification pending | [Session 002](../00_architecting_sessions/002-the-library-workbench-and-generation-program.md) |
 
+## Session 007 — Product experience and collaboration
+
+| ID | Decision | Status | Origin |
+|---|---|---|---|
+| P-015 | dataConfig is customer-led guided self-service, not a staff-operated managed configuration service. | Approved product direction | [Session 007](../00_architecting_sessions/007-gap-analysis.md) |
+| P-016 | Onboarding establishes industry/business context; the Configuration Engine captures specific dataset and output requirements. | Approved product direction | [Session 007](../00_architecting_sessions/007-gap-analysis.md) |
+| P-017 | The finished product is intended for all industries through one industry-independent engine; Personal Finance is a starting domain. | Approved; reaffirms P-003 | [Session 007](../00_architecting_sessions/007-gap-analysis.md) |
+| P-018 | Customer-defined configuration rules and constraints are authoritative generation inputs. | Approved; reaffirms configuration-first direction | [Session 007](../00_architecting_sessions/007-gap-analysis.md) |
+| P-019 | Downloads are the primary launch delivery experience; API-driven generation/retrieval is an additional important path. | Approved product direction | [Session 007](../00_architecting_sessions/007-gap-analysis.md) |
+| P-020 | Personal dashboards are private; collaboration occurs through shared Sites with Owner-managed existing-member permissions. | Approved product direction; technical design deferred | [Session 007](../00_architecting_sessions/007-gap-analysis.md) |
+| P-021 | Site copies are independent immutable snapshots; Replicate creates a new editable configuration. | Approved product direction; technical design deferred | [Session 007](../00_architecting_sessions/007-gap-analysis.md) |
+
 ## Maintenance
 
 Add decisions here when sufficiently established. Keep detailed rationale, alternatives, and unresolved questions in the relevant architecting session and architecture decision records. If a decision changes, preserve its history and record the new status and source session.
