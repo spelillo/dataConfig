@@ -10,12 +10,15 @@ This directory is the durable record of dataConfig's product and architecture di
 | 002 | The Library, Workbench, and Generation Program | Central knowledge architecture, customer workflow, configuration setup, contribution review, Generation Program, and export formats | [002 — The Library, Workbench, and Generation Program](./002-the-library-workbench-and-generation-program.md) |
 | 003 | Generation, Validation, Privacy, and Platform Direction | Generation scope and scale, relationship-first generation, independent validation, reproducibility, history and replication, privacy, storage, security, historical profiling, interface sequencing, and future development workflow | [003 — Generation, Validation, Privacy, and Platform Direction](./003-generation-validation-privacy-and-platform-direction.md) |
 | 004 | Product & Architecture Baseline | Product definition, initial domain and use cases, modularity principle, project lifecycle, architectural gap register, and preliminary roadmap | [004 — Product & Architecture Baseline](./004-product-and-architecture-baseline.md) |\n| 005 | AI-PVDLC Framework & Command Center Direction | Framework portability, separation of methodology/workspace/interface, repository-based Command Center architecture, session operating prompts, and revised roadmap | [005 — AI-PVDLC Framework & Command Center Direction](./005-ai-pvdlc-framework-and-command-center-direction.md) |\n| 006 | AI-PVDLC Command Center Build | Static Command Center implementation, repository map, navigation, GitHub Pages publication, root redirect, and maintenance workflow | [006 — AI-PVDLC Command Center Build](./006-ai-pvdlc-command-center-build.md) |
+| 007 | Gap Analysis | Customer-led self-service, industry-first onboarding, product value/use cases/delivery, private dashboards and Sites, permissions, Copy versus Replicate, and feature specifications | [007 — Gap Analysis](./007-gap-analysis.md) |
 
 ## Current direction and next session
 
 Session 004 closed the initial clarity and roadmap-building phase. Session 005 was an impromptu architecture session that established the AI-PVDLC framework and Command Center direction, and added permanent session operating prompts to the root README.
 
-**Next: Session 007 — Gap Analysis.** Session 006 completed the initial repository-based Command Center implementation and GitHub Pages publication. The previously planned architecture sequence remains shifted forward by two numbers.
+Session 007 closed the product-level gap analysis. It clarified the customer experience, industry-first onboarding, delivery direction, and collaboration model, and captured FS-005 and FS-006. The Command Center map was reconciled with the new record.
+
+**Next: Session 008 — Configuration Model & Management.**
 
 ## How to use this archive
 
@@ -49,7 +52,7 @@ Session notes should capture the substance of the discussion—not merely a shor
 ## Revised roadmap
 
 - **006 — AI-PVDLC Command Center Build (completed)**
-- **007 — Gap Analysis**
+- **007 — Gap Analysis (completed)**
 - **008 — Configuration Model & Management**
 - **009 — Library Architecture & Knowledge Acquisition**
 - **010 — dave & Intelligence Architecture**
