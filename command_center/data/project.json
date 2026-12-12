@@ -840,24 +840,6 @@
       "to": "00_architecting_sessions",
       "kind": "cross-cutting",
       "tooltip": "Shared decision and standards documents provide cross-project context; detailed rationale remains in the architecting archive."
-    },
-    {
-      "from": "00_architecting_sessions",
-      "to": "01_product",
-      "kind": "decision-input",
-      "tooltip": "Session 007 records approved product-level direction for customer-led self-service, industry-first onboarding, delivery, private dashboards, Sites, and Copy versus Replicate; Product translates these into current requirements."
-    },
-    {
-      "from": "00_architecting_sessions",
-      "to": "018_security_identity_tenant",
-      "kind": "future-architecture-input",
-      "tooltip": "Session 007 establishes Site ownership, membership, permission, revocation, deletion, and private-dashboard product requirements for the planned Session 018 security and identity architecture."
-    },
-    {
-      "from": "00_architecting_sessions",
-      "to": "017_storage_history_delivery",
-      "kind": "future-architecture-input",
-      "tooltip": "Session 007 requires copied outputs and imported Generation History to retain provenance and requires download access to be revoked when Site membership ends; Session 017 must define storage and delivery behavior."
     }
   ]
 }
