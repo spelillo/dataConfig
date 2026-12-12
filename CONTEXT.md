@@ -15,6 +15,7 @@ The 00_architecting_sessions directory is the durable archive of product and arc
 
 - Session 001 — [Birth](./00_architecting_sessions/001-birth.md) records the initial product vision and reasoning established December 10, 2026.
 - Session 002 — [The Library, Workbench, and Generation Program](./00_architecting_sessions/002-the-library-workbench-and-generation-program.md) records the central knowledge architecture, Customer workflow, configuration setup, contribution review, Generation Program, and export-format direction established December 10, 2026.
+- Session 007 — [Gap Analysis](./00_architecting_sessions/007-gap-analysis.md) records the customer-led self-service model, industry-first onboarding, all-industry product direction, use-case/value/delivery priorities, private dashboards and shared Sites, Site permissions and lifecycle, and Copy versus Replicate. It also contains feature specifications FS-005 and FS-006.
 - Session records are historical and preserve what was discussed at that point in time.
 - Do not treat every idea in a session as an approved requirement. Respect the status labels inside each record.
 - When a later session changes an earlier decision, preserve the earlier session and document the change in the newer session.
@@ -35,6 +36,11 @@ The 00_architecting_sessions directory is the durable archive of product and arc
 - Configuration setup has three conceptual entry paths: industry templates, importing an existing schema/table, and building from scratch with dave.
 - In the defined import flow, Synthetic Replacement ON means selected values are replaced locally before approved transformed data is submitted; OFF means schema-only upload and no row data.
 - Customer approval is required before generation begins.
+- The product is customer-led guided self-service; onboarding establishes industry/business context and the Configuration Engine captures specific dataset requirements.
+- The finished product is intended for all industries through one industry-independent engine; Personal Finance is a starting domain, not the product boundary.
+- Customer-defined configuration rules are authoritative generation inputs.
+- Downloadable datasets are the primary launch delivery path; API generation/retrieval is an additional important path.
+- Individual personal dashboards are private; collaboration occurs through shared Sites. Site ownership, permissions, removal, deletion, Copy to Site, and Replicate behavior are recorded in Session 007.
 
 For nuance, rationale, proposals, and open questions, read the architecting session records rather than relying on this short summary.
 
