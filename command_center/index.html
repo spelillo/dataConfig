@@ -49,7 +49,9 @@ function addLine(x1,y1,x2,y2,desc,kind='dependency'){const p=document.createElem
 function drawOverview(){
 svg.innerHTML='';overview.innerHTML='';zoom.hidden=true;overview.hidden=false;panel.classList.remove('open');
 const pos={'00_architecting_sessions':[50,50],'01_product':[13,50],'02_research':[28,22],'03_design':[50,14],'04_development_planning':[72,22],'05_development':[87,50],'06_quality':[76,81],'06a_remediation':[55,88],'07_delivery':[32,82],'08_growth':[12,20],'_shared':[91,80]};
-const labels={'00_architecting_sessions':['00','Architecting'],'01_product':['01','Product'],'02_research':['02','Research'],'03_design':['03','Design'],'04_development_planning':['04','Planning'],'05_development':['05','Development'],'06_quality':['06','Quality'],'06a_remediation':['06a','Remediation'],'07_delivery':['07','Delivery'],'08_growth':['08','Growth'],'_shared':['Shared','Resources']};
+const labels={'00_architecting_sessions':['00','Architecting'],'01_product':['01','Product'],'02_research':['02','Research'],'03_design':['03','Design'],'04_development_planning':['04','Planning'],'05_development':['05','Development'],'06_quality':['06','Quality'],'06a_remediation':['06a','Remediation'],'07_delivery':['07','Delivery'],'08_growth':['08','Growth'],'_shared':['Shared','Resources'],'command_center':['CC','Command Center']};
+// Keep the map renderable as the repository grows: every top-level folder gets a position.
+data.nodes.forEach((n,i)=>{if(!pos[n.path])pos[n.path]=[8+(i%5)*21,8+Math.floor(i/5)*22]});
 const map=new Map();
 for(const n of data.nodes){const [x,y]=pos[n.path];map.set(n.path,[x*10,y*7]);}
 for(const c of data.connections){const a=map.get(c.from),b=map.get(c.to);if(a&&b)addLine(a[0],a[1],b[0],b[1],c.tooltip,c.kind==='foundation'?'foundation':c.kind==='return'?'return':'dependency')}
