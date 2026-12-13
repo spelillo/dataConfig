@@ -38,6 +38,23 @@ This file tracks current decisions at a concise level. Detailed discussion and r
 | P-020 | Personal dashboards are private; collaboration occurs through shared Sites with Owner-managed existing-member permissions. | Approved product direction; technical design deferred | [Session 007](../00_architecting_sessions/007-gap-analysis.md) |
 | P-021 | Site copies are independent immutable snapshots; Replicate creates a new editable configuration. | Approved product direction; technical design deferred | [Session 007](../00_architecting_sessions/007-gap-analysis.md) |
 
+## Session 008 — Configuration Model & Management
+
+| ID | Decision | Status | Origin |
+|---|---|---|---|
+| P-022 | A reusable configuration has five components: Structure, Relationships, Data Rules, Distributions & Behavior, and Generation Preferences; management metadata is separate. | Approved conceptual model | [Session 008](../00_architecting_sessions/008-configuration-model-and-management.md) |
+| P-023 | Field definitions support optional contextual properties beyond name and data type; business logic is supported at field, table, and cross-table levels. | Approved conceptual model | [Session 008](../00_architecting_sessions/008-configuration-model-and-management.md) |
+| P-024 | Template, import, and dave-guided creation use a shared hybrid input and interpretation model; consequential ambiguity requires clarification and lower-impact defaults must be disclosed. | Approved product/architecture direction | [Session 008](../00_architecting_sessions/008-configuration-model-and-management.md) |
+| P-025 | Input, configuration, and generation-readiness validation are distinct; material blocking issues prevent Ready, while warnings do not automatically block. | Approved conceptual requirement | [Session 008](../00_architecting_sessions/008-configuration-model-and-management.md) |
+| P-026 | Findings retain separate confidence, source, and customer review status; recommendations use Proposed, Accepted, Rejected, or Needs clarification states. | Approved conceptual requirement | [Session 008](../00_architecting_sessions/008-configuration-model-and-management.md) |
+| P-027 | Configuration lifecycle is Draft → Ready → Archived; approved versions are immutable, edits create a new Draft, and each generation event requires separate explicit approval. | Approved product direction | [Session 008](../00_architecting_sessions/008-configuration-model-and-management.md) |
+| P-028 | Configuration management includes autosave, purpose-based completeness, dependency-aware change analysis, explainability/provenance, iterative sample testing, health monitoring, and a detailed change log. | Approved conceptual capabilities | [Session 008](../00_architecting_sessions/008-configuration-model-and-management.md) |
+| P-029 | Configurations support business scenarios, independent and combined conditions, scenario probabilities/frequencies, and time-based behavior. | Approved conceptual model | [Session 008](../00_architecting_sessions/008-configuration-model-and-management.md) |
+| P-030 | Optional historical calibration may combine Observed, Industry-informed, Estimated, and Customer-defined evidence with source traceability and customer-defined priority. | Approved conceptual direction; privacy/technical design pending | [Session 008](../00_architecting_sessions/008-configuration-model-and-management.md) |
+| P-031 | Reusable generation preferences belong to the configuration; actual run parameters belong to each Generation Request, and table selection is dependency-aware. | Approved conceptual model | [Session 008](../00_architecting_sessions/008-configuration-model-and-management.md) |
+| P-032 | Each configuration version has a default generation seed; identical version/settings are expected to reproduce output, subject to a future technical determinism contract. | Approved product expectation; technical guarantee unresolved | [Session 008](../00_architecting_sessions/008-configuration-model-and-management.md) |
+| P-033 | Library contribution preference is per configuration; only eligible approved knowledge may contribute, and source datasets/identifiable business information remain outside shared Library knowledge. | Approved product/privacy boundary; implementation pending | [Session 008](../00_architecting_sessions/008-configuration-model-and-management.md) |
+
 ## Maintenance
 
 Add decisions here when sufficiently established. Keep detailed rationale, alternatives, and unresolved questions in the relevant architecting session and architecture decision records. If a decision changes, preserve its history and record the new status and source session.
