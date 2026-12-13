@@ -18,9 +18,9 @@ This directory is the durable record of dataConfig's product and architecture di
 
 Session 004 closed the initial clarity and roadmap-building phase. Session 005 was an impromptu architecture session that established the AI-PVDLC framework and Command Center direction, and added permanent session operating prompts to the root README.
 
-Session 007 closed the product-level gap analysis. It clarified the customer experience, industry-first onboarding, delivery direction, and collaboration model, and captured FS-005 and FS-006. The Command Center map was reconciled with the new record.
+Session 007 closed the product-level gap analysis. It clarified the customer experience, industry-first onboarding, delivery direction, and collaboration model, and captured FS-005 and FS-006. The Command Center map was reconciled with the new record.\n\nSession 008 closed the high-level configuration model and management direction, including the five-component model, input interpretation, validation, versioning, approval, provenance, scenarios, historical calibration, and generation-request boundaries.
 
-**Next: Session 008 — Configuration Model & Management.**
+**Next: Session 009 — Library Architecture & Knowledge Acquisition.**
 
 ## How to use this archive
 
