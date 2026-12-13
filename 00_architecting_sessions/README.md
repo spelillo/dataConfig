@@ -12,13 +12,16 @@ This directory is the durable record of dataConfig's product and architecture di
 | 004 | Product & Architecture Baseline | Product definition, initial domain and use cases, modularity principle, project lifecycle, architectural gap register, and preliminary roadmap | [004 — Product & Architecture Baseline](./004-product-and-architecture-baseline.md) |
 | 005 | AI-PVDLC Framework & Command Center Direction | Framework portability, separation of methodology/workspace/interface, repository-based Command Center architecture, session operating prompts, and revised roadmap | [005 — AI-PVDLC Framework & Command Center Direction](./005-ai-pvdlc-framework-and-command-center-direction.md) |
 | 006 | AI-PVDLC Command Center Build | Static Command Center implementation, repository map, navigation, GitHub Pages publication, root redirect, and maintenance workflow | [006 — AI-PVDLC Command Center Build](./006-ai-pvdlc-command-center-build.md) |
-| 007 | Gap Analysis | Customer-led self-service, industry-first onboarding, product value/use cases/delivery, private dashboards and Sites, permissions, Copy versus Replicate, and feature specifications | [007 — Gap Analysis](./007-gap-analysis.md) |\n| 008 | Configuration Model & Management | Five-component configuration model, customer input and interpretation, validation, lifecycle/versioning, provenance, scenarios, calibration, and generation-request boundaries | [008 — Configuration Model & Management](./008-configuration-model-and-management.md) |
+| 007 | Gap Analysis | Customer-led self-service, industry-first onboarding, product value/use cases/delivery, private dashboards and Sites, permissions, Copy versus Replicate, and feature specifications | [007 — Gap Analysis](./007-gap-analysis.md) |
+| 008 | Configuration Model & Management | Five-component configuration model, customer input and interpretation, validation, lifecycle/versioning, provenance, scenarios, calibration, and generation-request boundaries | [008 — Configuration Model & Management](./008-configuration-model-and-management.md) |
 
 ## Current direction and next session
 
 Session 004 closed the initial clarity and roadmap-building phase. Session 005 was an impromptu architecture session that established the AI-PVDLC framework and Command Center direction, and added permanent session operating prompts to the root README.
 
-Session 007 closed the product-level gap analysis. It clarified the customer experience, industry-first onboarding, delivery direction, and collaboration model, and captured FS-005 and FS-006. The Command Center map was reconciled with the new record.\n\nSession 008 closed the high-level configuration model and management direction, including the five-component model, input interpretation, validation, versioning, approval, provenance, scenarios, historical calibration, and generation-request boundaries.
+Session 007 closed the product-level gap analysis. It clarified the customer experience, industry-first onboarding, delivery direction, and collaboration model, and captured FS-005 and FS-006. The Command Center map was reconciled with the new record.
+
+Session 008 closed the high-level configuration model and management direction, including the five-component model, input interpretation, validation, versioning, approval, provenance, scenarios, historical calibration, and generation-request boundaries.
 
 **Next: Session 009 — Library Architecture & Knowledge Acquisition.**
 
