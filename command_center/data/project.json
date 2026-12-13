@@ -135,6 +135,12 @@
           "name": "007-gap-analysis.md",
           "path": "00_architecting_sessions/007-gap-analysis.md",
           "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/007-gap-analysis.md"
+        },
+        {
+          "type": "file",
+          "name": "008-configuration-model-and-management.md",
+          "path": "00_architecting_sessions/008-configuration-model-and-management.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/008-configuration-model-and-management.md"
         }
       ]
     },
@@ -842,4 +848,4 @@
       "tooltip": "Shared decision and standards documents provide cross-project context; detailed rationale remains in the architecting archive."
     }
   ]
-}
+}\n
