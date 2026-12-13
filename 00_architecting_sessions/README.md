@@ -55,7 +55,7 @@ Session notes should capture the substance of the discussion—not merely a shor
 
 - **006 — AI-PVDLC Command Center Build (completed)**
 - **007 — Gap Analysis (completed)**
-- **008 — Configuration Model & Management**
+- **008 — Configuration Model & Management (completed)**
 - **009 — Library Architecture & Knowledge Acquisition**
 - **010 — dave & Intelligence Architecture**
 - **011 — Library Contribution & Governance**
