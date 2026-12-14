@@ -18,6 +18,7 @@ The 00_architecting_sessions directory is the durable archive of product and arc
 - Session 007 — [Gap Analysis](./00_architecting_sessions/007-gap-analysis.md) records the customer-led self-service model, industry-first onboarding, all-industry product direction, use-case/value/delivery priorities, private dashboards and shared Sites, Site permissions and lifecycle, and Copy versus Replicate. It also contains feature specifications FS-005 and FS-006.
 - Session 008 — [Configuration Model & Management](./00_architecting_sessions/008-configuration-model-and-management.md) establishes the five-component configuration model, customer input/interpretation responsibilities, validation, lifecycle/versioning and approvals, provenance, scenarios, historical calibration, and generation-request boundaries.
 - Session 009 — [Library Architecture & Knowledge Acquisition](./00_architecting_sessions/009-library-architecture-and-knowledge-acquisition.md) establishes the hybrid knowledge-acquisition strategy, modular evidence-backed Library records, agent autonomy and publication governance, public-dataset safeguards, contextual knowledge application, automated maintenance, Acquisition Backlog, and FS-007.
+- Session 010 — [dave & Intelligence Architecture](./00_architecting_sessions/010-dave-and-intelligence-architecture.md) establishes dave as the end-to-end configuration intelligence coordinator, bounded dynamic orchestration, structured context, dependency-aware reassessment, customer authority boundaries, generation-period clarification, and internal-only provenance presentation. It documents the Context-Aware Configuration Refinement & Intelligent Field Assistance feature specification and the FS-004 clarification addendum.
 - Session records are historical and preserve what was discussed at that point in time.
 - Do not treat every idea in a session as an approved requirement. Respect the status labels inside each record.
 - When a later session changes an earlier decision, preserve the earlier session and document the change in the newer session.
@@ -32,7 +33,11 @@ The 00_architecting_sessions directory is the durable archive of product and arc
 - Historical data is optional and may inform generation quality.
 - Complete business environment generation is a future expansion, not an initial requirement.
 - The Library is the persistent, structured knowledge base of dataConfig and is independent of any particular AI model or agent.
-- dave is the librarian/brain algorithm that interprets Customer requests and retrieves relevant knowledge from The Library.
+- dave is the end-to-end configuration intelligence coordinator from initial customer input through the generation workflow. He dynamically coordinates bounded intelligence capabilities while remaining distinct from Library authority and deterministic generation/validation.
+- dave's authoritative working context is structured and continuously updated; conversation history is supporting context. Every new or changed input triggers selective dependency-aware reassessment without overwriting unaffected customer answers.
+- Customer-invoked field assistance may propose editable values; consequential recommendations require customer review. Consequential ambiguity during generation is clarified through the progress/waiting experience, pausing affected work while independent tasks continue where safe.
+- Provenance remains internally traceable, while the ordinary customer interface remains output-focused and does not routinely expose detailed provenance or confidence indicators.
+- dave also retains the foundational librarian/brain responsibility: interpreting Customer requests and retrieving relevant knowledge from The Library.
 - donationCenter receives Customer knowledge contributions; donny reviews them and routes recommendations to a human verifier for final approval.
 - The Workbench is the configuration workspace. The Generation Program executes approved generation requests as part of the Workbench workflow.
 - Configuration setup has three conceptual entry paths: industry templates, importing an existing schema/table, and building from scratch with dave.
