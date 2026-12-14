@@ -53,7 +53,7 @@ This file tracks current decisions at a concise level. Detailed discussion and r
 | P-030 | Optional historical calibration may combine Observed, Industry-informed, Estimated, and Customer-defined evidence with source traceability and customer-defined priority. | Approved conceptual direction; privacy/technical design pending | [Session 008](../00_architecting_sessions/008-configuration-model-and-management.md) |
 | P-031 | Reusable generation preferences belong to the configuration; actual run parameters belong to each Generation Request, and table selection is dependency-aware. | Approved conceptual model | [Session 008](../00_architecting_sessions/008-configuration-model-and-management.md) |
 | P-032 | Each configuration version has a default generation seed; identical version/settings are expected to reproduce output, subject to a future technical determinism contract. | Approved product expectation; technical guarantee unresolved | [Session 008](../00_architecting_sessions/008-configuration-model-and-management.md) |
-| P-033 | Library contribution preference is per configuration; only eligible approved knowledge may contribute, and source datasets/identifiable business information remain outside shared Library knowledge. | Approved product/privacy boundary; implementation pending | [Session 008](../00_architecting_sessions/008-configuration-model-and-management.md) |
+| P-033 | Library contribution preference is per configuration; only eligible approved knowledge may contribute, and source datasets/identifiable business information remain outside shared Library knowledge. | Superseded by P-056 only as to the separate permission toggle; original privacy exclusions remain in force | [Session 008](../00_architecting_sessions/008-configuration-model-and-management.md); superseded in part by [Session 011](../00_architecting_sessions/011-library-contribution-governance-and-privacy.md) |
 
 
 ## Session 009 — Library Architecture & Knowledge Acquisition
@@ -87,6 +87,20 @@ This file tracks current decisions at a concise level. Detailed discussion and r
 | P-053 | Follow-up questions during configuration stages 4 and 5 are dynamically selected and limited to one to four additional questions combined across both stages. | Approved product behavior; prioritization details open | [Session 010](../00_architecting_sessions/010-dave-and-intelligence-architecture.md) |
 | P-054 | Consequential ambiguity discovered during generation is raised in the generation progress/waiting experience; affected work waits while independent work may continue when safe. | Approved behavioral direction; detailed design open | [Session 010](../00_architecting_sessions/010-dave-and-intelligence-architecture.md) |
 | P-055 | Provenance remains internally traceable, while detailed provenance and confidence indicators are not routinely displayed in the customer configuration experience. | Approved customer-experience principle | [Session 010](../00_architecting_sessions/010-dave-and-intelligence-architecture.md) |
+
+
+## Session 011 — Library Contribution Governance & Privacy
+
+| ID | Decision | Status | Origin |
+|---|---|---|---|
+| P-056 | Synthetic Replacement ON is the single configuration-level opt-in for sample evaluation and potential Library contribution; OFF remains schema-only with no row data. This supersedes the separate contribution toggle in P-033 while preserving its privacy exclusions. | Approved conceptual product/privacy direction; implementation pending | [Session 011](../00_architecting_sessions/011-library-contribution-governance-and-privacy.md) |
+| P-057 | A mandatory customer-side privacy assurance gate evaluates both personal privacy and business confidentiality before transformed sample submission. | Approved; algorithms and thresholds open | [Session 011](../00_architecting_sessions/011-library-contribution-governance-and-privacy.md) |
+| P-058 | Privacy assurance has Pass, Pass with review flag, and Fail outcomes; Fail blocks submission and never reaches donationCenter or donny. | Approved; technical criteria open | [Session 011](../00_architecting_sessions/011-library-contribution-governance-and-privacy.md) |
+| P-059 | Pass-with-review contributions carry a temporary indicator requiring additional Human Verifier Team review; the indicator is cleared after approval. | Approved governance requirement | [Session 011](../00_architecting_sessions/011-library-contribution-governance-and-privacy.md) |
+| P-060 | The Human Verifier Team has final all-or-nothing publication authority; reviewers may contact customers when necessary, and rejected contribution content is permanently discarded. | Approved governance requirement; team operations and audit metadata open | [Session 011](../00_architecting_sessions/011-library-contribution-governance-and-privacy.md) |
+| P-061 | Customers receive no routine contribution-status notifications; the subtle Synthetic Replacement toggle is the only ordinary customer-facing interaction, with explanation in the Privacy Policy. | Approved customer-experience principle | [Session 011](../00_architecting_sessions/011-library-contribution-governance-and-privacy.md) |
+| P-062 | Approved contributions normally enter and remain in the Library; published knowledge may be removed if a privacy or confidentiality concern emerges. | Approved governance direction; incident/removal mechanics open | [Session 011](../00_architecting_sessions/011-library-contribution-governance-and-privacy.md) |
+| P-063 | Every Library information item must have proper source attribution, and every entry must retain an internal reference to its originating contribution record. | Approved Library-wide requirement; schema and access rules open | [Session 011](../00_architecting_sessions/011-library-contribution-governance-and-privacy.md) |
 
 ## Maintenance
 
