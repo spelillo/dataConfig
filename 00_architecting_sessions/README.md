@@ -16,6 +16,7 @@ This directory is the durable record of dataConfig's product and architecture di
 | 008 | Configuration Model & Management | Five-component configuration model, customer input and interpretation, validation, lifecycle/versioning, provenance, scenarios, calibration, and generation-request boundaries | [008 — Configuration Model & Management](./008-configuration-model-and-management.md) |
 | 009 | Library Architecture & Knowledge Acquisition | Library organization and records, hybrid acquisition, evidence standards, agent autonomy, dataset eligibility, contextual product application, maintenance, Acquisition Backlog, and progressive preview feature specification | [009 — Library Architecture & Knowledge Acquisition](./009-library-architecture-and-knowledge-acquisition.md) |
 | 010 | dave & Intelligence Architecture | End-to-end intelligence coordination, bounded dynamic orchestration, structured context, dependency-aware reassessment, customer authority, generation clarification, and provenance presentation | [010 — dave & Intelligence Architecture](./010-dave-and-intelligence-architecture.md) |
+| 011 | Library Contribution Governance & Privacy | Contribution opt-in, local privacy boundary, privacy assurance outcomes, Human Verifier Team governance, customer interaction, source attribution, traceability, and post-publication removal | [011 — Library Contribution Governance & Privacy](./011-library-contribution-governance-and-privacy.md) |
 
 ## Current direction and next session
 
@@ -27,7 +28,11 @@ Session 008 closed the high-level configuration model and management direction, 
 
 Session 009 closed the Library architecture and acquisition direction, including modular evidence-backed knowledge, autonomous acquisition governance, public-dataset safeguards, contextual product application, automated maintenance, the Acquisition Backlog, and FS-007.
 
-**Next: Session 010 — dave & Intelligence Architecture.**
+Session 010 established dave's end-to-end intelligence coordination role, bounded orchestration, structured configuration context, dependency-aware reassessment, and generation-period clarification.
+
+Session 011 established customer contribution governance and privacy controls: Synthetic Replacement as the single opt-in, a three-outcome customer-side privacy gate, Human Verifier Team approval, all-or-nothing decisions, permanent discard of rejected contributions, universal source attribution, origin traceability, and exception-based post-publication removal.
+
+**Next: Session 012 — Generation Engine Architecture.**
 
 ## How to use this archive
 
@@ -65,6 +70,7 @@ Session notes should capture the substance of the discussion—not merely a shor
 - **008 — Configuration Model & Management (completed)**
 - **009 — Library Architecture & Knowledge Acquisition (completed)**
 - **010 — dave & Intelligence Architecture (completed)**
+- **011 — Library Contribution Governance & Privacy (completed)**
 - **011 — Library Contribution & Governance**
 - **012 — Generation Engine Architecture**
 - **013 — Validation, Repair & Quality**
