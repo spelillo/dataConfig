@@ -14,6 +14,7 @@ This directory is the durable record of dataConfig's product and architecture di
 | 006 | AI-PVDLC Command Center Build | Static Command Center implementation, repository map, navigation, GitHub Pages publication, root redirect, and maintenance workflow | [006 — AI-PVDLC Command Center Build](./006-ai-pvdlc-command-center-build.md) |
 | 007 | Gap Analysis | Customer-led self-service, industry-first onboarding, product value/use cases/delivery, private dashboards and Sites, permissions, Copy versus Replicate, and feature specifications | [007 — Gap Analysis](./007-gap-analysis.md) |
 | 008 | Configuration Model & Management | Five-component configuration model, customer input and interpretation, validation, lifecycle/versioning, provenance, scenarios, calibration, and generation-request boundaries | [008 — Configuration Model & Management](./008-configuration-model-and-management.md) |
+| 009 | Library Architecture & Knowledge Acquisition | Library organization and records, hybrid acquisition, evidence standards, agent autonomy, dataset eligibility, contextual product application, maintenance, Acquisition Backlog, and progressive preview feature specification | [009 — Library Architecture & Knowledge Acquisition](./009-library-architecture-and-knowledge-acquisition.md) |
 
 ## Current direction and next session
 
@@ -23,7 +24,9 @@ Session 007 closed the product-level gap analysis. It clarified the customer exp
 
 Session 008 closed the high-level configuration model and management direction, including the five-component model, input interpretation, validation, versioning, approval, provenance, scenarios, historical calibration, and generation-request boundaries.
 
-**Next: Session 009 — Library Architecture & Knowledge Acquisition.**
+Session 009 closed the Library architecture and acquisition direction, including modular evidence-backed knowledge, autonomous acquisition governance, public-dataset safeguards, contextual product application, automated maintenance, the Acquisition Backlog, and FS-007.
+
+**Next: Session 010 — dave & Intelligence Architecture.**
 
 ## How to use this archive
 
