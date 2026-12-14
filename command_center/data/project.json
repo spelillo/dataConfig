@@ -125,18 +125,6 @@
         },
         {
           "type": "file",
-          "name": "CONTEXT.md",
-          "path": "00_architecting_sessions/CONTEXT.md",
-          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/CONTEXT.md"
-        },
-        {
-          "type": "file",
-          "name": "README.md",
-          "path": "00_architecting_sessions/README.md",
-          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/README.md"
-        },
-        {
-          "type": "file",
           "name": "007-gap-analysis.md",
           "path": "00_architecting_sessions/007-gap-analysis.md",
           "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/007-gap-analysis.md"
@@ -152,6 +140,18 @@
           "name": "009-library-architecture-and-knowledge-acquisition.md",
           "path": "00_architecting_sessions/009-library-architecture-and-knowledge-acquisition.md",
           "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/009-library-architecture-and-knowledge-acquisition.md"
+        },
+        {
+          "type": "file",
+          "name": "CONTEXT.md",
+          "path": "00_architecting_sessions/CONTEXT.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/CONTEXT.md"
+        },
+        {
+          "type": "file",
+          "name": "README.md",
+          "path": "00_architecting_sessions/README.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/README.md"
         }
       ]
     },
