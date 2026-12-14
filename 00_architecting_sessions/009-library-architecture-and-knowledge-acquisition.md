@@ -427,54 +427,6 @@ The following are approved conceptual decisions unless explicitly marked otherwi
 - The exact implementation of Library retrieval and its interface with dave, Workbench, Sites, and the Generation Program is deferred.
 - The final population order and acceptance criteria for each industry foundation are not yet specified.
 
-## 12. Feature specifications
-
-### FS-007 — Revised FEATURE SPEC: Progressive Configuration Preview
-
-**Status:** Captured for future product/design/architecture evaluation. Not implemented by this session. The user explicitly designated this as FEATURE SPEC and requested that it be preserved in the Session 009 closeout.
-
-**Purpose**
-
-Allow customers to inspect an interactive sample dataset while refining the later, behavior-oriented parts of a configuration, without introducing premature preview complexity during foundational structure definition.
-
-**Availability boundaries**
-
-- Configuration stages 1–3 — Structure, Relationships, and Data Rules: no dataset preview.
-- Configuration stage 4 — Distributions & Behavior: interactive dataset preview is available.
-- Configuration stage 5 — Generation Preferences: interactive dataset preview is available.
-- Do not offer an early preview or manual exception in stages 1–3.
-
-**Expected behavior**
-
-- Preview is interactive.
-- Changes to relevant inputs automatically update the preview after a short delay (debounce); a manual refresh button is not the default interaction.
-- Refresh is dependency-aware so unaffected portions are not regenerated unnecessarily.
-- Preview uses the same underlying Generation Program and logic as final generation, executed at a smaller scale. It is not a separate AI-generated approximation.
-- Preview should reflect the current configuration version and applicable generation settings.
-
-**Approval and history boundaries**
-
-- Preview/test output is a sample generation event and remains subject to explicit generation approval under the Session 008 model.
-- Preview approval and final dataset generation approval are separate.
-- A preview does not approve the configuration.
-- Each preview output remains tied to the exact configuration version and settings used.
-- Later edits do not rewrite historical preview outputs.
-
-**Architectural implications and dependencies**
-
-- Depends on the five-stage configuration model from Session 008.
-- Depends on the Generation Program being callable for small-scale execution through the same generation logic as final output.
-- Requires dependency-aware refresh and association of each sample output with configuration version/settings.
-- Must preserve Session 008's separate configuration and generation approvals.
-
-**Unresolved questions**
-
-- Exact preview size, latency target, refresh debounce interval, and supported interaction types.
-- Which changes invalidate which portions of a preview.
-- How preview resource limits and failures are communicated.
-- Whether preview output can be exported or only inspected in the Workbench.
-- These details require later product/design/technical specification.
-
 ## 13. Risks, assumptions, and constraints
 
 ### Risks
@@ -559,3 +511,51 @@ The next architecting session should define **dave & Intelligence Architecture**
 - [Command Center Interface](../command_center/index.html)
 
 ---
+
+## 18. Feature Specifications
+
+### FS-007 — Revised FEATURE SPEC: Progressive Configuration Preview
+
+**Status:** Captured for future product/design/architecture evaluation. Not implemented by this session. The user explicitly designated this as FEATURE SPEC and requested that it be preserved in the Session 009 closeout.
+
+**Purpose**
+
+Allow customers to inspect an interactive sample dataset while refining the later, behavior-oriented parts of a configuration, without introducing premature preview complexity during foundational structure definition.
+
+**Availability boundaries**
+
+- Configuration stages 1–3 — Structure, Relationships, and Data Rules: no dataset preview.
+- Configuration stage 4 — Distributions & Behavior: interactive dataset preview is available.
+- Configuration stage 5 — Generation Preferences: interactive dataset preview is available.
+- Do not offer an early preview or manual exception in stages 1–3.
+
+**Expected behavior**
+
+- Preview is interactive.
+- Changes to relevant inputs automatically update the preview after a short delay (debounce); a manual refresh button is not the default interaction.
+- Refresh is dependency-aware so unaffected portions are not regenerated unnecessarily.
+- Preview uses the same underlying Generation Program and logic as final generation, executed at a smaller scale. It is not a separate AI-generated approximation.
+- Preview should reflect the current configuration version and applicable generation settings.
+
+**Approval and history boundaries**
+
+- Preview/test output is a sample generation event and remains subject to explicit generation approval under the Session 008 model.
+- Preview approval and final dataset generation approval are separate.
+- A preview does not approve the configuration.
+- Each preview output remains tied to the exact configuration version and settings used.
+- Later edits do not rewrite historical preview outputs.
+
+**Architectural implications and dependencies**
+
+- Depends on the five-stage configuration model from Session 008.
+- Depends on the Generation Program being callable for small-scale execution through the same generation logic as final output.
+- Requires dependency-aware refresh and association of each sample output with configuration version/settings.
+- Must preserve Session 008's separate configuration and generation approvals.
+
+**Unresolved questions**
+
+- Exact preview size, latency target, refresh debounce interval, and supported interaction types.
+- Which changes invalidate which portions of a preview.
+- How preview resource limits and failures are communicated.
+- Whether preview output can be exported or only inspected in the Workbench.
+- These details require later product/design/technical specification.
