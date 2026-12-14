@@ -5,7 +5,12 @@
     "repository": "spelillo/dataConfig",
     "branch": "main",
     "description": "Repository map for the dataConfig AI-PVDLC workspace.",
-    "source_of_truth": "Markdown files in this repository"
+    "source_of_truth": "Markdown files in this repository",
+    "active_session": {
+      "number": "009",
+      "title": "Library Architecture & Knowledge Acquisition",
+      "path": "00_architecting_sessions/009-library-architecture-and-knowledge-acquisition.md"
+    }
   },
   "root_files": [
     {
@@ -141,6 +146,12 @@
           "name": "008-configuration-model-and-management.md",
           "path": "00_architecting_sessions/008-configuration-model-and-management.md",
           "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/008-configuration-model-and-management.md"
+        },
+        {
+          "type": "file",
+          "name": "009-library-architecture-and-knowledge-acquisition.md",
+          "path": "00_architecting_sessions/009-library-architecture-and-knowledge-acquisition.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/009-library-architecture-and-knowledge-acquisition.md"
         }
       ]
     },
