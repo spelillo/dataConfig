@@ -15,6 +15,7 @@ This directory is the durable record of dataConfig's product and architecture di
 | 007 | Gap Analysis | Customer-led self-service, industry-first onboarding, product value/use cases/delivery, private dashboards and Sites, permissions, Copy versus Replicate, and feature specifications | [007 — Gap Analysis](./007-gap-analysis.md) |
 | 008 | Configuration Model & Management | Five-component configuration model, customer input and interpretation, validation, lifecycle/versioning, provenance, scenarios, calibration, and generation-request boundaries | [008 — Configuration Model & Management](./008-configuration-model-and-management.md) |
 | 009 | Library Architecture & Knowledge Acquisition | Library organization and records, hybrid acquisition, evidence standards, agent autonomy, dataset eligibility, contextual product application, maintenance, Acquisition Backlog, and progressive preview feature specification | [009 — Library Architecture & Knowledge Acquisition](./009-library-architecture-and-knowledge-acquisition.md) |
+| 010 | dave & Intelligence Architecture | End-to-end intelligence coordination, bounded dynamic orchestration, structured context, dependency-aware reassessment, customer authority, generation clarification, and provenance presentation | [010 — dave & Intelligence Architecture](./010-dave-and-intelligence-architecture.md) |
 
 ## Current direction and next session
 
