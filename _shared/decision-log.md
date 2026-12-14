@@ -75,6 +75,19 @@ This file tracks current decisions at a concise level. Detailed discussion and r
 | P-046 | Conflicting evidence is preserved and investigated as resolved, context-dependent, or unresolved; it is not forced into a single conclusion. | Approved | [Session 009](../00_architecting_sessions/009-library-architecture-and-knowledge-acquisition.md) |
 | P-047 | The conceptual Knowledge-to-Product model defines trigger, retrieval, interpretation, application, customer control, provenance, and outcome. | Approved conceptual model | [Session 009](../00_architecting_sessions/009-library-architecture-and-knowledge-acquisition.md) |
 
+## Session 010 — dave & Intelligence Architecture
+
+| ID | Decision | Status | Origin |
+|---|---|---|---|
+| P-048 | dave coordinates configuration intelligence from initial customer input through the generation workflow; the Library remains independent and the Generation Program retains deterministic execution/validation responsibility. | Approved conceptual role direction | [Session 010](../00_architecting_sessions/010-dave-and-intelligence-architecture.md) |
+| P-049 | dave dynamically coordinates AI models, specialized processes, Library retrieval, and deterministic capabilities within defined responsibility, authority, permission, coordination, validation, and traceability boundaries. | Approved direction; technical implementation open | [Session 010](../00_architecting_sessions/010-dave-and-intelligence-architecture.md) |
+| P-050 | dave's authoritative working context is structured and continuously updated; conversation history is supporting context rather than the primary configuration state. | Approved conceptual requirement | [Session 010](../00_architecting_sessions/010-dave-and-intelligence-architecture.md) |
+| P-051 | Every new or changed input triggers selective dependency-aware reassessment; unaffected answers remain intact and later customer answers are not automatically overwritten. | Approved conceptual requirement | [Session 010](../00_architecting_sessions/010-dave-and-intelligence-architecture.md) |
+| P-052 | Field assistance is customer-invoked and editable; consequential configuration recommendations require customer review before implementation. | Approved product behavior | [Session 010](../00_architecting_sessions/010-dave-and-intelligence-architecture.md) |
+| P-053 | Follow-up questions during configuration stages 4 and 5 are dynamically selected and limited to one to four additional questions combined across both stages. | Approved product behavior; prioritization details open | [Session 010](../00_architecting_sessions/010-dave-and-intelligence-architecture.md) |
+| P-054 | Consequential ambiguity discovered during generation is raised in the generation progress/waiting experience; affected work waits while independent work may continue when safe. | Approved behavioral direction; detailed design open | [Session 010](../00_architecting_sessions/010-dave-and-intelligence-architecture.md) |
+| P-055 | Provenance remains internally traceable, while detailed provenance and confidence indicators are not routinely displayed in the customer configuration experience. | Approved customer-experience principle | [Session 010](../00_architecting_sessions/010-dave-and-intelligence-architecture.md) |
+
 ## Maintenance
 
 Add decisions here when sufficiently established. Keep detailed rationale, alternatives, and unresolved questions in the relevant architecting session and architecture decision records. If a decision changes, preserve its history and record the new status and source session.
