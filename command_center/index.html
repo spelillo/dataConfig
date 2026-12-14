@@ -31,7 +31,7 @@ body{overflow:hidden}.topbar{height:58px;border-bottom:1px solid #242424;display
 </style>
 </head>
 <body>
-<header class="topbar"><div class="brand">dataConfig <span style="color:#555">/</span> Command Center</div><div class="search-wrap"><input id="search" type="search" placeholder="Search folders and files…" autocomplete="off" aria-label="Search repository"><div id="results" class="results"></div></div></header>
+<header class="topbar"><div class="brand">dataConfig <span style="color:#555">/</span> Command Center <span id="active-session" style="margin-left:14px;color:#777;font-size:10px;letter-spacing:.04em;text-transform:none"></span></div><div class="search-wrap"><input id="search" type="search" placeholder="Search folders and files…" autocomplete="off" aria-label="Search repository"><div id="results" class="results"></div></div></header>
 <main id="stage"><svg id="links" viewBox="0 0 1000 700" preserveAspectRatio="none"></svg><div id="overview"></div><div id="zoom" hidden></div><div id="tooltip"></div><aside id="panel"><div class="panel-head"><div style="min-width:0"><div id="panel-title" class="panel-title"></div><div id="panel-path" class="panel-path"></div></div><button id="close" class="close">Close</button></div><div id="file-content"></div></aside><div id="loading" class="loading">Loading repository map…</div></main>
 <footer id="status" class="status">Repository overview</footer>
 <script>
@@ -40,6 +40,7 @@ const $=id=>document.getElementById(id),stage=$('stage'),svg=$('links'),overview
 let data,allItems=[],currentStack=[];
 try{const res=await fetch('./data/project.json');if(!res.ok)throw new Error('Could not load project.json');data=await res.json()}catch(err){$('loading').textContent='Unable to load project data. Open this folder through a local static server.';return}
 $('loading').remove();
+if(data.project.active_session){const s=data.project.active_session;$('active-session').textContent='· Session '+s.number+' — '+s.title;$('active-session').title=s.path}
 const children=n=>n.children||[];
 function flatten(nodes,parent=''){for(const n of nodes){allItems.push({...n,parent});if(n.type==='folder')flatten(children(n),n.path)}}
 flatten(data.nodes);allItems.push(...data.root_files.map(n=>({...n,parent:''})));
