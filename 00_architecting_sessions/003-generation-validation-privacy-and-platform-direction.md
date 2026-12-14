@@ -571,6 +571,21 @@ Requirements captured:
 
 **Still open:** progress calculation, event model, UI behavior, cancellation/resume behavior, and technical reporting granularity.
 
+#### Session 010 addendum — Generation-period clarification and dependency-aware waiting
+
+Session 010 extends FS-004 with the following approved behavioral direction. This addendum preserves the original Session 003 requirements and records a later refinement; it does not imply that the feature has been implemented.
+
+- dave monitors the generation lifecycle for consequential ambiguity or missing information that could materially affect intended output.
+- Raise clarification requests through the existing generation progress/waiting experience.
+- Pause only the affected task and dependent tasks that cannot safely proceed. Independent work may continue when safe.
+- Clearly distinguish work that is continuing, waiting for customer input, or blocked by a dependency.
+- Explain what is uncertain, why it matters, and the potential effect on the dataset.
+- Do not silently guess consequential requirements or silently modify customer-approved configuration.
+- Incorporate the customer's response into the structured configuration context, reassess affected dependencies, and coordinate the affected work.
+- Preserve the clarification, customer response, any reviewed configuration change, and associated generation activity.
+
+**Still open:** task dependency representation, safe-continuation rules, progress/event behavior while work is waiting, pause/resume and recovery mechanics, invalidation of already completed dependent work, and detailed UX/technical design. See [Session 010 — dave & Intelligence Architecture](./010-dave-and-intelligence-architecture.md) for the complete addendum specification and rationale.
+
 ---
 
 ## Closing note
