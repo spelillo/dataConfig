@@ -7,9 +7,9 @@
     "description": "Repository map for the dataConfig AI-PVDLC workspace.",
     "source_of_truth": "Markdown files in this repository",
     "active_session": {
-      "number": "010",
-      "title": "dave & Intelligence Architecture",
-      "path": "00_architecting_sessions/010-dave-and-intelligence-architecture.md"
+      "number": "011",
+      "title": "Library Contribution Governance & Privacy",
+      "path": "00_architecting_sessions/011-library-contribution-governance-and-privacy.md"
     }
   },
   "root_files": [
@@ -158,6 +158,12 @@
           "name": "README.md",
           "path": "00_architecting_sessions/README.md",
           "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/README.md"
+        },
+        {
+          "type": "file",
+          "name": "011-library-contribution-governance-and-privacy.md",
+          "path": "00_architecting_sessions/011-library-contribution-governance-and-privacy.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/011-library-contribution-governance-and-privacy.md"
         }
       ]
     },
