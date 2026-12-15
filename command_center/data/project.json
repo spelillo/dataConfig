@@ -7,9 +7,9 @@
     "description": "Repository map for the dataConfig AI-PVDLC workspace.",
     "source_of_truth": "Markdown files in this repository",
     "active_session": {
-      "number": "013",
-      "title": "Validation, Repair & Quality",
-      "path": "00_architecting_sessions/013-validation-repair-and-quality.md"
+      "number": "014",
+      "title": "Historical Data & Privacy-Preserving Profiling",
+      "path": "00_architecting_sessions/014-historical-data-and-privacy-preserving-profiling.md"
     }
   },
   "root_files": [
@@ -176,6 +176,12 @@
           "name": "013-validation-repair-and-quality.md",
           "path": "00_architecting_sessions/013-validation-repair-and-quality.md",
           "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/013-validation-repair-and-quality.md"
+        },
+        {
+          "type": "file",
+          "name": "014-historical-data-and-privacy-preserving-profiling.md",
+          "path": "00_architecting_sessions/014-historical-data-and-privacy-preserving-profiling.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/014-historical-data-and-privacy-preserving-profiling.md"
         }
       ]
     },
@@ -1096,6 +1102,36 @@
       "to": "04_development_planning",
       "kind": "dependency",
       "tooltip": "Session 013's approved validation, repair, retry, revalidation, and acceptance behavior must be translated into technical contracts and acceptance criteria during Development Planning; numeric thresholds and implementation details remain open."
+    },
+    {
+      "from": "00_architecting_sessions/014-historical-data-and-privacy-preserving-profiling.md",
+      "to": "01_product",
+      "kind": "informs",
+      "tooltip": "Session 014 defines the approved historical-calibration behavior and customer-experience constraints that Product requirements should carry forward."
+    },
+    {
+      "from": "00_architecting_sessions/014-historical-data-and-privacy-preserving-profiling.md",
+      "to": "02_research",
+      "kind": "informs",
+      "tooltip": "Session 014 identifies unresolved research on privacy-preserving profiling, statistical utility, temporal calibration, and profile extension."
+    },
+    {
+      "from": "00_architecting_sessions/014-historical-data-and-privacy-preserving-profiling.md",
+      "to": "03_design",
+      "kind": "informs",
+      "tooltip": "Session 014 constrains the historical-data experience to a simple upload, local replacement/preview, concise profile review, and approval flow."
+    },
+    {
+      "from": "00_architecting_sessions/014-historical-data-and-privacy-preserving-profiling.md",
+      "to": "04_development_planning",
+      "kind": "informs",
+      "tooltip": "Session 014 records profile versioning, provenance, local preprocessing, extension/replacement behavior, and technical questions for later planning."
+    },
+    {
+      "from": "00_architecting_sessions/014-historical-data-and-privacy-preserving-profiling.md",
+      "to": "06_quality",
+      "kind": "informs",
+      "tooltip": "Session 014 establishes privacy-boundary, replacement-consistency, relational-integrity, and profile-quality requirements that later require verification."
     }
   ]
 }
