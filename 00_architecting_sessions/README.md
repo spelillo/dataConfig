@@ -47,7 +47,7 @@ Session 016 established the Generation Program's approval boundary, resolved-req
 
 Session 017 completed the final architecting-stage topic: storage/history persistence principles, distinct deletion semantics, retention and account closure, partial-output handling, ZIP delivery, secure repeat downloads, artifact integrity, storage limits, and FS-017-01.
 
-**00 — Architecting is now closed through Session 017. Next: 01 — Product, beginning with Product Vision & Positioning.**
+**00 — Architecting is closed through Session 017. The Product lifecycle began with Session 018 — Business Model & Problem Definition. The next Product session is Session 019 — Requirements & Roadmap.**
 
 ## How to use this archive
 
@@ -93,7 +93,7 @@ Session notes should capture the substance of the discussion—not merely a shor
 - **015 — Workbench Architecture & Workflow (completed)**
 - **016 — Generation Program & Execution Orchestration (completed)**
 - **017 — Storage, History & Delivery (completed)**
-- **Next lifecycle stage — 01 Product: Product Vision & Positioning**
+- **01 — Product (in progress): Session 018 — Business Model & Problem Definition (completed); next Session 019 — Requirements & Roadmap**
 - **Deferred architecture topics for later planning:** Security, Identity & Tenant Architecture; Platform Infrastructure & Integration; Platform-Wide Architecture Review
 
 Session 005 and Session 006 were inserted ahead of the original planned sequence. The original Gap Analysis and subsequent planned sessions therefore move forward by two numbers. See Session 005 for the reasoning and updated sequence.
