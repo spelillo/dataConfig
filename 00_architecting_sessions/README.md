@@ -21,6 +21,7 @@ This directory is the durable record of dataConfig's product and architecture di
 | 012 | Generation Engine Architecture | Modular generation engine, governed inputs, staged/cycle-aware generation, temporal and behavioral modeling, reproducibility, preflight, failure isolation, and independent validation handoff | [012 — Generation Engine Architecture](./012-generation-engine-architecture.md) |
 | 013 | Validation, Repair & Quality | Independent Check-All authority, defect taxonomy, severity, exhaustive coverage, bounded repair/retry, revalidation, acceptance, auditability, early detection, and prevention over remediation | [013 — Validation, Repair & Quality](./013-validation-repair-and-quality.md) |
 | 014 | Historical Data & Privacy-Preserving Profiling | File-based historical ingestion, local sensitive-data replacement, derived profile versioning, temporal/multi-file calibration, evidence priority, provenance, and UX scope guardrails | [014 — Historical Data & Privacy-Preserving Profiling](./014-historical-data-and-privacy-preserving-profiling.md) |
+| 015 | Workbench Architecture & Workflow | Configurations landing page, five-step configuration workspace, preview, Review & Generate, progress/results pages, and unified Generation History | [015 — Workbench Architecture & Workflow](./015-workbench-architecture-and-workflow.md) |
 
 ## Current direction and next session
 
@@ -38,7 +39,9 @@ Session 011 established customer contribution governance and privacy controls: S
 
 Session 012 established the modular Generation Engine architecture and independent Check-All handoff. Session 013 defined Check-All authority, defect taxonomy/severity, validation coverage, repair/retry/revalidation, acceptance, auditability, early detection, and prevention over remediation. Its employee quality-review workspace is preserved only as a proposed feature specification.
 
-**Next: Session 015 — Workbench Architecture & Workflow.**
+Session 015 established the customer-facing Workbench flow, including the Configurations landing page, flexible five-step configuration workspace, automatic preview behavior, Review & Generate, dedicated progress and results pages, and unified Generation History. It captured FS-015-01 and FS-015-02.
+
+**Next: Session 016 — Generation Program & Execution Orchestration.**
 
 ## How to use this archive
 
@@ -81,7 +84,7 @@ Session notes should capture the substance of the discussion—not merely a shor
 - **012 — Generation Engine Architecture (completed)**
 - **013 — Validation, Repair & Quality (completed)**
 - **014 — Historical Data & Privacy-Preserving Profiling (completed)**
-- **015 — Workbench Architecture & Workflow**
+- **015 — Workbench Architecture & Workflow (completed)**
 - **016 — Generation Program & Execution Orchestration**
 - **017 — Storage, History & Delivery**
 - **018 — Security, Identity & Tenant Architecture**
