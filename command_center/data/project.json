@@ -7,9 +7,9 @@
     "description": "Repository map for the dataConfig AI-PVDLC workspace.",
     "source_of_truth": "Markdown files in this repository",
     "active_session": {
-      "number": "016",
-      "title": "Generation Program & Execution Orchestration",
-      "path": "00_architecting_sessions/016-generation-program-and-execution-orchestration.md"
+      "number": "017",
+      "title": "Storage, History & Delivery",
+      "path": "00_architecting_sessions/017-storage-history-and-delivery.md"
     }
   },
   "root_files": [
@@ -194,6 +194,12 @@
           "name": "016-generation-program-and-execution-orchestration.md",
           "path": "00_architecting_sessions/016-generation-program-and-execution-orchestration.md",
           "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/016-generation-program-and-execution-orchestration.md"
+        },
+        {
+          "type": "file",
+          "name": "017-storage-history-and-delivery.md",
+          "path": "00_architecting_sessions/017-storage-history-and-delivery.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/017-storage-history-and-delivery.md"
         }
       ]
     },
@@ -1228,6 +1234,48 @@
       "to": "03_design",
       "kind": "informs",
       "tooltip": "Session 016 defines customer-visible progress, clarification pause, cancellation, revised approval, failure, and completion boundaries for later interaction design."
+    },
+    {
+      "from": "00_architecting_sessions/016-generation-program-and-execution-orchestration.md",
+      "to": "00_architecting_sessions/017-storage-history-and-delivery.md",
+      "kind": "foundation",
+      "tooltip": "Session 016 defines event identity, immutable request revisions, lifecycle states, append-only execution history, failure semantics, and lineage; Session 017 specifies persistence projections, retention, deletion, and deliverable handling around those records."
+    },
+    {
+      "from": "00_architecting_sessions/013-validation-repair-and-quality.md",
+      "to": "00_architecting_sessions/017-storage-history-and-delivery.md",
+      "kind": "foundation",
+      "tooltip": "Session 013 makes Check-All acceptance authoritative; Session 017 requires successful ZIP deliverables to contain only accepted output and keeps failed/partial artifacts internal."
+    },
+    {
+      "from": "00_architecting_sessions/015-workbench-architecture-and-workflow.md",
+      "to": "00_architecting_sessions/017-storage-history-and-delivery.md",
+      "kind": "foundation",
+      "tooltip": "Session 015 defines unified Generation History and repeat access to retained deliverables; Session 017 specifies deletion states, retained ZIP artifacts, secure repeat downloads, and storage behavior."
+    },
+    {
+      "from": "00_architecting_sessions/017-storage-history-and-delivery.md",
+      "to": "_shared/decision-log.md",
+      "kind": "records",
+      "tooltip": "The shared decision log records Session 017's approved storage, retention, deletion, account-closure, artifact, download, integrity, and storage-limit decisions; the session record preserves full rationale and open questions."
+    },
+    {
+      "from": "00_architecting_sessions/017-storage-history-and-delivery.md",
+      "to": "01_product",
+      "kind": "informs",
+      "tooltip": "Session 017 establishes customer-facing retention, deletion, history, ZIP delivery, secure download, storage-limit behavior, and FS-017-01 for Product to translate into requirements, workflows, MVP scope, and acceptance criteria."
+    },
+    {
+      "from": "00_architecting_sessions/017-storage-history-and-delivery.md",
+      "to": "03_design",
+      "kind": "informs",
+      "tooltip": "Session 017 requires action-specific deletion warnings and confirmations, history tombstone states, storage-limit messaging, and secure download/expired-link experiences; FS-017-01 is a proposed feature specification for design."
+    },
+    {
+      "from": "00_architecting_sessions/017-storage-history-and-delivery.md",
+      "to": "04_development_planning",
+      "kind": "informs",
+      "tooltip": "Session 017's approved policies require later technical contracts for event projections, artifact manifests/checksums, authorization, temporary links, deletion propagation, backup purge, storage enforcement, and audit records; implementation details remain open."
     }
   ]
 }
