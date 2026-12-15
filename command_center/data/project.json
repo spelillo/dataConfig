@@ -7,9 +7,9 @@
     "description": "Repository map for the dataConfig AI-PVDLC workspace.",
     "source_of_truth": "Markdown files in this repository",
     "active_session": {
-      "number": "017",
-      "title": "Storage, History & Delivery",
-      "path": "00_architecting_sessions/017-storage-history-and-delivery.md"
+      "number": "018",
+      "title": "Business Model & Problem Definition",
+      "path": "01_product/sessions/018-business-model-and-problem-definition.md"
     }
   },
   "root_files": [
@@ -420,6 +420,25 @@
               "name": "role_definition_template.md",
               "path": "01_product/roles/role_definition_template.md",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/role_definition_template.md"
+            }
+          ]
+        },
+        {
+          "type": "folder",
+          "name": "sessions",
+          "path": "01_product/sessions",
+          "children": [
+            {
+              "type": "file",
+              "name": "README.md",
+              "path": "01_product/sessions/README.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/sessions/README.md"
+            },
+            {
+              "type": "file",
+              "name": "018-business-model-and-problem-definition.md",
+              "path": "01_product/sessions/018-business-model-and-problem-definition.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/sessions/018-business-model-and-problem-definition.md"
             }
           ]
         }
@@ -1276,6 +1295,30 @@
       "to": "04_development_planning",
       "kind": "informs",
       "tooltip": "Session 017's approved policies require later technical contracts for event projections, artifact manifests/checksums, authorization, temporary links, deletion propagation, backup purge, storage enforcement, and audit records; implementation details remain open."
+    },
+    {
+      "from": "01_product/sessions/018-business-model-and-problem-definition.md",
+      "to": "01_product/problem-definition.md",
+      "kind": "defines",
+      "tooltip": "Session 018 establishes the Product-stage problem statement; the living problem-definition document carries its current agreed wording and validation boundary."
+    },
+    {
+      "from": "01_product/sessions/018-business-model-and-problem-definition.md",
+      "to": "01_product/business-model.md",
+      "kind": "defines",
+      "tooltip": "Session 018 establishes the initial self-service infrastructure business model, value proposition, unified usage direction, and commercial proposals; this living document carries the current business-model position."
+    },
+    {
+      "from": "01_product/sessions/018-business-model-and-problem-definition.md",
+      "to": "_shared/decision-log.md",
+      "kind": "records",
+      "tooltip": "The shared decision log tracks Session 018's agreed Product direction and clearly labels proposed pricing and future opportunities; the session record preserves full rationale and open questions."
+    },
+    {
+      "from": "01_product/sessions/018-business-model-and-problem-definition.md",
+      "to": "02_research",
+      "kind": "informs",
+      "tooltip": "Session 018 identifies assumptions requiring Research validation, including customer pain, willingness to pay, platform usage metering, operating costs, tier economics, and legal feasibility of dataset commercialization."
     }
   ]
 }
