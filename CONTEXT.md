@@ -27,6 +27,18 @@ The 00_architecting_sessions directory is the durable archive of product and arc
 - Do not treat every idea in a session as an approved requirement. Respect the status labels inside each record.
 - When a later session changes an earlier decision, preserve the earlier session and document the change in the newer session.
 
+
+## Product-stage session history
+
+The Product lifecycle stage begins after Architecting closes with Session 017.
+
+- Session 018 — [Business Model & Problem Definition](./01_product/sessions/018-business-model-and-problem-definition.md) establishes the foundational problem, initial customer-led infrastructure business model, value proposition, unified platform-usage commercial direction, proposed subscription/overage behavior, and future opportunities. Pricing, metering economics, and dataset commercialization remain proposals or open questions.
+- Session 019 — Requirements & Roadmap is the recommended next Product session.
+- Session 020 — Target Customers & Use Cases is planned.
+- Session 021 — Roles is planned.
+
+Product session records are historical knowledge records. The living documents in 01_product/ carry forward the current product definition. Do not treat proposals, pricing hypotheses, or future opportunities as approved launch requirements.
+
 ## Current product direction
 
 - Synthetic data generation is the primary product.
