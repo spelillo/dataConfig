@@ -7,9 +7,9 @@
     "description": "Repository map for the dataConfig AI-PVDLC workspace.",
     "source_of_truth": "Markdown files in this repository",
     "active_session": {
-      "number": "011",
-      "title": "Library Contribution Governance & Privacy",
-      "path": "00_architecting_sessions/011-library-contribution-governance-and-privacy.md"
+      "number": "012",
+      "title": "Generation Engine Architecture",
+      "path": "00_architecting_sessions/012-generation-engine-architecture.md"
     }
   },
   "root_files": [
@@ -149,6 +149,18 @@
         },
         {
           "type": "file",
+          "name": "011-library-contribution-governance-and-privacy.md",
+          "path": "00_architecting_sessions/011-library-contribution-governance-and-privacy.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/011-library-contribution-governance-and-privacy.md"
+        },
+        {
+          "type": "file",
+          "name": "012-generation-engine-architecture.md",
+          "path": "00_architecting_sessions/012-generation-engine-architecture.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/012-generation-engine-architecture.md"
+        },
+        {
+          "type": "file",
           "name": "CONTEXT.md",
           "path": "00_architecting_sessions/CONTEXT.md",
           "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/CONTEXT.md"
@@ -158,12 +170,6 @@
           "name": "README.md",
           "path": "00_architecting_sessions/README.md",
           "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/README.md"
-        },
-        {
-          "type": "file",
-          "name": "011-library-contribution-governance-and-privacy.md",
-          "path": "00_architecting_sessions/011-library-contribution-governance-and-privacy.md",
-          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/011-library-contribution-governance-and-privacy.md"
         }
       ]
     },
@@ -869,6 +875,30 @@
       "to": "00_architecting_sessions",
       "kind": "cross-cutting",
       "tooltip": "Shared decision and standards documents provide cross-project context; detailed rationale remains in the architecting archive."
+    },
+    {
+      "from": "00_architecting_sessions/012-generation-engine-architecture.md",
+      "to": "04_development_planning/generation-engine/specification.md",
+      "kind": "dependency",
+      "tooltip": "Session 012 defines the approved Generation Engine architecture; the technical specification translates those decisions into development-planning requirements and records unresolved design work."
+    },
+    {
+      "from": "00_architecting_sessions/003-generation-validation-privacy-and-platform-direction.md",
+      "to": "00_architecting_sessions/012-generation-engine-architecture.md",
+      "kind": "foundation",
+      "tooltip": "Session 003 establishes deterministic relationship-first generation and independent validation; Session 012 extends that foundation with cycle-aware generation, component boundaries, and the candidate-output handoff."
+    },
+    {
+      "from": "00_architecting_sessions/008-configuration-model-and-management.md",
+      "to": "00_architecting_sessions/012-generation-engine-architecture.md",
+      "kind": "foundation",
+      "tooltip": "Session 008 defines the approved configuration and per-run Generation Request model; Session 012 makes both explicit engine inputs and extends scenario, temporal, and dependency behavior."
+    },
+    {
+      "from": "00_architecting_sessions/010-dave-and-intelligence-architecture.md",
+      "to": "00_architecting_sessions/012-generation-engine-architecture.md",
+      "kind": "foundation",
+      "tooltip": "Session 010 defines dave's bounded intelligence-coordination role; Session 012 formalizes structured intelligence context as a snapshotted engine input without transferring deterministic generation authority to dave."
     }
   ]
 }
