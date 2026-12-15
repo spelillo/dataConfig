@@ -189,3 +189,20 @@ This file tracks current decisions at a concise level. Detailed discussion and r
 ## Maintenance
 
 Add decisions here when sufficiently established. Keep detailed rationale, alternatives, and unresolved questions in the relevant architecting session and architecture decision records. If a decision changes, preserve its history and record the new status and source session.
+
+## Session 018 — Business Model & Problem Definition
+
+| ID | Decision | Status | Origin |
+|---|---|---|---|
+| P-116 | The fundamental problem is lack of accessible, scalable infrastructure for realistic customized synthetic data generation quickly and reliably at needed quantities, without extensive manual development, maintenance, and remediation. | Agreed Product problem definition; market validation pending | [Session 018](../01_product/sessions/018-business-model-and-problem-definition.md) |
+| P-117 | Customers buy access to customer-led synthetic data generation infrastructure; the platform and repeatable generation capability are the primary offering, not merely individual datasets. | Agreed business model direction | [Session 018](../01_product/sessions/018-business-model-and-problem-definition.md) |
+| P-118 | dataConfig's intended value is reducing customer development effort and maintenance burden while improving speed, scale, and reliability of repeated synthetic data generation. | Agreed value proposition direction; outcomes require validation | [Session 018](../01_product/sessions/018-business-model-and-problem-definition.md) |
+| P-119 | Paid subscriptions should provide one unified monthly platform-usage allowance consumed by combined AI, generation, validation, remediation, storage, delivery, API, and other backend activity; row count is not a separate paid quota. | Agreed commercial direction; metering unit and economics unresolved | [Session 018](../01_product/sessions/018-business-model-and-problem-definition.md) |
+| P-120 | Free access is proposed to include a 5,000-row output cap across any number of datasets plus a small allowance for AI, storage, and other platform usage. | Proposal; exact limits and renewal behavior open | [Session 018](../01_product/sessions/018-business-model-and-problem-definition.md) |
+| P-121 | Base $12/month, Growth $20/month, and Scale $27/month are the current proposed subscription prices. | Proposal; not approved pricing | [Session 018](../01_product/sessions/018-business-model-and-problem-definition.md) |
+| P-122 | Additional usage is intended to be billed automatically in $20 increments; residual overage below $20 is settled on the last calendar day of the month. | Agreed commercial direction; payment implementation and policies open | [Session 018](../01_product/sessions/018-business-model-and-problem-definition.md) |
+| P-123 | Customer-defined overage thresholds are notifications only; default spending limit is off. | Agreed commercial direction | [Session 018](../01_product/sessions/018-business-model-and-problem-definition.md) |
+| P-124 | Subscription charges and included usage allowances renew on the customer's subscription anniversary. | Agreed billing-cycle direction | [Session 018](../01_product/sessions/018-business-model-and-problem-definition.md) |
+| P-125 | End-to-end synthetic business environments and large-scale simulations are future product opportunities, not initial launch requirements. | Future opportunity | [Session 018](../01_product/sessions/018-business-model-and-problem-definition.md) |
+| P-126 | Curation/licensing of selected industry datasets generated through platform use is a potential future commercial opportunity; no ownership transfer or resale right is established. | Proposal; legal, privacy, contractual, and governance questions unresolved | [Session 018](../01_product/sessions/018-business-model-and-problem-definition.md) |
+
