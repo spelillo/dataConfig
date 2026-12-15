@@ -38,8 +38,6 @@
 >
 > **FEATURE SPEC instruction:** When the user explicitly says **FEATURE SPEC**, treat the related idea or request as a feature specification they want preserved for development. Capture it during the session, clarify its intent and behavior as needed, and retain the user's stated details. Do not treat the phrase as a request to implement the feature immediately. Ensure the feature specification is documented in this session's Markdown record at closeout, with unresolved design questions clearly identified. This is a documentation convention for capturing desired product features, not a separate AI-PVDLC lifecycle method.
 >
-> For this session, we will focus on:
-> [Describe the intended discussion and scope.]
 >
 > First, briefly confirm the relevant context you found, the prior decisions that constrain this work, and your understanding of the objective. Then begin the session. Do not drift into unrelated lifecycle stages.
 > ```
