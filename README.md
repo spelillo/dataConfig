@@ -18,6 +18,7 @@
 > SESSION OBJECTIVE: [What we want to accomplish]
 >
 > We are working within the AI-PVDLC framework. Before beginning the discussion:
+> Understand that AI-PVDLC Stands for 'AI - Project Vision & Development Life Cycle', a framework for AI-partnered generation of a app/website, from initial idea to professionally developed business plan & product. It goes against the popular idea of modern times of going from (to use a plane metaphor) idea (35000 ft) to deployed app/website (landing the plane) in minutes. Instead, the AI-PVDLC takes the proper time & steps steps of going from initial idea (flying at 35000 feet), to refining the product definition, researching the market, designing, preparing for development, and then finally deploying (landing plane). Its then followed by continuous monitoring and delivery.
 >
 > 1. Read the repository README and root CONTEXT.md.
 > 2. Read the applicable AI-PVDLC instructions, shared standards, and session procedures.
