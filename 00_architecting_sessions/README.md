@@ -22,6 +22,7 @@ This directory is the durable record of dataConfig's product and architecture di
 | 013 | Validation, Repair & Quality | Independent Check-All authority, defect taxonomy, severity, exhaustive coverage, bounded repair/retry, revalidation, acceptance, auditability, early detection, and prevention over remediation | [013 — Validation, Repair & Quality](./013-validation-repair-and-quality.md) |
 | 014 | Historical Data & Privacy-Preserving Profiling | File-based historical ingestion, local sensitive-data replacement, derived profile versioning, temporal/multi-file calibration, evidence priority, provenance, and UX scope guardrails | [014 — Historical Data & Privacy-Preserving Profiling](./014-historical-data-and-privacy-preserving-profiling.md) |
 | 015 | Workbench Architecture & Workflow | Configurations landing page, five-step configuration workspace, preview, Review & Generate, progress/results pages, and unified Generation History | [015 — Workbench Architecture & Workflow](./015-workbench-architecture-and-workflow.md) |
+| 016 | Generation Program & Execution Orchestration | Generation approvals, request resolution/revisions, dependency-aware scheduling, execution events/states, cancellation, retries, failure isolation, and history lineage | [016 — Generation Program & Execution Orchestration](./016-generation-program-and-execution-orchestration.md) |
 
 ## Current direction and next session
 
@@ -41,7 +42,9 @@ Session 012 established the modular Generation Engine architecture and independe
 
 Session 015 established the customer-facing Workbench flow, including the Configurations landing page, flexible five-step configuration workspace, automatic preview behavior, Review & Generate, dedicated progress and results pages, and unified Generation History. It captured FS-015-01 and FS-015-02.
 
-**Next: Session 016 — Generation Program & Execution Orchestration.**
+Session 016 established the Generation Program's approval boundary, resolved-request and preflight sequence, immutable request revisions, append-only execution history, lifecycle states, cancellation, bounded technical retries, clarification pauses, failure isolation, dependency-aware scheduling, and Generation History lineage.
+
+**Next: Session 017 — Storage, History & Delivery.**
 
 ## How to use this archive
 
@@ -85,7 +88,7 @@ Session notes should capture the substance of the discussion—not merely a shor
 - **013 — Validation, Repair & Quality (completed)**
 - **014 — Historical Data & Privacy-Preserving Profiling (completed)**
 - **015 — Workbench Architecture & Workflow (completed)**
-- **016 — Generation Program & Execution Orchestration**
+- **016 — Generation Program & Execution Orchestration (completed)**
 - **017 — Storage, History & Delivery**
 - **018 — Security, Identity & Tenant Architecture**
 - **019 — Platform Infrastructure & Integration**
