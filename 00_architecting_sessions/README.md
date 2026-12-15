@@ -18,6 +18,9 @@ This directory is the durable record of dataConfig's product and architecture di
 | 010 | dave & Intelligence Architecture | End-to-end intelligence coordination, bounded dynamic orchestration, structured context, dependency-aware reassessment, customer authority, generation clarification, and provenance presentation | [010 — dave & Intelligence Architecture](./010-dave-and-intelligence-architecture.md) |
 | 011 | Library Contribution Governance & Privacy | Contribution opt-in, local privacy boundary, privacy assurance outcomes, Human Verifier Team governance, customer interaction, source attribution, traceability, and post-publication removal | [011 — Library Contribution Governance & Privacy](./011-library-contribution-governance-and-privacy.md) |
 
+| 012 | Generation Engine Architecture | Modular generation engine, governed inputs, staged/cycle-aware generation, temporal and behavioral modeling, reproducibility, preflight, failure isolation, and independent validation handoff | [012 — Generation Engine Architecture](./012-generation-engine-architecture.md) |
+| 013 | Validation, Repair & Quality | Independent Check-All authority, defect taxonomy, severity, exhaustive coverage, bounded repair/retry, revalidation, acceptance, auditability, early detection, and prevention over remediation | [013 — Validation, Repair & Quality](./013-validation-repair-and-quality.md) |
+
 ## Current direction and next session
 
 Session 004 closed the initial clarity and roadmap-building phase. Session 005 was an impromptu architecture session that established the AI-PVDLC framework and Command Center direction, and added permanent session operating prompts to the root README.
@@ -32,7 +35,9 @@ Session 010 established dave's end-to-end intelligence coordination role, bounde
 
 Session 011 established customer contribution governance and privacy controls: Synthetic Replacement as the single opt-in, a three-outcome customer-side privacy gate, Human Verifier Team approval, all-or-nothing decisions, permanent discard of rejected contributions, universal source attribution, origin traceability, and exception-based post-publication removal.
 
-**Next: Session 012 — Generation Engine Architecture.**
+Session 012 established the modular Generation Engine architecture and independent Check-All handoff. Session 013 defined Check-All authority, defect taxonomy/severity, validation coverage, repair/retry/revalidation, acceptance, auditability, early detection, and prevention over remediation. Its employee quality-review workspace is preserved only as a proposed feature specification.
+
+**Next: Session 014 — Historical Data & Privacy-Preserving Profiling.**
 
 ## How to use this archive
 
@@ -71,10 +76,10 @@ Session notes should capture the substance of the discussion—not merely a shor
 - **009 — Library Architecture & Knowledge Acquisition (completed)**
 - **010 — dave & Intelligence Architecture (completed)**
 - **011 — Library Contribution Governance & Privacy (completed)**
-- **011 — Library Contribution & Governance**
-- **012 — Generation Engine Architecture**
-- **013 — Validation, Repair & Quality**
-- **014 — Historical Data & Privacy-Preserving Profiling**
+- **011 — Library Contribution Governance & Privacy (completed)**
+- **012 — Generation Engine Architecture (completed)**
+- **013 — Validation, Repair & Quality (completed)**
+- **014 — Historical Data & Privacy-Preserving Profiling (next)**
 - **015 — Workbench Architecture & Workflow**
 - **016 — Generation Program & Execution Orchestration**
 - **017 — Storage, History & Delivery**
