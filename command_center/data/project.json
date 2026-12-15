@@ -7,9 +7,9 @@
     "description": "Repository map for the dataConfig AI-PVDLC workspace.",
     "source_of_truth": "Markdown files in this repository",
     "active_session": {
-      "number": "012",
-      "title": "Generation Engine Architecture",
-      "path": "00_architecting_sessions/012-generation-engine-architecture.md"
+      "number": "013",
+      "title": "Validation, Repair & Quality",
+      "path": "00_architecting_sessions/013-validation-repair-and-quality.md"
     }
   },
   "root_files": [
@@ -170,6 +170,12 @@
           "name": "README.md",
           "path": "00_architecting_sessions/README.md",
           "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/README.md"
+        },
+        {
+          "type": "file",
+          "name": "013-validation-repair-and-quality.md",
+          "path": "00_architecting_sessions/013-validation-repair-and-quality.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/013-validation-repair-and-quality.md"
         }
       ]
     },
@@ -225,6 +231,173 @@
           "name": "vision.md",
           "path": "01_product/vision.md",
           "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/vision.md"
+        },
+        {
+          "type": "folder",
+          "name": "roles",
+          "path": "01_product/roles",
+          "children": [
+            {
+              "type": "folder",
+              "name": "ai_research",
+              "path": "01_product/roles/ai_research",
+              "children": [
+                {
+                  "type": "file",
+                  "name": "README.md",
+                  "path": "01_product/roles/ai_research/README.md",
+                  "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/ai_research/README.md"
+                }
+              ]
+            },
+            {
+              "type": "folder",
+              "name": "commercial",
+              "path": "01_product/roles/commercial",
+              "children": [
+                {
+                  "type": "file",
+                  "name": "README.md",
+                  "path": "01_product/roles/commercial/README.md",
+                  "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/commercial/README.md"
+                }
+              ]
+            },
+            {
+              "type": "folder",
+              "name": "customer_success",
+              "path": "01_product/roles/customer_success",
+              "children": [
+                {
+                  "type": "file",
+                  "name": "README.md",
+                  "path": "01_product/roles/customer_success/README.md",
+                  "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/customer_success/README.md"
+                }
+              ]
+            },
+            {
+              "type": "folder",
+              "name": "data",
+              "path": "01_product/roles/data",
+              "children": [
+                {
+                  "type": "file",
+                  "name": "README.md",
+                  "path": "01_product/roles/data/README.md",
+                  "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/data/README.md"
+                }
+              ]
+            },
+            {
+              "type": "folder",
+              "name": "engineering",
+              "path": "01_product/roles/engineering",
+              "children": [
+                {
+                  "type": "file",
+                  "name": "README.md",
+                  "path": "01_product/roles/engineering/README.md",
+                  "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/engineering/README.md"
+                }
+              ]
+            },
+            {
+              "type": "folder",
+              "name": "executive_leadership",
+              "path": "01_product/roles/executive_leadership",
+              "children": [
+                {
+                  "type": "file",
+                  "name": "README.md",
+                  "path": "01_product/roles/executive_leadership/README.md",
+                  "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/executive_leadership/README.md"
+                }
+              ]
+            },
+            {
+              "type": "folder",
+              "name": "finance_administration",
+              "path": "01_product/roles/finance_administration",
+              "children": [
+                {
+                  "type": "file",
+                  "name": "README.md",
+                  "path": "01_product/roles/finance_administration/README.md",
+                  "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/finance_administration/README.md"
+                }
+              ]
+            },
+            {
+              "type": "folder",
+              "name": "product",
+              "path": "01_product/roles/product",
+              "children": [
+                {
+                  "type": "file",
+                  "name": "README.md",
+                  "path": "01_product/roles/product/README.md",
+                  "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/product/README.md"
+                }
+              ]
+            },
+            {
+              "type": "folder",
+              "name": "quality_assurance",
+              "path": "01_product/roles/quality_assurance",
+              "children": [
+                {
+                  "type": "file",
+                  "name": "README.md",
+                  "path": "01_product/roles/quality_assurance/README.md",
+                  "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/quality_assurance/README.md"
+                }
+              ]
+            },
+            {
+              "type": "folder",
+              "name": "security_infrastructure",
+              "path": "01_product/roles/security_infrastructure",
+              "children": [
+                {
+                  "type": "file",
+                  "name": "README.md",
+                  "path": "01_product/roles/security_infrastructure/README.md",
+                  "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/security_infrastructure/README.md"
+                }
+              ]
+            },
+            {
+              "type": "file",
+              "name": "agent_assignment_matrix.md",
+              "path": "01_product/roles/agent_assignment_matrix.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/agent_assignment_matrix.md"
+            },
+            {
+              "type": "file",
+              "name": "authority_and_escalation.md",
+              "path": "01_product/roles/authority_and_escalation.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/authority_and_escalation.md"
+            },
+            {
+              "type": "file",
+              "name": "organizational_chart.md",
+              "path": "01_product/roles/organizational_chart.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/organizational_chart.md"
+            },
+            {
+              "type": "file",
+              "name": "overview.txt",
+              "path": "01_product/roles/overview.txt",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/overview.txt"
+            },
+            {
+              "type": "file",
+              "name": "role_definition_template.md",
+              "path": "01_product/roles/role_definition_template.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/role_definition_template.md"
+            }
+          ]
         }
       ]
     },
@@ -899,6 +1072,30 @@
       "to": "00_architecting_sessions/012-generation-engine-architecture.md",
       "kind": "foundation",
       "tooltip": "Session 010 defines dave's bounded intelligence-coordination role; Session 012 formalizes structured intelligence context as a snapshotted engine input without transferring deterministic generation authority to dave."
+    },
+    {
+      "from": "00_architecting_sessions/012-generation-engine-architecture.md",
+      "to": "00_architecting_sessions/013-validation-repair-and-quality.md",
+      "kind": "dependency",
+      "tooltip": "Session 012 establishes the candidate-output handoff and independent Check-All boundary; Session 013 defines Check-All validation, repair, and acceptance behavior without changing the Generation Engine's authority."
+    },
+    {
+      "from": "00_architecting_sessions/008-configuration-model-and-management.md",
+      "to": "00_architecting_sessions/013-validation-repair-and-quality.md",
+      "kind": "foundation",
+      "tooltip": "Session 008 defines upstream input, configuration, and generation-readiness validation; Session 013 defines independent validation of the generated candidate as a downstream safeguard."
+    },
+    {
+      "from": "00_architecting_sessions/010-dave-and-intelligence-architecture.md",
+      "to": "00_architecting_sessions/013-validation-repair-and-quality.md",
+      "kind": "foundation",
+      "tooltip": "Session 010 establishes continuous, dependency-aware configuration intelligence and customer authority; Session 013 treats these as upstream defect-prevention foundations for Check-All."
+    },
+    {
+      "from": "00_architecting_sessions/013-validation-repair-and-quality.md",
+      "to": "04_development_planning",
+      "kind": "dependency",
+      "tooltip": "Session 013's approved validation, repair, retry, revalidation, and acceptance behavior must be translated into technical contracts and acceptance criteria during Development Planning; numeric thresholds and implementation details remain open."
     }
   ]
 }
