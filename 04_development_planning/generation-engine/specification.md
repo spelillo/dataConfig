@@ -168,7 +168,7 @@ The Generation Engine produces a candidate dataset plus execution metadata and h
 
 The validator independently inspects structural integrity, PK/FK integrity, cardinality, business rules, cross-table consistency, and record counts. The generator cannot self-certify its output. Only output meeting required validation criteria can be considered a completed, deliverable generation.
 
-The handoff payload, storage/transfer protocol, validation result contract, acceptance criteria, repair and retry flow are not specified here.
+The handoff payload, storage/transfer protocol, and validation request/result interfaces remain unspecified here. Session 013 defines the approved conceptual Check-All responsibility, defect taxonomy, severity, coverage, repair paths, bounded retry direction, revalidation, and acceptance behavior; detailed technical contracts and numeric thresholds remain open. See [Session 013 — Validation, Repair & Quality](../../00_architecting_sessions/013-validation-repair-and-quality.md).
 
 ## 10. Data-model scope
 
@@ -213,7 +213,7 @@ Detailed throughput, memory, concurrency, latency, retention, and availability t
 - Session 010 — dave's intelligence role and structured context.
 - Session 011 — Library contribution governance and privacy.
 - Session 012 — current Generation Engine architecture.
-- Session 013 — recommended Validation, Repair & Quality architecture.
+- Session 013 — approved conceptual Check-All Validation, repair, revalidation, and acceptance behavior.
 - Session 016 — Generation Program & Execution Orchestration.
 
 **Design rule:** Where this specification does not settle an algorithm, interface, data representation, runtime, or technology, preserve it as unresolved. Do not infer implementation decisions from conceptual approval.
