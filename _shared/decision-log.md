@@ -102,6 +102,24 @@ This file tracks current decisions at a concise level. Detailed discussion and r
 | P-062 | Approved contributions normally enter and remain in the Library; published knowledge may be removed if a privacy or confidentiality concern emerges. | Approved governance direction; incident/removal mechanics open | [Session 011](../00_architecting_sessions/011-library-contribution-governance-and-privacy.md) |
 | P-063 | Every Library information item must have proper source attribution, and every entry must retain an internal reference to its originating contribution record. | Approved Library-wide requirement; schema and access rules open | [Session 011](../00_architecting_sessions/011-library-contribution-governance-and-privacy.md) |
 
+## Session 012 — Generation Engine Architecture
+
+| ID | Decision | Status | Origin |
+|---|---|---|---|
+| P-064 | The Generation Engine is modular and centrally coordinated; Check-All remains outside the six logical generation components. | Approved architecture | [Session 012](../00_architecting_sessions/012-generation-engine-architecture.md) |
+
+## Session 013 — Validation, Repair & Quality
+
+| ID | Decision | Status | Origin |
+|---|---|---|---|
+| P-065 | Check-All independently owns defect classification, repair eligibility/path selection, retry limits, revalidation, and authoritative acceptance; Generation Program coordinates workflow and Generation Engine generates/regenerates only. | Approved responsibility boundary | [Session 013](../00_architecting_sessions/013-validation-repair-and-quality.md) |
+| P-066 | Check-All validates every generated row and performs aggregate and cross-table checks; V06 execution/provenance integrity is part of acceptance. | Approved validation requirement | [Session 013](../00_architecting_sessions/013-validation-repair-and-quality.md) |
+| P-067 | Defects use V01–V06 taxonomy and Blocking, Warning, Informational severity; unresolved blocking defects prevent delivery, while warnings may remain only with disclosure and traceability. | Approved validation requirement | [Session 013](../00_architecting_sessions/013-validation-repair-and-quality.md) |
+| P-068 | Repair paths are deterministic repair, regeneration, and escalation; automated repair is preferred when safe, bounded, dependency-aware, and every modification is revalidated. | Approved repair direction; numeric retry limits unresolved | [Session 013](../00_architecting_sessions/013-validation-repair-and-quality.md) |
+| P-069 | Repair uses the smallest safe scope, expands to dependencies only when necessary, and does not modify unrelated records; Check-All may switch between safe repair and regeneration with justification. | Approved repair constraint | [Session 013](../00_architecting_sessions/013-validation-repair-and-quality.md) |
+| P-070 | Incremental checks may run during generation to detect defects early, but final independent whole-candidate Check-All acceptance remains mandatory and Session 012 failure isolation applies. | Approved validation/UX direction | [Session 013](../00_architecting_sessions/013-validation-repair-and-quality.md) |
+| P-071 | Prevention through robust configuration and continuous configuration intelligence is the primary quality strategy; remediation is a downstream reliability safeguard, not a core product feature priority. | Approved product/architecture principle | [Session 013](../00_architecting_sessions/013-validation-repair-and-quality.md) |
+
 ## Maintenance
 
 Add decisions here when sufficiently established. Keep detailed rationale, alternatives, and unresolved questions in the relevant architecting session and architecture decision records. If a decision changes, preserve its history and record the new status and source session.
