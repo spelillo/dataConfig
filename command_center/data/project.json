@@ -7,9 +7,9 @@
     "description": "Repository map for the dataConfig AI-PVDLC workspace.",
     "source_of_truth": "Markdown files in this repository",
     "active_session": {
-      "number": "015",
-      "title": "Workbench Architecture & Workflow",
-      "path": "00_architecting_sessions/015-workbench-architecture-and-workflow.md"
+      "number": "016",
+      "title": "Generation Program & Execution Orchestration",
+      "path": "00_architecting_sessions/016-generation-program-and-execution-orchestration.md"
     }
   },
   "root_files": [
@@ -188,6 +188,12 @@
           "name": "015-workbench-architecture-and-workflow.md",
           "path": "00_architecting_sessions/015-workbench-architecture-and-workflow.md",
           "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/015-workbench-architecture-and-workflow.md"
+        },
+        {
+          "type": "file",
+          "name": "016-generation-program-and-execution-orchestration.md",
+          "path": "00_architecting_sessions/016-generation-program-and-execution-orchestration.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/016-generation-program-and-execution-orchestration.md"
         }
       ]
     },
@@ -1186,6 +1192,42 @@
       "to": "04_development_planning",
       "kind": "informs",
       "tooltip": "Session 015 establishes conceptual page and workflow boundaries that later planning must translate into state, request, history, progress, and deliverable contracts without inventing implementation details."
+    },
+    {
+      "from": "00_architecting_sessions/015-workbench-architecture-and-workflow.md",
+      "to": "00_architecting_sessions/016-generation-program-and-execution-orchestration.md",
+      "kind": "foundation",
+      "tooltip": "Session 015 establishes the customer-facing Review & Generate approval point and Progress/History experience; Session 016 defines the underlying resolved-request, preflight, execution-state, cancellation, recovery, and lineage behavior."
+    },
+    {
+      "from": "00_architecting_sessions/012-generation-engine-architecture.md",
+      "to": "00_architecting_sessions/016-generation-program-and-execution-orchestration.md",
+      "kind": "foundation",
+      "tooltip": "Session 012 defines Coordinator preflight, deterministic staged generation, dependency/cycle handling, and candidate handoff; Session 016 specifies Generation Program orchestration around those engine responsibilities."
+    },
+    {
+      "from": "00_architecting_sessions/013-validation-repair-and-quality.md",
+      "to": "00_architecting_sessions/016-generation-program-and-execution-orchestration.md",
+      "kind": "foundation",
+      "tooltip": "Session 013 retains Check-All's independent repair, revalidation, and acceptance authority; Session 016 defines how Generation Program coordinates those outcomes without overriding validation."
+    },
+    {
+      "from": "00_architecting_sessions/016-generation-program-and-execution-orchestration.md",
+      "to": "04_development_planning",
+      "kind": "informs",
+      "tooltip": "Session 016's approved request immutability, lifecycle states, append-only execution events, retries, cancellation, failure isolation, and dependency scheduling must be translated into technical contracts and acceptance criteria."
+    },
+    {
+      "from": "00_architecting_sessions/016-generation-program-and-execution-orchestration.md",
+      "to": "04_development_planning/generation-engine/specification.md",
+      "kind": "informs",
+      "tooltip": "The Generation Engine specification carries Session 016's conceptual Program orchestration boundary while leaving event schemas, transition guards, scheduling algorithms, retry policy, persistence, and cancellation mechanics unresolved."
+    },
+    {
+      "from": "00_architecting_sessions/016-generation-program-and-execution-orchestration.md",
+      "to": "03_design",
+      "kind": "informs",
+      "tooltip": "Session 016 defines customer-visible progress, clarification pause, cancellation, revised approval, failure, and completion boundaries for later interaction design."
     }
   ]
 }
