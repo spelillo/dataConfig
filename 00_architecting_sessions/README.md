@@ -23,6 +23,7 @@ This directory is the durable record of dataConfig's product and architecture di
 | 014 | Historical Data & Privacy-Preserving Profiling | File-based historical ingestion, local sensitive-data replacement, derived profile versioning, temporal/multi-file calibration, evidence priority, provenance, and UX scope guardrails | [014 — Historical Data & Privacy-Preserving Profiling](./014-historical-data-and-privacy-preserving-profiling.md) |
 | 015 | Workbench Architecture & Workflow | Configurations landing page, five-step configuration workspace, preview, Review & Generate, progress/results pages, and unified Generation History | [015 — Workbench Architecture & Workflow](./015-workbench-architecture-and-workflow.md) |
 | 016 | Generation Program & Execution Orchestration | Generation approvals, request resolution/revisions, dependency-aware scheduling, execution events/states, cancellation, retries, failure isolation, and history lineage | [016 — Generation Program & Execution Orchestration](./016-generation-program-and-execution-orchestration.md) |
+| 017 | Storage, History & Delivery | Authoritative event history and projections, deletion/retention policies, account closure, partial-output handling, ZIP artifacts, secure downloads, integrity, storage limits, and FS-017-01 | [017 — Storage, History & Delivery](./017-storage-history-and-delivery.md) |
 
 ## Current direction and next session
 
@@ -44,7 +45,9 @@ Session 015 established the customer-facing Workbench flow, including the Config
 
 Session 016 established the Generation Program's approval boundary, resolved-request and preflight sequence, immutable request revisions, append-only execution history, lifecycle states, cancellation, bounded technical retries, clarification pauses, failure isolation, dependency-aware scheduling, and Generation History lineage.
 
-**Next: Session 017 — Storage, History & Delivery.**
+Session 017 completed the final architecting-stage topic: storage/history persistence principles, distinct deletion semantics, retention and account closure, partial-output handling, ZIP delivery, secure repeat downloads, artifact integrity, storage limits, and FS-017-01.
+
+**00 — Architecting is now closed through Session 017. Next: 01 — Product, beginning with Product Vision & Positioning.**
 
 ## How to use this archive
 
@@ -89,9 +92,8 @@ Session notes should capture the substance of the discussion—not merely a shor
 - **014 — Historical Data & Privacy-Preserving Profiling (completed)**
 - **015 — Workbench Architecture & Workflow (completed)**
 - **016 — Generation Program & Execution Orchestration (completed)**
-- **017 — Storage, History & Delivery**
-- **018 — Security, Identity & Tenant Architecture**
-- **019 — Platform Infrastructure & Integration**
-- **Later — Platform-Wide Architecture Review**
+- **017 — Storage, History & Delivery (completed)**
+- **Next lifecycle stage — 01 Product: Product Vision & Positioning**
+- **Deferred architecture topics for later planning:** Security, Identity & Tenant Architecture; Platform Infrastructure & Integration; Platform-Wide Architecture Review
 
 Session 005 and Session 006 were inserted ahead of the original planned sequence. The original Gap Analysis and subsequent planned sessions therefore move forward by two numbers. See Session 005 for the reasoning and updated sequence.
