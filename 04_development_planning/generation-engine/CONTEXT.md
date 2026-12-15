@@ -27,6 +27,8 @@ Generation uses staged, iterative, dependency-aware execution; cycles are suppor
 
 The reproducibility contract is scoped to a supported engine version and includes the approved configuration version, resolved request, seed, engine/logic/runtime identifiers, and exact intelligence-context snapshot/provenance. Preflight and generation-time failure isolation are owned by the Generation Coordinator.
 
+Session 016 further establishes the Generation Program orchestration contract around the engine: dependency closure and preflight before customer approval; immutable approved request revisions; append-only execution events and an eleven-state Generation Event lifecycle; bounded technical retries; explicit cancellation and clarification pauses; dependency-aware failure isolation; and a connected event/history lineage. The Program coordinates these behaviors but cannot override Check-All acceptance. See [Session 016](../../00_architecting_sessions/016-generation-program-and-execution-orchestration.md).
+
 See `specification.md` for the current architecture specification and unresolved technical design register. See `00_architecting_sessions/012-generation-engine-architecture.md` for full decision rationale and approved outcomes.
 
 ## Planning boundaries
