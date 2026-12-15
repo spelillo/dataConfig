@@ -120,6 +120,18 @@ This file tracks current decisions at a concise level. Detailed discussion and r
 | P-070 | Incremental checks may run during generation to detect defects early, but final independent whole-candidate Check-All acceptance remains mandatory and Session 012 failure isolation applies. | Approved validation/UX direction | [Session 013](../00_architecting_sessions/013-validation-repair-and-quality.md) |
 | P-071 | Prevention through robust configuration and continuous configuration intelligence is the primary quality strategy; remediation is a downstream reliability safeguard, not a core product feature priority. | Approved product/architecture principle | [Session 013](../00_architecting_sessions/013-validation-repair-and-quality.md) |
 
+## Session 014 — Historical Data & Privacy-Preserving Profiling
+
+| ID | Decision | Status | Origin |
+|---|---|---|---|
+| P-072 | Historical calibration uses file-based ingestion; sensitive rows may be selected manually, by customer-defined rules, or both, with preprocessing performed locally. | Approved conceptual product/privacy direction; implementation open | [Session 014](../00_architecting_sessions/014-historical-data-and-privacy-preserving-profiling.md) |
+| P-073 | Sensitive-value replacement must be consistent across related files/tables, preserve necessary uniqueness and relational joinability, and keep replacement mappings local. | Approved requirement; algorithm open | [Session 014](../00_architecting_sessions/014-historical-data-and-privacy-preserving-profiling.md) |
+| P-074 | Historical profiling may retain safe derived statistical and temporal characteristics, but transformed samples are discarded and approved derived profiles are versioned configuration artifacts. | Approved conceptual direction; privacy criteria/schema open | [Session 014](../00_architecting_sessions/014-historical-data-and-privacy-preserving-profiling.md) |
+| P-075 | Historical profiles support multi-file and temporal calibration; profile evidence quality is assessed per finding, and approved profiles require customer review before use. | Approved conceptual product behavior; methods open | [Session 014](../00_architecting_sessions/014-historical-data-and-privacy-preserving-profiling.md) |
+| P-076 | Evidence priority is customer-defined requirements, reliable customer-specific historical behavior, industry-informed Library knowledge, then estimates. | Approved evidence hierarchy | [Session 014](../00_architecting_sessions/014-historical-data-and-privacy-preserving-profiling.md) |
+| P-077 | Profile freshness is monitored internally; worthwhile recalibration creates a new reviewed version and never silently overwrites an approved profile. | Approved product behavior; implementation open | [Session 014](../00_architecting_sessions/014-historical-data-and-privacy-preserving-profiling.md) |
+| P-078 | Historical profiling must remain subordinate to the primary product purpose: improve dataset quality without unnecessary customer-facing complexity or avoidable performance burden. | Approved product/UX constraint | [Session 014](../00_architecting_sessions/014-historical-data-and-privacy-preserving-profiling.md) |
+
 ## Maintenance
 
 Add decisions here when sufficiently established. Keep detailed rationale, alternatives, and unresolved questions in the relevant architecting session and architecture decision records. If a decision changes, preserve its history and record the new status and source session.
