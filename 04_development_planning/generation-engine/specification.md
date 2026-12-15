@@ -217,3 +217,40 @@ Detailed throughput, memory, concurrency, latency, retention, and availability t
 - Session 016 — Generation Program & Execution Orchestration.
 
 **Design rule:** Where this specification does not settle an algorithm, interface, data representation, runtime, or technology, preserve it as unresolved. Do not infer implementation decisions from conceptual approval.
+
+
+## 14. Generation Program orchestration contract (Session 016)
+
+The Generation Program surrounds the Generation Engine with the approved customer-approval and execution lifecycle. This section records the conceptual boundary; it does not define storage schemas, APIs, queue technology, or implementation contracts.
+
+### 14.1 Resolved request and approval
+
+The Program computes selected-table dependency closure, required prerequisites, and cycle-related scope before customer approval. Automatically included dependencies and material scope implications are disclosed on Review & Generate. The customer approves the resolved request. Coordinator preflight against the approved configuration, resolved request, and exact intelligence-context snapshot occurs before that approval. A Ready configuration alone does not authorize a generation.
+
+An approved Generation Request is immutable. A consequential change requires a revised request, recorded reason/origin, and explicit customer approval before affected work resumes. A clarification that does not change execution meaning or parameters does not automatically require a revision.
+
+### 14.2 Event lifecycle and audit history
+
+The approved Generation Event states are Preparing, Preflight, Awaiting Approval, Queued, Running, Paused, Validating, Repairing, Completed, Failed, and Cancelled. Every state transition is represented in append-only execution history. The Program also maintains current state for coordination and customer progress. Meaningful events retain timestamp/type, Generation ID and request revision, affected scope, actor/system component, and outcome/reason where applicable.
+
+### 14.3 Scheduling, pause, cancellation, and recovery
+
+The Coordinator schedules tasks when prerequisites are satisfied. Independent tasks may execute concurrently only when deterministic output and data integrity are preserved. Cycles use staged generation and deferred relationship assignment. Affected dependency chains pause or fail in isolation; safe independent work may continue.
+
+Clarification pauses remain open until customer response or explicit cancellation. The system may remind the customer but does not expire the pause automatically or resume on an unapproved assumption. Customers may cancel active generation; new scheduling stops, in-flight work stops when safe or reaches a safe stopping point, and partial work/history is preserved. Partial output remains incomplete and non-deliverable.
+
+Transient technical failures may receive bounded automatic retries within the same Generation Event, with each attempt and recovery outcome recorded. Retry exhaustion fails the event. A customer-requested restart after failure creates a new linked Generation Event. These technical attempts do not change the approved request or bypass Check-All. Session 013's validation repair/retry authority remains independent and authoritative for those operations.
+
+### 14.4 Completion and lineage
+
+Only successful Check-All acceptance of all required output permits the event to become Completed and deliverable. If any required portion remains unsuccessful, the overall event is Failed even if independent table work succeeded; partial work is retained but is not represented as a complete dataset.
+
+Generation History conceptually links the immutable configuration version, Generation Event, approved request revisions, execution attempts, Check-All validation/repair/revalidation, deliverable, and related events such as restarts or replications. Original events and outputs are never overwritten. Session 017 is expected to define persistence, retention, and delivery mechanics.
+
+### 14.5 Customer/internal visibility
+
+Customer progress presents overall status, meaningful milestones, useful table-level progress, required customer actions, concise recovery updates, and understandable failure/completion explanations. Detailed attempt activity, component operations, technical errors, recovery actions, validation findings, and diagnostics remain in the internal event record and support workflows. Customer-facing explanations must not imply incomplete output is deliverable.
+
+### 14.6 Unresolved technical contracts
+
+Still open: event/request/revision/approval/attempt/task schemas; legal state transitions and guards; preflight-blocker representation before approval; consequential-change classification; invalidation/re-execution of tasks after revisions; event idempotency and ordering; scheduler/graph algorithm; concurrency limits; safe cancellation propagation; technical retryable error classes, counts, backoff and timeouts; interaction with Check-All repair retries; diagnostics access/redaction; and physical persistence/retention. Preserve these as design work rather than inferring implementation choices.
