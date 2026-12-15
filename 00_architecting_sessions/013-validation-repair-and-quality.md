@@ -238,6 +238,142 @@ Repair history must preserve original invalid value/state, replacement value/sta
 
 Execution metadata and provenance must identify candidate origin, approved configuration version, generation execution, and generation history. Auditability does not replace acceptance checks; V06 is itself a validation category.
 
+## 10. Decisions and status
+
+| ID | Decision | Status |
+|---|---|---|
+| D13-01 | Check-All owns classification, repair policy/path selection, retry limits, revalidation, and acceptance; Generation Program coordinates; Generation Engine generates/regenerates only. | Approved |
+| D13-02 | V06 execution/provenance integrity is part of Check-All acceptance validation. | Approved |
+| D13-03 | Three severity levels: Blocking, Warning, Informational; unresolved blocking defects prevent delivery; warnings may remain if disclosed and recorded. | Approved |
+| D13-04 | Check-All covers every generated row plus aggregate and cross-table checks. | Approved |
+| D13-05 | Repair uses deterministic repair, regeneration, or escalation; automation is first where safe, bounded, dependency-aware, and every modification is revalidated. | Approved |
+| D13-06 | Repair scope is the smallest safe affected scope; expand to dependencies when necessary; do not modify unrelated records. | Approved |
+| D13-07 | Incremental checks may run during generation, but final independent whole-candidate acceptance remains mandatory. | Approved |
+| D13-08 | Prevention through robust configuration and continuous configuration intelligence is the primary quality strategy; remediation is a downstream safeguard, not a core feature priority. | Approved |
+| FS-013-01 | Internal Quality & Validation Review employee-dashboard workspace. | Proposed feature specification; not approved for implementation |
+
+## 10. Requirements, principles, and constraints established
+
+1. Check-All remains independent from the Generation Engine.
+2. Generated output is a candidate until Check-All accepts it.
+3. Generation Program coordinates repair workflow but cannot override validation.
+4. Generation Engine generates/regenerates but does not validate or approve.
+5. Every generated row is validated, alongside aggregate and cross-table checks.
+6. V01–V06 findings map to approved rules and preserve record-level traceability.
+7. Severity is impact-based and uses Blocking, Warning, Informational.
+8. Blocking defects must be resolved before delivery; warnings may remain only with disclosure and traceability.
+9. Execution/provenance integrity is a hard acceptance concern.
+10. Automated repair is preferred when safe, deterministic, bounded, and dependency-aware.
+11. Every changed candidate is revalidated; final acceptance checks the complete candidate.
+12. Repair affects the smallest safe scope and does not modify unrelated records.
+13. Retry limits are defect/strategy-specific; no endless retries or unreasoned repetition.
+14. Incremental checks detect actionable defects early without weakening final acceptance.
+15. Failure isolation preserves independent safe work while stopping affected work/dependents.
+16. Customer progress and blocker communication must be truthful and timely.
+17. Prevention through configuration quality and continuous intelligence is primary.
+18. Employee dashboard remains proposed, not a core customer feature or finalized permission model.
+
+## 10. Open questions, risks, and assumptions
+
+### Open technical/design questions
+
+- Exact validation rule definitions and executable contracts for V01–V06.
+- Rule versioning and linkage to approved configuration versions and generation runs.
+- Defect-record schema, identifier strategy, and event/history model.
+- Which checks can run incrementally and what information makes each conclusive.
+- Reconciliation of incremental results with final full-candidate validation.
+- Defect-type-specific retry limits, stopping conditions, backoff, and timeouts.
+- Repair-scope and dependency-impact calculation.
+- Idempotency and safety of deterministic repair/regeneration across retries.
+- Handling completed independent work when an affected branch fails.
+- Customer-facing progress, waiting, failure, retry, cancellation, and recovery states.
+- Retention policy for failed or partial candidate artifacts.
+- Warning presentation/acknowledgement and whether any warning requires explicit customer awareness.
+- Employee-dashboard permissions, masking, and audit requirements if FS-013-01 proceeds.
+- Formal acceptance conditions for execution metadata and provenance completeness.
+
+### Risks
+
+- Generator self-validation undermines independent acceptance.
+- Treating a repair attempt as success could deliver invalid output.
+- Unbounded retries waste compute and delay customers.
+- Overly broad repair can alter valid records or customer intent.
+- Late validation wastes generation time and frustrates customers.
+- Incremental checks may be mistaken for final acceptance unless clearly separated.
+- Hiding internal detail must not hide material blockers.
+- Overbuilding remediation could distract from preventing defects upstream.
+- An employee dashboard could be perceived as an override path unless boundaries are enforced.
+
+### Assumptions
+
+- Session 012 Generation Engine boundaries and failure isolation remain authoritative.
+- Session 008 configuration/readiness validation remains upstream and distinct.
+- Session 010 dave architecture and customer-authority boundaries remain authoritative.
+- Approved configuration version and Generation Request remain the source of requirements for a run.
+- Execution metadata can establish the candidate's approved origin and traceability.
+
+## 10. Dependencies and implications across lifecycle stages
+
+- **Architecting:** Session 012 remains governing generation architecture. Session 016 must define Generation Program orchestration of generation, incremental checks, repair, retries, failure isolation, and final acceptance. Session 017 should address retention/retrieval of deliverables and validation history. Session 018 should address employee authorization, customer-data protection, and audit access.
+- **Product (01_product):** preserve prevention over remediation; do not market remediation as a headline capability; define customer-visible distinctions between completed output, warnings, blocked work, and failed generation.
+- **Research (02_research):** evaluate cost/performance of exhaustive row-level validation and incremental checks; investigate large relational dataset validation approaches and customer interpretation of warnings/progress/failures.
+- **Design (03_design):** design timely progress and blocker communication; distinguish incremental validation from final acceptance; keep safe routine repair behind the scenes. If FS-013-01 is later approved, design role-based internal review with no manual acceptance override.
+- **Development Planning (04_development_planning):** define validation contracts, defect schema, repair interfaces, retry policies, and acceptance criteria. Define Check-All / Generation Program / Generation Engine contracts. Do not infer numeric retry counts, algorithms, storage, or runtime architecture here.
+- **Development (05_development):** this conceptual session authorizes no implementation.
+- **Quality (06_quality):** test Check-All correctness, completeness, performance, failure isolation, auditability, and inability to bypass acceptance. Lifecycle Quality is not runtime Check-All.
+- **Remediation (06a_remediation):** keep lifecycle remediation focused on defects in the developed product found by Quality; do not conflate it with generated-dataset repair.
+- **Delivery (07_delivery):** only accepted candidates are completed deliverables; disclose warnings; never represent failed/incomplete candidates as successful output.
+
+## 10. Next steps and recommended next session
+
+**Recommended next session: Session 014 — Historical Data & Privacy-Preserving Profiling**, consistent with the existing architecting sequence.
+
+Session 016 — Generation Program & Execution Orchestration must later incorporate Session 013's validation/repair handoffs, early detection, retry boundaries, and failure isolation.
+
+Recommended follow-up:
+1. Preserve this session as the conceptual authority for Check-All responsibility and acceptance behavior.
+2. In Session 014, keep historical-data profiling/privacy distinct from generation validation while identifying any approved profiling signals that become validation inputs.
+3. In Session 016, formalize execution states and orchestration among generation, incremental validation, repair/regeneration, escalation, and final acceptance.
+4. In Development Planning, define executable rules, defect/event schemas, acceptance tests, and performance budgets.
+5. Evaluate FS-013-01 separately in product/design/security planning; do not treat it as committed roadmap scope.
+
+## 10. What future sessions need to know
+
+- Check-All is independent of the Generation Engine and is the only authority that validates and accepts a generated candidate.
+- Session 012 / Decision 012-25 remains unchanged: engine emits candidate dataset plus execution metadata; only validated output is complete/deliverable.
+- Generation Program coordinates workflow/repair execution; it cannot override Check-All.
+- Generation Engine generates/regenerates only; it does not approve output.
+- Every generated row is subject to Check-All, alongside aggregate and cross-table checks.
+- Taxonomy: V01 Structural; V02 Identity/Relationships; V03 Cardinality/Completeness; V04 Field/Business Rules; V05 Cross-table/Behavioral; V06 Execution/Provenance.
+- Severity: Blocking, Warning, Informational. Unresolved blocking findings prevent delivery; warnings may remain only with disclosure and traceability.
+- V06 is validation/acceptance scope, not audit-only.
+- Repair paths: deterministic repair, regeneration, escalation. Check-All selects; Generation Program coordinates; Generation Engine regenerates; every modified candidate is revalidated.
+- Automation is preferred when safe, deterministic, bounded, and dependency-aware. Retry limits vary by defect/strategy; exact counts remain open.
+- Repair affects the smallest safe scope, expanding to dependencies only as needed; unrelated records remain untouched.
+- Incremental checks may inspect candidate portions during generation; final full-candidate independent acceptance remains mandatory.
+- Respect Session 012 failure isolation: stop/pause affected work and dependents; continue independent safe work where sensible.
+- UX must avoid late avoidable failures, misleading progress, silent truncation, or representing incomplete output as success.
+- Prevention over remediation is primary. Sessions 008 and 010's configuration validation and continuous dave intelligence are upstream defenses; remediation is a reliability safeguard, not a core selling point.
+- FS-013-01 is a proposed internal employee quality-review workspace; it is not implemented, not a core customer feature, and gives no employee authority to override Check-All.
+- Do not invent validation algorithms, retry counts, UI states, permission matrices, retention rules, or technology choices.
+- Runtime Check-All is distinct from lifecycle Quality (06_quality) and Remediation (06a_remediation).
+
+## 10. Relevant repository references
+
+- [Session archive index](./README.md)
+- [Architecting context](./CONTEXT.md)
+- [Session 003 — Generation, Validation, Privacy, and Platform Direction](./003-generation-validation-privacy-and-platform-direction.md)
+- [Session 008 — Configuration Model & Management](./008-configuration-model-and-management.md)
+- [Session 010 — dave & Intelligence Architecture](./010-dave-and-intelligence-architecture.md)
+- [Session 012 — Generation Engine Architecture](./012-generation-engine-architecture.md)
+- [Decision Log](../_shared/decision-log.md)
+- [Product role architecture](../01_product/roles/overview.txt)
+- [Role assignment matrix](../01_product/roles/agent_assignment_matrix.md)
+- [Authority and escalation](../01_product/roles/authority_and_escalation.md)
+- [Quality lifecycle context](../06_quality/CONTEXT.md)
+- [Remediation lifecycle context](../06a_remediation/CONTEXT.md)
+- [Command Center repository map](../command_center/data/project.json)
+
 ## 10. FEATURE SPEC — FS-013-01: Internal Quality & Validation Review
 
 **Status:** Proposed feature specification for later evaluation. Not approved as a core product feature, not implemented, and not a finalized permission model.
@@ -286,142 +422,6 @@ Requires authenticated internal access and role-aligned authorization; structure
 Which roles may view, export, assign, or initiate repair requests? What customer/dataset detail may each role access? Which metrics and reporting periods are useful? Which employee actions require audit events? Should the workspace be part of an existing dashboard or a separate internal tool? What are the masking, retention, and access-review rules?
 
 This specification is preserved because the user explicitly designated it FEATURE SPEC. Evaluate it in later product/design/security work; do not promote it automatically to roadmap priority.
-
-## 11. Decisions and status
-
-| ID | Decision | Status |
-|---|---|---|
-| D13-01 | Check-All owns classification, repair policy/path selection, retry limits, revalidation, and acceptance; Generation Program coordinates; Generation Engine generates/regenerates only. | Approved |
-| D13-02 | V06 execution/provenance integrity is part of Check-All acceptance validation. | Approved |
-| D13-03 | Three severity levels: Blocking, Warning, Informational; unresolved blocking defects prevent delivery; warnings may remain if disclosed and recorded. | Approved |
-| D13-04 | Check-All covers every generated row plus aggregate and cross-table checks. | Approved |
-| D13-05 | Repair uses deterministic repair, regeneration, or escalation; automation is first where safe, bounded, dependency-aware, and every modification is revalidated. | Approved |
-| D13-06 | Repair scope is the smallest safe affected scope; expand to dependencies when necessary; do not modify unrelated records. | Approved |
-| D13-07 | Incremental checks may run during generation, but final independent whole-candidate acceptance remains mandatory. | Approved |
-| D13-08 | Prevention through robust configuration and continuous configuration intelligence is the primary quality strategy; remediation is a downstream safeguard, not a core feature priority. | Approved |
-| FS-013-01 | Internal Quality & Validation Review employee-dashboard workspace. | Proposed feature specification; not approved for implementation |
-
-## 12. Requirements, principles, and constraints established
-
-1. Check-All remains independent from the Generation Engine.
-2. Generated output is a candidate until Check-All accepts it.
-3. Generation Program coordinates repair workflow but cannot override validation.
-4. Generation Engine generates/regenerates but does not validate or approve.
-5. Every generated row is validated, alongside aggregate and cross-table checks.
-6. V01–V06 findings map to approved rules and preserve record-level traceability.
-7. Severity is impact-based and uses Blocking, Warning, Informational.
-8. Blocking defects must be resolved before delivery; warnings may remain only with disclosure and traceability.
-9. Execution/provenance integrity is a hard acceptance concern.
-10. Automated repair is preferred when safe, deterministic, bounded, and dependency-aware.
-11. Every changed candidate is revalidated; final acceptance checks the complete candidate.
-12. Repair affects the smallest safe scope and does not modify unrelated records.
-13. Retry limits are defect/strategy-specific; no endless retries or unreasoned repetition.
-14. Incremental checks detect actionable defects early without weakening final acceptance.
-15. Failure isolation preserves independent safe work while stopping affected work/dependents.
-16. Customer progress and blocker communication must be truthful and timely.
-17. Prevention through configuration quality and continuous intelligence is primary.
-18. Employee dashboard remains proposed, not a core customer feature or finalized permission model.
-
-## 13. Open questions, risks, and assumptions
-
-### Open technical/design questions
-
-- Exact validation rule definitions and executable contracts for V01–V06.
-- Rule versioning and linkage to approved configuration versions and generation runs.
-- Defect-record schema, identifier strategy, and event/history model.
-- Which checks can run incrementally and what information makes each conclusive.
-- Reconciliation of incremental results with final full-candidate validation.
-- Defect-type-specific retry limits, stopping conditions, backoff, and timeouts.
-- Repair-scope and dependency-impact calculation.
-- Idempotency and safety of deterministic repair/regeneration across retries.
-- Handling completed independent work when an affected branch fails.
-- Customer-facing progress, waiting, failure, retry, cancellation, and recovery states.
-- Retention policy for failed or partial candidate artifacts.
-- Warning presentation/acknowledgement and whether any warning requires explicit customer awareness.
-- Employee-dashboard permissions, masking, and audit requirements if FS-013-01 proceeds.
-- Formal acceptance conditions for execution metadata and provenance completeness.
-
-### Risks
-
-- Generator self-validation undermines independent acceptance.
-- Treating a repair attempt as success could deliver invalid output.
-- Unbounded retries waste compute and delay customers.
-- Overly broad repair can alter valid records or customer intent.
-- Late validation wastes generation time and frustrates customers.
-- Incremental checks may be mistaken for final acceptance unless clearly separated.
-- Hiding internal detail must not hide material blockers.
-- Overbuilding remediation could distract from preventing defects upstream.
-- An employee dashboard could be perceived as an override path unless boundaries are enforced.
-
-### Assumptions
-
-- Session 012 Generation Engine boundaries and failure isolation remain authoritative.
-- Session 008 configuration/readiness validation remains upstream and distinct.
-- Session 010 dave architecture and customer-authority boundaries remain authoritative.
-- Approved configuration version and Generation Request remain the source of requirements for a run.
-- Execution metadata can establish the candidate's approved origin and traceability.
-
-## 14. Dependencies and implications across lifecycle stages
-
-- **Architecting:** Session 012 remains governing generation architecture. Session 016 must define Generation Program orchestration of generation, incremental checks, repair, retries, failure isolation, and final acceptance. Session 017 should address retention/retrieval of deliverables and validation history. Session 018 should address employee authorization, customer-data protection, and audit access.
-- **Product (01_product):** preserve prevention over remediation; do not market remediation as a headline capability; define customer-visible distinctions between completed output, warnings, blocked work, and failed generation.
-- **Research (02_research):** evaluate cost/performance of exhaustive row-level validation and incremental checks; investigate large relational dataset validation approaches and customer interpretation of warnings/progress/failures.
-- **Design (03_design):** design timely progress and blocker communication; distinguish incremental validation from final acceptance; keep safe routine repair behind the scenes. If FS-013-01 is later approved, design role-based internal review with no manual acceptance override.
-- **Development Planning (04_development_planning):** define validation contracts, defect schema, repair interfaces, retry policies, and acceptance criteria. Define Check-All / Generation Program / Generation Engine contracts. Do not infer numeric retry counts, algorithms, storage, or runtime architecture here.
-- **Development (05_development):** this conceptual session authorizes no implementation.
-- **Quality (06_quality):** test Check-All correctness, completeness, performance, failure isolation, auditability, and inability to bypass acceptance. Lifecycle Quality is not runtime Check-All.
-- **Remediation (06a_remediation):** keep lifecycle remediation focused on defects in the developed product found by Quality; do not conflate it with generated-dataset repair.
-- **Delivery (07_delivery):** only accepted candidates are completed deliverables; disclose warnings; never represent failed/incomplete candidates as successful output.
-
-## 15. Next steps and recommended next session
-
-**Recommended next session: Session 014 — Historical Data & Privacy-Preserving Profiling**, consistent with the existing architecting sequence.
-
-Session 016 — Generation Program & Execution Orchestration must later incorporate Session 013's validation/repair handoffs, early detection, retry boundaries, and failure isolation.
-
-Recommended follow-up:
-1. Preserve this session as the conceptual authority for Check-All responsibility and acceptance behavior.
-2. In Session 014, keep historical-data profiling/privacy distinct from generation validation while identifying any approved profiling signals that become validation inputs.
-3. In Session 016, formalize execution states and orchestration among generation, incremental validation, repair/regeneration, escalation, and final acceptance.
-4. In Development Planning, define executable rules, defect/event schemas, acceptance tests, and performance budgets.
-5. Evaluate FS-013-01 separately in product/design/security planning; do not treat it as committed roadmap scope.
-
-## 16. What future sessions need to know
-
-- Check-All is independent of the Generation Engine and is the only authority that validates and accepts a generated candidate.
-- Session 012 / Decision 012-25 remains unchanged: engine emits candidate dataset plus execution metadata; only validated output is complete/deliverable.
-- Generation Program coordinates workflow/repair execution; it cannot override Check-All.
-- Generation Engine generates/regenerates only; it does not approve output.
-- Every generated row is subject to Check-All, alongside aggregate and cross-table checks.
-- Taxonomy: V01 Structural; V02 Identity/Relationships; V03 Cardinality/Completeness; V04 Field/Business Rules; V05 Cross-table/Behavioral; V06 Execution/Provenance.
-- Severity: Blocking, Warning, Informational. Unresolved blocking findings prevent delivery; warnings may remain only with disclosure and traceability.
-- V06 is validation/acceptance scope, not audit-only.
-- Repair paths: deterministic repair, regeneration, escalation. Check-All selects; Generation Program coordinates; Generation Engine regenerates; every modified candidate is revalidated.
-- Automation is preferred when safe, deterministic, bounded, and dependency-aware. Retry limits vary by defect/strategy; exact counts remain open.
-- Repair affects the smallest safe scope, expanding to dependencies only as needed; unrelated records remain untouched.
-- Incremental checks may inspect candidate portions during generation; final full-candidate independent acceptance remains mandatory.
-- Respect Session 012 failure isolation: stop/pause affected work and dependents; continue independent safe work where sensible.
-- UX must avoid late avoidable failures, misleading progress, silent truncation, or representing incomplete output as success.
-- Prevention over remediation is primary. Sessions 008 and 010's configuration validation and continuous dave intelligence are upstream defenses; remediation is a reliability safeguard, not a core selling point.
-- FS-013-01 is a proposed internal employee quality-review workspace; it is not implemented, not a core customer feature, and gives no employee authority to override Check-All.
-- Do not invent validation algorithms, retry counts, UI states, permission matrices, retention rules, or technology choices.
-- Runtime Check-All is distinct from lifecycle Quality (06_quality) and Remediation (06a_remediation).
-
-## 17. Relevant repository references
-
-- [Session archive index](./README.md)
-- [Architecting context](./CONTEXT.md)
-- [Session 003 — Generation, Validation, Privacy, and Platform Direction](./003-generation-validation-privacy-and-platform-direction.md)
-- [Session 008 — Configuration Model & Management](./008-configuration-model-and-management.md)
-- [Session 010 — dave & Intelligence Architecture](./010-dave-and-intelligence-architecture.md)
-- [Session 012 — Generation Engine Architecture](./012-generation-engine-architecture.md)
-- [Decision Log](../_shared/decision-log.md)
-- [Product role architecture](../01_product/roles/overview.txt)
-- [Role assignment matrix](../01_product/roles/agent_assignment_matrix.md)
-- [Authority and escalation](../01_product/roles/authority_and_escalation.md)
-- [Quality lifecycle context](../06_quality/CONTEXT.md)
-- [Remediation lifecycle context](../06a_remediation/CONTEXT.md)
-- [Command Center repository map](../command_center/data/project.json)
 
 ---
 
