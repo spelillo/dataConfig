@@ -256,7 +256,7 @@ The following decisions are approved at the conceptual/product-behavior level. A
 
 ## 6. Feature Specifications
 
-### FS-008 — Customer-Defined Industries & Custom Industry Profiles
+### FS-014-01 — Customer-Defined Industries & Custom Industry Profiles
 
 **Status:** Proposed future feature specification captured at the user's explicit **FEATURE SPEC** instruction. Not implemented. Not approved as an initial-release commitment or detailed technical design.
 
@@ -429,7 +429,7 @@ Historical profiling technical research should be scheduled when the project rea
 10. Evidence priority is customer-defined requirements → reliable customer history → industry-informed knowledge → estimates.
 11. Provenance, privacy checks, and profile lifecycle are backend responsibilities. Customers see only concise, material information.
 12. The purpose is better synthetic datasets quickly and at scale. Do not turn profiling into a separate product or a customer-facing governance dashboard.
-13. FS-008 captures the user's requested future ability to define custom industries beyond the 25 defaults. It is a proposed feature specification, not an approved implementation commitment.
+13. FS-014-01 captures the user's requested future ability to define custom industries beyond the 25 defaults. It is a proposed feature specification, not an approved implementation commitment.
 14. Profile extension has a genuine technical open question because transformed samples are discarded; do not assume old raw data remains available.
 15. Session 011's Synthetic Replacement opt-in and privacy assurance/Human Verifier Team Library contribution controls remain in force.
 
