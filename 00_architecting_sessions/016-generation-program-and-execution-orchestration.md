@@ -23,7 +23,7 @@ The session preserves the architecture established in Sessions 008, 012, 013, an
 - Customers can cancel an active generation. Cancellation is distinct from failure, clarification pause, and successful completion.
 - Bounded technical retries remain attempts within the same Generation Event. A customer-requested restart after failure is a new, linked Generation Event.
 - Clarification pauses remain open until customer response or explicit cancellation; they do not expire automatically.
-- The Generation Event lifecycle has ten active/intermediate/terminal states: Preparing, Preflight, Awaiting Approval, Queued, Running, Paused, Validating, Repairing, Completed, Failed, and Cancelled.
+- The Generation Event lifecycle has eleven active/intermediate/terminal states: Preparing, Preflight, Awaiting Approval, Queued, Running, Paused, Validating, Repairing, Completed, Failed, and Cancelled.
 - Partial work is retained within the event, but an event with any unsuccessful required portion is Failed and its partial output is not a completed deliverable.
 - Customer-facing progress is intentionally concise; detailed diagnostics and attempt-level activity remain in the internal event record.
 - Generation History preserves lineage across configuration version, Generation Event, request revisions, attempts, validation/repair, output, and related events.
