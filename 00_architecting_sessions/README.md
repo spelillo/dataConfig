@@ -19,7 +19,7 @@ This directory is the durable record of dataConfig's product and architecture di
 | 011 | Library Contribution Governance & Privacy | Contribution opt-in, local privacy boundary, privacy assurance outcomes, Human Verifier Team governance, customer interaction, source attribution, traceability, and post-publication removal | [011 — Library Contribution Governance & Privacy](./011-library-contribution-governance-and-privacy.md) |
 
 | 012 | Generation Engine Architecture | Modular generation engine, governed inputs, staged/cycle-aware generation, temporal and behavioral modeling, reproducibility, preflight, failure isolation, and independent validation handoff | [012 — Generation Engine Architecture](./012-generation-engine-architecture.md) |
-| 013 | Validation, Repair & Quality | Independent Check-All authority, defect taxonomy, severity, exhaustive coverage, bounded repair/retry, revalidation, acceptance, auditability, early detection, and prevention over remediation | [013 — Validation, Repair & Quality](./013-validation-repair-and-quality.md) |
+| 013 | Validation, Repair & Quality | Independent Check-All authority, defect taxonomy, severity, exhaustive coverage, bounded repair/retry, revalidation, acceptance, auditability, early detection, and prevention over remediation | [013 — Validation, Repair & Quality](./013-validation-repair-and-quality.md) |\n| 014 | Historical Data & Privacy-Preserving Profiling | File-based historical ingestion, local sensitive-data replacement, derived profile versioning, temporal/multi-file calibration, evidence priority, provenance, and UX scope guardrails | [014 — Historical Data & Privacy-Preserving Profiling](./014-historical-data-and-privacy-preserving-profiling.md) |
 
 ## Current direction and next session
 
@@ -79,7 +79,7 @@ Session notes should capture the substance of the discussion—not merely a shor
 - **011 — Library Contribution Governance & Privacy (completed)**
 - **012 — Generation Engine Architecture (completed)**
 - **013 — Validation, Repair & Quality (completed)**
-- **014 — Historical Data & Privacy-Preserving Profiling (next)**
+- **014 — Historical Data & Privacy-Preserving Profiling (completed)**
 - **015 — Workbench Architecture & Workflow**
 - **016 — Generation Program & Execution Orchestration**
 - **017 — Storage, History & Delivery**
