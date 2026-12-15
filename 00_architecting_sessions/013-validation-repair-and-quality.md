@@ -252,7 +252,7 @@ Execution metadata and provenance must identify candidate origin, approved confi
 | D13-08 | Prevention through robust configuration and continuous configuration intelligence is the primary quality strategy; remediation is a downstream safeguard, not a core feature priority. | Approved |
 | FS-013-01 | Internal Quality & Validation Review employee-dashboard workspace. | Proposed feature specification; not approved for implementation |
 
-## 10. Requirements, principles, and constraints established
+## 11. Requirements, principles, and constraints established
 
 1. Check-All remains independent from the Generation Engine.
 2. Generated output is a candidate until Check-All accepts it.
@@ -273,7 +273,7 @@ Execution metadata and provenance must identify candidate origin, approved confi
 17. Prevention through configuration quality and continuous intelligence is primary.
 18. Employee dashboard remains proposed, not a core customer feature or finalized permission model.
 
-## 10. Open questions, risks, and assumptions
+## 12. Open questions, risks, and assumptions
 
 ### Open technical/design questions
 
@@ -312,7 +312,7 @@ Execution metadata and provenance must identify candidate origin, approved confi
 - Approved configuration version and Generation Request remain the source of requirements for a run.
 - Execution metadata can establish the candidate's approved origin and traceability.
 
-## 10. Dependencies and implications across lifecycle stages
+## 13. Dependencies and implications across lifecycle stages
 
 - **Architecting:** Session 012 remains governing generation architecture. Session 016 must define Generation Program orchestration of generation, incremental checks, repair, retries, failure isolation, and final acceptance. Session 017 should address retention/retrieval of deliverables and validation history. Session 018 should address employee authorization, customer-data protection, and audit access.
 - **Product (01_product):** preserve prevention over remediation; do not market remediation as a headline capability; define customer-visible distinctions between completed output, warnings, blocked work, and failed generation.
@@ -324,7 +324,7 @@ Execution metadata and provenance must identify candidate origin, approved confi
 - **Remediation (06a_remediation):** keep lifecycle remediation focused on defects in the developed product found by Quality; do not conflate it with generated-dataset repair.
 - **Delivery (07_delivery):** only accepted candidates are completed deliverables; disclose warnings; never represent failed/incomplete candidates as successful output.
 
-## 10. Next steps and recommended next session
+## 14. Next steps and recommended next session
 
 **Recommended next session: Session 014 — Historical Data & Privacy-Preserving Profiling**, consistent with the existing architecting sequence.
 
@@ -337,7 +337,7 @@ Recommended follow-up:
 4. In Development Planning, define executable rules, defect/event schemas, acceptance tests, and performance budgets.
 5. Evaluate FS-013-01 separately in product/design/security planning; do not treat it as committed roadmap scope.
 
-## 10. What future sessions need to know
+## 15. What future sessions need to know
 
 - Check-All is independent of the Generation Engine and is the only authority that validates and accepts a generated candidate.
 - Session 012 / Decision 012-25 remains unchanged: engine emits candidate dataset plus execution metadata; only validated output is complete/deliverable.
@@ -358,7 +358,7 @@ Recommended follow-up:
 - Do not invent validation algorithms, retry counts, UI states, permission matrices, retention rules, or technology choices.
 - Runtime Check-All is distinct from lifecycle Quality (06_quality) and Remediation (06a_remediation).
 
-## 10. Relevant repository references
+## 16. Relevant repository references
 
 - [Session archive index](./README.md)
 - [Architecting context](./CONTEXT.md)
@@ -374,7 +374,7 @@ Recommended follow-up:
 - [Remediation lifecycle context](../06a_remediation/CONTEXT.md)
 - [Command Center repository map](../command_center/data/project.json)
 
-## 10. FEATURE SPEC — FS-013-01: Internal Quality & Validation Review
+## 17. FEATURE SPEC — FS-013-01: Internal Quality & Validation Review
 
 **Status:** Proposed feature specification for later evaluation. Not approved as a core product feature, not implemented, and not a finalized permission model.
 
