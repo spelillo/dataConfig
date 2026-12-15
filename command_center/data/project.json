@@ -7,9 +7,9 @@
     "description": "Repository map for the dataConfig AI-PVDLC workspace.",
     "source_of_truth": "Markdown files in this repository",
     "active_session": {
-      "number": "014",
-      "title": "Historical Data & Privacy-Preserving Profiling",
-      "path": "00_architecting_sessions/014-historical-data-and-privacy-preserving-profiling.md"
+      "number": "015",
+      "title": "Workbench Architecture & Workflow",
+      "path": "00_architecting_sessions/015-workbench-architecture-and-workflow.md"
     }
   },
   "root_files": [
@@ -182,6 +182,12 @@
           "name": "014-historical-data-and-privacy-preserving-profiling.md",
           "path": "00_architecting_sessions/014-historical-data-and-privacy-preserving-profiling.md",
           "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/014-historical-data-and-privacy-preserving-profiling.md"
+        },
+        {
+          "type": "file",
+          "name": "015-workbench-architecture-and-workflow.md",
+          "path": "00_architecting_sessions/015-workbench-architecture-and-workflow.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/00_architecting_sessions/015-workbench-architecture-and-workflow.md"
         }
       ]
     },
@@ -1132,6 +1138,54 @@
       "to": "06_quality",
       "kind": "informs",
       "tooltip": "Session 014 establishes privacy-boundary, replacement-consistency, relational-integrity, and profile-quality requirements that later require verification."
+    },
+    {
+      "from": "00_architecting_sessions/008-configuration-model-and-management.md",
+      "to": "00_architecting_sessions/015-workbench-architecture-and-workflow.md",
+      "kind": "foundation",
+      "tooltip": "Session 008 defines the five-component configuration model, lifecycle, immutable approved versions, and separate per-run Generation Requests; Session 015 turns those decisions into the customer-facing Workbench flow."
+    },
+    {
+      "from": "00_architecting_sessions/003-generation-validation-privacy-and-platform-direction.md",
+      "to": "00_architecting_sessions/015-workbench-architecture-and-workflow.md",
+      "kind": "foundation",
+      "tooltip": "Session 003 establishes retained Generation History, reproducibility context, downloadable deliverables, and Replication; Session 015 defines unified chronological history and its secondary Workbench navigation."
+    },
+    {
+      "from": "00_architecting_sessions/010-dave-and-intelligence-architecture.md",
+      "to": "00_architecting_sessions/015-workbench-architecture-and-workflow.md",
+      "kind": "foundation",
+      "tooltip": "Session 010 defines dave's bounded intelligence role, customer authority, dependency-aware reassessment, and generation-period clarification; Session 015 places customer-reviewed AI edits and consequential clarification in the Workbench workflow."
+    },
+    {
+      "from": "00_architecting_sessions/012-generation-engine-architecture.md",
+      "to": "00_architecting_sessions/015-workbench-architecture-and-workflow.md",
+      "kind": "foundation",
+      "tooltip": "Session 012 defines Generation Engine execution boundaries and its candidate-output handoff; Session 015 defines the customer-facing review, progress, and results experiences without changing engine authority."
+    },
+    {
+      "from": "00_architecting_sessions/013-validation-repair-and-quality.md",
+      "to": "00_architecting_sessions/015-workbench-architecture-and-workflow.md",
+      "kind": "foundation",
+      "tooltip": "Session 013 establishes Check-All's independent acceptance authority and incremental validation/repair constraints; Session 015 makes Check-All acceptance the gate to Completion & Results."
+    },
+    {
+      "from": "00_architecting_sessions/015-workbench-architecture-and-workflow.md",
+      "to": "01_product",
+      "kind": "informs",
+      "tooltip": "Session 015's approved customer-facing workflow and two feature specifications should be translated into product requirements, user stories, MVP scope, and acceptance criteria."
+    },
+    {
+      "from": "00_architecting_sessions/015-workbench-architecture-and-workflow.md",
+      "to": "03_design",
+      "kind": "informs",
+      "tooltip": "Session 015 defines the customer journey and open UX questions for the Configurations landing page, five-step workspace, Review & Generate, Progress, Results, and secondary History navigation."
+    },
+    {
+      "from": "00_architecting_sessions/015-workbench-architecture-and-workflow.md",
+      "to": "04_development_planning",
+      "kind": "informs",
+      "tooltip": "Session 015 establishes conceptual page and workflow boundaries that later planning must translate into state, request, history, progress, and deliverable contracts without inventing implementation details."
     }
   ]
 }
