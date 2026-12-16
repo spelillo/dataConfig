@@ -24,10 +24,12 @@ The CEO delegates coordination and execution through the Chief of Staff. The CoS
 - **CMO:** marketing, sales, partnerships, and commercial development.
 
 ## Role and Department Structure
-Each executive folder contains an `overview.txt` describing the branch, reporting relationship, responsibilities, authority, and interfaces. Its `roles/` subfolder contains middle-management positions and operating departments. Existing department README files have been retained and relocated under the appropriate executive branch. Individual role definitions and operating procedures should be developed progressively, using the shared role definition template.
+The current organizational chart contains 22 defined roles: the CEO; the CoS and five C-suite executives; six VP/SVP middle-management roles; and nine operating departments. Each executive folder contains an `overview.txt` describing the branch, reporting relationship, responsibilities, authority, and interfaces. The CEO role has its own README. Each executive branch's `roles/` subfolder contains its middle-management positions and operating departments, with role-level definitions in their README files. The organizational chart remains the reporting-structure reference; individual role documents define responsibilities and boundaries.
+
+The definitions are concise operating baselines, not exhaustive HR job descriptions or complete operating procedures. Expand them when specific workflows, outputs, skills, metrics, permissions, or approval thresholds are needed.
 
 ## Delegation and Assignment
-A role exists independently of its current assignment. A role may be performed by a human, an AI agent, or a combination. One person or agent may temporarily cover multiple roles. Agent prompts, runtime configuration, tools, and technical permissions remain in the technical agent architecture; this folder documents organizational responsibilities and authority.
+A role exists independently of its current assignment. A role may be performed by a human, an AI agent, or a combination. One person or agent may temporarily cover multiple roles. Agent prompts, runtime configuration, tools, and technical permissions remain in the technical agent architecture; this folder documents organizational responsibilities and authority. The agent assignment matrix is intentionally separate and remains to be populated when assignments are decided.
 
 ## Operating Principles
 1. Branch leaders remain accountable for functional decisions and the quality of their work.
@@ -40,6 +42,6 @@ A role exists independently of its current assignment. A role may be performed b
 
 ## Shared Governance Documents
 - `organizational_chart.md` — textual reporting hierarchy and branch map.
-- `agent_assignment_matrix.md` — current human/AI/shared role assignments.
+- `agent_assignment_matrix.md` — current human/AI/shared role assignments (pending assignment decisions).
 - `authority_and_escalation.md` — decision rights and escalation requirements.
-- `role_definition_template.md` — standard format for individual role specifications.
+- `role_definition_template.md` — standard format for expanding role specifications.
