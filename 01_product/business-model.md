@@ -117,3 +117,36 @@ The informal early operating-cost illustration discussed in Session 018 is not a
 - [Session 007 — Gap Analysis](../00_architecting_sessions/007-gap-analysis.md)
 - [Session 017 — Storage, History & Delivery](../00_architecting_sessions/017-storage-history-and-delivery.md)
 - [Shared Decision Log](../_shared/decision-log.md)
+
+
+---
+
+## 10. Session 019 update — beta and commercial-model comparison
+
+Session 019 preserves the free-tier direction from this document and Session 018:
+- Free production accounts retain the existing allowance of up to 5,000 output rows.
+- Beta customers receive a separate, one-time beta allowance of up to $15 in tracked generation usage at no charge.
+- On beta-to-production rollover, beta accounts become production free-tier accounts. The $15 beta allowance does not carry over.
+- The free-tier renewal mechanics remain unresolved; Session 019 does not redefine them.
+
+### Paid commercial model comparison
+
+The proposed subscription tiers remain:
+- Base: $12/month.
+- Growth: $20/month.
+- Scale: $27/month.
+
+Session 019 adds a competing alternative for Research to evaluate: usage-based billing with no subscription fee. This is an option under consideration, not an approved replacement. The free tier should remain as currently defined while the two paid models are compared.
+
+Research should compare customer comprehension/predictability, willingness to pay, revenue predictability, variable-cost coverage and margin, fairness across workload complexity, billing transparency, spending controls, payment risk, and operational complexity.
+
+An exploratory usage-only proposal mentioned a card on file, a welcome usage amount, month-end billing, customer-set limits, monthly usage-cost visibility, and immediate settlement upon account deletion. These details are not finalized. The welcome amount, if any, is not the beta $15 allowance; no amount or eligibility rule was approved.
+
+### Other Session 019 product decisions
+
+- Initial release is open free beta; anyone may register.
+- Beta accounts roll into production free accounts.
+- The initial release is website Workbench and downloadable output; API is future.
+- Free accounts have a 90-day inactivity retention window, with a warning email at day 60; meaningful activity resets inactivity. Paid-account retention is separate.
+
+See [Session 019](./sessions/019-requirements-and-roadmap.md) for complete requirements and rationale.
