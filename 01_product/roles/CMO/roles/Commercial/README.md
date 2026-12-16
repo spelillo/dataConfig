@@ -1,5 +1,10 @@
 # Commercial
 
-Business development, sales, marketing, partnerships, and market development.
+**Reports to:** VP – Sales
+**Department lead:** VP – Sales
 
-This directory contains department-level documentation, role definitions, workflows, and operating expectations as they are developed. Do not create role specifications until the department's scope and interfaces are sufficiently understood.
+## Department Definition
+Commercial develops market demand and converts qualified opportunities into sustainable customer relationships and revenue. Its work includes market and competitor research, positioning and messaging execution, lead generation, sales qualification and pipeline management, demonstrations, proposals, business development, and partnership development. It communicates the value of dataConfig to prospective customers and brings market intelligence and commercial feedback back to company leadership.
+
+## Responsibilities and Boundaries
+The department maintains accurate customer and pipeline records, follows approved sales processes, and ensures external claims reflect verified product capabilities and approved terms. Pricing exceptions, contractual commitments, strategic partnerships, and promises involving product, security, privacy, or delivery require review and approval from the appropriate executive owners.
