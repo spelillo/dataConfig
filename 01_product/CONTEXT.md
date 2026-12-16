@@ -9,6 +9,6 @@ This folder defines the business and product proposition; it does not conduct ma
 
 ## Product session history
 
-Historical Product-stage working sessions are preserved in [the Product session archive](./sessions/README.md). Session 018 — [Business Model & Problem Definition](./sessions/018-business-model-and-problem-definition.md) establishes the initial problem and business model. Use the session record for rationale, proposals, assumptions, and unresolved questions; use the living Product documents in this directory for the current product definition.
+Historical Product-stage working sessions are preserved in [the Product session archive](./sessions/README.md). Session 018 — [Business Model & Problem Definition](./sessions/018-business-model-and-problem-definition.md) establishes the initial problem and business model. Session 019 — [Requirements & Roadmap](./sessions/019-requirements-and-roadmap.md) establishes the current requirements, beta/release direction, validation principles, and roadmap structure. Use the newest applicable session for current stance; earlier records preserve history and rationale. The living Product documents in this directory summarize the current product definition.
 
-The next planned session is Session 019 — Requirements & Roadmap. Product work remains at the 25,000-ft altitude and should not jump ahead into Research validation, Design, or Development Planning.
+The next recommended work is Research-stage comparison of the proposed $12/$20/$27 subscription tiers against a pure usage-based/no-subscription model, plus validation of generation scale/cost assumptions. Product decisions remain at the 25,000-ft altitude; do not jump ahead into Design or Development Planning.
