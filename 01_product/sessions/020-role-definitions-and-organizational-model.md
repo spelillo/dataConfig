@@ -289,3 +289,4 @@ The next organizational task is not to create more titles. It is to decide assig
 - [Session 019 — Requirements & Roadmap](./019-requirements-and-roadmap.md)
 - [Product Context](../CONTEXT.md)
 - [Command Center Project Map](../../command_center/data/project.json)
+- [Shared Decision Log](../../_shared/decision-log.md)
