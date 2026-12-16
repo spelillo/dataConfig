@@ -7,9 +7,9 @@
     "description": "Repository map for the dataConfig AI-PVDLC workspace.",
     "source_of_truth": "Markdown files in this repository",
     "active_session": {
-      "number": "019",
-      "title": "Requirements & Roadmap",
-      "path": "01_product/sessions/019-requirements-and-roadmap.md"
+      "number": "020",
+      "title": "Role Definitions & Organizational Model",
+      "path": "01_product/sessions/020-role-definitions-and-organizational-model.md"
     }
   },
   "root_files": [
@@ -263,131 +263,328 @@
           "children": [
             {
               "type": "folder",
-              "name": "ai_research",
-              "path": "01_product/roles/ai_research",
+              "name": "CEO",
+              "path": "01_product/roles/CEO",
               "children": [
                 {
                   "type": "file",
+                  "name": "overview.txt",
+                  "path": "01_product/roles/CEO/overview.txt",
+                  "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/CEO/overview.txt"
+                },
+                {
+                  "type": "file",
                   "name": "README.md",
-                  "path": "01_product/roles/ai_research/README.md",
-                  "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/ai_research/README.md"
+                  "path": "01_product/roles/CEO/README.md",
+                  "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/CEO/README.md"
                 }
               ]
             },
             {
               "type": "folder",
-              "name": "commercial",
-              "path": "01_product/roles/commercial",
+              "name": "CoS",
+              "path": "01_product/roles/CoS",
               "children": [
                 {
                   "type": "file",
-                  "name": "README.md",
-                  "path": "01_product/roles/commercial/README.md",
-                  "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/commercial/README.md"
+                  "name": "overview.txt",
+                  "path": "01_product/roles/CoS/overview.txt",
+                  "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/CoS/overview.txt"
                 }
               ]
             },
             {
               "type": "folder",
-              "name": "customer_success",
-              "path": "01_product/roles/customer_success",
+              "name": "CFO",
+              "path": "01_product/roles/CFO",
               "children": [
                 {
                   "type": "file",
-                  "name": "README.md",
-                  "path": "01_product/roles/customer_success/README.md",
-                  "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/customer_success/README.md"
+                  "name": "overview.txt",
+                  "path": "01_product/roles/CFO/overview.txt",
+                  "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/CFO/overview.txt"
+                },
+                {
+                  "type": "folder",
+                  "name": "roles",
+                  "path": "01_product/roles/CFO/roles",
+                  "children": [
+                    {
+                      "type": "folder",
+                      "name": "Finance_Administration",
+                      "path": "01_product/roles/CFO/roles/Finance_Administration",
+                      "children": [
+                        {
+                          "type": "file",
+                          "name": "README.md",
+                          "path": "01_product/roles/CFO/roles/Finance_Administration/README.md",
+                          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/CFO/roles/Finance_Administration/README.md"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "folder",
+                      "name": "VP_Finance",
+                      "path": "01_product/roles/CFO/roles/VP_Finance",
+                      "children": [
+                        {
+                          "type": "file",
+                          "name": "README.md",
+                          "path": "01_product/roles/CFO/roles/VP_Finance/README.md",
+                          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/CFO/roles/VP_Finance/README.md"
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             },
             {
               "type": "folder",
-              "name": "data",
-              "path": "01_product/roles/data",
+              "name": "CISO",
+              "path": "01_product/roles/CISO",
               "children": [
                 {
                   "type": "file",
-                  "name": "README.md",
-                  "path": "01_product/roles/data/README.md",
-                  "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/data/README.md"
+                  "name": "overview.txt",
+                  "path": "01_product/roles/CISO/overview.txt",
+                  "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/CISO/overview.txt"
+                },
+                {
+                  "type": "folder",
+                  "name": "roles",
+                  "path": "01_product/roles/CISO/roles",
+                  "children": [
+                    {
+                      "type": "folder",
+                      "name": "Quality_Assurance",
+                      "path": "01_product/roles/CISO/roles/Quality_Assurance",
+                      "children": [
+                        {
+                          "type": "file",
+                          "name": "README.md",
+                          "path": "01_product/roles/CISO/roles/Quality_Assurance/README.md",
+                          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/CISO/roles/Quality_Assurance/README.md"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "folder",
+                      "name": "SVP_Security_and_Testing",
+                      "path": "01_product/roles/CISO/roles/SVP_Security_and_Testing",
+                      "children": [
+                        {
+                          "type": "file",
+                          "name": "README.md",
+                          "path": "01_product/roles/CISO/roles/SVP_Security_and_Testing/README.md",
+                          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/CISO/roles/SVP_Security_and_Testing/README.md"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "folder",
+                      "name": "Security_and_Infrastructure",
+                      "path": "01_product/roles/CISO/roles/Security_and_Infrastructure",
+                      "children": [
+                        {
+                          "type": "file",
+                          "name": "README.md",
+                          "path": "01_product/roles/CISO/roles/Security_and_Infrastructure/README.md",
+                          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/CISO/roles/Security_and_Infrastructure/README.md"
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             },
             {
               "type": "folder",
-              "name": "engineering",
-              "path": "01_product/roles/engineering",
+              "name": "CTO",
+              "path": "01_product/roles/CTO",
               "children": [
                 {
                   "type": "file",
-                  "name": "README.md",
-                  "path": "01_product/roles/engineering/README.md",
-                  "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/engineering/README.md"
+                  "name": "overview.txt",
+                  "path": "01_product/roles/CTO/overview.txt",
+                  "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/CTO/overview.txt"
+                },
+                {
+                  "type": "folder",
+                  "name": "roles",
+                  "path": "01_product/roles/CTO/roles",
+                  "children": [
+                    {
+                      "type": "folder",
+                      "name": "AI_Research_and_Intelligence",
+                      "path": "01_product/roles/CTO/roles/AI_Research_and_Intelligence",
+                      "children": [
+                        {
+                          "type": "file",
+                          "name": "README.md",
+                          "path": "01_product/roles/CTO/roles/AI_Research_and_Intelligence/README.md",
+                          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/CTO/roles/AI_Research_and_Intelligence/README.md"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "folder",
+                      "name": "Data_and_Generation",
+                      "path": "01_product/roles/CTO/roles/Data_and_Generation",
+                      "children": [
+                        {
+                          "type": "file",
+                          "name": "README.md",
+                          "path": "01_product/roles/CTO/roles/Data_and_Generation/README.md",
+                          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/CTO/roles/Data_and_Generation/README.md"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "folder",
+                      "name": "Engineering",
+                      "path": "01_product/roles/CTO/roles/Engineering",
+                      "children": [
+                        {
+                          "type": "file",
+                          "name": "README.md",
+                          "path": "01_product/roles/CTO/roles/Engineering/README.md",
+                          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/CTO/roles/Engineering/README.md"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "folder",
+                      "name": "SVP_Data_and_AI",
+                      "path": "01_product/roles/CTO/roles/SVP_Data_and_AI",
+                      "children": [
+                        {
+                          "type": "file",
+                          "name": "README.md",
+                          "path": "01_product/roles/CTO/roles/SVP_Data_and_AI/README.md",
+                          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/CTO/roles/SVP_Data_and_AI/README.md"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "folder",
+                      "name": "VP_Software_Engineering",
+                      "path": "01_product/roles/CTO/roles/VP_Software_Engineering",
+                      "children": [
+                        {
+                          "type": "file",
+                          "name": "README.md",
+                          "path": "01_product/roles/CTO/roles/VP_Software_Engineering/README.md",
+                          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/CTO/roles/VP_Software_Engineering/README.md"
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             },
             {
               "type": "folder",
-              "name": "executive_leadership",
-              "path": "01_product/roles/executive_leadership",
+              "name": "COO",
+              "path": "01_product/roles/COO",
               "children": [
                 {
                   "type": "file",
-                  "name": "README.md",
-                  "path": "01_product/roles/executive_leadership/README.md",
-                  "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/executive_leadership/README.md"
+                  "name": "overview.txt",
+                  "path": "01_product/roles/COO/overview.txt",
+                  "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/COO/overview.txt"
+                },
+                {
+                  "type": "folder",
+                  "name": "roles",
+                  "path": "01_product/roles/COO/roles",
+                  "children": [
+                    {
+                      "type": "folder",
+                      "name": "Customer_Success",
+                      "path": "01_product/roles/COO/roles/Customer_Success",
+                      "children": [
+                        {
+                          "type": "file",
+                          "name": "README.md",
+                          "path": "01_product/roles/COO/roles/Customer_Success/README.md",
+                          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/COO/roles/Customer_Success/README.md"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "folder",
+                      "name": "Product",
+                      "path": "01_product/roles/COO/roles/Product",
+                      "children": [
+                        {
+                          "type": "file",
+                          "name": "README.md",
+                          "path": "01_product/roles/COO/roles/Product/README.md",
+                          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/COO/roles/Product/README.md"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "folder",
+                      "name": "SVP_Product_and_Customer",
+                      "path": "01_product/roles/COO/roles/SVP_Product_and_Customer",
+                      "children": [
+                        {
+                          "type": "file",
+                          "name": "README.md",
+                          "path": "01_product/roles/COO/roles/SVP_Product_and_Customer/README.md",
+                          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/COO/roles/SVP_Product_and_Customer/README.md"
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             },
             {
               "type": "folder",
-              "name": "finance_administration",
-              "path": "01_product/roles/finance_administration",
+              "name": "CMO",
+              "path": "01_product/roles/CMO",
               "children": [
                 {
                   "type": "file",
-                  "name": "README.md",
-                  "path": "01_product/roles/finance_administration/README.md",
-                  "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/finance_administration/README.md"
-                }
-              ]
-            },
-            {
-              "type": "folder",
-              "name": "product",
-              "path": "01_product/roles/product",
-              "children": [
+                  "name": "overview.txt",
+                  "path": "01_product/roles/CMO/overview.txt",
+                  "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/CMO/overview.txt"
+                },
                 {
-                  "type": "file",
-                  "name": "README.md",
-                  "path": "01_product/roles/product/README.md",
-                  "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/product/README.md"
-                }
-              ]
-            },
-            {
-              "type": "folder",
-              "name": "quality_assurance",
-              "path": "01_product/roles/quality_assurance",
-              "children": [
-                {
-                  "type": "file",
-                  "name": "README.md",
-                  "path": "01_product/roles/quality_assurance/README.md",
-                  "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/quality_assurance/README.md"
-                }
-              ]
-            },
-            {
-              "type": "folder",
-              "name": "security_infrastructure",
-              "path": "01_product/roles/security_infrastructure",
-              "children": [
-                {
-                  "type": "file",
-                  "name": "README.md",
-                  "path": "01_product/roles/security_infrastructure/README.md",
-                  "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/security_infrastructure/README.md"
+                  "type": "folder",
+                  "name": "roles",
+                  "path": "01_product/roles/CMO/roles",
+                  "children": [
+                    {
+                      "type": "folder",
+                      "name": "Commercial",
+                      "path": "01_product/roles/CMO/roles/Commercial",
+                      "children": [
+                        {
+                          "type": "file",
+                          "name": "README.md",
+                          "path": "01_product/roles/CMO/roles/Commercial/README.md",
+                          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/CMO/roles/Commercial/README.md"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "folder",
+                      "name": "VP_Sales",
+                      "path": "01_product/roles/CMO/roles/VP_Sales",
+                      "children": [
+                        {
+                          "type": "file",
+                          "name": "README.md",
+                          "path": "01_product/roles/CMO/roles/VP_Sales/README.md",
+                          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/CMO/roles/VP_Sales/README.md"
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             },
@@ -402,6 +599,12 @@
               "name": "authority_and_escalation.md",
               "path": "01_product/roles/authority_and_escalation.md",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/authority_and_escalation.md"
+            },
+            {
+              "type": "file",
+              "name": "dC org chart (1).pdf",
+              "path": "01_product/roles/dC org chart (1).pdf",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/roles/dC org chart (1).pdf"
             },
             {
               "type": "file",
@@ -445,6 +648,12 @@
               "name": "019-requirements-and-roadmap.md",
               "path": "01_product/sessions/019-requirements-and-roadmap.md",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/sessions/019-requirements-and-roadmap.md"
+            },
+            {
+              "type": "file",
+              "name": "020-role-definitions-and-organizational-model.md",
+              "path": "01_product/sessions/020-role-definitions-and-organizational-model.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/sessions/020-role-definitions-and-organizational-model.md"
             }
           ]
         }
@@ -1367,6 +1576,24 @@
       "to": "00_architecting_sessions/017-storage-history-and-delivery.md",
       "kind": "constrained-by",
       "tooltip": "Session 019's free-account inactivity policy is a specific addition to be reconciled with Session 017's baseline retention, deletion, and delivery rules."
+    },
+    {
+      "from": "01_product/sessions/020-role-definitions-and-organizational-model.md",
+      "to": "01_product/roles/overview.txt",
+      "kind": "defines",
+      "tooltip": "Session 020 completes concise definitions for all 22 roles; the organizational overview records the current structure, role-versus-assignment distinction, and operating principles."
+    },
+    {
+      "from": "01_product/sessions/020-role-definitions-and-organizational-model.md",
+      "to": "01_product/roles/organizational_chart.md",
+      "kind": "confirms",
+      "tooltip": "Session 020 defines the roles within the existing approved reporting hierarchy; it does not change the organizational chart or reporting lines."
+    },
+    {
+      "from": "01_product/sessions/020-role-definitions-and-organizational-model.md",
+      "to": "01_product/roles/agent_assignment_matrix.md",
+      "kind": "informs",
+      "tooltip": "Session 020 establishes the role definitions that will guide future human, AI, or shared assignments; actual assignments remain undecided and are not inferred by the session."
     }
   ]
 }
