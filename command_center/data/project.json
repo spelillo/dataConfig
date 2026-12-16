@@ -439,6 +439,12 @@
               "name": "018-business-model-and-problem-definition.md",
               "path": "01_product/sessions/018-business-model-and-problem-definition.md",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/sessions/018-business-model-and-problem-definition.md"
+            },
+            {
+              "type": "file",
+              "name": "019-requirements-and-roadmap.md",
+              "path": "01_product/sessions/019-requirements-and-roadmap.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/sessions/019-requirements-and-roadmap.md"
             }
           ]
         }
