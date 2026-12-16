@@ -1,0 +1,63 @@
+# Product Requirements
+
+**Source:** Sessions 018–019  
+**Status:** Product requirements baseline established; commercial model and several quantitative targets remain open.  
+**Lifecycle altitude:** 01 — Product (25,000 ft)
+
+This document is the living summary of approved product requirements. Detailed rationale, history, proposals, and feature specifications remain in the linked session records. Where later sessions address a topic, the newest applicable session controls.
+
+## 1. Product outcomes
+- Quality, Quantity, and Quickness are the core outcomes; reduced customer effort is a related benefit.
+- The platform should generate large, coherent, interconnected synthetic datasets, not merely high counts of isolated rows.
+- Quality is a delivery acceptance gate. Invalid or incomplete output must not be represented as a successful deliverable.
+
+## 2. Use cases and delivery
+- Support AI/ML training and evaluation; product development and demonstrations; software development and testing; analytics and reporting.
+- Intended use is an optional, editable, multi-select configuration question. It informs dave and recommendations but does not restrict generation.
+- Initial release is website Workbench plus downloadable datasets.
+- Customer-facing API generation/retrieval is future scope and must not delay initial launch; keep the product API-ready.
+
+## 3. Generation scale and validation
+- Preferred scale ambition: more than 1,000,000 total records per request across the complete dataset.
+- Approximately 100,000 total records is an acceptable fallback if materially higher scale is too expensive. These are targets for research, not a performance guarantee.
+- Use three-stage validation: validate configuration and representative pilot before full generation; enforce constraints and validate batches during generation; independently run full Check-All after generation.
+- Prevent type, key, reference, required-field, relationship, cardinality, and business-rule errors by construction wherever possible.
+- Pilot success does not prove the full dataset; final full-dataset Check-All remains mandatory.
+- Do not silently reduce requested counts or relax customer rules. Only accepted complete output is deliverable.
+
+## 4. Workbench and interruption
+- Automatically save configuration progress throughout the Workbench.
+- Unfinished configuration must be resumable from a dashboard entry after the customer returns.
+- Active generation stops when the customer confirms closing the tab/browser or logging out; no background generation continues after close/logout.
+- Closing tab/browser during active generation requests native browser confirmation; logout during active generation uses a dataConfig confirmation.
+- Interrupted generation is not resumable as the same job and cannot be shown as successful output.
+- See the complete FEATURE SPEC in [Session 019](./sessions/019-requirements-and-roadmap.md#9-feature-spec--generation-interruption-configuration-autosave--resume).
+
+## 5. Beta and release
+- First public release is an open, free beta; anyone can register without invitation/manual approval.
+- Beta allowance: up to $15 of tracked generation usage per customer, free of charge. It is exclusive to beta.
+- Beta accounts roll into production free accounts; the $15 beta allowance does not carry over.
+- Rollover accounts receive the existing free-tier allowance of up to 5,000 output rows.
+- Develop and verify in a dedicated `/test` environment; promote validated releases to the normal production URL.
+- Production promotion must preserve accounts, configurations, datasets, and history.
+
+## 6. Free-tier retention
+- Retain free-account data for 90 days after inactivity.
+- Email a 30-day deletion warning at day 60.
+- Meaningful login and active feature use reset inactivity; automated system activity and email do not.
+- Paid-account retention remains governed separately by existing policy.
+- Exact deletion scope and legal exceptions require later policy/technical definition.
+
+## 7. Commercial model
+- Preserve the Session 018 free tier, including its 5,000-row output allowance; renewal mechanics remain unresolved.
+- Compare the proposed $12/$20/$27 subscription tiers against a pure usage-based/no-subscription alternative.
+- Neither paid model is final. Do not treat the usage-only alternative as approved replacement.
+- Metering unit, rates, billing timing, limits, and final commercial rules remain open pending research.
+
+## Source sessions
+- [Session 019 — Requirements & Roadmap](./sessions/019-requirements-and-roadmap.md)
+- [Session 018 — Business Model & Problem Definition](./sessions/018-business-model-and-problem-definition.md)
+- [Session 013 — Validation, Repair & Quality](../00_architecting_sessions/013-validation-repair-and-quality.md)
+- [Session 015 — Workbench Architecture & Workflow](../00_architecting_sessions/015-workbench-architecture-and-workflow.md)
+- [Session 016 — Generation Program & Execution Orchestration](../00_architecting_sessions/016-generation-program-and-execution-orchestration.md)
+- [Session 017 — Storage, History & Delivery](../00_architecting_sessions/017-storage-history-and-delivery.md)
