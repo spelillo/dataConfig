@@ -1,0 +1,37 @@
+# Chief Technology Officer (CTO)
+
+## Position Overview
+The CTO leads the technical development and data intelligence capabilities of dataConfig. The CTO is accountable for the technology powering the product, including application engineering, data infrastructure, generation systems, and AI capabilities.
+
+## Reporting Relationship
+The CTO reports to the Chief of Staff, who reports directly to the CEO. The CTO oversees:
+- SVP – Data & AI
+- VP – Software Engineering
+
+These leaders coordinate AI Research & Intelligence, Data & Generation, and Engineering.
+
+## Organizational Branch
+- Executive: Chief Technology Officer
+- Middle Management: SVP – Data & AI; VP – Software Engineering
+- Operating Departments: AI Research & Intelligence; Data & Generation; Engineering
+
+## Primary Responsibilities
+- Establish technical direction and platform architecture.
+- Ensure technical decisions support product requirements and long-term scalability.
+- Oversee system integration, technical standards, and development priorities.
+- Coordinate dependencies across engineering, data, and AI capabilities.
+- Oversee data infrastructure, generation capabilities, and data quality systems.
+- Guide AI research, model evaluation, and applied intelligence capabilities.
+- Ensure AI capabilities operate within defined authority boundaries.
+- Coordinate development and improvement of dave and related intelligence capabilities.
+- Oversee application development, software architecture, implementation, and technical operations.
+- Establish software development lifecycle expectations and maintainability standards.
+
+## Authority
+The CTO manages technical direction and execution within approved company strategy, budgets, security policies, and product requirements. Material architectural changes, significant spending, security exceptions, or changes materially affecting customer commitments are coordinated with relevant executives and escalated when necessary.
+
+## Cross-Functional Relationships
+The CTO works with the COO to translate product requirements into technical work, with the CISO to maintain security and independent validation, and with the CFO on technical costs and resource requirements.
+
+## Guiding Principle
+The CTO turns company product and technical objectives into a dependable platform while ensuring engineering, data, and AI capabilities develop as one coordinated technical system.

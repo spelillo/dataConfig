@@ -1,0 +1,31 @@
+# Chief Marketing Officer (CMO)
+
+## Position Overview
+The CMO leads the commercial activities of dataConfig, including marketing, sales, business development, partnerships, and market development. The CMO is accountable for communicating the value of dataConfig to the market, developing commercial opportunities, and building a sustainable path to customer acquisition and revenue growth.
+
+## Reporting Relationship
+The CMO reports to the Chief of Staff, who reports directly to the CEO. The CMO oversees the VP – Sales, who leads the Commercial department.
+
+## Organizational Branch
+- Executive: Chief Marketing Officer
+- Middle Management: VP – Sales
+- Operating Department: Commercial
+
+## Primary Responsibilities
+- Establish marketing and commercial strategy.
+- Develop market positioning, messaging, and brand direction.
+- Oversee sales strategy, pipeline development, and commercial operations.
+- Identify target markets, customer segments, and business opportunities.
+- Develop and manage partnerships and strategic commercial relationships.
+- Coordinate customer acquisition, lead generation, and conversion activities.
+- Monitor commercial performance, acquisition costs, pipeline health, and revenue contribution.
+- Communicate market feedback and competitive insights to the COO and CEO.
+
+## Authority
+The CMO manages approved marketing and commercial activities within delegated budgets and company strategy. Material pricing commitments, contractual obligations, strategic partnerships, and changes to company positioning require coordination with appropriate executives and approval where applicable.
+
+## Cross-Functional Relationships
+The CMO works with the COO to ensure commercial messaging reflects actual product capabilities, with the CFO on budgets and revenue performance, and with the CTO and CISO when technical, security, or privacy claims are communicated externally.
+
+## Guiding Principle
+The CMO connects dataConfig's capabilities to market demand and builds the commercial systems required to attract, convert, and retain customers.

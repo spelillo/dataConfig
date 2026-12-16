@@ -1,84 +1,45 @@
-# Organizational Structure & Role Architecture
+# dataConfig Organizational Model
 
 ## Purpose
+This folder defines the intended organizational structure of dataConfig as a scalable SaaS company. It is a target operating model, not a claim that every position is currently staffed. Departments, roles, and assignments are deliberately distinct: a department owns a function, a role defines accountable work and authority, and an assignment identifies the human or AI capability currently performing that work.
 
-One of the strongest indicators of a company's ability to scale is how dependent its operations are on any single individual. When an owner is responsible for nearly every function, with little delegation or defined organizational structure, the business becomes difficult to expand and increasingly dependent on that individual's time and involvement.
+## Reporting Hierarchy
+The organizational chain is:
 
-The purpose of the `roles` folder is to establish a blueprint for the organizational structure of dataConfig as if it were operating as a fully established SaaS company. This is a theoretical operating model, not a claim that dataConfig currently has employees or a traditional management hierarchy.
+1. **President & CEO** — sets company direction and retains final authority.
+2. **Chief of Staff (CoS)** — reports to the CEO and serves as the central orchestrator and intake point for work across the company.
+3. **Executive leadership** — CFO, Chief Security Officer (CISO folder), CTO, COO, and CMO report through the CoS.
+4. **Middle management** — VPs and SVPs lead functional execution within their executive branch.
+5. **Operating departments** — perform the company's day-to-day work under documented responsibilities and procedures.
 
-We will identify the business functions, departments, teams, and individual roles necessary to operate and grow the company. Each unit should have clearly defined responsibilities, areas of authority, expectations, and relationships with other parts of the organization.
+The CEO delegates coordination and execution through the Chief of Staff. The CoS routes work to the appropriate executive branch, coordinates cross-functional dependencies, reviews outputs, and escalates decisions requiring CEO authority. The CoS does not replace the functional authority of branch executives.
 
-## Initial Business Functions
+## Executive Branches
+- **CEO:** company vision, strategy, governance, and final organizational accountability.
+- **CoS:** centralized intake, interpretation, delegation, coordination, review, and executive reporting.
+- **CFO:** financial planning, accounting, financial controls, and administration.
+- **CISO:** security, privacy, infrastructure protection, and independent quality assurance.
+- **CTO:** software engineering, data and generation systems, and AI research and intelligence.
+- **COO:** product direction, product management, and customer affairs.
+- **CMO:** marketing, sales, partnerships, and commercial development.
 
-The following areas are an initial working list, not a finalized organizational structure:
+## Role and Department Structure
+Each executive folder contains an `overview.txt` describing the branch, reporting relationship, responsibilities, authority, and interfaces. Its `roles/` subfolder contains middle-management positions and operating departments. Existing department README files have been retained and relocated under the appropriate executive branch. Individual role definitions and operating procedures should be developed progressively, using the shared role definition template.
 
-- Executive Leadership
-- Product Management
-- Software Engineering & Development
-- Data Engineering
-- Artificial Intelligence & Research
-- Quality Assurance & Testing
-- Security & Infrastructure
-- Business Development & Sales
-- Marketing
-- Business Analytics
-- Finance & Administration
-- Customer Success & Support
-
-Departments and roles may be added, consolidated, renamed, or removed as dataConfig's needs become clearer. The structure should reflect the work the company must reliably perform, rather than follow a conventional org chart for its own sake.
-
-## Departments, Roles, and Assignments
-
-These are three separate concepts and should remain distinct:
-
-- **Department / business function:** The area of the company accountable for a body of work.
-- **Role:** A defined set of responsibilities, authority, expected outputs, and required capabilities within a function.
-- **Assigned person or agent:** The human, AI agent, or combination of both currently performing that role.
-
-A department may contain multiple roles. A role may initially be performed by the founder, one AI agent, or a combination of the two. One person or agent may also cover multiple roles during early development. As the company grows, responsibilities can be divided among more specialized assignments without having to redesign the underlying role definition.
-
-## Role Documentation
-
-Once the organizational structure is established, each department and applicable role should receive supporting documentation. Depending on the role, this documentation may define:
-
-- Purpose and scope
-- Responsibilities and expected outputs
-- Decision-making authority and boundaries
-- Required knowledge, skills, and tools
-- Standard workflows and operating procedures
-- Dependencies and handoffs with other roles
-- Training, onboarding, and reference materials
-- Quality standards and performance expectations
-- Escalation conditions and reporting relationships
-
-Not every role needs every document immediately. Documentation should be developed when it becomes useful to define, delegate, evaluate, or improve the work.
-
-## AI Agent Delegation
-
-Although dataConfig is currently being developed and operated by one individual, this exercise is intended to establish a structure that supports delegation from the beginning.
-
-An important long-term objective is to map AI agents to organizational responsibilities. Once a department or role has been sufficiently defined, its documented responsibilities, expectations, workflows, and boundaries can serve as the foundation for assigning specialized AI agents to perform or support that function.
-
-The role definition should remain stable even when its assignment changes. For example, a quality assurance role should describe what quality assurance is responsible for, what authority it has, and what outputs it must produce. An AI agent may perform that role initially; later, the work could be divided among several agents or shared with human specialists.
-
-## Separation from the Technical Agent Architecture
-
-The roles folder is the organizational blueprint. It describes what work the company needs done, why that work exists, who or what is accountable for it, and how responsibilities relate across the business.
-
-It is not the implementation directory for agent prompts, runtime configuration, tool permissions, orchestration code, or model-specific instructions. Those belong in the appropriate technical architecture and agent implementation areas.
-
-The organizational model may inform and be referenced by the AI-agent architecture, but the two should not be collapsed into one structure. This separation allows dataConfig to change its agent framework, models, tools, or execution environment without losing its definition of the business responsibilities those systems support.
+## Delegation and Assignment
+A role exists independently of its current assignment. A role may be performed by a human, an AI agent, or a combination. One person or agent may temporarily cover multiple roles. Agent prompts, runtime configuration, tools, and technical permissions remain in the technical agent architecture; this folder documents organizational responsibilities and authority.
 
 ## Operating Principles
+1. Branch leaders remain accountable for functional decisions and the quality of their work.
+2. The CoS coordinates work across branches but does not silently override functional authority.
+3. Consequential financial, security, privacy, legal, production, and customer-impacting decisions require explicit authority and escalation paths.
+4. Quality Assurance must independently validate work produced by Engineering and Data & Generation.
+5. Customer-contributed Library knowledge remains subject to the established privacy gate and mandatory human verification before publication.
+6. dave is a product intelligence capability coordinated within the CTO's AI and Intelligence branch, not a separate executive or autonomous business department.
+7. The organization is a scalable blueprint; it does not require immediate hiring for every position.
 
-1. **Design for the work, not titles.** Establish functions and responsibilities because the business needs them, not to imitate a large company's hierarchy.
-2. **Separate accountability from assignment.** Define the role independently of the person or agent currently performing it.
-3. **Make authority explicit.** Roles should state what they may decide, what they may change, and what requires approval or escalation.
-4. **Keep responsibilities clear.** Avoid unnecessary overlap; where responsibilities are shared, document the handoff and final accountability.
-5. **Scale progressively.** A role can exist in the model before it becomes a dedicated position or agent.
-6. **Keep the structure adaptable.** Revisit departments and roles as the product, customer base, risks, and operating needs evolve.
-7. **Preserve human oversight where needed.** Delegation to AI does not automatically transfer final accountability, especially for consequential business, security, privacy, financial, or customer decisions.
-
-## Intended Outcome
-
-The goal is to build dataConfig with the organizational discipline of a mature SaaS company, without requiring the company to have a traditional employee structure from day one. The roles model should make the work of the business visible, assignable, reviewable, and capable of being delegated progressively to people and AI agents.
+## Shared Governance Documents
+- `organizational_chart.md` — textual reporting hierarchy and branch map.
+- `agent_assignment_matrix.md` — current human/AI/shared role assignments.
+- `authority_and_escalation.md` — decision rights and escalation requirements.
+- `role_definition_template.md` — standard format for individual role specifications.

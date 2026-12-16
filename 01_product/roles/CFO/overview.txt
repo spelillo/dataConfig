@@ -1,0 +1,31 @@
+# Chief Financial Officer (CFO)
+
+## Position Overview
+The CFO leads the financial and administrative functions of dataConfig. The role is accountable for financial health, planning, accounting, financial controls, and administrative coordination. The CFO ensures financial decisions are informed, traceable, and aligned with operating needs and company objectives.
+
+## Reporting Relationship
+The CFO reports to the Chief of Staff, who reports directly to the CEO. The CFO oversees the VP – Finance and the Finance & Administration department.
+
+## Organizational Branch
+- Executive: Chief Financial Officer
+- Middle Management: VP – Finance
+- Operating Department: Finance & Administration
+
+## Primary Responsibilities
+- Develop and maintain financial plans, budgets, forecasts, and financial reporting.
+- Oversee accounting, bookkeeping, cash management, and financial controls.
+- Monitor revenue, expenses, margins, cash flow, and financial performance.
+- Evaluate pricing, cost structures, infrastructure spending, and investment requirements.
+- Coordinate tax, legal-administrative, and corporate compliance matters with qualified professionals where required.
+- Establish financial policies, approval thresholds, and recordkeeping expectations.
+- Provide financial analysis for executive and strategic decisions.
+- Monitor financial risks and communicate material issues to the CoS.
+
+## Authority
+The CFO manages financial operations within approved budgets and delegated spending authority. Material expenditures, financial commitments, changes to capital strategy, and decisions outside approved limits are escalated through the CoS for appropriate approval.
+
+## Cross-Functional Relationships
+The CFO works with every executive branch where budgets, contracts, pricing, resource allocation, or financial information are involved. The CFO provides financial oversight but does not independently determine technical, product, security, or commercial direction.
+
+## Guiding Principle
+The CFO protects the financial integrity of dataConfig and ensures the company understands the financial consequences of its decisions.

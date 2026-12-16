@@ -1,0 +1,32 @@
+# Chief Operating Officer (COO)
+
+## Position Overview
+The COO leads product strategy, customer affairs, and coordination of customer-facing operating functions. The COO ensures that dataConfig's product direction reflects customer needs and that the customer experience—from discovery and onboarding through ongoing use and support—is coherent and effective.
+
+## Reporting Relationship
+The COO reports to the Chief of Staff, who reports directly to the CEO. The COO oversees the SVP – Product & Customer, who coordinates Product and Customer Success.
+
+## Organizational Branch
+- Executive: Chief Operating Officer
+- Middle Management: SVP – Product & Customer
+- Operating Departments: Product; Customer Success
+
+## Primary Responsibilities
+- Establish product strategy and priorities in alignment with company direction.
+- Oversee product discovery, requirements, roadmap development, and prioritization.
+- Ensure product decisions address validated customer problems and use cases.
+- Coordinate product requirements and acceptance expectations with the CTO.
+- Ensure customer-facing product experiences remain coherent and usable.
+- Oversee customer onboarding, education, support, and retention.
+- Ensure customer feedback is collected, organized, and communicated to Product.
+- Monitor customer satisfaction, adoption, and recurring customer issues.
+- Coordinate customer-facing operational improvements and documented processes.
+
+## Authority
+The COO manages product and customer operations within approved company strategy and delegated authority. Major strategy changes, material customer commitments, significant financial decisions, and technical or security exceptions are coordinated with the appropriate executives and escalated when required.
+
+## Cross-Functional Relationships
+The COO works with the CTO to translate product direction into technical execution, the CMO to align market promises with product capabilities, the CISO on customer trust and security matters, and the CFO on operating costs and resource requirements.
+
+## Guiding Principle
+The COO ensures dataConfig builds the right product, serves customers effectively, and coordinates the operating activities that turn company strategy into customer value.

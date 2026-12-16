@@ -1,0 +1,68 @@
+# Chief of Staff (CoS)
+
+## Position Overview
+The Chief of Staff is the central organizational orchestrator of dataConfig. The role sits directly beneath the CEO and coordinates the work, priorities, communication, and execution of all executive branches and the roles beneath them. The CoS is the primary intake and coordination point for company-wide requests and initiatives. Work is interpreted, organized, and delegated to the appropriate executive or branch head, which executes according to its documented responsibilities, procedures, standards, and authority.
+
+The CoS does not replace the expertise or decision-making responsibility of department leaders. Its purpose is to ensure that the organization operates as a coordinated system.
+
+## Reporting Relationship
+The Chief of Staff reports directly to the President and CEO. The five executive branches report through the CoS:
+- Chief Financial Officer (CFO)
+- Chief Security Officer (CISO folder)
+- Chief Technology Officer (CTO)
+- Chief Operating Officer (COO)
+- Chief Marketing Officer (CMO)
+
+The CoS coordinates and oversees organizational execution across these branches and their subordinate roles.
+
+## Primary Responsibilities
+
+### Central Intake and Interpretation
+- Receive company requests, directives, ideas, problems, and initiatives.
+- Determine intended outcome, scope, urgency, dependencies, and affected branches.
+- Identify missing information and obtain clarification.
+- Translate broad objectives into actionable assignments.
+
+### Delegation and Orchestration
+- Assign work to the appropriate executive or branch head.
+- Ensure the receiving branch has relevant context and documentation.
+- Coordinate work involving multiple branches.
+- Establish ownership, deliverables, dependencies, and completion criteria.
+- Track delegated work through completion.
+
+### Documentation and Organizational Knowledge
+- Direct work according to approved organizational documentation.
+- Ensure branch leaders use documented procedures and standards.
+- Identify missing, outdated, or conflicting documentation.
+- Coordinate approved updates to operating procedures.
+- Preserve decisions and outcomes for future organizational use.
+
+### Review and Quality Oversight
+- Review branch outputs against the original request and applicable requirements.
+- Identify incomplete work, conflicting recommendations, or unresolved dependencies.
+- Return work for revision when it does not satisfy the assignment.
+- Coordinate cross-functional deliverables before presenting them for approval.
+
+### Executive Communication
+- Provide the CEO consolidated updates on organizational progress.
+- Escalate material risks, conflicts, delays, and decisions outside delegated authority.
+- Present recommendations with supporting context and clearly identify decisions requiring CEO approval.
+
+## Authority and Boundaries
+The CoS may coordinate, assign, prioritize, monitor, and review work within authority delegated by the CEO. The CoS does not automatically assume the technical, financial, security, legal, or operational authority of executive branch leaders. Branch leaders remain accountable for work within their functions.
+
+The CoS must escalate decisions that exceed delegated authority, involve material risk, or require CEO approval. When authority is unclear, consequential action pauses until the issue is resolved.
+
+## Standard Operating Sequence
+1. Receive the request or directive.
+2. Interpret the objective and identify affected branches.
+3. Review relevant organizational documentation and prior decisions.
+4. Delegate to the appropriate branch head.
+5. Coordinate dependencies and cross-branch work.
+6. Monitor execution and address blockers.
+7. Review the completed output.
+8. Deliver the result or escalate decisions to the CEO.
+9. Preserve relevant outcomes and update documentation when appropriate.
+
+## Guiding Principle
+The Chief of Staff ensures that the right work reaches the right branch, that each branch operates according to its defined responsibilities, and that the CEO maintains visibility and control over the company as a whole.

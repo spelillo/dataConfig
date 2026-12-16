@@ -1,0 +1,32 @@
+# Chief Security Officer (CISO)
+
+## Position Overview
+The Chief Security Officer leads the security, privacy, infrastructure-protection, and quality-testing functions of dataConfig. The CISO is accountable for protecting company systems, information, customers, and operational integrity. This branch also oversees independent quality assurance to ensure software and generated datasets meet established requirements.
+
+## Reporting Relationship
+The CISO reports to the Chief of Staff, who reports directly to the CEO. The CISO oversees the SVP – Security & Testing, which coordinates Security & Infrastructure and Quality Assurance.
+
+## Organizational Branch
+- Executive: Chief Security Officer (CISO folder designation)
+- Middle Management: SVP – Security & Testing
+- Operating Departments: Security & Infrastructure; Quality Assurance
+
+## Primary Responsibilities
+- Establish security strategy, policies, and control expectations.
+- Oversee application security, access management, and infrastructure protection.
+- Coordinate privacy and data-protection requirements.
+- Monitor vulnerabilities, security incidents, and operational risks.
+- Ensure security is incorporated into product and engineering workflows.
+- Coordinate incident response and escalation.
+- Oversee infrastructure reliability, monitoring, access, backup, and recovery expectations.
+- Oversee independent software testing, dataset validation, defect reporting, and release-quality processes.
+- Maintain separation between implementation and independent validation.
+
+## Authority
+The CISO may establish and enforce approved security and testing controls within delegated authority. The CISO may recommend blocking releases, workflows, or activities presenting unacceptable security, privacy, or quality risks. Material risk acceptance, policy exceptions, and consequential decisions outside delegated authority are escalated through the CoS to the appropriate approving authority.
+
+## Cross-Functional Relationships
+The CISO works closely with the CTO on application and infrastructure security, the COO on customer and product risks, and the CFO where financial, legal, or compliance exposure is involved. Quality Assurance must retain sufficient independence to assess work produced by Engineering and Data & Generation.
+
+## Guiding Principle
+The CISO protects the trustworthiness of the company and its product by ensuring security, privacy, reliability, and independent quality validation are built into how dataConfig operates.
