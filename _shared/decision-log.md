@@ -206,3 +206,22 @@ Add decisions here when sufficiently established. Keep detailed rationale, alter
 | P-125 | End-to-end synthetic business environments and large-scale simulations are future product opportunities, not initial launch requirements. | Future opportunity | [Session 018](../01_product/sessions/018-business-model-and-problem-definition.md) |
 | P-126 | Curation/licensing of selected industry datasets generated through platform use is a potential future commercial opportunity; no ownership transfer or resale right is established. | Proposal; legal, privacy, contractual, and governance questions unresolved | [Session 018](../01_product/sessions/018-business-model-and-problem-definition.md) |
 
+
+
+## Session 019 — Requirements & Roadmap
+
+| ID | Decision | Status | Origin |
+|---|---|---|---|
+| P-127 | Initial launch is website Workbench and downloadable dataset delivery; customer-facing API generation/retrieval is future scope and must not delay launch. | Approved product direction | [Session 019](../01_product/sessions/019-requirements-and-roadmap.md) |
+| P-128 | All four established use cases are supported at launch; intended use is optional, editable, multi-select context and does not restrict generation. | Approved | [Session 019](../01_product/sessions/019-requirements-and-roadmap.md) |
+| P-129 | Quality, Quantity, and Quickness are core product outcomes, with reduced customer effort as a related benefit. | Approved | [Session 019](../01_product/sessions/019-requirements-and-roadmap.md) |
+| P-130 | Preferred scale ambition is above 1M total records per request; approximately 100K is acceptable if materially higher scale is too expensive. | Approved direction; cost/performance validation open | [Session 019](../01_product/sessions/019-requirements-and-roadmap.md) |
+| P-131 | Generation uses validate-before, validate-during, validate-after; pilot checks and incremental batch validation supplement, but never replace, independent full-dataset Check-All. | Approved | [Session 019](../01_product/sessions/019-requirements-and-roadmap.md) |
+| P-132 | First public release is an open, free beta; anyone may register without invitation or manual approval. | Approved | [Session 019](../01_product/sessions/019-requirements-and-roadmap.md) |
+| P-133 | Each beta customer receives up to $15 of tracked generation usage at no charge; this allowance is beta-only. | Approved | [Session 019](../01_product/sessions/019-requirements-and-roadmap.md) |
+| P-134 | Beta accounts roll into production free-tier accounts with the existing 5,000-row allowance; the $15 beta allowance does not carry over. | Approved | [Session 019](../01_product/sessions/019-requirements-and-roadmap.md) |
+| P-135 | Development and verification use a dedicated /test environment; validated changes are promoted to the normal production URL. | Approved product/release direction; topology open | [Session 019](../01_product/sessions/019-requirements-and-roadmap.md) |
+| P-136 | Free-account data is retained for 90 days after inactivity; send a warning at day 60; meaningful login and active feature use reset inactivity. | Approved; deletion scope/legal exceptions open | [Session 019](../01_product/sessions/019-requirements-and-roadmap.md) |
+| P-137 | The Session 018 free tier, including the 5,000-row allowance, remains in place; renewal mechanics are not redefined by Session 019. | Approved | [Session 019](../01_product/sessions/019-requirements-and-roadmap.md) |
+| P-138 | Research must compare proposed $12/$20/$27 subscriptions with a pure usage-based/no-subscription alternative; neither paid model is final. | Approved research direction | [Session 019](../01_product/sessions/019-requirements-and-roadmap.md) |
+| P-139 | Generation interruption, configuration autosave, and resume behavior are captured as a FEATURE SPEC for later design and development. | Proposed feature specification; not implemented | [Session 019](../01_product/sessions/019-requirements-and-roadmap.md) |
