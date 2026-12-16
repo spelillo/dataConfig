@@ -225,3 +225,12 @@ Add decisions here when sufficiently established. Keep detailed rationale, alter
 | P-137 | The Session 018 free tier, including the 5,000-row allowance, remains in place; renewal mechanics are not redefined by Session 019. | Approved | [Session 019](../01_product/sessions/019-requirements-and-roadmap.md) |
 | P-138 | Research must compare proposed $12/$20/$27 subscriptions with a pure usage-based/no-subscription alternative; neither paid model is final. | Approved research direction | [Session 019](../01_product/sessions/019-requirements-and-roadmap.md) |
 | P-139 | Generation interruption, configuration autosave, and resume behavior are captured as a FEATURE SPEC for later design and development. | Proposed feature specification; not implemented | [Session 019](../01_product/sessions/019-requirements-and-roadmap.md) |
+
+## Session 020 — Role Definitions & Organizational Model
+
+| ID | Decision | Status | Origin |
+|---|---|---|---|
+| P-140 | Define all 22 roles in the established organizational chart with concise role-level documentation covering purpose, reporting relationship, responsibilities, and relevant authority or boundaries. | Approved; definitions completed | [Session 020](../01_product/sessions/020-role-definitions-and-organizational-model.md) |
+| P-141 | Organizational roles remain distinct from current human/AI assignments; defining a role does not staff it or grant an agent its authority. | Approved / reaffirmed | [Session 020](../01_product/sessions/020-role-definitions-and-organizational-model.md) |
+| P-142 | Preserve the CoS as central coordinator without replacing executive functional accountability; preserve independent QA validation of Engineering and Data & Generation; retain dave as bounded configuration intelligence rather than deterministic generation authority. | Approved / reaffirmed | [Session 020](../01_product/sessions/020-role-definitions-and-organizational-model.md) |
+
