@@ -497,3 +497,16 @@ A future AI should carry forward the following without needing to reread this en
 Session 018 closes with the foundational problem definition and initial business model established. The unified platform-usage commercial direction and billing behavior are sufficiently defined to inform Product requirements, while pricing, allowances, metering economics, legal terms, and future commercialization remain open.
 
 The next planned work is Session 019 — Requirements & Roadmap. No implementation, vendor selection, market validation, or pricing finalization is authorized by this session.
+
+
+---
+
+## Session 019 amendment — Commercial model status (2026-12-16)
+
+Session 019 revisited the commercial direction without making a final paid-pricing decision. The Session 018 subscription proposal is **not silently replaced**. The $12 / $20 / $27 monthly tiers remain one candidate model. Session 019 adds a competing alternative: pure usage-based billing with no subscription fee. The two options are to be compared during Research before selecting a paid model.
+
+The free tier remains as documented in Session 018, including the 5,000-row output allowance. Session 019 confirms that beta customers roll into production free-tier accounts with that allowance. The separate $15 beta generation allowance is free, tracked, exclusive to beta, and does not carry over into production. Session 019 does not redefine free-tier renewal mechanics.
+
+The exploratory usage-only concept raised in Session 019 included a card on file, a possible welcome usage amount, month-end billing, customer-set spending limits, monthly usage-cost visibility, and immediate settlement of an outstanding statement when an account is deleted. These details are **not approved commercial requirements**; no welcome amount, rates, metering unit, billing timing, or limit behavior was finalized. Any welcome balance would be separate from the beta $15 allowance.
+
+Accordingly, the earlier subscription and overage mechanics in this session remain a documented candidate, subject to comparison with the usage-only alternative. Session 019's Research handoff is the controlling next step for paid commercial model selection.
