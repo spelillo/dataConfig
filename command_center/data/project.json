@@ -1594,6 +1594,12 @@
       "to": "01_product/roles/agent_assignment_matrix.md",
       "kind": "informs",
       "tooltip": "Session 020 establishes the role definitions that will guide future human, AI, or shared assignments; actual assignments remain undecided and are not inferred by the session."
+    },
+    {
+      "from": "01_product/sessions/020-role-definitions-and-organizational-model.md",
+      "to": "_shared/decision-log.md",
+      "kind": "records",
+      "tooltip": "Session 020's approved organizational role-definition decisions are summarized in the shared decision log; the session record preserves the full role inventory, rationale, boundaries, and unresolved assignment work."
     }
   ]
 }
