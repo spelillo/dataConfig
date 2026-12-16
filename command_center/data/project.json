@@ -7,9 +7,9 @@
     "description": "Repository map for the dataConfig AI-PVDLC workspace.",
     "source_of_truth": "Markdown files in this repository",
     "active_session": {
-      "number": "018",
-      "title": "Business Model & Problem Definition",
-      "path": "01_product/sessions/018-business-model-and-problem-definition.md"
+      "number": "019",
+      "title": "Requirements & Roadmap",
+      "path": "01_product/sessions/019-requirements-and-roadmap.md"
     }
   },
   "root_files": [
@@ -1319,6 +1319,48 @@
       "to": "02_research",
       "kind": "informs",
       "tooltip": "Session 018 identifies assumptions requiring Research validation, including customer pain, willingness to pay, platform usage metering, operating costs, tier economics, and legal feasibility of dataset commercialization."
+    },
+    {
+      "from": "01_product/sessions/019-requirements-and-roadmap.md",
+      "to": "01_product/requirements.md",
+      "kind": "defines",
+      "tooltip": "Session 019 establishes the current product requirements, including beta access, validation stages, scale direction, free-account retention, and interruption/autosave behavior."
+    },
+    {
+      "from": "01_product/sessions/019-requirements-and-roadmap.md",
+      "to": "01_product/roadmap.md",
+      "kind": "defines",
+      "tooltip": "Session 019 establishes the approved beta-first, post-beta, and future roadmap sequence; timing and detailed gates remain open."
+    },
+    {
+      "from": "01_product/sessions/019-requirements-and-roadmap.md",
+      "to": "01_product/business-model.md",
+      "kind": "updates",
+      "tooltip": "Session 019 confirms the existing free tier and beta rollover while adding a usage-only paid model as an alternative to research against the proposed subscription tiers."
+    },
+    {
+      "from": "01_product/sessions/019-requirements-and-roadmap.md",
+      "to": "_shared/decision-log.md",
+      "kind": "records",
+      "tooltip": "The shared decision log records Session 019's approved Product directions and labels the paid-model comparison and FEATURE SPEC status accurately."
+    },
+    {
+      "from": "01_product/sessions/019-requirements-and-roadmap.md",
+      "to": "00_architecting_sessions/013-validation-repair-and-quality.md",
+      "kind": "constrained-by",
+      "tooltip": "Session 019's three-stage validation product direction preserves Session 013's independent Check-All authority and accepted-output boundary."
+    },
+    {
+      "from": "01_product/sessions/019-requirements-and-roadmap.md",
+      "to": "00_architecting_sessions/016-generation-program-and-execution-orchestration.md",
+      "kind": "constrained-by",
+      "tooltip": "Session 019's generation interruption behavior must align with Session 016 cancellation, lifecycle state, and execution-history semantics."
+    },
+    {
+      "from": "01_product/sessions/019-requirements-and-roadmap.md",
+      "to": "00_architecting_sessions/017-storage-history-and-delivery.md",
+      "kind": "constrained-by",
+      "tooltip": "Session 019's free-account inactivity policy is a specific addition to be reconciled with Session 017's baseline retention, deletion, and delivery rules."
     }
   ]
 }
