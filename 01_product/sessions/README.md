@@ -10,6 +10,7 @@ This directory preserves the historical working records created during the Produ
 | 019 | Requirements & Roadmap | Product requirements, open beta and production rollover, validation principles, retention, release direction, roadmap, and paid-model alternatives | [Session 019](./019-requirements-and-roadmap.md) |
 | 020 | Role Definitions & Organizational Model | Concise definitions for all 22 established roles, functional responsibilities, reporting relationships, authority boundaries, and remaining assignment work | [Session 020](./020-role-definitions-and-organizational-model.md) |
 | 021 | Organizational Operating Model | Human/AI/shared assignment proposals, approved CEO and CoS assignments, CoS workflow, delegation, checklists, reviews, authority, model-resource policy, and shared skill mapping | [Session 021](./021-organizational-operating-model.md) |
+| 022 | Agentic Orchestration | Unified organizational/product agentic architecture, CoS and dave boundaries, dave's product workflows, workflow accountability, operating procedure, and separation of general product support | [Session 022](./022-agentic-orchestration.md) |
 
 ## How to use this archive
 
@@ -27,6 +28,10 @@ This directory preserves the historical working records created during the Produ
 ## Session 020 — Role Definitions & Organizational Model
 
 [Session 020 — Role Definitions & Organizational Model](./020-role-definitions-and-organizational-model.md) defines all 22 roles in the established organizational structure. The organizational chart and reporting lines remain unchanged.
+
+### Session 022 — Agentic Orchestration
+
+[Session 022 — Agentic Orchestration](./022-agentic-orchestration.md) establishes two distinct agentic operating systems: the organizational CoS manages internal company work, while dave coordinates the customer-facing synthetic data generation process. It defines dave's six workflows, product workflow accountability, and request-sensitive operating procedure. General product support is separate; a Help Chatbot may be considered, but its detailed scope remains unresolved. The organizational chart and reporting lines remain unchanged.
 
 ### Session 021 — Organizational Operating Model
 
