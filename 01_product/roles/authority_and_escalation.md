@@ -55,3 +55,48 @@ An AI role may research, recommend, prepare, and perform explicitly authorized w
 ### Assignment and review lifecycle
 
 Delegated work uses the states Queued, Assigned, In Progress, Blocked, In Review, Revision Required, Completed, and Escalated. Completion requires required deliverables, checks, approvals, and evidence; submission alone is insufficient. QA remains independent of Engineering and Data & Generation.
+
+
+## CEO oversight and resource governance — Session 023
+
+The CEO oversight model has three levels:
+
+### CEO approval required
+- New spending, subscriptions, paid API usage, paid tools, and incremental paid capacity.
+- Strategic direction, product vision, and major roadmap changes.
+- Security/privacy exceptions, sensitive-data handling exceptions, and consequential decisions for significant incidents.
+- Customer promises, commercial agreements, pricing/contractual commitments.
+- High-impact or irreversible production changes.
+- Organizational structure, responsibility, or reporting-line changes.
+- Material legal, compliance, or regulatory exposure.
+
+### CEO notification required
+The CoS notifies the CEO of major milestones/deliverables, significant delays or blockers, resource constraints, material scope/timeline changes, repeated quality problems, and significant security/privacy/operational incidents. Notification is distinct from a request for approval; the CoS must state which is required.
+
+### Delegated executive authority
+Within approved policy, budget, branch responsibility, and assignment scope, executives may delegate and prioritize routine work, select models/reasoning effort/workers within limits, assign/reassign workers, conduct internal research/analysis/documentation, perform routine revisions/quality checks, and make reversible internal operational decisions.
+
+CEO involvement is determined by risk, financial impact, strategic significance, and authority boundaries—not task complexity alone.
+
+## AI resource controls — Session 023
+
+- Existing ChatGPT subscription ceiling: $20/month; no upgrade or incremental paid capacity without CEO approval.
+- CoS warning threshold: 75% usage.
+- At 90% usage: prioritize essential work and restrict nonessential work.
+- Pause work that risks exceeding available plan limits and notify the CEO before exhaustion.
+- API and third-party service costs are separate and require CEO approval.
+- Initial internal tier allocation targets: Standard 60%, Advanced 30%, Premium 10%.
+- Maximum parallel workers per assignment: Standard 1, Advanced 2, Premium 3.
+- Tier percentages are internal tracking/allocation targets, not provider-enforced quotas or dollar allocations.
+
+## Model/provider approval boundaries — Session 023
+
+- The CoS owns the vendor-agnostic model catalog.
+- The CoS may approve a new model from an already-approved provider when there is no additional spending, CTO review has passed, and CEO-approved security/privacy/resource policies are satisfied.
+- New providers, new spending/subscriptions/API usage, paid tools, and material provider commitments require CEO approval.
+- CTO reviews technical suitability and operational implications; CISO review is included where security/privacy implications warrant it.
+- Executives select approved models for assignments. AI role assignment does not itself grant approval authority.
+
+## Organizational task tracking and performance — Session 023
+
+The CoS maintains one authoritative organizational task registry. Workers report progress/blockers and submit deliverables/evidence; executives own branch execution and keep status information current; the CoS coordinates dependencies and organization-wide visibility. Performance is assessed across delivery, quality, reliability, process compliance, and resource efficiency. The CEO may request organizational, branch, or worker reports on demand; no recurring report cadence is required. Significant issues remain subject to immediate notification/escalation.
