@@ -9,6 +9,7 @@ This directory preserves the historical working records created during the Produ
 | 018 | Business Model & Problem Definition | Fundamental problem, initial self-service business model, value proposition, unified platform-usage commercial direction, subscription and overage billing hypotheses, and future opportunities | [Session 018](./018-business-model-and-problem-definition.md) |
 | 019 | Requirements & Roadmap | Product requirements, open beta and production rollover, validation principles, retention, release direction, roadmap, and paid-model alternatives | [Session 019](./019-requirements-and-roadmap.md) |
 | 020 | Role Definitions & Organizational Model | Concise definitions for all 22 established roles, functional responsibilities, reporting relationships, authority boundaries, and remaining assignment work | [Session 020](./020-role-definitions-and-organizational-model.md) |
+| 021 | Organizational Operating Model | Human/AI/shared assignment proposals, approved CEO and CoS assignments, CoS workflow, delegation, checklists, reviews, authority, model-resource policy, and shared skill mapping | [Session 021](./021-organizational-operating-model.md) |
 
 ## How to use this archive
 
