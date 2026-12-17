@@ -1,6 +1,6 @@
 # Session 027 · Research brief
 
-Stage 02 · 02-R1 · Open · December 17, 2026
+Stage 02 · 02-R2 · Closed · December 17, 2026
 
 ## Recommendation to the CEO
 
@@ -88,3 +88,32 @@ Live assignments under 02-R1 §7, separate from the four completed prompts. COO 
 CEO asked to record the recommendation. Prioritize usage-only billing without a mandatory subscription for initial commercial testing. Quote before generation, bill only successful deliveries, collect monthly with a payment method and hard customer limits, and retain the 5,000-row free allowance. Test $0.50/$1 for simple/complex 100K and $2/$4 for simple/complex 1.2M, including a minimum-charge sensitivity. Keep discounted packages for later evaluation. These are recommended experiments, not approved commercial terms.
 
 [IBM watsonx and five customer reviews](../competitors/027-watsonx-reviews.md) extend the earlier comparison. The strongest test is whether linked data can be generated from a schema alone and corrected easily after a rule change.
+
+## Closeout · 02-R2
+
+Objective met for the four [026](026-initial-research-objectives.md) desk briefs. The later CEO request added simulations and a local reference experiment. Direct buyer validation, human effort and production performance remain incomplete. Supporting reports linked above contain dated sources, assumptions and methods. Confidence is moderate for recurring category demand, high for the arithmetic under stated inputs and low for purchase intent, market size, production economics and comparative speed.
+
+Approved Product scope remains unchanged under [P-127–139](../../_shared/decision-log.md). Keep all four use cases, website delivery and independent validation. Usage-only is a proposed experiment. No new strategic decision or explicit FEATURE SPEC. Design could test quote comprehension and rule correction. Development would need an authorized build and independent test oracle before making performance claims. Neither stage is released.
+
+### Execution evidence
+
+All requests used OpenAI. Executive means gpt-6.2-sol Advanced medium, worker means gpt-6-luna Standard medium unless noted. Runtime model and effort were unobservable. Five executives and five workers launched successfully across four slots. One specialist per original brief limited duplication. CoS integrated and accepted the scoped evidence.
+
+| Assignment | Requested | Observed | Execution and rationale | Evidence | Review and disposition |
+|---|---|---|---|---|---|
+| COO discovery | Executive + worker | Unknown | One Product worker, direct follow-up | [Accounts](../customer-discovery/027-workflows.md), [buyers](../customer-discovery/027-followup.md) | COO checked bias and sources. Signer unknown |
+| CMO synthesis | Executive + worker | Unknown | One Commercial worker recalled after acknowledgment | [Comparison](../competitors/027-alternatives.md), [reviews](../competitors/027-watsonx-reviews.md) | CMO revised alternatives and accepted sizing gap. CoS added IBM |
+| CTO feasibility | Executive + worker | Unknown | One research worker resumed after interruption | [Workloads](../technology/027-feasibility.md) | CTO revised and accepted assumptions only |
+| CFO pricing | Executive + worker | Unknown | One Finance worker, CoS simulated | [Costs](../cost-analysis/027-economics.md), [simulation](../cost-analysis/027-simulation.md) | CFO replaced erroneous rates and totals, CTO rechecked, CFO reproduced grid |
+| CISO review | Executive | Unknown | Direct review, zero workers | [Retention](../cost-analysis/027-economics.md) | Accepted revised boundaries, no legal clearance |
+| CTO reference | Executive + gpt-6-luna Standard low | Unknown | One independent QA worker for verification | [Benchmark](../technology/027-reference.md) | QA passed inspection, CTO accepted limited trial |
+
+Worker checks and revisions reconciled with the [ledger](../prompt-log.md). No outstanding agent, substitution or CoS launch fallback. CoS preference OpenAI Astra 6.3 Premium medium, actual unknown. Five-hour/weekly usage moved from 41%/6% to 97%/15% at closeout. Warning issued at 76%, essential work only from 90%. No added spend. Per-assignment estimates and actual usage unavailable.
+
+## Next Session Handoff
+
+**028 · Stage 02 · Buyer validation and pricing comprehension.** Start with [02-R1](../../_shared/codex-session-prompts.md), this brief and the linked reports. R02-001 through R02-004 v1 completed. Nothing ready or awaiting release. Check capacity and usage before delegation.
+
+1. COO leads. Prepare a paired task and recruit only with explicit outreach authorization. Confirm the last paid refresh, budget owner and actual repeat frequency. CISO reviews data handling before collecting artifacts.
+2. CFO and CMO compare equal-work quotes, prediction errors and conversion by usage mix. Revisit pricing only with buyer evidence and CEO approval.
+3. CTO retains the measurement gap until a runnable product and authorized trials exist. Measure human minutes and accepted delivery against the cheapest adequate alternative at both sizes. Do not infer production results from the reference script.

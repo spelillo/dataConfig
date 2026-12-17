@@ -5,12 +5,7 @@
     "repository": "spelillo/dataConfig",
     "branch": "main",
     "description": "Repository map for the dataConfig AI-PVDLC workspace.",
-    "source_of_truth": "Markdown files in this repository",
-    "active_session": {
-      "number": "027",
-      "title": "Research brief",
-      "path": "02_research/sessions/027-research-brief.md"
-    }
+    "source_of_truth": "Markdown files in this repository"
   },
   "root_files": [
     {
@@ -1997,6 +1992,12 @@
       "tooltip": "Session 027 research scope and evidence.",
       "from": "02_research/competitors/027-watsonx-reviews.md",
       "to": "02_research/sessions/027-research-brief.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 027 records completed research and the next handoff.",
+      "from": "02_research/sessions/027-research-brief.md",
+      "to": "02_research/CONTEXT.md"
     }
   ]
 }
