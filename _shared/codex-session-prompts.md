@@ -166,6 +166,27 @@ Apply these checks throughout closeout. Review branch evidence before authorizin
 
 ---
 
+# General Start Prompt to Use
+```text
+START AI-PVDLC SESSION
+
+Stage: []— X
+Session: [Number]
+Topic: [Topic]
+Objective: [Objective]
+Expected Output: [Deliverable]
+
+Execute procedure 0x-R1 in _shared/codex-session-prompts.md.
+```
+
+# General End Prompt to Use
+```text
+END AI-PVDLC SESSION
+
+Execute procedure 0x-R2 in _shared/codex-session-prompts.md.
+```
+
+
 # Part II — Stage 02: Research
 
 ## 02-R1. Research Session Starter Prompt
