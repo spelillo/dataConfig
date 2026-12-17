@@ -40,3 +40,28 @@ Write `technology/027-feasibility.md`. Compare published benchmark methods again
 Write `cost-analysis/027-economics.md`. Cite dated regional rate cards, currency and billing units. Multiply workload quantities by rates for compute, AI, database, validation, retries, storage and transfer. Include failed attempts in total variable cost divided by accepted deliveries. Show fixed overhead, support and payment fees separately. Compare occasional, frequent and high-repair months, break-even usage and margin sensitivity for proposed $12/$20/$27 subscriptions versus usage-only. State assumed rates or solve for required prices. Compare bill predictability, fairness, spending controls and payment risk.
 
 Separate the free beta's $15 tracked usage from actual expense and the production 5,000-row allowance. Model conversion and abuse as unknown scenarios. Reflect the day-60 warning and 90-day free inactivity window, flag deletion scope and applicable obligations for CISO. Submit reproducible calculations to CFO and workload assumptions to CTO. Do not approve prices.
+
+## Session 027 · December 17, 2026
+
+The Draft lines above are the original 026 history. The following ledger controls current status. CEO requested all 026 research under 02-R1. CoS confirmed the 026 comparison unchanged and authorized public desk evidence only. Linked inputs and criteria checked, web and repository available. Four live slots including CoS, worker launches sequenced.
+
+- R02-002 v1 · CMO approved exact scope → CoS verified readiness (sizing gaps permitted) → Ready for Execution → first checkpoint released → In Progress.
+- R02-001 v1 · COO approved exact scope, including reporting unknowns. Awaiting capacity.
+- R02-003 v1 · CTO approved exact scope and checked 013/014/017 inputs. Awaiting capacity.
+- R02-004 v1 · CFO approved exact scope. Economics gate pending reviewed inputs.
+- R02-001 v1 · CoS verified four use cases, permissions and capacity → Ready for Execution → first checkpoint released → In Progress.
+- R02-003 v1 · CoS verified permissions, scope and capacity → Ready for Execution → first checkpoint released → In Progress.
+- R02-002 v1 · CMO reviewed and revised the [comparison](competitors/027-alternatives.md), replacing an unsupported example and adding primary and practitioner sources. CoS checked published Mockaroo and Tonic prices. Accepted for economics with no equivalent cost per accepted delivery. Sizing and final review pending.
+- R02-001 v1 · COO reviewed eight sources, revised [workflow evidence](customer-discovery/027-workflows.md) and accepted coverage with selection bias. CoS verified two accounts per workflow and interview questions. One and twenty accepted jobs/month approved for sensitivity only. No frequency distribution.
+- R02-003 v1 · CTO reviewed and revised [feasibility](technology/027-feasibility.md), accepting four numerical stress cases only. CoS verified coverage and limitations. CISO accepted first three reports for desk research.
+- R02-004 v1 · CoS verified reviewed inputs above, rate research permissions, criteria and live capacity → Ready for Execution → economics checkpoint released → In Progress.
+
+### Routing and evidence
+
+[027 brief](sessions/027-research-brief.md) · [026 comparison](sessions/026-initial-research-objectives.md). Clean main matched live GitHub d5f0065 at startup. No previous research outputs or active agents to reuse. Repository and public web access available, nested agent launches demonstrated. No added integration, outreach, paid service, implementation or benchmark. CoS owns integration. OpenAI model catalog offered the preferred models and effort controls. CoS desktop model/effort unverified (Premium Astra 6.3 medium preference). Account usage observed at 41% five-hour and 6% weekly near startup. No per-assignment token or cost telemetry. No paid escalation.
+
+Each branch requested one OpenAI gpt-6.2-sol Advanced medium executive for evidence review and one nested gpt-6-luna Standard medium worker for bounded desk research, sequenced across four slots including CoS. R02-001 Product under COO, 002 Commercial under CMO, 003 AI Research & Intelligence under CTO, 004 Finance & Administration under CFO. CISO direct review requested gpt-6.2-sol Advanced medium, no worker. Requested settings are observable, actual runtime versions and efforts unverified. Commercial worker recalled after acknowledgment and technology worker resumed after interruption with no model changes or CoS substitution. Research involved no Engineering or Data & Generation deliverable.
+
+- R02-004 v1 · Needs Attention during review. CTO confirmed transferred workload quantities. CTO and CoS identified understated monthly compute and inconsistent rate units. CFO assigned correction and CISO requested explicit purge and scope distinctions. Discard the first draft figures.
+- R02-004 v1 · In Progress after correction request → CFO replaced the rate basis and recalculated [economics](cost-analysis/027-economics.md). CTO independently rechecked all workload totals and break-even counts. CISO confirmed retention corrections. CoS reproduced compute and checked key rate cards. CMO reconfirmed synthesis using corrected results.
+- Synthesis checkpoint, December 17, 2026 · R02-001 v1, R02-002 v1, R02-003 v1 and R02-004 v1 each **Completed** for desk research after executive reviews and CoS verification. CMO incorporated COO evidence and found no supportable market range. [CEO brief](sessions/027-research-brief.md) records limitations and proposed follow-up. No release of fieldwork or pricing decisions. Five-hour usage reached 76% and CoS issued a warning.

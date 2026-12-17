@@ -7,9 +7,9 @@
     "description": "Repository map for the dataConfig AI-PVDLC workspace.",
     "source_of_truth": "Markdown files in this repository",
     "active_session": {
-      "number": "026",
-      "title": "Initial Research objectives",
-      "path": "02_research/sessions/026-initial-research-objectives.md"
+      "number": "027",
+      "title": "Research brief",
+      "path": "02_research/sessions/027-research-brief.md"
     }
   },
   "root_files": [
@@ -716,6 +716,12 @@
               "name": ".gitkeep",
               "path": "02_research/competitors/.gitkeep",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/02_research/competitors/.gitkeep"
+            },
+            {
+              "type": "file",
+              "name": "027-alternatives.md",
+              "path": "02_research/competitors/027-alternatives.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/02_research/competitors/027-alternatives.md"
             }
           ]
         },
@@ -729,6 +735,12 @@
               "name": ".gitkeep",
               "path": "02_research/cost-analysis/.gitkeep",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/02_research/cost-analysis/.gitkeep"
+            },
+            {
+              "type": "file",
+              "name": "027-economics.md",
+              "path": "02_research/cost-analysis/027-economics.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/02_research/cost-analysis/027-economics.md"
             }
           ]
         },
@@ -742,6 +754,12 @@
               "name": ".gitkeep",
               "path": "02_research/customer-discovery/.gitkeep",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/02_research/customer-discovery/.gitkeep"
+            },
+            {
+              "type": "file",
+              "name": "027-workflows.md",
+              "path": "02_research/customer-discovery/027-workflows.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/02_research/customer-discovery/027-workflows.md"
             }
           ]
         },
@@ -755,6 +773,12 @@
               "name": ".gitkeep",
               "path": "02_research/technology/.gitkeep",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/02_research/technology/.gitkeep"
+            },
+            {
+              "type": "file",
+              "name": "027-feasibility.md",
+              "path": "02_research/technology/027-feasibility.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/02_research/technology/027-feasibility.md"
             }
           ]
         },
@@ -774,6 +798,12 @@
               "name": "026-initial-research-objectives.md",
               "path": "02_research/sessions/026-initial-research-objectives.md",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/02_research/sessions/026-initial-research-objectives.md"
+            },
+            {
+              "type": "file",
+              "name": "027-research-brief.md",
+              "path": "02_research/sessions/027-research-brief.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/02_research/sessions/027-research-brief.md"
             }
           ]
         },
@@ -1889,6 +1919,36 @@
       "tooltip": "Part I and 02-R1 govern prompt readiness and release.",
       "from": "_shared/codex-session-prompts.md",
       "to": "02_research/prompt-log.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 027 research scope and evidence.",
+      "from": "02_research/prompt-log.md",
+      "to": "02_research/sessions/027-research-brief.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 027 research scope and evidence.",
+      "from": "02_research/competitors/027-alternatives.md",
+      "to": "02_research/sessions/027-research-brief.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 027 research scope and evidence.",
+      "from": "02_research/customer-discovery/027-workflows.md",
+      "to": "02_research/sessions/027-research-brief.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 027 research scope and evidence.",
+      "from": "02_research/technology/027-feasibility.md",
+      "to": "02_research/sessions/027-research-brief.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 027 research scope and evidence.",
+      "from": "02_research/cost-analysis/027-economics.md",
+      "to": "02_research/sessions/027-research-brief.md"
     }
   ]
 }
