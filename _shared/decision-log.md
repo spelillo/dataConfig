@@ -234,3 +234,19 @@ Add decisions here when sufficiently established. Keep detailed rationale, alter
 | P-141 | Organizational roles remain distinct from current human/AI assignments; defining a role does not staff it or grant an agent its authority. | Approved / reaffirmed | [Session 020](../01_product/sessions/020-role-definitions-and-organizational-model.md) |
 | P-142 | Preserve the CoS as central coordinator without replacing executive functional accountability; preserve independent QA validation of Engineering and Data & Generation; retain dave as bounded configuration intelligence rather than deterministic generation authority. | Approved / reaffirmed | [Session 020](../01_product/sessions/020-role-definitions-and-organizational-model.md) |
 
+
+
+## Session 021 — Organizational Operating Model
+
+| ID | Decision | Status | Origin |
+|---|---|---|---|
+| P-143 | The user is the Human CEO and retains final company authority. | Approved assignment | [Session 021](../01_product/sessions/021-organizational-operating-model.md) |
+| P-144 | An AI agent is assigned to the Chief of Staff role for centralized intake, coordination, delegation, review, and reporting. | Approved assignment | [Session 021](../01_product/sessions/021-organizational-operating-model.md) |
+| P-145 | Organizational roles remain distinct from agent instances; the remaining role assignment patterns are proposals and do not require dedicated always-on agents. | Approved principle; remaining assignments proposed | [Session 021](../01_product/sessions/021-organizational-operating-model.md) |
+| P-146 | The CoS handles conversational requests directly and delegates organizational directives when specialization, parallel work, or independent review adds value; small tasks may be assigned directly. | Approved operating principle | [Session 021](../01_product/sessions/021-organizational-operating-model.md) |
+| P-147 | Delegated work uses a standard brief, defined lifecycle, executive functional review, CoS coordination review, and CEO escalation/approval when required; cross-functional work has one lead executive selected by primary functional ownership. | Approved operating model | [Session 021](../01_product/sessions/021-organizational-operating-model.md) |
+| P-148 | Checklist-driven execution, planned handoffs, worker self-review, and evidence-based completion are core expectations across all roles; QA independently validates Engineering and Data & Generation. | Approved operating principle | [Session 021](../01_product/sessions/021-organizational-operating-model.md) |
+| P-149 | Executives select task-level models, reasoning effort, worker count/type, and execution approach within CEO-approved model access, privacy, external-action, and budget guardrails. | Approved operating policy; numeric limits unresolved | [Session 021](../01_product/sessions/021-organizational-operating-model.md) |
+| P-150 | Standard, Advanced, and Premium are the conceptual AI resource tiers; a central model catalog and assignment-level usage/selection records are required. | Approved framework; model entries and numeric thresholds unresolved | [Session 021](../01_product/sessions/021-organizational-operating-model.md) |
+| P-151 | Initial authority boundaries require CEO approval for material financial commitments, customer commitments/term changes, strategy/org changes, and security/privacy exceptions; CTO authorizes consequential production/system changes with required Security and QA review. | Approved policy-level boundaries; exact thresholds unresolved | [Session 021](../01_product/sessions/021-organizational-operating-model.md) |
+| P-152 | Plugin Management is a shared organizational capability coordinated primarily by the CoS; executives identify branch needs and remain accountable for use within their authority. | Approved capability mapping | [Session 021](../01_product/sessions/021-organizational-operating-model.md) |
