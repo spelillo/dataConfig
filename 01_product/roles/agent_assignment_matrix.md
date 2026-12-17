@@ -8,11 +8,11 @@ Track which organizational roles are performed or supported by humans, AI agents
 |---|---|---|---|---|---|---|
 | Executive leadership | President & Chief Executive Officer | Human | User / Human CEO | Final company authority | Not applicable | **Approved** |
 | Executive leadership | Chief of Staff | AI | AI CoS workflow/agent | Coordination and delegated authority; no automatic functional approval authority | Reports to Human CEO; escalates consequential decisions | **Approved** |
-| Executive leadership | Chief Financial Officer | AI (proposed) | Role-specific AI workflow; no dedicated always-on agent assumed | Functional finance recommendations and delegated work only | CEO approval for material financial commitments | Proposed |
-| Executive leadership | Chief Security Officer (CISO) | AI (proposed) | Role-specific AI workflow; no dedicated always-on agent assumed | Security/privacy review within approved policy | Human/CEO approval for exceptions; human verification where required | Proposed |
-| Executive leadership | Chief Technology Officer | AI (proposed) | Role-specific AI workflow; no dedicated always-on agent assumed | Technical direction; authorizes production/consequential system changes within policy | Required Security and independent QA review; CEO for matters beyond authority | Proposed |
-| Executive leadership | Chief Operating Officer | AI (proposed) | Role-specific AI workflow; no dedicated always-on agent assumed | Product/customer operational recommendations and delegated work | CEO approval for consequential customer commitments | Proposed |
-| Executive leadership | Chief Marketing Officer | AI (proposed) | Role-specific AI workflow; no dedicated always-on agent assumed | Commercial/marketing recommendations and delegated work | CEO approval for customer commitments and commercial-term changes | Proposed |
+| Executive leadership | Chief Financial Officer | AI | AI CFO role workflow/capability; no dedicated always-on agent assumed | Functional finance recommendations and delegated work within approved policy | CEO approval for material financial commitments and new spending | **Approved (Session 023)** |
+| Executive leadership | Chief Security Officer (CISO) | AI | AI CISO role workflow/capability; no dedicated always-on agent assumed | Security/privacy review within approved policy | CEO approval for security/privacy exceptions; human verification where required | **Approved (Session 023)** |
+| Executive leadership | Chief Technology Officer | AI | AI CTO role workflow/capability; no dedicated always-on agent assumed | Technical direction; authorizes production/consequential system changes within policy | Required Security and independent QA review; CEO for reserved high-impact/irreversible changes | **Approved (Session 023)** |
+| Executive leadership | Chief Operating Officer | AI | AI COO role workflow/capability; no dedicated always-on agent assumed | Product/customer operational recommendations and delegated work | CEO approval for consequential customer commitments and commercial obligations | **Approved (Session 023)** |
+| Executive leadership | Chief Marketing Officer | AI | AI CMO role workflow/capability; no dedicated always-on agent assumed | Commercial/marketing recommendations and delegated work | CEO approval for customer commitments, pricing, and commercial-term changes | **Approved (Session 023)** |
 | Finance | VP – Finance | AI (proposed) | Branch workflow or delegated AI capability | Within CFO-approved financial procedures | CFO; CEO for material commitments | Proposed |
 | Security & Testing | SVP – Security & Testing | AI (proposed) | Branch workflow or delegated AI capability | Coordinates security and independent testing work | CISO; CEO for exceptions | Proposed |
 | Data & AI | SVP – Data & AI | AI (proposed) | Branch workflow or delegated AI capability | Directs AI research and data/generation work | CTO; independent QA remains separate | Proposed |
@@ -40,4 +40,11 @@ Track which organizational roles are performed or supported by humans, AI agents
 - Consequential decisions must have explicit approval and escalation boundaries.
 - Review assignments as responsibilities, capabilities, and risk change.
 
-**Session 021 status:** Human CEO and AI CoS are the only approved assignments. All other rows are proposals and remain subject to CEO approval or revision.
+**Current assignment status (Session 023):** Human CEO, AI CoS, AI CFO, AI CISO, AI CTO, AI COO, and AI CMO are approved. The remaining middle-management and operating-department rows remain proposed unless otherwise marked. Session 021 records the historical status at its close; Session 023 approved the five additional C-suite assignments.
+
+
+## Current governance notes — Session 023
+
+- The five C-suite AI assignments are approved, but this does not require five continuously running agents or grant approval authority by role alone.
+- The CEO's resource ceiling, model-tier allocation targets, and concurrency limits are governed by [Session 023](../sessions/023-organizational-governance-and-performance-management.md).
+- The CoS owns the central organizational task registry and vendor-agnostic model catalog. Executives remain accountable for branch execution and task-level model selection within approved guardrails.
