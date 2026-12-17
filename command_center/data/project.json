@@ -1749,13 +1749,13 @@
       "from": "01_product/sessions/023-organizational-governance-and-performance-management.md",
       "to": "01_product/roles/authority_and_escalation.md",
       "kind": "updates",
-      "tooltip": "Session 023 defines CEO approval, notification, and delegated-authority boundaries, subscription thresholds, tier allocation targets, worker concurrency limits, and model/provider approval authority."
+      "tooltip": "Session 023 defines CEO approval, notification, and delegated-authority boundaries, subscription thresholds, tier allocation targets, worker concurrency limits, and model/provider approval authority. It also records the on-demand performance-reporting decision."
     },
     {
       "from": "01_product/sessions/023-organizational-governance-and-performance-management.md",
       "to": "01_product/roles/CoS/overview.txt",
       "kind": "updates",
-      "tooltip": "Session 023 adds the CoS's central task registry, on-demand performance reporting, resource monitoring, CEO escalation, model catalog ownership, and future Research Prompt Log coordination responsibilities."
+      "tooltip": "Session 023 confirms on-demand performance reporting and CoS ownership of the model catalog. It proposes, but does not explicitly approve, a central task registry and detailed performance-measurement framework."
     },
     {
       "from": "01_product/sessions/023-organizational-governance-and-performance-management.md",
