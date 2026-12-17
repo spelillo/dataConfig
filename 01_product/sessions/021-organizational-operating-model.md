@@ -28,7 +28,7 @@ Executives select models, reasoning effort, workers, and execution approach for 
 
 The saved-skills inventory exposed one installed skill: Plugin Management. It is approved as a shared organizational capability coordinated by the CoS. Executives identify when an external integration materially helps their branch; the CoS coordinates discovery, connection, permissions, and availability. No other installed skills were exposed in the reviewed workspace.
 
-No FEATURE SPEC was explicitly designated during this session. The later Codex/development-dashboard discussion was explicitly excluded by the user from this session closeout and is not recorded as a Session 021 decision or specification.
+No FEATURE SPEC was explicitly designated during this session.
 
 ---
 
@@ -410,7 +410,7 @@ The organizational model, assignment matrix, authority boundaries, and CoS opera
 Research may be needed for model/provider capabilities, cost comparisons, privacy classifications, and realistic AI operating costs. The resource-tier framework is approved, but tier thresholds and budget economics remain open.
 
 ### Design (03)
-No customer-facing product design is required by this session. This session does not approve an internal dashboard or other interface feature.
+No customer-facing product design deliverables were produced or approved in this session.
 
 ### Development Planning (04)
 When the organization is ready to implement agent orchestration, translate the approved workflow into technical architecture: task/assignment records, state transitions, handoff events, checklists, approvals, evidence, model/resource records, permissions, and auditability. Do not assume implementation details from this conceptual operating model.
@@ -452,7 +452,6 @@ Recommended next session: **Session 022 — Agent Architecture & Execution Proce
 - Plugin Management is the only installed skill exposed in this review. It is a shared CoS-coordinated capability, not a separate agent/department. Future skills should be mapped rather than duplicated.
 - Exact numeric authority thresholds, budget limits, model catalog entries, detailed role assignments, and task-record implementation remain open.
 - No FEATURE SPEC was explicitly marked in Session 021.
-- The later Codex/development-dashboard discussion is excluded from this session record at the user's direction.
 
 ---
 
