@@ -1676,13 +1676,13 @@
     {
       "from": "00_architecting_sessions/012-generation-engine-architecture.md",
       "to": "01_product/sessions/022-agentic-orchestration.md",
-      "kind": "constrains",
+      "kind": "constrained-by",
       "tooltip": "Session 012 preserves deterministic Generation Engine and Coordinator responsibilities; Session 022 assigns dave customer-experience coordination without transferring generation execution authority."
     },
     {
       "from": "00_architecting_sessions/013-validation-repair-and-quality.md",
       "to": "01_product/sessions/022-agentic-orchestration.md",
-      "kind": "constrains",
+      "kind": "constrained-by",
       "tooltip": "Session 013 establishes Check-All's independent validation and acceptance authority; Session 022 preserves that boundary in dave's Validation & Results workflow."
     },
     {
