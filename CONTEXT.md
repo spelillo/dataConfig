@@ -35,7 +35,8 @@ The Product lifecycle stage begins after Architecting closes with Session 017.
 - Session 018 — [Business Model & Problem Definition](./01_product/sessions/018-business-model-and-problem-definition.md) establishes the foundational problem, initial customer-led infrastructure business model, value proposition, unified platform-usage commercial direction, proposed subscription/overage behavior, and future opportunities. Pricing, metering economics, and dataset commercialization remain proposals or open questions.
 - Session 019 — Requirements & Roadmap is the recommended next Product session.
 - Session 020 — Target Customers & Use Cases is planned.
-- Session 021 — Roles is planned.
+- Session 020 — [Role Definitions & Organizational Model](./01_product/sessions/020-role-definitions-and-organizational-model.md) defines the 22 organizational roles.
+- Session 021 — [Organizational Operating Model](./01_product/sessions/021-organizational-operating-model.md) establishes the initial assignment status, CoS workflow, delegation and review model, checklist discipline, authority boundaries, model-resource policy, and shared skill mapping.
 
 Product session records are historical knowledge records. The living documents in 01_product/ carry forward the current product definition. Do not treat proposals, pricing hypotheses, or future opportunities as approved launch requirements.
 
