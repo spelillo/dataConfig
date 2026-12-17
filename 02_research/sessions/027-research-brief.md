@@ -70,3 +70,15 @@ All three proposed subscriptions lose money in the last two cases if they includ
 ## Session evidence
 
 [Prompt history and executive reviews](../prompt-log.md) · [Product requirements](../../01_product/requirements.md) · [Business model](../../01_product/business-model.md). CMO led synthesis. CoS verified the comparison and cost sensitivity. No outreach, private data, paid execution, benchmark, implementation or change to Product. This records 02-R1 work only.
+
+## CEO follow-up · December 17, 2026
+
+The CEO then requested direct validation, timing, benchmarking and pricing simulations. This extends the original desk research. The following measurements apply only to a standalone local reference.
+
+**Pricing recommendation.** Compare usage-only with limited subscriptions in a buyer test. [1,920 pricing scenarios and reproducible simulation](../cost-analysis/027-simulation.md) show why the earlier unlimited loss does not settle the question. At twenty large complex jobs, charging $4 per accepted delivery leaves $50.82 before support and overhead. A $27 subscription including $36 of work plus authorized overages leaves $42.08. The buyer saves $9 with the subscription. With mostly small, occasional buyers, usage-only can need more than three times the paying accounts to match contribution. No forecast or price approval follows.
+
+**Demand and authority.** [Additional evidence](../customer-discovery/027-followup.md) supports recurring enterprise test-data refreshes and a bundled commercial purchase. No confirmed signer or budget for this product. Ask the technical evaluator and budget owner to reconstruct the last purchase together. No outreach was authorized or conducted.
+
+**Effort and performance.** [Six local trials](../technology/027-reference.md) measured first generation, repeat with a saved configuration and repeat by rebuilding. The 100K runs took 0.190/0.185/0.183 seconds respectively. At 1.2M they took 2.232/2.206/2.251 seconds. No clear speed advantage follows from a single trial per condition. These simple local timings include ZIP verification. They exclude human work, hosted delivery and AI, so cannot replace cloud cost assumptions. No runnable product exists in Stage 05. Matched human effort and end-to-end product performance remain open.
+
+Live assignments under 02-R1 §7, separate from the four completed prompts. COO reviewed demand, CFO led economics and reproduced CoS calculations, CTO ran the benchmark with independent QA. Existing OpenAI executive requests used gpt-6.2-sol Advanced medium, QA requested gpt-6-luna Standard low for read-only reconciliation. QA checked source and six raw results without rerunning. Actual settings and individual usage unavailable. Five-hour usage reached 90%, so work was restricted to required review and delivery. No spend or product changes.

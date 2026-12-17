@@ -741,6 +741,12 @@
               "name": "027-economics.md",
               "path": "02_research/cost-analysis/027-economics.md",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/02_research/cost-analysis/027-economics.md"
+            },
+            {
+              "type": "file",
+              "name": "027-simulation.md",
+              "path": "02_research/cost-analysis/027-simulation.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/02_research/cost-analysis/027-simulation.md"
             }
           ]
         },
@@ -760,6 +766,12 @@
               "name": "027-workflows.md",
               "path": "02_research/customer-discovery/027-workflows.md",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/02_research/customer-discovery/027-workflows.md"
+            },
+            {
+              "type": "file",
+              "name": "027-followup.md",
+              "path": "02_research/customer-discovery/027-followup.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/02_research/customer-discovery/027-followup.md"
             }
           ]
         },
@@ -779,6 +791,12 @@
               "name": "027-feasibility.md",
               "path": "02_research/technology/027-feasibility.md",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/02_research/technology/027-feasibility.md"
+            },
+            {
+              "type": "file",
+              "name": "027-reference.md",
+              "path": "02_research/technology/027-reference.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/02_research/technology/027-reference.md"
             }
           ]
         },
@@ -1948,6 +1966,24 @@
       "kind": "informs",
       "tooltip": "Session 027 research scope and evidence.",
       "from": "02_research/cost-analysis/027-economics.md",
+      "to": "02_research/sessions/027-research-brief.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 027 research scope and evidence.",
+      "from": "02_research/cost-analysis/027-simulation.md",
+      "to": "02_research/sessions/027-research-brief.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 027 research scope and evidence.",
+      "from": "02_research/customer-discovery/027-followup.md",
+      "to": "02_research/sessions/027-research-brief.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 027 research scope and evidence.",
+      "from": "02_research/technology/027-reference.md",
       "to": "02_research/sessions/027-research-brief.md"
     }
   ]
