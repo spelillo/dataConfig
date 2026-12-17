@@ -7,9 +7,9 @@
     "description": "Repository map for the dataConfig AI-PVDLC workspace.",
     "source_of_truth": "Markdown files in this repository",
     "active_session": {
-      "number": "020",
-      "title": "Role Definitions & Organizational Model",
-      "path": "01_product/sessions/020-role-definitions-and-organizational-model.md"
+      "number": "021",
+      "title": "Organizational Operating Model",
+      "path": "01_product/sessions/021-organizational-operating-model.md"
     }
   },
   "root_files": [
@@ -654,6 +654,12 @@
               "name": "020-role-definitions-and-organizational-model.md",
               "path": "01_product/sessions/020-role-definitions-and-organizational-model.md",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/sessions/020-role-definitions-and-organizational-model.md"
+            },
+            {
+              "type": "file",
+              "name": "021-organizational-operating-model.md",
+              "path": "01_product/sessions/021-organizational-operating-model.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/sessions/021-organizational-operating-model.md"
             }
           ]
         }
@@ -1600,6 +1606,54 @@
       "to": "_shared/decision-log.md",
       "kind": "records",
       "tooltip": "Session 020's approved organizational role-definition decisions are summarized in the shared decision log; the session record preserves the full role inventory, rationale, boundaries, and unresolved assignment work."
+    },
+    {
+      "from": "01_product/sessions/021-organizational-operating-model.md",
+      "to": "01_product/roles/CoS/overview.txt",
+      "kind": "defines",
+      "tooltip": "Session 021 defines the approved CoS intake, delegation, review, checklist, model-resource coordination, and shared Plugin Management responsibilities recorded in the living CoS role overview."
+    },
+    {
+      "from": "01_product/sessions/021-organizational-operating-model.md",
+      "to": "01_product/roles/agent_assignment_matrix.md",
+      "kind": "updates",
+      "tooltip": "Session 021 approves the Human CEO and AI CoS assignments and records proposed, unapproved capability patterns for the other roles."
+    },
+    {
+      "from": "01_product/sessions/021-organizational-operating-model.md",
+      "to": "01_product/roles/authority_and_escalation.md",
+      "kind": "updates",
+      "tooltip": "Session 021 adds initial authority boundaries, AI-specific approval rules, task lifecycle states, and escalation requirements; numeric limits remain open."
+    },
+    {
+      "from": "01_product/sessions/021-organizational-operating-model.md",
+      "to": "01_product/roles/overview.txt",
+      "kind": "updates",
+      "tooltip": "Session 021 adds the operating-model principles for delegation, evidence-based checklists, independent QA, and executive model/resource autonomy."
+    },
+    {
+      "from": "01_product/sessions/021-organizational-operating-model.md",
+      "to": "01_product/CONTEXT.md",
+      "kind": "informs",
+      "tooltip": "Session 021 establishes the current Product-stage organizational operating model and identifies unresolved assignments, budgets, thresholds, and task-record needs."
+    },
+    {
+      "from": "01_product/sessions/021-organizational-operating-model.md",
+      "to": "01_product/sessions/README.md",
+      "kind": "records",
+      "tooltip": "The Product session archive indexes Session 021 and summarizes its scope and unresolved follow-on work."
+    },
+    {
+      "from": "01_product/sessions/021-organizational-operating-model.md",
+      "to": "_shared/decision-log.md",
+      "kind": "records",
+      "tooltip": "The shared decision log records Session 021's approved organizational operating decisions; the session record preserves detailed rationale, proposals, and open questions."
+    },
+    {
+      "from": "01_product/sessions/021-organizational-operating-model.md",
+      "to": "01_product/sessions/020-role-definitions-and-organizational-model.md",
+      "kind": "builds-on",
+      "tooltip": "Session 021 builds on Session 020's completed 22-role definitions and leaves the approved reporting hierarchy unchanged."
     }
   ]
 }
