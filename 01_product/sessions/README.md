@@ -11,7 +11,7 @@ This directory preserves the historical working records created during the Produ
 | 020 | Role Definitions & Organizational Model | Concise definitions for all 22 established roles, functional responsibilities, reporting relationships, authority boundaries, and remaining assignment work | [Session 020](./020-role-definitions-and-organizational-model.md) |
 | 021 | Organizational Operating Model | Human/AI/shared assignment proposals, approved CEO and CoS assignments, CoS workflow, delegation, checklists, reviews, authority, model-resource policy, and shared skill mapping | [Session 021](./021-organizational-operating-model.md) |
 | 022 | Agentic Orchestration | Unified organizational/product agentic architecture, CoS and dave boundaries, dave's product workflows, workflow accountability, operating procedure, and separation of general product support | [Session 022](./022-agentic-orchestration.md) |
-| 023 | Organizational Governance and Performance Management | Approved executive assignments, CEO oversight, AI resource limits and allocation, task tracking, on-demand performance reporting, future Research Prompt Log governance, and model catalog approval | [Session 023](./023-organizational-governance-and-performance-management.md) |
+| 023 | Organizational Governance and Performance Management | Approved executive assignments, CEO oversight, AI resource limits and allocation, proposed task tracking, on-demand performance reporting, future Research Prompt Log governance, and model catalog approval | [Session 023](./023-organizational-governance-and-performance-management.md) |
 
 ## How to use this archive
 
