@@ -11,6 +11,7 @@ This directory preserves the historical working records created during the Produ
 | 020 | Role Definitions & Organizational Model | Concise definitions for all 22 established roles, functional responsibilities, reporting relationships, authority boundaries, and remaining assignment work | [Session 020](./020-role-definitions-and-organizational-model.md) |
 | 021 | Organizational Operating Model | Human/AI/shared assignment proposals, approved CEO and CoS assignments, CoS workflow, delegation, checklists, reviews, authority, model-resource policy, and shared skill mapping | [Session 021](./021-organizational-operating-model.md) |
 | 022 | Agentic Orchestration | Unified organizational/product agentic architecture, CoS and dave boundaries, dave's product workflows, workflow accountability, operating procedure, and separation of general product support | [Session 022](./022-agentic-orchestration.md) |
+| 023 | Organizational Governance and Performance Management | Approved executive assignments, CEO oversight, AI resource limits and allocation, task tracking, on-demand performance reporting, future Research Prompt Log governance, and model catalog approval | [Session 023](./023-organizational-governance-and-performance-management.md) |
 
 ## How to use this archive
 
@@ -36,3 +37,8 @@ This directory preserves the historical working records created during the Produ
 ### Session 021 — Organizational Operating Model
 
 [Session 021 — Organizational Operating Model](./021-organizational-operating-model.md) establishes the approved Human CEO and AI CoS assignments; proposed capability patterns for the other 20 roles; the CoS intake, delegation, review, escalation, and reporting workflow; checklist-driven execution and evidence-based handoffs; initial authority boundaries; executive model/resource autonomy within CEO policy; and Plugin Management as a shared CoS-coordinated capability. Numeric budget/authority limits, model catalog entries, and remaining role assignments are unresolved.
+
+
+### Session 023 — Organizational Governance and Performance Management
+
+[Session 023 — Organizational Governance and Performance Management](./023-organizational-governance-and-performance-management.md) approves AI assignments for all five C-suite executives; establishes CEO approval/notification/delegation boundaries, subscription and resource allocation controls, CoS task tracking and on-demand performance reporting, and vendor-agnostic model catalog governance. It also approves a hybrid Prompt Log/Codex execution approach for Topic 03 — Research only; it is not active during Product.
