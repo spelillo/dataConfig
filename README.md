@@ -4,7 +4,7 @@
 >
 > ---
 >
-> ## 1. Session starter prompt
+> ## 1. Stage 00–01 session starter prompt
 >
 > Copy this prompt at the beginning of each new session. Replace the bracketed placeholders.
 >
@@ -44,7 +44,7 @@
 >
 > ---
 >
-> ## 2. Session ender prompt
+> ## 2. Stage 00–01 session ender prompt
 >
 > Copy this prompt when the session is complete. The purpose is to turn the conversation into durable project knowledge and prepare the next session.
 >
@@ -129,6 +129,12 @@
 > The goal is that no important decision, requirement, constraint, rationale, or unresolved question remains only in the conversation. Future sessions must be able to continue from the repository's documented state.
 > ```
 >
+> 
+
+> **Scope:** The two prompts above remain the standard for **Stage 00 — Architecting** and **Stage 01 — Product**. Their prompt bodies are intentionally unchanged.
+>
+> **Stages 02–05 — Codex Organizational Execution Prompts:** Research, Design, Development Planning, and Development use the stage-specific starter and ender prompts in [`_shared/codex-session-prompts.md`](./_shared/codex-session-prompts.md). These prompts apply the approved organizational hierarchy, model/resource governance, Prompt Log controls, and stage-specific execution boundaries.
+
 > ---
 >
 > **Session operating standard:** At session start, inspect the Command Center's repository map and relevant file connections before doing substantive work. At session close, update the Markdown record and affected project documents first, then reconcile the Command Center tree and connections to match those repository changes. Validate the JSON and commit/push all related updates together. Markdown remains the source of truth; the Command Center is its navigational representation.
