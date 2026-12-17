@@ -7,9 +7,9 @@
     "description": "Repository map for the dataConfig AI-PVDLC workspace.",
     "source_of_truth": "Markdown files in this repository",
     "active_session": {
-      "number": "021",
-      "title": "Organizational Operating Model",
-      "path": "01_product/sessions/021-organizational-operating-model.md"
+      "number": "022",
+      "title": "Agentic Orchestration",
+      "path": "01_product/sessions/022-agentic-orchestration.md"
     }
   },
   "root_files": [
@@ -660,6 +660,12 @@
               "name": "021-organizational-operating-model.md",
               "path": "01_product/sessions/021-organizational-operating-model.md",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/sessions/021-organizational-operating-model.md"
+            },
+            {
+              "type": "file",
+              "name": "022-agentic-orchestration.md",
+              "path": "01_product/sessions/022-agentic-orchestration.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/sessions/022-agentic-orchestration.md"
             }
           ]
         }
@@ -1654,6 +1660,78 @@
       "to": "01_product/sessions/020-role-definitions-and-organizational-model.md",
       "kind": "builds-on",
       "tooltip": "Session 021 builds on Session 020's completed 22-role definitions and leaves the approved reporting hierarchy unchanged."
+    },
+    {
+      "from": "01_product/sessions/021-organizational-operating-model.md",
+      "to": "01_product/sessions/022-agentic-orchestration.md",
+      "kind": "foundation",
+      "tooltip": "Session 021 establishes the organizational hierarchy and CoS operating model; Session 022 defines dave's separate product-side orchestration scope without changing company reporting lines."
+    },
+    {
+      "from": "00_architecting_sessions/010-dave-and-intelligence-architecture.md",
+      "to": "01_product/sessions/022-agentic-orchestration.md",
+      "kind": "foundation",
+      "tooltip": "Session 010 defines dave's bounded intelligence capabilities and structured context; Session 022 organizes those responsibilities into six product workflows and an operating procedure."
+    },
+    {
+      "from": "00_architecting_sessions/012-generation-engine-architecture.md",
+      "to": "01_product/sessions/022-agentic-orchestration.md",
+      "kind": "constrains",
+      "tooltip": "Session 012 preserves deterministic Generation Engine and Coordinator responsibilities; Session 022 assigns dave customer-experience coordination without transferring generation execution authority."
+    },
+    {
+      "from": "00_architecting_sessions/013-validation-repair-and-quality.md",
+      "to": "01_product/sessions/022-agentic-orchestration.md",
+      "kind": "constrains",
+      "tooltip": "Session 013 establishes Check-All's independent validation and acceptance authority; Session 022 preserves that boundary in dave's Validation & Results workflow."
+    },
+    {
+      "from": "00_architecting_sessions/015-workbench-architecture-and-workflow.md",
+      "to": "01_product/sessions/022-agentic-orchestration.md",
+      "kind": "foundation",
+      "tooltip": "Session 015 defines the customer-facing Workbench, review, progress, results, and history experiences; Session 022 defines dave's coordination responsibilities across that existing journey."
+    },
+    {
+      "from": "00_architecting_sessions/016-generation-program-and-execution-orchestration.md",
+      "to": "01_product/sessions/022-agentic-orchestration.md",
+      "kind": "constrains",
+      "tooltip": "Session 016 assigns request resolution, preflight, execution state, and event history to the Generation Program; Session 022 keeps dave in the customer-experience coordination role."
+    },
+    {
+      "from": "01_product/sessions/022-agentic-orchestration.md",
+      "to": "01_product/CONTEXT.md",
+      "kind": "informs",
+      "tooltip": "Session 022 establishes the current Product-stage agentic operating boundaries and dave workflow model summarized in Product Context."
+    },
+    {
+      "from": "01_product/sessions/022-agentic-orchestration.md",
+      "to": "01_product/roles/CTO/roles/AI_Research_and_Intelligence/README.md",
+      "kind": "updates",
+      "tooltip": "Session 022 clarifies dave's product-side orchestration scope and the department's boundary from deterministic generation, independent validation, and general customer support."
+    },
+    {
+      "from": "01_product/sessions/022-agentic-orchestration.md",
+      "to": "01_product/sessions/README.md",
+      "kind": "records",
+      "tooltip": "The Product session archive indexes Session 022 and summarizes its decisions, workflows, and remaining open questions."
+    },
+    {
+      "from": "01_product/sessions/022-agentic-orchestration.md",
+      "to": "_shared/decision-log.md",
+      "kind": "records",
+      "tooltip": "The shared decision log captures Session 022's approved agentic architecture, dave scope, workflow accountability, operating procedure, and feedback route."
+    },
+    {
+      "from": "01_product/sessions/022-agentic-orchestration.md",
+      "to": "01_product/roles/organizational_chart.md",
+      "kind": "confirms",
+      "tooltip": "Session 022 confirms the existing corporate reporting hierarchy: dave remains within CTO AI Research & Intelligence and does not become a separate executive or corporate CoS."
+    },
+    {
+      "from": "01_product/sessions/022-agentic-orchestration.md",
+      "to": "01_product/roles/COO/overview.txt",
+      "kind": "confirms",
+      "tooltip": "Session 022 preserves the COO's existing customer affairs and feedback responsibilities, including the organizational feedback route through COO, CoS, and CEO."
     }
   ]
 }
