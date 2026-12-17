@@ -7,9 +7,9 @@
     "description": "Repository map for the dataConfig AI-PVDLC workspace.",
     "source_of_truth": "Markdown files in this repository",
     "active_session": {
-      "number": "025",
-      "title": "Session Procedures",
-      "path": "01_product/sessions/025-session-procedures.md"
+      "number": "026",
+      "title": "Initial Research objectives",
+      "path": "02_research/sessions/026-initial-research-objectives.md"
     }
   },
   "root_files": [
@@ -763,6 +763,25 @@
           "name": "CONTEXT.md",
           "path": "02_research/CONTEXT.md",
           "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/02_research/CONTEXT.md"
+        },
+        {
+          "type": "folder",
+          "name": "sessions",
+          "path": "02_research/sessions",
+          "children": [
+            {
+              "type": "file",
+              "name": "026-initial-research-objectives.md",
+              "path": "02_research/sessions/026-initial-research-objectives.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/02_research/sessions/026-initial-research-objectives.md"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "prompt-log.md",
+          "path": "02_research/prompt-log.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/02_research/prompt-log.md"
         }
       ]
     },
@@ -1852,6 +1871,24 @@
       "to": "AGENTS.md",
       "kind": "informs",
       "tooltip": "P-175 grants standing authorization to commit and push completed tasks unless the CEO directs otherwise."
+    },
+    {
+      "kind": "informs",
+      "tooltip": "The Product baseline sets the launch, validation, scale and commercial questions for Research.",
+      "from": "01_product/requirements.md",
+      "to": "02_research/sessions/026-initial-research-objectives.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 026 proposes four research briefs for Session 027.",
+      "from": "02_research/sessions/026-initial-research-objectives.md",
+      "to": "02_research/prompt-log.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Part I and 02-R1 govern prompt readiness and release.",
+      "from": "_shared/codex-session-prompts.md",
+      "to": "02_research/prompt-log.md"
     }
   ]
 }
