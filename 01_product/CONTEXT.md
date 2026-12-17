@@ -33,3 +33,5 @@ The next recommended Product work remains to translate validated customer and ma
 - Organizational performance reports are on demand, not scheduled. Significant issues are still escalated immediately.
 - A hybrid Prompt Log/Codex workflow is approved for future Topic 03 — Research only; do not activate it during Product.
 - The CoS and dave remain parallel orchestration centers for distinct organizational and customer-product domains.
+
+[Session 024](./sessions/024-delegation-verification.md) records the CEO’s standing authorization for automatic substantive delegation within existing limits, the disclosed fallback and live tests. Product is closed. Research awaits authorization.

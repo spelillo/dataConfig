@@ -277,3 +277,11 @@ Add decisions here when sufficiently established. Keep detailed rationale, alter
 | P-166 | CoS owns a vendor-agnostic model catalog; CoS may approve new models from an existing approved provider after CTO review if no additional spending or policy exception is involved; new providers and spending require CEO approval. | Approved governance | [Session 023](../01_product/sessions/023-organizational-governance-and-performance-management.md) |
 | P-167 | Initial model defaults are GPT-6.3 Astra for CoS, GPT-6.2 Sol for executives, and GPT-6 Luna for workers; model tier and reasoning effort are distinct and model names are not permanent dependencies. | Approved initial defaults | [Session 023](../01_product/sessions/023-organizational-governance-and-performance-management.md) |
 | P-168 | A hybrid Prompt Log accumulates versioned approved Codex prompts and executes controlled batches at defined Research workstream milestones; the workflow is not activated during Product and is distinct from the organizational task registry. | Approved future Research-stage principle; not active yet | [Session 023](../01_product/sessions/023-organizational-governance-and-performance-management.md) |
+
+## Session 024 — Delegation Verification
+
+| ID | Decision | Status | Origin |
+|---|---|---|---|
+| P-169 | Keep GPT-6.3 Astra at Medium effort as the CoS preference. Premium remains the internal tier. | Approved | [Session 024](../01_product/sessions/024-delegation-verification.md) |
+| P-170 | When an executive cannot launch its chosen worker, the CoS may launch it, return evidence for executive review and disclose the fallback. | Approved | [Session 024](../01_product/sessions/024-delegation-verification.md) |
+| P-171 | Delegate substantive assignments automatically within existing authority. Preserve CEO approval, notification and escalation boundaries. | Approved | [Session 024](../024-delegation-verification.md) |

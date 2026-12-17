@@ -7,9 +7,9 @@
     "description": "Repository map for the dataConfig AI-PVDLC workspace.",
     "source_of_truth": "Markdown files in this repository",
     "active_session": {
-      "number": "022",
-      "title": "Agentic Orchestration",
-      "path": "01_product/sessions/022-agentic-orchestration.md"
+      "number": "024",
+      "title": "Delegation Verification",
+      "path": "01_product/sessions/024-delegation-verification.md"
     }
   },
   "root_files": [
@@ -678,6 +678,12 @@
               "name": "023-organizational-governance-and-performance-management.md",
               "path": "01_product/sessions/023-organizational-governance-and-performance-management.md",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/sessions/023-organizational-governance-and-performance-management.md"
+            },
+            {
+              "type": "file",
+              "name": "024-delegation-verification.md",
+              "path": "01_product/sessions/024-delegation-verification.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/sessions/024-delegation-verification.md"
             }
           ]
         }
@@ -1810,6 +1816,12 @@
       "to": "_shared/decision-log.md",
       "kind": "implements",
       "tooltip": "The Codex prompt pack applies the approved organizational governance and resource decisions, including the Research-stage start of Prompt Log/Codex execution governance."
+    },
+    {
+      "from": "01_product/sessions/024-delegation-verification.md",
+      "to": "AGENTS.md",
+      "kind": "informs",
+      "tooltip": "Session 024 records the CoS reasoning preference and the delegated worker launch fallback."
     }
   ]
 }

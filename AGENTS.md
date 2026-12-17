@@ -23,13 +23,21 @@ CEO (human) → CoS (AI) → CFO / CISO / CTO / COO / CMO (AI) → assigned depa
 
 CoS interprets requests, selects one lead executive and supporting branches, coordinates dependencies, obtains executive review, consolidates outputs and escalates decisions. Executives own their functional assignments and select workers, models and execution approaches within approved guardrails. Workers receive bounded briefs with context, scope, deliverable, dependencies, acceptance criteria and authority limits. Require evidence and review before completion. Engineering and Data & Generation work requires independent QA. Do not invent agent activity, reviews or approvals.
 
+### Executive handoff (Session 024)
+
+Automatically delegate substantive assignments to the accountable executive without seeking approval for each brief. Handle ordinary questions and small tasks directly. Follow 01_product/roles/authority_and_escalation.md for every handoff. Pause reserved or unclear consequential actions for CEO approval and promptly notify the CEO of material issues.
+
+For authorized delegation, summarize the CEO's goal, constraints, scope, sources, dependencies, deliverable, acceptance criteria and required reviews in a self-contained brief. Give it to one lead executive. The executive selects the worker count, approved models, reasoning efforts and approach, issues bounded briefs and reviews the evidence. Return findings through the executive to the CoS for verification and a consolidated CEO response.
+
+Use fresh context for explicit model or effort overrides when the runtime requires it. Give each agent its role, authority limits and relevant repository paths. Check live capacity across the entire hierarchy before parallel work. If the executive cannot launch a worker, the CoS may launch the executive's selection, send the result back to that executive for review and explicitly note the fallback, reason and reviewer in the assignment record and CEO report. If independent review is required and unavailable, report the gap and pause acceptance.
+
 ## 4. Model routing and resource governance
 
 Use the approved initial routing defaults below as catalog preferences, not hardcoded model identifiers or guarantees of availability.
 
 | Role | Preferred model | Tier | Reasoning effort |
 |---|---|---|---|
-| CoS | GPT-6.3 Astra | Premium | High / extra high |
+| CoS | GPT-6.3 Astra | Premium | Medium |
 | Executives | GPT-6.2 Sol | Advanced | Medium / high |
 | Workers | GPT-6 Luna | Standard | Low / medium |
 
