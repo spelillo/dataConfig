@@ -55,7 +55,9 @@ Follow authority_and_escalation.md. CEO approval is required for spending, strat
 
 ## 6. Lifecycle and execution
 
-Follow the applicable session starter/ender in README.md or _shared/codex-session-prompts.md. Respect stage boundaries; do not implement from session transcripts alone. The Prompt Log workflow begins in Stage 02 — Research. Approved is not Ready for Execution; verify dependencies, acceptance criteria, authorization and workstream milestones before executing controlled batches. Do not treat the proposed task registry or performance framework as approved.
+Use README.md for Stage 00–01 starters and enders. For Stages 02–05, resolve short or natural-language session requests through [_shared/codex-session-prompts.md](./_shared/codex-session-prompts.md). Run Part I and the selected stage procedure, including §9 for R1 startup or §10 for R2 closeout. Recover prior handoffs from the repository. Short requests retain all authorization and evidence requirements. Session 025 records this procedure.
+
+Respect stage boundaries; do not implement from session transcripts alone. The Prompt Log workflow begins in Stage 02 — Research. Approved is not Ready for Execution; verify dependencies, acceptance criteria, authorization and workstream milestones before executing controlled batches. Do not treat the proposed task registry or performance framework as approved.
 
 ## 7. Knowledge management and traceability
 

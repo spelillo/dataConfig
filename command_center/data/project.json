@@ -7,9 +7,9 @@
     "description": "Repository map for the dataConfig AI-PVDLC workspace.",
     "source_of_truth": "Markdown files in this repository",
     "active_session": {
-      "number": "024",
-      "title": "Delegation Verification",
-      "path": "01_product/sessions/024-delegation-verification.md"
+      "number": "025",
+      "title": "Session Procedures",
+      "path": "01_product/sessions/025-session-procedures.md"
     }
   },
   "root_files": [
@@ -684,6 +684,12 @@
               "name": "024-delegation-verification.md",
               "path": "01_product/sessions/024-delegation-verification.md",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/sessions/024-delegation-verification.md"
+            },
+            {
+              "type": "file",
+              "name": "025-session-procedures.md",
+              "path": "01_product/sessions/025-session-procedures.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/sessions/025-session-procedures.md"
             }
           ]
         }
@@ -1822,6 +1828,18 @@
       "to": "AGENTS.md",
       "kind": "informs",
       "tooltip": "Session 024 records the CoS reasoning preference and the delegated worker launch fallback."
+    },
+    {
+      "from": "01_product/sessions/025-session-procedures.md",
+      "to": "_shared/codex-session-prompts.md",
+      "kind": "informs",
+      "tooltip": "Session 025 establishes short invocations, stage-specific delegation and execution evidence for closeout."
+    },
+    {
+      "from": "01_product/sessions/025-session-procedures.md",
+      "to": "AGENTS.md",
+      "kind": "informs",
+      "tooltip": "The standing instructions route natural-language session requests to the shared procedures approved in Session 025."
     }
   ]
 }

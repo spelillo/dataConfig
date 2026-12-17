@@ -284,4 +284,12 @@ Add decisions here when sufficiently established. Keep detailed rationale, alter
 |---|---|---|---|
 | P-169 | Keep GPT-6.3 Astra at Medium effort as the CoS preference. Premium remains the internal tier. | Approved | [Session 024](../01_product/sessions/024-delegation-verification.md) |
 | P-170 | When an executive cannot launch its chosen worker, the CoS may launch it, return evidence for executive review and disclose the fallback. | Approved | [Session 024](../01_product/sessions/024-delegation-verification.md) |
-| P-171 | Delegate substantive assignments automatically within existing authority. Preserve CEO approval, notification and escalation boundaries. | Approved | [Session 024](../024-delegation-verification.md) |
+| P-171 | Delegate substantive assignments automatically within existing authority. Preserve CEO approval, notification and escalation boundaries. | Approved | [Session 024](../01_product/sessions/024-delegation-verification.md) |
+
+## Session 025 — Session Procedures
+
+| ID | Decision | Status | Origin |
+|---|---|---|---|
+| P-172 | Apply shared startup and closeout to the full and short Stage 02–05 procedures. Check runtime capacity, brief agents with self-contained context, reconcile actual reviews and preserve resource evidence and a next-session handoff. | Approved | [Session 025](../01_product/sessions/025-session-procedures.md) |
+| P-173 | Delegate current authorized work directly. Release queued Prompt Log work only at authorized milestones after verifying readiness. Preserve stage-specific controls and independent QA. | Approved | [Session 025](../01_product/sessions/025-session-procedures.md) |
+| P-174 | Verify authority and technical ability separately for local commits and remote pushes. Report each outcome independently. | Approved | [Session 025](../01_product/sessions/025-session-procedures.md) |

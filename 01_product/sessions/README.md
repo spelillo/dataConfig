@@ -13,6 +13,7 @@ This directory preserves the historical working records created during the Produ
 | 022 | Agentic Orchestration | Unified organizational/product agentic architecture, CoS and dave boundaries, dave's product workflows, workflow accountability, operating procedure, and separation of general product support | [Session 022](./022-agentic-orchestration.md) |
 | 023 | Organizational Governance and Performance Management | Approved executive assignments, CEO oversight, AI resource limits and allocation, proposed task tracking, on-demand performance reporting, future Research Prompt Log governance, and model catalog approval | [Session 023](./023-organizational-governance-and-performance-management.md) |
 | 024 | Delegation Verification | Organizational addendum covering CoS effort, executive handoffs and live testing | [Session 024](./024-delegation-verification.md) |
+| 025 | Session Procedures | Organizational addendum covering short invocations, delegation and session handoffs | [Session 025](./025-session-procedures.md) |
 
 ## How to use this archive
 

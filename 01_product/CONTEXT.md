@@ -35,3 +35,5 @@ The next recommended Product work remains to translate validated customer and ma
 - The CoS and dave remain parallel orchestration centers for distinct organizational and customer-product domains.
 
 [Session 024](./sessions/024-delegation-verification.md) records the CEO’s standing authorization for automatic substantive delegation within existing limits, the disclosed fallback and live tests. Product is closed. Research awaits authorization.
+
+[Session 025](./sessions/025-session-procedures.md) updates [session procedures](../_shared/codex-session-prompts.md) for Stages 02–05 without reopening Product or starting Research.
