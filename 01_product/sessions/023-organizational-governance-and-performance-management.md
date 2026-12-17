@@ -3,7 +3,7 @@
 **Session:** 023  
 **Date:** 2026-12-17  
 **Lifecycle stage:** 01 — Product  
-**Status:** Closed — executive assignments, CEO oversight, resource controls, task tracking and performance reporting, Prompt Log governance principles, and model catalog governance approved. Technical implementation remains deferred to the appropriate later lifecycle stages.  
+**Status:** Closed — executive assignments, CEO oversight, resource controls, on-demand performance reporting, future Prompt Log governance principles, and model catalog governance approved. A central task registry and detailed performance-measurement framework were proposed but not explicitly approved. Technical implementation remains deferred to the appropriate later lifecycle stages.  
 **Objective:** Complete the organizational operating model by defining executive assignments, CEO authority and oversight, AI resource allocation and limits, task tracking and performance measurement, future Codex Prompt Log governance, and model catalog ownership and approval.
 
 ---
@@ -131,7 +131,7 @@ Executives remain accountable for their functions. The CoS coordinates and monit
 
 **Status: Approved.**
 
-- The CoS maintains current task and performance information through the central task registry.
+- The CoS provides performance reports on demand using available organizational information. A central task registry was proposed as the supporting mechanism but was not explicitly approved in this session.
 - The CEO may request an organization-wide, executive-branch, or individual-worker performance report at any time.
 - The CoS prepares the requested report from current registry information.
 - No weekly or monthly scheduled performance report is required.
@@ -238,13 +238,13 @@ Suggested prompt statuses: Draft, Approved, Ready for Execution, In Progress, Co
 
 #### Separation of records
 
-The Prompt Log is not a second task registry:
+The Prompt Log is distinct from the proposed organizational task registry:
 - **Prompt Log:** what Codex is expected to execute.
 - **Organizational operating model:** who delegates, executes, reviews, and approves.
-- **Task registry:** progress, ownership, blockers, deliverables, and evidence for organizational assignments.
+- **Proposed task registry:** progress, ownership, blockers, deliverables, and evidence for organizational assignments.
 - **Repository:** source of truth for all project knowledge and records.
 
-The Prompt Log and task registry may cross-reference each other but serve different purposes.
+If both are approved and implemented later, they may cross-reference each other but serve different purposes.
 
 #### Critical timing constraint
 
@@ -252,13 +252,13 @@ The user explicitly clarified that this workflow does not happen until **Topic 0
 
 ---
 
-## 7. Task tracking and organizational performance
+## 7. Proposed task tracking and organizational performance model
 
-### Decision 023-08 — Central CoS-managed task registry
+### Decision 023-08 — Proposed central CoS-managed task registry
 
 **Status: Proposed operating model; not explicitly approved in this session. Technical implementation deferred.**
 
-The CoS maintains one authoritative organizational task registry. The objective is organizational accountability and visibility, not a heavyweight project-management system.
+The recommendation is for the CoS to maintain one authoritative organizational task registry. The objective would be organizational accountability and visibility, not a heavyweight project-management system. This recommendation was not explicitly approved during Session 023.
 
 Each assignment receives a unique ID and a record scaled to task complexity. The record should include:
 
@@ -281,7 +281,7 @@ Each assignment receives a unique ID and a record scaled to task complexity. The
 
 The existing Session 021 task brief and eight-state lifecycle remain authoritative; Session 023 adds tracking and reporting requirements rather than redefining those states.
 
-### 7.1 Tracking responsibility
+### 7.1 Proposed tracking responsibility
 
 | Role | Responsibility |
 |---|---|
@@ -294,11 +294,11 @@ Executives are responsible for keeping their branch information current. The CoS
 
 The registry references deliverables/evidence rather than duplicating complete work products. Small tasks may use a lightweight record; complex or consequential assignments require the complete brief, approvals, evidence, and review trail.
 
-### Decision 023-09 — Performance measurement framework
+### Decision 023-09 — Proposed performance measurement framework
 
 **Status: Proposed recommendation; not explicitly approved in this session.**
 
-Organizational performance is assessed across five dimensions:
+The recommended performance framework would assess organizational performance across five dimensions:
 
 1. **Delivery:** completion against agreed timelines and commitments.
 2. **Quality:** acceptance against requirements, accuracy, completeness, and recurring defects.
@@ -319,15 +319,16 @@ Task volume, token count, or raw activity alone must not be used as primary perf
 
 ### 7.2 Performance accountability and reporting
 
+The proposed framework would evaluate:
 - **Worker level:** assignment outcomes, review results, revisions, update reliability, and handoff/evidence quality.
 - **Executive level:** branch delivery and quality, workload/resource allocation, unresolved blockers/dependencies, and worker oversight.
 - **CoS level:** organization-wide delivery, cross-branch coordination, resource use against approved controls, and recurring organizational risks or quality problems.
 
-The CoS maintains the underlying information continuously and produces reports on CEO request. No recurring monthly/weekly report is required. Significant incidents, risks, authority conflicts, and material blockers still trigger immediate notification.
+The CEO's on-demand reporting preference is approved. The exact information source, registry, report formats, and metric calculations remain to be defined; no recurring monthly/weekly report is required. Significant incidents, risks, authority conflicts, and material blockers still trigger immediate notification.
 
 ### 7.3 Implementation boundary
 
-Product-stage work defines the task registry and performance requirements. It does not select a database, task-management application, schema format, automation, dashboard, or runtime implementation. Those decisions remain for later lifecycle work when the actual organizational tooling approach is planned.
+The task registry and detailed performance framework remain proposed rather than approved requirements. This session does not select a database, task-management application, schema format, automation, dashboard, or runtime implementation. Those decisions remain for later lifecycle work when the actual organizational tooling approach is planned.
 
 ---
 
