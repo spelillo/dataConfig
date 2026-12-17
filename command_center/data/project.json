@@ -722,6 +722,12 @@
               "name": "027-alternatives.md",
               "path": "02_research/competitors/027-alternatives.md",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/02_research/competitors/027-alternatives.md"
+            },
+            {
+              "type": "file",
+              "name": "027-watsonx-reviews.md",
+              "path": "02_research/competitors/027-watsonx-reviews.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/02_research/competitors/027-watsonx-reviews.md"
             }
           ]
         },
@@ -1984,6 +1990,12 @@
       "kind": "informs",
       "tooltip": "Session 027 research scope and evidence.",
       "from": "02_research/technology/027-reference.md",
+      "to": "02_research/sessions/027-research-brief.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 027 research scope and evidence.",
+      "from": "02_research/competitors/027-watsonx-reviews.md",
       "to": "02_research/sessions/027-research-brief.md"
     }
   ]
