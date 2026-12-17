@@ -79,6 +79,12 @@
           "name": "tool-registry.md",
           "path": "_shared/tool-registry.md",
           "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/_shared/tool-registry.md"
+        },
+        {
+          "type": "file",
+          "name": "codex-session-prompts.md",
+          "path": "_shared/codex-session-prompts.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/_shared/codex-session-prompts.md"
         }
       ]
     },
@@ -1774,6 +1780,36 @@
       "to": "_shared/decision-log.md",
       "kind": "records",
       "tooltip": "The shared decision log records Session 023's approved executive assignments, authority boundaries, resource controls, task/performance requirements, model catalog governance, and future Research Prompt Log principle."
+    },
+    {
+      "from": "README.md",
+      "to": "_shared/codex-session-prompts.md",
+      "kind": "references",
+      "tooltip": "The root README retains the existing session starter and ender prompt bodies for Stages 00–01 and directs Stages 02–05 to this shared Codex Organizational Execution Prompt pack."
+    },
+    {
+      "from": "_shared/codex-session-prompts.md",
+      "to": "01_product/roles/authority_and_escalation.md",
+      "kind": "governed-by",
+      "tooltip": "The Codex prompt pack applies the approved CEO authority, escalation, spending, and resource boundaries documented in the organizational authority file."
+    },
+    {
+      "from": "_shared/codex-session-prompts.md",
+      "to": "01_product/roles/CoS/overview.txt",
+      "kind": "implements",
+      "tooltip": "The Codex prompt pack operationalizes the CoS-led intake, delegation, executive review, consolidation, and escalation model for lifecycle Stages 02–05."
+    },
+    {
+      "from": "_shared/codex-session-prompts.md",
+      "to": "01_product/roles/agent_assignment_matrix.md",
+      "kind": "references",
+      "tooltip": "The Codex prompt pack requires assignments to follow the approved Agent Assignment Matrix and distinguishes approved executive assignments from proposed roles."
+    },
+    {
+      "from": "_shared/codex-session-prompts.md",
+      "to": "_shared/decision-log.md",
+      "kind": "implements",
+      "tooltip": "The Codex prompt pack applies the approved organizational governance and resource decisions, including the Research-stage start of Prompt Log/Codex execution governance."
     }
   ]
 }
