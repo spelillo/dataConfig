@@ -26,4 +26,8 @@ This directory preserves the historical working records created during the Produ
 
 ## Session 020 — Role Definitions & Organizational Model
 
-[Session 020 — Role Definitions & Organizational Model](./020-role-definitions-and-organizational-model.md) defines all 22 roles in the established organizational structure. The organizational chart and reporting lines remain unchanged; the role-assignment matrix remains open for a later organizational operating-model session.
+[Session 020 — Role Definitions & Organizational Model](./020-role-definitions-and-organizational-model.md) defines all 22 roles in the established organizational structure. The organizational chart and reporting lines remain unchanged.
+
+### Session 021 — Organizational Operating Model
+
+[Session 021 — Organizational Operating Model](./021-organizational-operating-model.md) establishes the approved Human CEO and AI CoS assignments; proposed capability patterns for the other 20 roles; the CoS intake, delegation, review, escalation, and reporting workflow; checklist-driven execution and evidence-based handoffs; initial authority boundaries; executive model/resource autonomy within CEO policy; and Plugin Management as a shared CoS-coordinated capability. Numeric budget/authority limits, model catalog entries, and remaining role assignments are unresolved.
