@@ -666,6 +666,12 @@
               "name": "022-agentic-orchestration.md",
               "path": "01_product/sessions/022-agentic-orchestration.md",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/sessions/022-agentic-orchestration.md"
+            },
+            {
+              "type": "file",
+              "name": "023-organizational-governance-and-performance-management.md",
+              "path": "01_product/sessions/023-organizational-governance-and-performance-management.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/sessions/023-organizational-governance-and-performance-management.md"
             }
           ]
         }
@@ -1623,13 +1629,13 @@
       "from": "01_product/sessions/021-organizational-operating-model.md",
       "to": "01_product/roles/agent_assignment_matrix.md",
       "kind": "updates",
-      "tooltip": "Session 021 approves the Human CEO and AI CoS assignments and records proposed, unapproved capability patterns for the other roles."
+      "tooltip": "Session 021 records the historical assignment status at its close (Human CEO and AI CoS approved); Session 023 subsequently approves the five C-suite AI assignments and updates the current matrix."
     },
     {
       "from": "01_product/sessions/021-organizational-operating-model.md",
       "to": "01_product/roles/authority_and_escalation.md",
       "kind": "updates",
-      "tooltip": "Session 021 adds initial authority boundaries, AI-specific approval rules, task lifecycle states, and escalation requirements; numeric limits remain open."
+      "tooltip": "Session 021 establishes the initial authority and escalation framework; Session 023 completes it with CEO approval/notification/delegation boundaries and numeric resource controls."
     },
     {
       "from": "01_product/sessions/021-organizational-operating-model.md",
@@ -1641,7 +1647,7 @@
       "from": "01_product/sessions/021-organizational-operating-model.md",
       "to": "01_product/CONTEXT.md",
       "kind": "informs",
-      "tooltip": "Session 021 establishes the current Product-stage organizational operating model and identifies unresolved assignments, budgets, thresholds, and task-record needs."
+      "tooltip": "Session 021 establishes the foundational CoS operating model; Session 023 completes key governance, resource, task tracking, performance reporting, and model catalog decisions."
     },
     {
       "from": "01_product/sessions/021-organizational-operating-model.md",
@@ -1732,6 +1738,42 @@
       "to": "01_product/roles/COO/overview.txt",
       "kind": "confirms",
       "tooltip": "Session 022 preserves the COO's existing customer affairs and feedback responsibilities, including the organizational feedback route through COO, CoS, and CEO."
+    },
+    {
+      "from": "01_product/sessions/023-organizational-governance-and-performance-management.md",
+      "to": "01_product/roles/agent_assignment_matrix.md",
+      "kind": "updates",
+      "tooltip": "Session 023 approves AI assignments for CFO, CISO, CTO, COO, and CMO in addition to the previously approved Human CEO and AI CoS; the matrix distinguishes these from proposed remaining roles."
+    },
+    {
+      "from": "01_product/sessions/023-organizational-governance-and-performance-management.md",
+      "to": "01_product/roles/authority_and_escalation.md",
+      "kind": "updates",
+      "tooltip": "Session 023 defines CEO approval, notification, and delegated-authority boundaries, subscription thresholds, tier allocation targets, worker concurrency limits, and model/provider approval authority."
+    },
+    {
+      "from": "01_product/sessions/023-organizational-governance-and-performance-management.md",
+      "to": "01_product/roles/CoS/overview.txt",
+      "kind": "updates",
+      "tooltip": "Session 023 adds the CoS's central task registry, on-demand performance reporting, resource monitoring, CEO escalation, model catalog ownership, and future Research Prompt Log coordination responsibilities."
+    },
+    {
+      "from": "01_product/sessions/023-organizational-governance-and-performance-management.md",
+      "to": "01_product/CONTEXT.md",
+      "kind": "informs",
+      "tooltip": "Product Context summarizes Session 023's approved executive assignments, CEO oversight, resource controls, CoS task/performance responsibilities, model catalog governance, and Research-only Prompt Log timing."
+    },
+    {
+      "from": "01_product/sessions/023-organizational-governance-and-performance-management.md",
+      "to": "01_product/sessions/README.md",
+      "kind": "records",
+      "tooltip": "The Product session archive indexes Session 023 and summarizes its organizational governance decisions and future Research-stage dependencies."
+    },
+    {
+      "from": "01_product/sessions/023-organizational-governance-and-performance-management.md",
+      "to": "_shared/decision-log.md",
+      "kind": "records",
+      "tooltip": "The shared decision log records Session 023's approved executive assignments, authority boundaries, resource controls, task/performance requirements, model catalog governance, and future Research Prompt Log principle."
     }
   ]
 }
