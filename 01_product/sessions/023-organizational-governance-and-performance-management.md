@@ -23,7 +23,7 @@ The CEO retains final company authority. CEO approval is required for spending a
 
 The AI resource model now has explicit internal allocation targets and worker concurrency limits. The CEO's $20/month ChatGPT subscription is a hard resource ceiling; 75% usage triggers a warning and 90% triggers prioritization of essential work and restriction of nonessential work. Standard, Advanced, and Premium allocations are 60%, 30%, and 10%, with per-assignment parallel-worker limits of one, two, and three respectively. These are internal planning/monitoring targets, not provider-enforced quotas or dollar allocations. API and third-party costs are separate and require CEO approval.
 
-The CoS maintains a centralized organizational task registry. Workers update execution and submit deliverables/evidence; executives remain accountable for branch outcomes and registry currency; the CoS maintains organization-wide visibility, dependencies, and reporting. Performance is assessed through delivery, quality, reliability, process compliance, and resource efficiency—not raw task volume or token use. The CEO may request organizational, branch, or worker performance reports at any time; no scheduled monthly or weekly report is required. Significant issues are still escalated immediately.
+The user approved on-demand performance reporting rather than a recurring schedule. The proposed supporting operating model is for the CoS to maintain a centralized task registry, with workers updating execution and submitting deliverables/evidence, executives accountable for branch outcomes and current status, and the CoS maintaining organization-wide visibility, dependencies, and reporting. Proposed performance dimensions are delivery, quality, reliability, process compliance, and resource efficiency—not raw task volume or token use. The on-demand reporting cadence is approved; the detailed registry ownership, fields, update responsibilities, and metric framework remain recommendations pending explicit approval.
 
 The session also establishes a hybrid Prompt Log principle for future Codex work: maintain a version-controlled repository Prompt Log that accumulates approved executable prompts across sessions, but execute controlled batches at defined Research workstream milestones. Crucially, the Prompt Log/Codex workflow does not begin during Product. It is deferred until Topic 03 — Research.
 
@@ -256,7 +256,7 @@ The user explicitly clarified that this workflow does not happen until **Topic 0
 
 ### Decision 023-08 — Central CoS-managed task registry
 
-**Status: Approved operating requirement; technical implementation deferred.**
+**Status: Proposed operating model; not explicitly approved in this session. Technical implementation deferred.**
 
 The CoS maintains one authoritative organizational task registry. The objective is organizational accountability and visibility, not a heavyweight project-management system.
 
@@ -296,7 +296,7 @@ The registry references deliverables/evidence rather than duplicating complete w
 
 ### Decision 023-09 — Performance measurement framework
 
-**Status: Approved.**
+**Status: Proposed recommendation; not explicitly approved in this session.**
 
 Organizational performance is assessed across five dimensions:
 
@@ -401,8 +401,8 @@ The following organizational requirements are now approved:
 3. The $20/month ChatGPT subscription is a hard resource ceiling, with 75% warning and 90% essential-work prioritization/restriction thresholds.
 4. Standard/Advanced/Premium allocation targets are 60%/30%/10%; maximum parallel workers per assignment are 1/2/3 respectively.
 5. API, third-party, and incremental paid costs are separate from the subscription and require CEO approval.
-6. The CoS maintains one central organizational task registry with assignment-level ownership, status, dependencies, deliverables, evidence, review, and resource records.
-7. Performance is assessed across delivery, quality, reliability, process compliance, and resource efficiency.
+6. **Proposed:** The CoS maintains one central organizational task registry with assignment-level ownership, status, dependencies, deliverables, evidence, review, and resource records. This operating model requires confirmation.
+7. **Proposed:** Performance is assessed across delivery, quality, reliability, process compliance, and resource efficiency. The dimensions and metrics require confirmation.
 8. Organizational performance reports are available on CEO request; no recurring schedule is required.
 9. The CoS owns the vendor-agnostic model catalog; CTO review and CEO provider/spending approval boundaries apply.
 10. A hybrid Prompt Log/Codex execution principle is approved for future Research-stage use only; it is not active during Product.
@@ -486,8 +486,8 @@ Fully decentralized provider/model approval would fragment governance and could 
 - AI assignment does not grant inherent approval authority or authorize always-on agent deployment.
 - The CEO's $20/month ChatGPT subscription is a hard resource ceiling. Warn at 75%; at 90%, prioritize essential work and restrict nonessential work; pause work before available limits are exceeded. API/third-party spending is separate and requires CEO approval.
 - Initial tier targets are Standard 60%, Advanced 30%, Premium 10%, with max parallel workers per assignment of 1/2/3. These are internal targets, not provider-enforced quotas or dollar allocations.
-- CoS is the central task-registry owner; executives own branch outcomes and current status; workers submit progress, deliverables, and evidence.
-- Performance dimensions are delivery, quality, reliability, process compliance, and resource efficiency. CEO reports are on demand, not scheduled; significant issues are still escalated immediately.
+- The proposed task-registry model makes the CoS the central registry owner, executives accountable for branch outcomes/status, and workers responsible for progress, deliverables, and evidence; this proposal was not explicitly approved in Session 023.
+- CEO performance reports are on demand, not scheduled; significant issues are still escalated immediately. A five-dimension performance framework (delivery, quality, reliability, process compliance, resource efficiency) was proposed but not explicitly approved.
 - CoS owns the model catalog. CTO reviews technical/security suitability. CoS may approve new models from already-approved providers when there is no added spend and CTO review passes. New providers and new spending require CEO approval.
 - The model defaults are GPT-6.3 Astra for CoS, GPT-6.2 Sol for executives, and GPT-6 Luna for workers; these are initial defaults, not hardcoded dependencies. Reasoning effort is distinct from tier.
 - The Prompt Log/Codex hybrid workflow is approved only as a future Research-stage practice. Do not implement or activate it during Product. Prompt Log records what Codex should execute; task registry records organizational execution.
