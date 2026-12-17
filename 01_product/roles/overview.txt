@@ -29,7 +29,7 @@ The current organizational chart contains 22 defined roles: the CEO; the CoS and
 The definitions are concise operating baselines, not exhaustive HR job descriptions or complete operating procedures. Expand them when specific workflows, outputs, skills, metrics, permissions, or approval thresholds are needed.
 
 ## Delegation and Assignment
-A role exists independently of its current assignment. A role may be performed by a human, an AI agent, or a combination. One person or agent may temporarily cover multiple roles. Agent prompts, runtime configuration, tools, and technical permissions remain in the technical agent architecture; this folder documents organizational responsibilities and authority. The agent assignment matrix is intentionally separate and remains to be populated when assignments are decided.
+A role exists independently of its current assignment. A role may be performed by a human, an AI agent, or a combination. One person or agent may temporarily cover multiple roles. Agent prompts, runtime configuration, tools, and technical permissions remain in the technical agent architecture; this folder documents organizational responsibilities and authority. The agent assignment matrix records the approved Human CEO and AI CoS assignments and proposed capability patterns for the remaining roles. Proposed entries are not approved staffing decisions or permission grants.
 
 ## Operating Principles
 1. Branch leaders remain accountable for functional decisions and the quality of their work.
@@ -39,6 +39,11 @@ A role exists independently of its current assignment. A role may be performed b
 5. Customer-contributed Library knowledge remains subject to the established privacy gate and mandatory human verification before publication.
 6. dave is a product intelligence capability coordinated within the CTO's AI and Intelligence branch, not a separate executive or autonomous business department.
 7. The organization is a scalable blueprint; it does not require immediate hiring for every position.
+
+## Operating Model
+The CoS handles conversational requests directly and delegates organizational directives when delegation adds value. Standard work follows CoS → executive → worker(s) → executive review → CoS review, with CEO approval or escalation when required. Small tasks may be assigned directly by the CoS. Cross-functional work has one lead executive based on primary functional ownership; the CoS coordinates supporting branches and dependencies.
+
+Checklist-driven execution is a requirement across all roles. Workers plan the complete workflow, identify owners and dependencies, self-review, and provide evidence at handoff. Completion requires required reviews, tests, and approvals. QA independently validates Engineering and Data & Generation work. Executives choose task-level models and workers within CEO-approved policy, privacy, and budget guardrails.
 
 ## Shared Governance Documents
 - `organizational_chart.md` — textual reporting hierarchy and branch map.
