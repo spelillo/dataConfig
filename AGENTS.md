@@ -62,3 +62,7 @@ Respect stage boundaries; do not implement from session transcripts alone. The P
 ## 7. Knowledge management and traceability
 
 Preserve historical session records; document changed decisions in new numbered records and update affected living documents. Link requirements, architecture, specifications and tasks to their source decisions. Clearly label approved decisions, working models, proposals, assumptions and open questions. Capture every explicit FEATURE SPEC distinctly in the session record. Validate affected documentation, paths and Command Center JSON when relevant. Report actual changes, reviews, limitations, decisions made without explicit guidance and verified commit/push status. Never claim completion without evidence.
+
+## 8. Completed tasks (P-175)
+
+Unless the CEO says otherwise, commit and push each completed task with repository changes to the working branch on GitHub without requesting further approval. Validate and stage only the task’s changes. Verify the commit and remote branch tip, and report any failure. Do not create empty commits for read-only tasks.

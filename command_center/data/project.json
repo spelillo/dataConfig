@@ -690,6 +690,12 @@
               "name": "025-session-procedures.md",
               "path": "01_product/sessions/025-session-procedures.md",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/sessions/025-session-procedures.md"
+            },
+            {
+              "type": "file",
+              "name": "025.1-commit-and-push.md",
+              "path": "01_product/sessions/025.1-commit-and-push.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/01_product/sessions/025.1-commit-and-push.md"
             }
           ]
         }
@@ -1840,6 +1846,12 @@
       "to": "AGENTS.md",
       "kind": "informs",
       "tooltip": "The standing instructions route natural-language session requests to the shared procedures approved in Session 025."
+    },
+    {
+      "from": "01_product/sessions/025.1-commit-and-push.md",
+      "to": "AGENTS.md",
+      "kind": "informs",
+      "tooltip": "P-175 grants standing authorization to commit and push completed tasks unless the CEO directs otherwise."
     }
   ]
 }

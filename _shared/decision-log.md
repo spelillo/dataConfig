@@ -293,3 +293,9 @@ Add decisions here when sufficiently established. Keep detailed rationale, alter
 | P-172 | Apply shared startup and closeout to the full and short Stage 02–05 procedures. Check runtime capacity, brief agents with self-contained context, reconcile actual reviews and preserve resource evidence and a next-session handoff. | Approved | [Session 025](../01_product/sessions/025-session-procedures.md) |
 | P-173 | Delegate current authorized work directly. Release queued Prompt Log work only at authorized milestones after verifying readiness. Preserve stage-specific controls and independent QA. | Approved | [Session 025](../01_product/sessions/025-session-procedures.md) |
 | P-174 | Verify authority and technical ability separately for local commits and remote pushes. Report each outcome independently. | Approved | [Session 025](../01_product/sessions/025-session-procedures.md) |
+
+## Session 025.1 — Commit and push default
+
+| ID | Decision | Status | Origin |
+|---|---|---|---|
+| P-175 | Commit and push completed tasks with repository changes unless the CEO directs otherwise. This supplies standing authorization under P-174 and lifts the previous local-only hold. | Approved | [Session 025.1](../01_product/sessions/025.1-commit-and-push.md) |
