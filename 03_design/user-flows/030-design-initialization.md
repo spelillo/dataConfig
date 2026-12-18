@@ -128,18 +128,26 @@ Use one private dashboard. Base its content on available personal work, independ
 
 Keep shared Sites separate. Display “Beta credits” consistently across states. When work is loading or unavailable, show loading or retry feedback before deciding that a workspace is empty. Test skipping onboarding, leaving before creating anything, returning to a draft, and retrieving an accepted file without generating again.
 
-#### Dashboard statistics proposal
+#### Dashboard statistics
 
-Show four personal totals on the returning dashboard. Keep Resume prominent after the first save. Exclude shared Site work. Use a loading state or retry action for unavailable figures. Keep Beta Credits separate.
+**P-201 · CEO approved.** Show four current personal inventory totals on the returning dashboard. Exclude shared Site work. Show lifetime activity separately on the Usage page. Beta Credits remain separate.
 
-| Statistic | Proposed meaning |
+| Statistic | Inventory definition |
 |---|---|
 | Configurations | Count each retained personal configuration once across Draft, Ready and Archived. Versions and autosaves do not add to the count. |
 | Datasets | Count each retained, complete Check-All-accepted dataset once, regardless of format or repeat downloads. Exclude previews, failed and cancelled output. |
 | Rows stored | Sum rows across all tables of those datasets once per dataset. Removing a dataset reduces this total. Deleting only its history entry leaves it unchanged. |
 | Storage used | Show measured personal storage in MB or GB once the scope is defined. Metering and thresholds remain open under [Session 017](../../00_architecting_sessions/017-storage-history-and-delivery.md#38-storage-limits-and-long-term-usage-based-billing). |
 
-Test the first Draft, another autosave, a multi-format dataset, repeat download, history-only deletion and dataset deletion. The key open choice is whether the row figure should describe retained work or lifetime output.
+Test the first Draft, another autosave, a multi-format dataset, repeat download, history-only deletion and dataset deletion. Use a loading state or retry action for unavailable figures. Lifetime metrics and their treatment after deletion remain open. This decision does not change retention rules.
+
+#### Quick actions proposal
+
+Keep **New configuration** in the returning dashboard header. On the first visit use **Create your first configuration** in the welcome area. Both open the same Workbench choices for templates, schema import and starting with dave.
+
+Place other actions beside the item they affect. Show **Resume** for the most recently edited personal Draft with its name, saved step and last edit. Show **Review & Generate** beside Ready configurations and open review for that exact version. Preflight and explicit approval remain required. Show **Download ZIP** beside each available accepted result with its version and date. Recheck authorization and integrity on retrieval. A repeat download uses the existing file.
+
+If a run needs clarification, surface **Answer question** above routine actions and open Generation Progress. For failed or cancelled work offer **View details**. Never offer Resume for a stopped job. Test multiple drafts, a Ready version with a newer Draft, a revoked link and a dashboard with no downloadable files. Placement and prioritization remain proposals.
 
 ## Next design work
 
