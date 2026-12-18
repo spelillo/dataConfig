@@ -2112,6 +2112,18 @@
       "tooltip": "Session 029 organization purchasing, billing comprehension and support scenarios.",
       "from": "02_research/customer-discovery/028-validation.md",
       "to": "02_research/customer-discovery/029-purchasing.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 029 CEO decisions P-176–180 govern organization accounts and Sites.",
+      "from": "02_research/sessions/029-organization-purchasing.md",
+      "to": "01_product/requirements.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 029 CEO decisions P-176–180 govern organization accounts and Sites.",
+      "from": "02_research/sessions/029-organization-purchasing.md",
+      "to": "_shared/decision-log.md"
     }
   ]
 }

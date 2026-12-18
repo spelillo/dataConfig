@@ -83,7 +83,7 @@ Product session records are historical knowledge records. The living documents i
 - The Acquisition Backlog coordinates knowledge gaps and research priorities. Compatible Library-informed configuration improvements may create new customer configuration versions automatically, but explicit customer-defined requirements cannot be silently overwritten.
 - Session 009 captures FS-007: interactive preview is limited to configuration stages 4 and 5 and uses the Generation Program's underlying logic at smaller scale; it is not available in stages 1–3.
 - Downloadable datasets are the primary launch delivery path; API generation/retrieval is an additional important path.
-- Individual personal dashboards are private; collaboration occurs through shared Sites. Site ownership, permissions, removal, deletion, Copy to Site, and Replicate behavior are recorded in Session 007.
+- Individual personal dashboards are private; collaboration occurs through shared Sites. Session 007 governs individual Sites. Session 029 adds organization-specific ownership, access and succession rules.
 
 For nuance, rationale, proposals, and open questions, read the architecting session records rather than relying on this short summary.
 
@@ -112,3 +112,5 @@ The session archive explains **why**. Current-state documents define **what is c
 - Update current-state documents when decisions are approved; do not rely on session notes alone as the operational specification.
 - When uncertain, identify the uncertainty and ask for clarification rather than inventing a decision.
 - When the user explicitly writes **FEATURE SPEC**, capture the idea in a dedicated Feature Specifications section at the bottom of the current session record, assign a stable FS identifier, and preserve it for later implementation planning.
+
+[Session 029 Product decisions](01_product/requirements.md#8-organization-accounts-and-sites) establish separate account types, organization-owned Sites, contributor attribution, Site Owner succession, automatic administrative read access and member Site creation. Pricing remains open.

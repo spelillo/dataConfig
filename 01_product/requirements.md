@@ -1,6 +1,6 @@
 # Product Requirements
 
-**Source:** Sessions 018–019  
+**Source:** Sessions 018–019 and 029<br>
 **Status:** Product requirements baseline established; commercial model and several quantitative targets remain open.  
 **Lifecycle altitude:** 01 — Product (25,000 ft)
 
@@ -53,6 +53,22 @@ This document is the living summary of approved product requirements. Detailed r
 - Compare the proposed $12/$20/$27 subscription tiers against a pure usage-based/no-subscription alternative.
 - Neither paid model is final. Do not treat the usage-only alternative as approved replacement.
 - Metering unit, rates, billing timing, limits, and final commercial rules remain open pending research.
+
+## 8. Organization accounts and Sites
+
+[Session 029 CEO decisions](../02_research/sessions/029-organization-purchasing.md#organization-accounts-and-sites) · [P-176–180](../_shared/decision-log.md#session-029--organization-accounts-and-sites). These requirements refine [Session 007](../00_architecting_sessions/007-gap-analysis.md#210-site-ownership-permissions-invitations-and-deletion) for organization Sites only.
+
+| Rule | Individual account | Organization account |
+|---|---|---|
+| Membership and billing | Billed individually when charges apply. Cannot join an organization. | Can join organizations only. Never billed individually. Can register before joining. With no memberships, only organization search and requests to join are available. |
+| Site creation | Existing individual Site rules apply. | Any organization member can create a Site for that organization. |
+| Site Owner account deleted | Delete the Sites that individual owns and their Site contents under Session 007. | Preserve each Site and its contents. For each Site separately, assign the Site Owner role to the remaining member with the longest membership in that Site. |
+
+The organization permanently owns its Sites and all Site contents, including configurations, datasets and Generation History. Show who created each resource and who contributed what, including after Site Owner succession. Organizational ownership does not confer ownership on dataConfig or require indefinite retention of deliberately deleted content. Copy to Site and Replicate retain their [existing behavior](../00_architecting_sessions/007-gap-analysis.md#211-copy-versus-replicate).
+
+Organization Owners and Administrators automatically have read access to every Site in their organization without explicit Site membership. This rule grants no additional edit, delete or spending privileges. The organization creator can view billing. There is no separate Billing Admin role.
+
+Site tenure controls succession, irrespective of account age or organization tenure. Automatic read access alone does not make an administrator a Site member. Losing the last organization membership returns the account to search/request access. Leaving an organization and deleting an account are distinct events. See Session 029 for unresolved succession cases, registration and attribution after deletion.
 
 ## Source sessions
 - [Session 019 — Requirements & Roadmap](./sessions/019-requirements-and-roadmap.md)

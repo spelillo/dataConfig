@@ -299,3 +299,13 @@ Add decisions here when sufficiently established. Keep detailed rationale, alter
 | ID | Decision | Status | Origin |
 |---|---|---|---|
 | P-175 | Commit and push completed tasks with repository changes unless the CEO directs otherwise. This supplies standing authorization under P-174 and lifts the previous local-only hold. | Approved | [Session 025.1](../01_product/sessions/025.1-commit-and-push.md) |
+
+## Session 029 — Organization accounts and Sites
+
+| ID | Decision | Status | Origin |
+|---|---|---|---|
+| P-176 | Individual accounts are individually billed and cannot join organizations. Organization accounts join organizations only, are never individually billed and may register unaffiliated with only search and request-to-join access. | Approved Product direction | [Session 029](../02_research/sessions/029-organization-purchasing.md#organization-accounts-and-sites) |
+| P-177 | Organizations permanently own their Sites and contents. Show who created and contributed what. | Approved Product direction | [Session 029](../02_research/sessions/029-organization-purchasing.md#organization-accounts-and-sites) |
+| P-178 | On Site Owner account deletion, transfer the organization Site Owner role to the longest-tenured remaining member of each Site. Keep individual Site owner-deletion behavior unchanged. | Approved Product direction | [Session 029](../02_research/sessions/029-organization-purchasing.md#organization-accounts-and-sites) |
+| P-179 | Organization Owners and Administrators automatically read all their organization’s Sites. The organization creator sees billing without a separate Billing Admin role. | Approved Product direction | [Session 029](../02_research/sessions/029-organization-purchasing.md#organization-accounts-and-sites) |
+| P-180 | Any organization member may create a Site in that organization. | Approved Product direction | [Session 029](../02_research/sessions/029-organization-purchasing.md#organization-accounts-and-sites) |
