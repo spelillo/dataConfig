@@ -9,3 +9,8 @@ https://github.com/public-apis/public-apis -- data ingestion for Library
 https://github.com/codeforamerica/naics-api -- data ingestion for Library
 
 https://github.com/DietrichGebert/ponytail -- code quality
+
+https://github.com/The-Web-Scraping-Insider/awesome-web-scraping-skills -- data ingestion for Library
+
+
+https://github.com/topics/content-marketing -- marketing
