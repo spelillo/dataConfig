@@ -26,7 +26,9 @@ Planning review cannot verify actual browser behavior or assistive technology. N
 
 **P-184 · CEO approved.** Immediately after Get Started, show Individual and Organization. The visitor chooses one before entering any registration information. Individual leads to the individual registration form.
 
-**Under discussion.** Offer Google, Microsoft and email registration. For email, consider first and last name, email and a password with a visibility control. Keep business context for onboarding. Name requirements, providers, terms acknowledgement, verification and onboarding behavior remain proposals.
+**P-185 · CEO approved.** Starting with the initial beta, individual customers can register with Google, Microsoft or email and password. This decision covers individual registration only.
+
+**Under discussion.** For direct registration, ask for an email address and password. For Google and Microsoft, use the provider email when available and request it if missing. Consider one editable display name instead of mandatory first and last names. Whether a name is required at registration, terms acknowledgement, verification and onboarding behavior remain open.
 
 ## Next design work
 

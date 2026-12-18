@@ -10,6 +10,7 @@ The roadmap is organized into three horizons. This is a product-level sequence, 
 The first public release is an open, free beta through the website Workbench.
 
 - Open account registration; no invitation or manual approval.
+- [Individual registration](requirements.md#5-beta-and-release) with Google, Microsoft or email and password from the initial beta.
 - Free beta with up to $15 of tracked generation usage per customer.
 - Workbench configuration supporting all four use cases.
 - Website-based generation and downloadable dataset delivery; no customer-facing API requirement for initial launch.

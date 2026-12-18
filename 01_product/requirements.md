@@ -1,6 +1,6 @@
 # Product Requirements
 
-**Source:** Sessions 018–019 and 029<br>
+**Source:** Sessions 018–019, 029 and 030<br>
 **Status:** Product requirements baseline established; commercial model and several quantitative targets remain open.  
 **Lifecycle altitude:** 01 — Product (25,000 ft)
 
@@ -35,6 +35,7 @@ This document is the living summary of approved product requirements. Detailed r
 
 ## 5. Beta and release
 - First public release is an open, free beta; anyone can register without invitation/manual approval.
+- [Session 030 · P-184–185](../03_design/user-flows/030-design-initialization.md#registration-sequence) requires account type selection immediately after Get Started, before any registration details. Individual registration supports Google, Microsoft and email with password from the initial beta.
 - Beta allowance: up to $15 of tracked generation usage per customer, free of charge. It is exclusive to beta.
 - Beta accounts roll into production free accounts; the $15 beta allowance does not carry over.
 - Rollover accounts receive the existing free-tier allowance of up to 5,000 output rows.

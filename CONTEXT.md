@@ -117,4 +117,4 @@ The session archive explains **why**. Current-state documents define **what is c
 
 ## Design
 
-[Session 030](03_design/user-flows/030-design-initialization.md) opened Stage 03 with a proposed [Design sequence](03_design/roadmap.md) and [journey inventory](03_design/user-flows/inventory.md). Product requirements and release scope remain unchanged.
+[Session 030](03_design/user-flows/030-design-initialization.md) opened Stage 03 with a proposed [Design sequence](03_design/roadmap.md) and [journey inventory](03_design/user-flows/inventory.md). [P-184 and P-185](03_design/user-flows/030-design-initialization.md#registration-sequence) establish account selection before registration details and the three individual beta registration methods.
