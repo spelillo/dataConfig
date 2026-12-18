@@ -332,3 +332,5 @@ Add decisions here when sufficiently established. Keep detailed rationale, alter
 |---|---|---|---|
 | P-192 | Individual customers can skip onboarding. Request missing industry or business context during configuration only when relevant. | CEO approved | [Session 030](../03_design/user-flows/030-design-initialization.md#individual-onboarding) |
 | P-193 | Use single-page individual onboarding with dynamic industry-specific content. Preserve the option to skip under P-192. | CEO approved | [Session 030](../03_design/user-flows/030-design-initialization.md#individual-onboarding) |
+| P-194 | Use a searchable dropdown with the 25 established industries, intelligent matching of related terms and “My industry isn't listed”. | CEO approved | [Session 030](../03_design/user-flows/030-design-initialization.md#industry-selection--uf-05) |
+| P-195 | Allow multiple industries through an Add another industry prompt beneath the dropdown. Repeat the same dropdown with Custom available in every instance, including the first. | CEO directed | [Session 030](../03_design/user-flows/030-design-initialization.md#industry-selection--uf-05) |

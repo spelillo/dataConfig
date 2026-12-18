@@ -68,11 +68,28 @@ Show the destination, offer resend and correction, and invalidate superseded lin
 
 **P-193 · CEO approved.** Individual onboarding uses a single page. Guidance updates on that page to reflect the selected industry. Progressive onboarding and the option to skip remain in effect.
 
-**Proposed first screen · UF-05.** After verification, welcome the customer by first name and ask which industry best describes the first project. Offer a searchable list of 25 default industries and an optional short business description on the same screen. Explain how suggestions will use those answers. Allow Skip for now, including when no industry fits. Let customers revise context later. Defer the previously suggested experience-level question until there is a defined use for the answer.
+**Proposed first screen · UF-05.** After verification, welcome the customer by first name and ask which industries the customer works in. Offer a searchable list of 25 default industries and an optional short business description on the same screen. Explain how suggestions will use those answers. Allow Skip for now, including when no industry fits. Let customers revise context later. Defer the previously suggested experience-level question until there is a defined use for the answer.
 
 The proposed routes both lead to the private dashboard with **Create your first configuration**. Offer relevant templates when available and keep schema import and building from scratch with dave available to everyone. Test whether a customer who skips can start a configuration without repeating setup.
 
-**Industry selector proposal.** Ask “Which industry best describes your first project?” Offer one searchable, keyboard-accessible dropdown using the [25 industry areas](../../00_architecting_sessions/002-the-library-workbench-and-generation-program.md) in alphabetical order. Match familiar terms such as “online store” to Retail and E-commerce. Show an example beside the description field and update only the guidance when the selection changes. Preserve anything the customer has typed. If nothing fits, offer “My industry isn't listed” and allow a description or Skip for now. Keep the selection editable per configuration. This does not introduce reusable custom profiles from [FS-014-01](../../00_architecting_sessions/014-historical-data-and-privacy-preserving-profiling.md). The control, single versus multiple selection and fallback behavior remain open.
+### Industry selection · UF-05
+
+**P-194 · CEO approved.** Start with one searchable dropdown containing the [25 established industries](../../00_architecting_sessions/002-the-library-workbench-and-generation-program.md). Match related terminology as well as names. Include “My industry isn't listed”.
+
+**P-195 · CEO directed.** Support multiple selections. Place **Add another industry** beneath the dropdown. Each activation adds another instance of the same dropdown on this page. Include **Custom** in the initial dropdown and every added dropdown. This supersedes the earlier single-default proposal.
+
+#### Proposed interaction
+
+1. Ask “Which industries do you work in?” Show one empty field labeled **Industry 1**. Support browsing alphabetically and searching by related terms, such as “online store” for Retail and E-commerce.
+2. Use one always-available choice labeled **Custom** with “My industry isn't listed” as its explanatory text. Keep it visible even when search returns no matches. Selecting it reveals **Custom industry name** directly beneath that row. Offer the unmatched search text as an editable starting point. Never save a search as a new industry without selection.
+3. Keep one **+ Add another industry** button below the last row, including any custom field. Append an empty row, announce it and focus its dropdown. Leave earlier selections, custom names and the business description intact. Let customers mix standard and distinct custom entries in any order.
+4. Allow editing or removing any row. Name the remove control by row for assistive technology. On removal return focus to the nearest remaining dropdown and offer Undo. Clearing the last entry leaves one blank field. Keep **Skip for now** available.
+5. Keep selected catalog entries visible in other dropdowns with an “Already selected” label. Check custom names against selected names ignoring case and surrounding whitespace. Show a local correction for duplicates or a missing custom name. Ignore untouched blank rows on Continue. Allow correction, removal or skipping without losing unrelated answers.
+6. Update the example as selections change, without writing into the customer's description. Treat selections as equal for now. Whether to designate a primary industry or carry selections into each configuration remains open.
+
+**Scope.** Custom captures private onboarding context. The broader reusable, versioned profiles in [FS-014-01](../../00_architecting_sessions/014-historical-data-and-privacy-preserving-profiling.md) remain proposed.
+
+**Prototype checks.** Start with Custom, then add a catalog match and another custom name. Repeat with a catalog entry first. Check empty search results, duplicates, removal of the first entry, keyboard focus, narrow screens and Skip. Verify that guidance changes preserve the customer's text.
 
 ## Next design work
 
