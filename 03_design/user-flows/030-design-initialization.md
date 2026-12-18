@@ -93,13 +93,23 @@ The proposed routes both lead to the private dashboard with **Create your first 
 
 **Prototype checks.** Start with Custom, then add a catalog match and another custom name. Repeat with a catalog entry first. Check empty search results, duplicates, removal of the first entry, keyboard focus, narrow screens and Skip. Verify that guidance changes preserve the customer's text.
 
-### Business or project description · Proposal
+### Business or project description
 
-Place one optional multiline field below **Add another industry**. Ask “What does your business do, or what are you building?” Explain that a sentence or two helps suggest relevant templates. Keep the example outside the field, so it stays visible while typing. Remind customers to omit personal data and confidential details.
+**P-197 · CEO approved.** Offer one optional business or project description shared across all onboarding industries. Customers can continue without a description, including when they choose Custom.
+
+**Proposed presentation.** Place one optional multiline field below **Add another industry**. Ask “What does your business do, or what are you building?” Explain that a sentence or two helps suggest relevant templates. Keep the example outside the field, so it stays visible while typing. Remind customers to omit personal data and confidential details.
 
 For one industry, show a relevant example. For several, invite customers to explain whether the work overlaps or involves separate projects. Do not assume the industries belong to one business or favor the first selection. For Custom or no selection, a general prompt should work without a matching template.
 
-Allow customers to continue with an empty description, including after choosing Custom. Preserve their words through industry changes. Use the description as background for recommendations. Confirm any consequential ambiguity during configuration before applying a rule. The field design and use of its contents remain under discussion.
+Preserve their words through industry changes. Use the description as background for recommendations. Confirm any consequential ambiguity during configuration before applying a rule. Copy, length limits and how recommendations use this context remain open.
+
+### Personal Dashboard · UF-02
+
+**Established boundaries.** [Session 007](../../00_architecting_sessions/007-gap-analysis.md) keeps the dashboard private, supports reviewing and downloading completed output and places collaboration in Sites. [Product §4](../../01_product/requirements.md#4-workbench-and-interruption) requires dashboard resume for saved drafts. [Session 015](../../00_architecting_sessions/015-workbench-architecture-and-workflow.md) places the configuration list and secondary Generation History navigation in the Workbench.
+
+**Proposed first visit.** After finishing or skipping onboarding, show the same private home with one action, **Create your first configuration**. Explain that a configuration describes the tables, relationships and rules the customer can reuse. The action opens the new configuration choices in the Workbench. Compare this with showing all three starting methods directly on the dashboard. Keep template, import and dave-guided creation available regardless of onboarding answers.
+
+**Proposed return visit.** Replace the welcome prompt with recent personal work. Show a named draft and last saved step with Resume, and accepted results with Review and Download when available. A stopped generation can only be restarted as a new event. Keep access to the full Workbench and shared Sites distinct. Dashboard layout and action placement remain open.
 
 ## Next design work
 
