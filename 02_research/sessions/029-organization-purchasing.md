@@ -1,6 +1,10 @@
 # Session 029 · Organization purchasing, billing and support
 
-Stage 02 Research · 02-R1 open · December 18, 2026 · CEO research brief
+Stage 02 Research · 02-R2 closed · December 18, 2026 · CEO research brief
+
+**Recommendation to the CEO — move to Stage 03 user flows.** The initial desk research is complete. A first delivery and changed-rule repeat will give buyers something concrete to evaluate. Pricing, support cost and demand still need observations. Session 029 closes here. A Design session has not started.
+
+**Objective and method.** Define organization purchasing and billing behavior, test whether the proposed charges are predictable and estimate operating costs. Compare published purchasing policies, model identical usage and support loads, and prepare an answer key for later testing. The CEO approved account and Site rules [P-176–183](../../_shared/decision-log.md#session-029--organization-accounts-and-sites). No commercial terms were approved.
 
 **Test whether one company bill saves enough administrative work to justify enrollment.** At the proposed rates, an organization always spends more than reimbursing identical personal usage at list price. The case for enrollment depends on purchasing controls, simpler reconciliation or an employer requirement. No interviews or purchase tests have occurred.
 
@@ -77,3 +81,37 @@ An organization account without memberships may also apply to create an organiza
 **Open cases.** Tied or interrupted tenure, an unavailable Organization Owner, and detailed review criteria remain unresolved. Reconcile historical attribution with [Session 017 account closure](../../00_architecting_sessions/017-storage-history-and-delivery.md) before specifying which identifiers survive. Avoid assuming access to another account type's resources or new export rights. The earlier five-person individual limit, conversion workflow and enrollment fees remain proposals.
 
 COO revised the purchasing guide for these decisions. CoS integrated the approved scope into Product and the decision log. No change to pricing approval, release scope or implementation authority.
+
+## Execution and review
+
+| Assignment | Requested provider, model, tier, effort | Observed model and effort | Launch and staffing | Evidence | Review and outcome |
+|---|---|---|---|---|---|
+| COO lead, purchasing and comprehension | OpenAI gpt-6.2-sol Advanced medium | Unknown | Successful, direct executive work, zero workers | [Seven scenarios](../customer-discovery/029-purchasing.md) | COO checked arithmetic and reviewed the combined analysis. Clarified seat authorization and revised the guide for separate accounts. CoS incorporated the final succession and application decisions. No buyer responses |
+| CFO, service cost | OpenAI gpt-6.2-sol Advanced medium | Unknown | Successful, direct calculation, zero workers | [Cost scenarios](../cost-analysis/029-support.md) | CFO self-checked, COO reviewed, CoS reproduced the calculations. Accepted as sensitivity analysis only |
+| CMO, employer purchasing | OpenAI gpt-6.2-sol Advanced medium | Unknown | Successful, direct policy comparison, zero workers | [Buyer policies](#who-can-purchase) and [premium](#what-the-employer-buys) | CoS checked both cited policies and the premium formula. COO reviewed the synthesis. Market prevalence remains unknown |
+
+Three executives worked directly within four slots including CoS. All returned, with no pending assignment, substitution or fallback. No Engineering or Data & Generation deliverable required independent QA. No CISO clearance or CTO product trial was claimed. Usage at startup and closeout was 4% → 27% for the five-hour window and 5% → 8% weekly. No warning threshold reached. Actual runtime settings and per-assignment usage estimates and measurements were unavailable. No new spending. Evidence commits d977beb, 3298d81 and 6d8a00f.
+
+**Feature specifications.** No new explicit FEATURE SPEC was requested in 029. [FS-028-01](028-pricing.md#feature-specifications) is partially resolved by the approved account, Site and application rules. No change to the original historical record or broader release scope.
+
+## Research readiness
+
+The [026 plan](026-initial-research-objectives.md) still bears its original Open heading. Its planning deliverable and four briefs were taken up and completed for desk scope in [027](027-research-brief.md#execution-evidence). No separate 026 closeout is inferred. The [Prompt Log](../prompt-log.md) records R02-001 through R02-004 v1 Completed. No milestone released a further batch in 029. The 028 and 029 follow-ups were live assignments.
+
+| Workstream | Evidence available for Design | What remains to validate |
+|---|---|---|
+| Customer discovery | [Recurring test-data tasks](../customer-discovery/027-followup.md) and [paired study](../customer-discovery/028-validation.md) identify a first workflow | COO needs a real operator and budget holder, recent purchase and repeat frequency |
+| Alternatives | [Comparison](../competitors/027-alternatives.md) includes saved schemas, scripts and adequate samples | CMO must compare total setup and correction effort against the cheapest adequate method. No reliable market size or switching advantage established |
+| Technology | [Reference exercise](../technology/027-reference.md) distinguishes local feasibility from product results | CTO needs an authorized runnable trial with independent checks at both proposed scales before making performance claims |
+| Economics | [028 annual model](../cost-analysis/028-payers.md#annual-organization-enrollment) and 029 support scenarios expose the cost of manual administration | CFO needs actual labor, retention, payment, service and acquisition costs. COO needs unaided bill predictions. CEO retains price approval |
+
+The [Design procedure](../../_shared/codex-session-prompts.md#03-r1-design-session-starter-prompt) allows prototypes to test assumptions. These gaps limit commercial and performance claims. They do not prevent reversible Design work.
+
+## Next Session Handoff
+
+**Recommended Session 030 · Stage 03 · 03-R1 · User flows.** Start when the CEO opens Design. Read [Product requirements](../../01_product/requirements.md), [roadmap](../../01_product/roadmap.md), [Design context](../../03_design/CONTEXT.md), [user flows](../../03_design/user-flows/CONTEXT.md) and the studies above. The Design folders currently contain guidance only.
+
+- COO leads a first end-to-end flow from account selection through configuration, preflight, approval, validation, download and reuse after a discount-rule change. Map errors, interruption and recovery. Preserve all four launch uses. Do not require organization enrollment to try the open beta.
+- Show separate individual and organization paths, including the restricted unaffiliated state, join request, CISO review for creation, Site access, departure and succession. Seek CTO feasibility and CISO privacy input, then independent usability and accessibility review. Keep test prices visibly provisional.
+- Record outstanding CEO decisions on continuity, account attribution, enrollment terms and spending authority. Keep implementation and architecture in later stages. No queued prompt is ready.
+- **Next Research workstream** at the next available 02-R1 session is paired operator and buyer validation using the prototype. If Research continues immediately, use 030 instead of opening Design under that number. COO obtains CEO outreach authorization and CISO review before collecting artifacts. Log prediction errors, switching effort and support minutes. Defer paid trials and performance measurement until separately authorized.

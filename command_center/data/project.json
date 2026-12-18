@@ -2124,6 +2124,18 @@
       "tooltip": "Session 029 CEO decisions P-176–183 govern organization accounts and Sites.",
       "from": "02_research/sessions/029-organization-purchasing.md",
       "to": "_shared/decision-log.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 029 reconciles the four completed Research briefs.",
+      "from": "02_research/prompt-log.md",
+      "to": "02_research/sessions/029-organization-purchasing.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 029 recommends user flows as the first Design workstream.",
+      "from": "02_research/sessions/029-organization-purchasing.md",
+      "to": "03_design/user-flows/CONTEXT.md"
     }
   ]
 }
