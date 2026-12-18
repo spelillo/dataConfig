@@ -929,6 +929,24 @@
               "name": "CONTEXT.md",
               "path": "03_design/user-flows/CONTEXT.md",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/user-flows/CONTEXT.md"
+            },
+            {
+              "type": "file",
+              "name": "030-design-initialization.md",
+              "path": "03_design/user-flows/030-design-initialization.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/user-flows/030-design-initialization.md"
+            },
+            {
+              "type": "file",
+              "name": "first-delivery.md",
+              "path": "03_design/user-flows/first-delivery.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/user-flows/first-delivery.md"
+            },
+            {
+              "type": "file",
+              "name": "inventory.md",
+              "path": "03_design/user-flows/inventory.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/user-flows/inventory.md"
             }
           ]
         },
@@ -956,6 +974,12 @@
           "name": "CONTEXT.md",
           "path": "03_design/CONTEXT.md",
           "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/CONTEXT.md"
+        },
+        {
+          "type": "file",
+          "name": "roadmap.md",
+          "path": "03_design/roadmap.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/roadmap.md"
         }
       ]
     },
@@ -2136,6 +2160,36 @@
       "tooltip": "Session 029 recommends user flows as the first Design workstream.",
       "from": "02_research/sessions/029-organization-purchasing.md",
       "to": "03_design/user-flows/CONTEXT.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "The Research handoff informs Session 030.",
+      "from": "02_research/sessions/029-organization-purchasing.md",
+      "to": "03_design/user-flows/030-design-initialization.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 030 proposes the Design sequence.",
+      "from": "03_design/user-flows/030-design-initialization.md",
+      "to": "03_design/roadmap.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Product requirements govern the customer journeys.",
+      "from": "01_product/requirements.md",
+      "to": "03_design/user-flows/inventory.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "The roadmap sequences work on the inventoried flows.",
+      "from": "03_design/roadmap.md",
+      "to": "03_design/user-flows/inventory.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "The walkthrough exercises first delivery and reuse.",
+      "from": "03_design/user-flows/inventory.md",
+      "to": "03_design/user-flows/first-delivery.md"
     }
   ]
 }

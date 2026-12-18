@@ -114,3 +114,7 @@ The session archive explains **why**. Current-state documents define **what is c
 - When the user explicitly writes **FEATURE SPEC**, capture the idea in a dedicated Feature Specifications section at the bottom of the current session record, assign a stable FS identifier, and preserve it for later implementation planning.
 
 [Session 029 Product decisions](01_product/requirements.md#8-organization-accounts-and-sites) establish separate account types, organization-owned Sites, contributor attribution, Site Owner succession, automatic administrative read access and member Site creation. Pricing remains open.
+
+## Design
+
+[Session 030](03_design/user-flows/030-design-initialization.md) opened Stage 03 with a proposed [Design sequence](03_design/roadmap.md) and [journey inventory](03_design/user-flows/inventory.md). Product requirements and release scope remain unchanged.
