@@ -748,6 +748,12 @@
               "name": "027-simulation.md",
               "path": "02_research/cost-analysis/027-simulation.md",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/02_research/cost-analysis/027-simulation.md"
+            },
+            {
+              "type": "file",
+              "name": "028-payers.md",
+              "path": "02_research/cost-analysis/028-payers.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/02_research/cost-analysis/028-payers.md"
             }
           ]
         },
@@ -773,6 +779,12 @@
               "name": "027-followup.md",
               "path": "02_research/customer-discovery/027-followup.md",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/02_research/customer-discovery/027-followup.md"
+            },
+            {
+              "type": "file",
+              "name": "028-validation.md",
+              "path": "02_research/customer-discovery/028-validation.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/02_research/customer-discovery/028-validation.md"
             }
           ]
         },
@@ -823,6 +835,12 @@
               "name": "027-research-brief.md",
               "path": "02_research/sessions/027-research-brief.md",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/02_research/sessions/027-research-brief.md"
+            },
+            {
+              "type": "file",
+              "name": "028-pricing.md",
+              "path": "02_research/sessions/028-pricing.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/02_research/sessions/028-pricing.md"
             }
           ]
         },
@@ -1997,6 +2015,30 @@
       "kind": "informs",
       "tooltip": "Session 027 records completed research and the next handoff.",
       "from": "02_research/sessions/027-research-brief.md",
+      "to": "02_research/CONTEXT.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 028 buyer evidence and pricing scenarios.",
+      "from": "02_research/cost-analysis/028-payers.md",
+      "to": "02_research/sessions/028-pricing.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 028 buyer evidence and pricing scenarios.",
+      "from": "02_research/customer-discovery/028-validation.md",
+      "to": "02_research/sessions/028-pricing.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 028 buyer evidence and pricing scenarios.",
+      "from": "02_research/sessions/027-research-brief.md",
+      "to": "02_research/sessions/028-pricing.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 028 buyer evidence and pricing scenarios.",
+      "from": "02_research/sessions/028-pricing.md",
       "to": "02_research/CONTEXT.md"
     }
   ]
