@@ -83,6 +83,11 @@ These rules apply only to organization Sites. Individual Sites retain the Sessio
 
 An organization account with no memberships, including one that has left its last organization, can select **Apply to create an organization** alongside search and request-to-join. Submitting the application starts CISO security review. Creation requires CISO approval. Pending applications grant no membership, generation or billing privileges.
 
+## 9. Individual identity and sitewide input safety
+
+- [P-186](../03_design/user-flows/030-design-initialization.md#registration-sequence) requires first name, last name and email for individual registration across all three methods. Use email as the login identifier.
+- [P-187–188](../03_design/user-flows/030-design-initialization.md#passwords-and-sitewide-input-safety) require secure hashing of dataConfig-managed passwords and SQL injection prevention throughout the site, including every text box. CISO owns security review. Password length and composition remain open.
+
 ## Source sessions
 - [Session 019 — Requirements & Roadmap](./sessions/019-requirements-and-roadmap.md)
 - [Session 018 — Business Model & Problem Definition](./sessions/018-business-model-and-problem-definition.md)

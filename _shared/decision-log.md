@@ -319,3 +319,6 @@ Add decisions here when sufficiently established. Keep detailed rationale, alter
 |---|---|---|---|
 | P-184 | Get Started leads immediately to a choice between Individual and Organization before the visitor enters any registration information. | CEO approved | [Session 030](../03_design/user-flows/030-design-initialization.md#registration-sequence) |
 | P-185 | Offer Google, Microsoft and email with password for individual registration from the initial beta. | CEO approved | [Session 030](../03_design/user-flows/030-design-initialization.md#registration-sequence) |
+| P-186 | Require first name and last name for individual registration and use the customer's email as the login identifier. | CEO approved | [Session 030](../03_design/user-flows/030-design-initialization.md#registration-sequence) |
+| P-187 | Hash passwords managed by dataConfig. Length and composition remain under discussion. | CEO direction | [Session 030](../03_design/user-flows/030-design-initialization.md#passwords-and-sitewide-input-safety) |
+| P-188 | CISO to track sitewide SQL injection prevention, including every text box and all paths from input to SQL. | CEO directive | [Session 030](../03_design/user-flows/030-design-initialization.md#passwords-and-sitewide-input-safety) |

@@ -28,7 +28,19 @@ Planning review cannot verify actual browser behavior or assistive technology. N
 
 **P-185 · CEO approved.** Starting with the initial beta, individual customers can register with Google, Microsoft or email and password. This decision covers individual registration only.
 
-**Under discussion.** For direct registration, ask for an email address and password. For Google and Microsoft, use the provider email when available and request it if missing. Consider one editable display name instead of mandatory first and last names. Whether a name is required at registration, terms acknowledgement, verification and onboarding behavior remain open.
+**P-186 · CEO approved.** Require first name, last name and email address for individual registration. Email is the login identifier. No separate username. Proposed provider experience — prefill available details and let the customer complete missing fields. Google and Microsoft handle their own passwords.
+
+### Passwords and sitewide input safety
+
+**P-187 · CEO direction.** Hash passwords managed by dataConfig. Use a dedicated password hashing method with a unique salt per password. Never store or log plaintext credentials. Evaluate [OWASP password storage guidance](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) including Argon2id in Stage 04. No algorithm or parameters selected here.
+
+**Password policy pending.** The CEO proposed a minimum of eight characters with at least one uppercase letter, lowercase letter, number and symbol. [NIST SP 800-63B-4 §3.1.1](https://pages.nist.gov/800-63-4/sp800-63b.html) distinguishes password-only login (15 minimum) from passwords always used with another factor (eight minimum). It rejects mandatory character mixes. Recommend 15 for password-only login, support at least 64 characters, allow spaces, paste and password managers, reject common or compromised passwords at creation and reset, and rate-limit failed attempts. Show guidance before entry and actionable errors without echoing the secret. MFA, final password rules, terms acknowledgement, verification and onboarding behavior remain open.
+
+**P-188 · CEO directive to CISO.** Cover every text box across the site and every route by which untrusted input can reach SQL. Include account fields, search, filters, Workbench names and rules, dave inputs, imports, saved values reused later and administrative surfaces. Support legitimate punctuation such as O’Connor and O'Connor. Browser validation alone cannot enforce this boundary.
+
+**Handoff for later stages.** CISO and CTO should map input paths to database operations in planning. Use [OWASP SQL injection prevention guidance](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html) to separate values from query structure with parameterized queries and restrict dynamic identifiers to approved mappings. Include SQL file generation in a separate output-safety review. Independent QA should verify coverage, safe handling of punctuation and rejection of unauthorized structural choices in TEST, then record findings and retest fixes. This is a prevention and verification requirement, with no implementation or testing claim.
+
+**CISO review.** CISO acknowledged the directive and reviewed the registration and SQL controls directly (same requested executive configuration, no workers, account windows at 62% and 14% at assignment). Include least privilege, tenant isolation and safe errors without database details in review evidence. CISO recommends 15 characters for password-only login without a mandatory character mix. No security exception granted.
 
 ## Next design work
 
