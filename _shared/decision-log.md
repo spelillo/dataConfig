@@ -331,3 +331,4 @@ Add decisions here when sufficiently established. Keep detailed rationale, alter
 | ID | Decision | Status | Origin |
 |---|---|---|---|
 | P-192 | Individual customers can skip onboarding. Request missing industry or business context during configuration only when relevant. | CEO approved | [Session 030](../03_design/user-flows/030-design-initialization.md#individual-onboarding) |
+| P-193 | Use single-page individual onboarding with dynamic industry-specific content. Preserve the option to skip under P-192. | CEO approved | [Session 030](../03_design/user-flows/030-design-initialization.md#individual-onboarding) |

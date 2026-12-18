@@ -66,9 +66,13 @@ Show the destination, offer resend and correction, and invalidate superseded lin
 
 **P-192 · CEO approved progressive onboarding for individuals.** Customers can skip initial setup entirely. During configuration, ask for missing industry or business context only when relevant to the current task. Skipping must allow customers to start a configuration without completing a separate onboarding form.
 
+**P-193 · CEO approved.** Individual onboarding uses a single page. Guidance updates on that page to reflect the selected industry. Progressive onboarding and the option to skip remain in effect.
+
 **Proposed first screen · UF-05.** After verification, welcome the customer by first name and ask which industry best describes the first project. Offer a searchable list of 25 default industries and an optional short business description on the same screen. Explain how suggestions will use those answers. Allow Skip for now, including when no industry fits. Let customers revise context later. Defer the previously suggested experience-level question until there is a defined use for the answer.
 
-The proposed routes both lead to the private dashboard with **Create your first configuration**. Offer relevant templates when available and keep schema import and building from scratch with dave available to everyone. Test whether a customer who skips can start a configuration without repeating setup. The layout remains open. A single page would show both proposed questions and let customers skip immediately. A two-step version would ask for industry first, then present a tailored business prompt with Back and Skip available. Prefer one page while the second question can use an inline example. Revisit separate steps if the first choice changes which questions apply.
+The proposed routes both lead to the private dashboard with **Create your first configuration**. Offer relevant templates when available and keep schema import and building from scratch with dave available to everyone. Test whether a customer who skips can start a configuration without repeating setup.
+
+**Industry selector proposal.** Ask “Which industry best describes your first project?” Offer one searchable, keyboard-accessible dropdown using the [25 industry areas](../../00_architecting_sessions/002-the-library-workbench-and-generation-program.md) in alphabetical order. Match familiar terms such as “online store” to Retail and E-commerce. Show an example beside the description field and update only the guidance when the selection changes. Preserve anything the customer has typed. If nothing fits, offer “My industry isn't listed” and allow a description or Skip for now. Keep the selection editable per configuration. This does not introduce reusable custom profiles from [FS-014-01](../../00_architecting_sessions/014-historical-data-and-privacy-preserving-profiling.md). The control, single versus multiple selection and fallback behavior remain open.
 
 ## Next design work
 
