@@ -6,6 +6,6 @@ Each area has its own session records and artifacts. Design may evaluate theoret
 
 The goal is a coherent, testable representation of the product before development begins.
 
-## Session 030 · Open
+## Session 030 Part A · Closed under 03-R2
 
-Start with the [Design roadmap](roadmap.md), [customer journey inventory](user-flows/inventory.md) and [first delivery and repeat](user-flows/first-delivery.md). The [session record](user-flows/030-design-initialization.md) tracks the 03-R1 review and open decisions. The sequence is proposed.
+Start with the [Design roadmap](roadmap.md), [customer journey inventory](user-flows/inventory.md) and [first delivery and repeat](user-flows/first-delivery.md). The [session record](user-flows/030-design-initialization.md) records P-184–202 and the [Part B handoff](user-flows/030-design-initialization.md#next-session-handoff). Recent Configurations remains proposed. The sequence is proposed.

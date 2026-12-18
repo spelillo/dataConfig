@@ -1,8 +1,20 @@
-# Session 030 · Design initialization and user flow planning
+# Session 030 Part A · Design initialization and user flow planning
 
-**Open · Stage 03 · User flows · December 18, 2026 · [03-R1](../../_shared/codex-session-prompts.md#03-r1-design-session-starter-prompt)**
+**Closed under [03-R2](../../_shared/codex-session-prompts.md#03-r2-design-session-ender-prompt) · Stage 03 · User flows · December 18, 2026**
 
 The CEO requested a complete Design workstream plan, customer journey inventory and deliverable sequence. The [roadmap](../roadmap.md) organizes all four areas. The [inventory](inventory.md) names the actors, actions, outcomes and exceptions. The [worked example](first-delivery.md) follows an individual tester from registration through a second accepted file. These are internal design materials. The opening brief requested no new Product decision or explicit FEATURE SPEC.
+
+## Part A outcome
+
+The COO-led plan covers 41 journeys. The CEO then refined the individual customer path through dashboard quick actions. The [decision log](../../_shared/decision-log.md#session-030--registration-sequence) records 19 decisions and directives, P-184–202. [Part B starts at Recent Configurations](#next-session-handoff) when requested. Stage 03 remains in progress.
+
+**Design problem.** A first-time individual needs a usable dataset without committing to a single industry. On return, the same person needs to find a saved draft, distinguish a new run from another download and change a rule without losing earlier work. [Research 027](../../02_research/customer-discovery/027-followup.md) suggests repeat testing is worth exploring. The [028 paired exercise](../../02_research/customer-discovery/028-validation.md) supplies the discount-rule example. Neither demonstrates buyer demand, faster completion or product throughput.
+
+| Decision group | Why this direction was selected | Still open |
+|---|---|---|
+| P-184–191 · Registration | Account type first clarifies ownership before entry. Three methods support different sign-in preferences. One visible-on-demand password field avoids retyping. A link with automatic recognition lets the customer return to the original tab. | Provider verification exceptions, recovery, terms, MFA and post-beta policy. The CEO chose P-189 for beta despite the CISO recommendation. |
+| P-192–197 · Onboarding | One skippable page minimizes setup. Equally weighted selections accommodate several industries without assigning importance by entry order. One shared description avoids repeated questions. | Custom-name validation, limits, matching details and how context affects individual configurations. |
+| P-198–202 · Dashboard | Hybrid navigation preserves workspace access. The first save is the first opportunity to resume work. Current totals reflect accessible inventory while Usage carries lifetime activity. Contextual actions identify the affected item. | Recent lists, exact quick-action priority, statistics drill-downs, credit units and storage measurement. |
 
 ## Startup and scope
 
@@ -13,14 +25,16 @@ The CEO requested a complete Design workstream plan, customer journey inventory 
 
 ## Assignment and review evidence
 
-| Owner | Work and review |
-|---|---|
-| COO · lead | Delivered 41 journeys and reviewed the combined roadmap and example. CoS incorporated the multi-format clarification. Direct executive work with no additional workers. |
-| CTO | Checked approval, validation, restart and lineage against 015–019. Confirmed pilot before full generation. Exact ordering against approval and unexpected disconnect behavior remain open. |
-| CISO | Reviewed import, authorization, revocation, deletion and succession. Independently inspected planning materials for usability and accessibility. CoS added save feedback, distinct approval controls, progress announcements, download denial and keyboard dialog checks. CISO flagged ambiguous sequencing in UF-15 and verified the corrected local gate before transmission and UF-40 publication safeguards. |
-| CoS | Integrated roadmap and walkthrough, reconciled the Research fixture with Product scope and maintained repository navigation. |
+| Role and assignment | Requested provider, model, tier and effort | Observed model and effort | Launch and rationale | Evidence | Review and disposition |
+|---|---|---|---|---|---|
+| COO · experience lead | OpenAI GPT-6.2 Sol, Advanced medium | Unknown | Successful, zero workers, direct planning | [41 flows](inventory.md), initial review at 3a4769c | COO checked IDs, paths and combined plan. CoS verified coverage and added multi-format clarity. |
+| CTO · feasibility | OpenAI GPT-6.2 Sol, Advanced medium | Unknown | Successful, zero workers, focused review | [Walkthrough](first-delivery.md) and [roadmap](../roadmap.md) | CoS retained preflight before approval and pilot before full generation. Pilot ordering against approval and disconnect handling remain open. |
+| CISO · privacy, independent usability and accessibility review, password follow-up | OpenAI GPT-6.2 Sol, Advanced medium | Unknown | Successful including follow-ups, zero workers, independent review of planning material | [UF-15 and UF-40](inventory.md), [security follow-up](#passwords-and-sitewide-input-safety) at ae995b4 | CoS added save, focus, status and denial checks. CISO verified the corrected local privacy gate before transfer. Password recommendation superseded for beta by CEO decision 41cf193. |
+| CoS · integration and CEO discussion | Active desktop model, no override | Unknown | Primary session, four slots including executives | [Requirements](../../01_product/requirements.md), [Product roadmap](../../01_product/roadmap.md), decisions 786d583 through fbe81c1 | Reconciled decisions and proposals. Later dashboard refinements await prototype review. |
 
-Planning review cannot verify actual browser behavior or assistive technology. No Engineering or Data & Generation work occurred. No worker fallback, new provider or model switch. At review, account usage was 52% five-hour and 12% weekly.
+All three executives returned. No outstanding agent assignments, fallback, substitution or additional spending. The initial review applies to planning artifacts, not later screen designs or production controls. No Engineering or Data & Generation output required independent QA. No new explicit FEATURE SPEC in Part A.
+
+**Resources.** Account-wide five-hour usage rose from 34% at startup to 96% at final validation, weekly from 9% to 19%. The last reading before closeout was 62% and 14%. The initial closeout reading of 92% and 18% exceeded both warning and restriction thresholds. CoS alerted the CEO and restricted remaining work to essential closeout. Per-assignment estimates and actual usage are unavailable.
 
 ## Registration sequence
 
@@ -157,6 +171,25 @@ Below Continue Working, show up to five other personal configurations, ordered b
 
 Show one row per configuration with name, short description, version, status, last activity and next action. If a newer Draft exists alongside a Ready version, show Resume for the Draft and label the older Ready version separately in the menu. Review & Generate opens review for the specified Ready version without starting a run. Exclude deleted, archived and shared Site items. Archive remains accessible through **View all** in Workbench → Configurations. Test multiple drafts, a frequently reused Ready version and a customer with only one featured Draft. Count, ordering and duplicate handling await CEO review.
 
-## Next design work
+## Design handoff and limits
 
-Use the [roadmap decision points](../roadmap.md#decisions-before-detailed-design) to scope the next pass. Map the first and repeat paths with interruption and retry branches before screen design. Keep unresolved access, identifier retention, commercial and continuity questions visible to the CEO. No stage transition or R2 closeout is implied.
+**Not ready for Stage 04.** The [Design roadmap](../roadmap.md) sequences flows, wireframes, design system and prototypes. The text sketches are exploratory. No approved screen set, interactive prototype, browser verification or participant test exists. CoS consolidated CEO refinements through fbe81c1. COO owns further experience design.
+
+| Workstream and sources | Before acceptance |
+|---|---|
+| Identity and onboarding · UF-01–06, P-184–197 | COO maps link expiry, resend, account conflicts, skipped context and multiple custom entries. CISO reviews recovery and privacy. Check keyboard access, errors, focus return and preservation of typed text. |
+| Dashboard · UF-02, 07, 25, 33, 38, P-198–202 | COO tests first autosave, failed save, several versions, archive, deleted output and history-only deletion. Verify private scope, accurate counts and accessible mobile actions. CEO resolves the recent lists. |
+| Delivery and reuse · UF-07–26, [first delivery](first-delivery.md) | CTO checks pilot order and interruptions across tabs, pauses and lost connections. Test separate approvals, local privacy failure, validation failure, stopped runs and repeat downloads without partial files. |
+| Collaboration and retention · UF-27–41, [Product §§6–8](../../01_product/requirements.md) | Preserve organization succession and immediate revocation. CISO and CEO resolve attribution after closure, tied tenure, retention exceptions and spending authority before detailed flows. |
+
+[Development Planning](../../04_development_planning/CONTEXT.md) will need verified states for identity, draft persistence, event lineage, inventory counts and access revocation. No architecture, implementation or release was authorized. The [Prompt Log](../../02_research/prompt-log.md) retains R02-001–004 v1 Completed for desk scope. No changed executable prompts, eligible batch, execution or new release. Outreach and performance trials remain unreleased.
+
+**Repository record.** [Root context](../../CONTEXT.md), [Design context](../CONTEXT.md), [flow context](CONTEXT.md) and [Command Center](../../command_center/data/project.json) point to these artifacts. The existing filename preserves decision links. Unrelated upstream changes were preserved. Intermittent push failures were resolved and GitHub main was verified at fbe81c1 before closeout.
+
+## Next Session Handoff
+
+**Session 030 Part B · 03-R1 · User flows · Personal Dashboard.** Paused at the CEO’s request. Resume only when requested. Read [Recent Configurations](#recent-configurations-proposal), [UF-02, UF-07 and UF-33](inventory.md), [requirements §4](../../01_product/requirements.md#4-workbench-and-interruption) and the [dashboard decisions](../../_shared/decision-log.md#session-030--personal-dashboard-and-beta-communication).
+
+1. CoS refreshes branch, live resources and approvals under §9. No agent or queue is assumed active. Keep P-184–202 settled.
+2. Ask the CEO whether to show **up to five** personal configurations ordered by meaningful activity, excluding the draft featured in Continue Working, archived or deleted items and shared Site work. These rules and the row menu remain proposals. Clarify how to show a Ready version alongside a newer Draft.
+3. After that decision, continue with Recent Datasets, usage visibility, Sites, dataset management, support, profile controls and notifications. COO reconciles UF-02/07/25/33/38 before wireframes. Keep beta amounts private. No Part B work has been released.

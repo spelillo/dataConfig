@@ -31,6 +31,12 @@
       "name": "README.md",
       "path": "README.md",
       "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/README.md"
+    },
+    {
+      "type": "file",
+      "name": "skills-to-consider.txt",
+      "path": "skills-to-consider.txt",
+      "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/skills-to-consider.txt"
     }
   ],
   "nodes": [
@@ -2190,6 +2196,24 @@
       "tooltip": "The walkthrough exercises first delivery and reuse.",
       "from": "03_design/user-flows/inventory.md",
       "to": "03_design/user-flows/first-delivery.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 030 Part A records individual registration, onboarding and dashboard requirements.",
+      "from": "03_design/user-flows/030-design-initialization.md",
+      "to": "01_product/requirements.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 030 Part A supplies P-184 through P-202.",
+      "from": "03_design/user-flows/030-design-initialization.md",
+      "to": "_shared/decision-log.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Part A flags unresolved planning dependencies. Design remains incomplete.",
+      "from": "03_design/user-flows/030-design-initialization.md",
+      "to": "04_development_planning/CONTEXT.md"
     }
   ]
 }
