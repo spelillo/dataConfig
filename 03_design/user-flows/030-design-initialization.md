@@ -52,11 +52,21 @@ Planning review cannot verify actual browser behavior or assistive technology. N
 
 **P-190 · CEO approved.** Email registration uses one password field with a Show/Hide toggle. Omit the confirmation field. The proposed interaction starts masked, switches between Show password and Hide password, and preserves the typed value and keyboard focus.
 
-### Email verification proposal
+### Email verification
 
-**Open for CEO discussion.** Confirm control of the login address before onboarding. For email registration, send a single-use, expiring verification link. For provider registration, skip the email only when the provider reliably establishes control of the exact address. [Google guidance](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token) supports this for Gmail and qualifying verified Workspace accounts. For other Google addresses and [Microsoft sign-in](https://learn.microsoft.com/en-us/entra/identity-platform/id-token-claims-reference), confirm the address with the customer and use the same link flow. Request missing addresses and verify any edited address.
+**P-191 · CEO approved.** Use a verification link that expires after 24 hours. The original registration tab automatically recognizes successful verification without a manual refresh or an extra confirmation click.
 
-Show the destination, offer resend and correction, and invalidate superseded links. On expiry offer a fresh link. Confirm success in the original registration session or ask the customer to sign in on another device. Never merge identities based on matching email alone. Timing, retry limits and account recovery remain open. See [OWASP email verification guidance](https://cheatsheetseries.owasp.org/cheatsheets/Email_Validation_and_Verification_Cheat_Sheet.html).
+**Remaining proposals.** Confirm control of the login address before onboarding. For email registration, send a single-use, expiring verification link. For provider registration, skip the email only when the provider reliably establishes control of the exact address. [Google guidance](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token) supports this for Gmail and qualifying verified Workspace accounts. For other Google addresses and [Microsoft sign-in](https://learn.microsoft.com/en-us/entra/identity-platform/id-token-claims-reference), confirm the address with the customer and use the same link flow. Request missing addresses and verify any edited address.
+
+Show the destination, offer resend and correction, and invalidate superseded links. On expiry offer a fresh link. Confirm success in the original registration session or ask the customer to sign in on another device. Never merge identities based on matching email alone. Resend timing, retry limits and account recovery remain open. See [OWASP email verification guidance](https://cheatsheetseries.owasp.org/cheatsheets/Email_Validation_and_Verification_Cheat_Sheet.html).
+
+### Individual onboarding
+
+[Session 007 §2.8](../../00_architecting_sessions/007-gap-analysis.md#28-onboarding) establishes industry-first onboarding. Use industry and business context to suggest relevant templates and Library guidance. Keep intended use, structure, relationships, rules, volumes and formats in configuration.
+
+**Proposed first screen · UF-05.** After verification, welcome the customer by first name and ask which industry best describes the first project. Offer a searchable list of 25 default industries and an optional short business description on the same screen. Explain how suggestions will use those answers. Allow Skip for now, including when no industry fits. Let customers revise context later. Defer the previously suggested experience-level question until there is a defined use for the answer.
+
+Both paths lead to the private dashboard with **Create your first configuration**. Offer relevant templates when available and keep schema import and building from scratch with dave available to everyone. Test whether a customer who skips can start a configuration without repeating setup. The first design decision is whether industry selection may be skipped.
 
 ## Next design work
 
