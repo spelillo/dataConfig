@@ -141,13 +141,21 @@ Keep shared Sites separate. Display “Beta credits” consistently across state
 
 Test the first Draft, another autosave, a multi-format dataset, repeat download, history-only deletion and dataset deletion. Use a loading state or retry action for unavailable figures. Lifetime metrics and their treatment after deletion remain open. This decision does not change retention rules.
 
-#### Quick actions proposal
+#### Hybrid quick actions
 
-Keep **New configuration** in the returning dashboard header. On the first visit use **Create your first configuration** in the welcome area. Both open the same Workbench choices for templates, schema import and starting with dave.
+**P-202 · CEO approved.** Keep **New Configuration** in the dashboard header, provide a dedicated **Continue Working** section for unfinished work and place contextual actions beside their configurations or datasets.
+
+**Proposed details.** On the first visit also offer **Create your first configuration** in the welcome area. Both entry points open the same Workbench choices for templates, schema import and starting with dave.
 
 Place other actions beside the item they affect. Show **Resume** for the most recently edited personal Draft with its name, saved step and last edit. Show **Review & Generate** beside Ready configurations and open review for that exact version. Preflight and explicit approval remain required. Show **Download ZIP** beside each available accepted result with its version and date. Recheck authorization and integrity on retrieval. A repeat download uses the existing file.
 
-If a run needs clarification, surface **Answer question** above routine actions and open Generation Progress. For failed or cancelled work offer **View details**. Never offer Resume for a stopped job. Test multiple drafts, a Ready version with a newer Draft, a revoked link and a dashboard with no downloadable files. Placement and prioritization remain proposals.
+If a run needs clarification, surface **Answer question** above routine actions and open Generation Progress. For failed or cancelled work offer **View details**. Never offer Resume for a stopped job. Test multiple drafts, a Ready version with a newer Draft, a revoked link and a dashboard with no downloadable files. Exact action labels and priority remain open.
+
+#### Recent configurations proposal
+
+Below Continue Working, show up to five other personal configurations, ordered by the customer's last deliberate use. Count opening the configuration, editing it or approving a run. Exclude background saves, automatic previews and dashboard impressions. Skip the configuration already featured in Continue Working before taking five. If none remain, omit the section. Keep the full list reachable through Workbench.
+
+Show one row per configuration with name, short description, version, status, last activity and next action. If a newer Draft exists alongside a Ready version, show Resume for the Draft and label the older Ready version separately in the menu. Review & Generate opens review for the specified Ready version without starting a run. Exclude deleted, archived and shared Site items. Archive remains accessible through **View all** in Workbench → Configurations. Test multiple drafts, a frequently reused Ready version and a customer with only one featured Draft. Count, ordering and duplicate handling await CEO review.
 
 ## Next design work
 

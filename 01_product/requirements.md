@@ -35,6 +35,7 @@ This document is the living summary of approved product requirements. Detailed r
 - Automatically save configuration progress throughout the Workbench.
 - [P-200](../03_design/user-flows/030-design-initialization.md#personal-dashboard--uf-02) switches the Personal Dashboard to the returning experience as soon as the first configuration is saved successfully, including an autosaved Draft.
 - [P-201](../03_design/user-flows/030-design-initialization.md#dashboard-statistics) shows current personal inventory on the returning dashboard (Configurations, Datasets, Rows Stored and Storage Used). Lifetime activity belongs on the Usage page.
+- [P-202](../03_design/user-flows/030-design-initialization.md#hybrid-quick-actions) combines a persistent New Configuration button, a dedicated Continue Working section and contextual actions beside configurations and datasets.
 - Unfinished configuration must be resumable from a dashboard entry after the customer returns.
 - Active generation stops when the customer confirms closing the tab/browser or logging out; no background generation continues after close/logout.
 - Closing tab/browser during active generation requests native browser confirmation; logout during active generation uses a dataConfig confirmation.
