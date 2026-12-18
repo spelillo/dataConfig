@@ -754,6 +754,12 @@
               "name": "028-payers.md",
               "path": "02_research/cost-analysis/028-payers.md",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/02_research/cost-analysis/028-payers.md"
+            },
+            {
+              "type": "file",
+              "name": "029-support.md",
+              "path": "02_research/cost-analysis/029-support.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/02_research/cost-analysis/029-support.md"
             }
           ]
         },
@@ -785,6 +791,12 @@
               "name": "028-validation.md",
               "path": "02_research/customer-discovery/028-validation.md",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/02_research/customer-discovery/028-validation.md"
+            },
+            {
+              "type": "file",
+              "name": "029-purchasing.md",
+              "path": "02_research/customer-discovery/029-purchasing.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/02_research/customer-discovery/029-purchasing.md"
             }
           ]
         },
@@ -841,6 +853,12 @@
               "name": "028-pricing.md",
               "path": "02_research/sessions/028-pricing.md",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/02_research/sessions/028-pricing.md"
+            },
+            {
+              "type": "file",
+              "name": "029-organization-purchasing.md",
+              "path": "02_research/sessions/029-organization-purchasing.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/02_research/sessions/029-organization-purchasing.md"
             }
           ]
         },
@@ -2058,6 +2076,42 @@
       "tooltip": "Existing Sites and personal workspace boundaries inform proposed organization registration.",
       "from": "00_architecting_sessions/007-gap-analysis.md",
       "to": "02_research/sessions/028-pricing.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 029 organization purchasing, billing comprehension and support scenarios.",
+      "from": "02_research/customer-discovery/029-purchasing.md",
+      "to": "02_research/sessions/029-organization-purchasing.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 029 organization purchasing, billing comprehension and support scenarios.",
+      "from": "02_research/cost-analysis/029-support.md",
+      "to": "02_research/sessions/029-organization-purchasing.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 029 organization purchasing, billing comprehension and support scenarios.",
+      "from": "02_research/sessions/028-pricing.md",
+      "to": "02_research/sessions/029-organization-purchasing.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 029 organization purchasing, billing comprehension and support scenarios.",
+      "from": "02_research/sessions/029-organization-purchasing.md",
+      "to": "02_research/CONTEXT.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 029 organization purchasing, billing comprehension and support scenarios.",
+      "from": "02_research/cost-analysis/028-payers.md",
+      "to": "02_research/cost-analysis/029-support.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 029 organization purchasing, billing comprehension and support scenarios.",
+      "from": "02_research/customer-discovery/028-validation.md",
+      "to": "02_research/customer-discovery/029-purchasing.md"
     }
   ]
 }
