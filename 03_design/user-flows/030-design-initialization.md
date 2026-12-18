@@ -64,9 +64,11 @@ Show the destination, offer resend and correction, and invalidate superseded lin
 
 [Session 007 §2.8](../../00_architecting_sessions/007-gap-analysis.md#28-onboarding) establishes industry-first onboarding. Use industry and business context to suggest relevant templates and Library guidance. Keep intended use, structure, relationships, rules, volumes and formats in configuration.
 
+**P-192 · CEO approved progressive onboarding for individuals.** Customers can skip initial setup entirely. During configuration, ask for missing industry or business context only when relevant to the current task. Skipping must allow customers to start a configuration without completing a separate onboarding form.
+
 **Proposed first screen · UF-05.** After verification, welcome the customer by first name and ask which industry best describes the first project. Offer a searchable list of 25 default industries and an optional short business description on the same screen. Explain how suggestions will use those answers. Allow Skip for now, including when no industry fits. Let customers revise context later. Defer the previously suggested experience-level question until there is a defined use for the answer.
 
-Both paths lead to the private dashboard with **Create your first configuration**. Offer relevant templates when available and keep schema import and building from scratch with dave available to everyone. Test whether a customer who skips can start a configuration without repeating setup. The first design decision is whether industry selection may be skipped.
+The proposed routes both lead to the private dashboard with **Create your first configuration**. Offer relevant templates when available and keep schema import and building from scratch with dave available to everyone. Test whether a customer who skips can start a configuration without repeating setup. The layout remains open. A single page would show both proposed questions and let customers skip immediately. A two-step version would ask for industry first, then present a tailored business prompt with Back and Skip available. Prefer one page while the second question can use an inline example. Revisit separate steps if the first choice changes which questions apply.
 
 ## Next design work
 

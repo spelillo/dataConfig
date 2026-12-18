@@ -13,6 +13,7 @@ This document is the living summary of approved product requirements. Detailed r
 
 ## 2. Use cases and delivery
 - Support AI/ML training and evaluation; product development and demonstrations; software development and testing; analytics and reporting.
+- [Progressive onboarding · P-192](../03_design/user-flows/030-design-initialization.md#individual-onboarding) lets individual customers skip initial setup. Ask for missing industry or business context during configuration only when needed.
 - Intended use is an optional, editable, multi-select configuration question. It informs dave and recommendations but does not restrict generation.
 - Initial release is website Workbench plus downloadable datasets.
 - Customer-facing API generation/retrieval is future scope and must not delay initial launch; keep the product API-ready.

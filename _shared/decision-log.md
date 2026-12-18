@@ -325,3 +325,9 @@ Add decisions here when sufficiently established. Keep detailed rationale, alter
 | P-189 | Individual dataConfig passwords require at least 8 characters with at least one uppercase letter, one lowercase letter, one number and one symbol. Post-beta policy remains open. | CEO approved Option A for beta only | [Session 030](../03_design/user-flows/030-design-initialization.md#beta-password-policy) |
 | P-190 | Individual email registration uses a single password field with a Show/Hide toggle and no confirmation field. | CEO approved | [Session 030](../03_design/user-flows/030-design-initialization.md#individual-registration-password-field) |
 | P-191 | Verify email by link expiring after 24 hours. The original registration tab automatically recognizes successful verification. | CEO approved | [Session 030](../03_design/user-flows/030-design-initialization.md#email-verification) |
+
+## Session 030 — Individual onboarding
+
+| ID | Decision | Status | Origin |
+|---|---|---|---|
+| P-192 | Individual customers can skip onboarding. Request missing industry or business context during configuration only when relevant. | CEO approved | [Session 030](../03_design/user-flows/030-design-initialization.md#individual-onboarding) |
