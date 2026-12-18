@@ -1,0 +1,11 @@
+https://github.com/openai/plugins/tree/main/plugins/build-web-apps -- design
+
+https://github.com/pbakaus/impeccable/tree/main -- design
+
+https://github.com/microsoft/playwright -- testing
+
+https://github.com/public-apis/public-apis -- data ingestion for Library
+
+https://github.com/codeforamerica/naics-api -- data ingestion for Library
+
+https://github.com/DietrichGebert/ponytail -- code quality
