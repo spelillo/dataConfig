@@ -107,9 +107,24 @@ Preserve their words through industry changes. Use the description as background
 
 **Established boundaries.** [Session 007](../../00_architecting_sessions/007-gap-analysis.md) keeps the dashboard private, supports reviewing and downloading completed output and places collaboration in Sites. [Product §4](../../01_product/requirements.md#4-workbench-and-interruption) requires dashboard resume for saved drafts. [Session 015](../../00_architecting_sessions/015-workbench-architecture-and-workflow.md) places the configuration list and secondary Generation History navigation in the Workbench.
 
-**Proposed first visit.** After finishing or skipping onboarding, show the same private home with one action, **Create your first configuration**. Explain that a configuration describes the tables, relationships and rules the customer can reuse. The action opens the new configuration choices in the Workbench. Compare this with showing all three starting methods directly on the dashboard. Keep template, import and dave-guided creation available regardless of onboarding answers.
+**P-198 · CEO approved hybrid navigation.** Use a collapsible left sidebar for primary destinations and a top header for contextual actions, notifications and profile controls. Keep the same navigation across authenticated views. Exact destinations and mobile behavior remain open.
 
-**Proposed return visit.** Replace the welcome prompt with recent personal work. Show a named draft and last saved step with Resume, and accepted results with Review and Download when available. A stopped generation can only be restarted as a new event. Keep access to the full Workbench and shared Sites distinct. Dashboard layout and action placement remain open.
+**P-199 · CEO direction for beta.** Refer to free generation usage as credits across all customer-facing surfaces. Never expose its internal dollar value in registration, onboarding, the dashboard, Workbench, usage pages, help, emails or alerts. “Beta credits” is the working label. A percentage remaining is proposed until credit units are defined. This does not change the internal limit or establish a conversion rate.
+
+#### Proposed dashboard behavior
+
+Use one private dashboard. Base its content on available personal work, independent of sign-in count, onboarding completion and shared Site activity.
+
+| Customer state | Main action | Supporting content |
+|---|---|---|
+| No personal work yet, even after a repeat sign-in | Create your first configuration | Explain reusable tables, relationships and rules. Open the Workbench creation choices for a template, schema import or building with dave. Omit empty statistics. |
+| Saved Draft, even on the first visit | Resume the most recently edited draft | Show its name, saved step and last edit. Restore saved values. Keep New configuration available in the header. |
+| Ready configuration without a draft | Review & Generate | Open the review page with the selected version. Require preflight and explicit run approval. |
+| Accepted, available output | Review or download the latest dataset | Show its configuration, version and date. If a draft also exists, keep Resume prominent and display results below it. |
+| Stopped or failed run | Review the outcome | Never resume the stopped job or offer partial output. A customer restart requires a new event and approval. |
+| No remaining personal work after deletion | Create a configuration | Use neutral empty-state copy. Preserve any accessible history and credit status. |
+
+Keep shared Sites separate. Display “Beta credits” consistently across states. When work is loading or unavailable, show loading or retry feedback before deciding that a workspace is empty. Test skipping onboarding, leaving before creating anything, returning to a draft, and retrieving an accepted file without generating again.
 
 ## Next design work
 

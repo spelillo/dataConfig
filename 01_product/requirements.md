@@ -31,6 +31,7 @@ This document is the living summary of approved product requirements. Detailed r
 - Do not silently reduce requested counts or relax customer rules. Only accepted complete output is deliverable.
 
 ## 4. Workbench and interruption
+- [P-198](../03_design/user-flows/030-design-initialization.md#personal-dashboard--uf-02) establishes a collapsible sidebar for primary navigation and a top header for contextual actions, notifications and profile controls.
 - Automatically save configuration progress throughout the Workbench.
 - Unfinished configuration must be resumable from a dashboard entry after the customer returns.
 - Active generation stops when the customer confirms closing the tab/browser or logging out; no background generation continues after close/logout.
@@ -41,8 +42,8 @@ This document is the living summary of approved product requirements. Detailed r
 ## 5. Beta and release
 - First public release is an open, free beta; anyone can register without invitation/manual approval.
 - [Session 030 · P-184–185](../03_design/user-flows/030-design-initialization.md#registration-sequence) requires account type selection immediately after Get Started, before any registration details. Individual registration supports Google, Microsoft and email with password from the initial beta.
-- Beta allowance: up to $15 of tracked generation usage per customer, free of charge. It is exclusive to beta.
-- Beta accounts roll into production free accounts; the $15 beta allowance does not carry over.
+- [P-199](../03_design/user-flows/030-design-initialization.md#personal-dashboard--uf-02) requires credit-based wording throughout the customer experience. Never disclose the monetary amount. The [P-133](../_shared/decision-log.md) generation limit remains internal and free during beta.
+- Beta accounts roll into production free accounts; beta credits do not carry over.
 - Rollover accounts receive the existing free-tier allowance of up to 5,000 output rows.
 - Develop and verify in a dedicated `/test` environment; promote validated releases to the normal production URL.
 - Production promotion must preserve accounts, configurations, datasets, and history.

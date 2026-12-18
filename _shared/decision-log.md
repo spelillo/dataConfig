@@ -336,3 +336,10 @@ Add decisions here when sufficiently established. Keep detailed rationale, alter
 | P-195 | Allow multiple industries through an Add another industry prompt beneath the dropdown. Repeat the same dropdown with Custom available in every instance, including the first. | CEO directed | [Session 030](../03_design/user-flows/030-design-initialization.md#industry-selection--uf-05) |
 | P-196 | Treat all onboarding industry selections equally. No industry is primary, regardless of type or selection order. | CEO approved | [Session 030](../03_design/user-flows/030-design-initialization.md#industry-selection--uf-05) |
 | P-197 | Offer one shared, optional business or project description across all onboarding industry selections. | CEO approved | [Session 030](../03_design/user-flows/030-design-initialization.md#business-or-project-description) |
+
+## Session 030 — Personal Dashboard and beta communication
+
+| ID | Decision | Status | Origin |
+|---|---|---|---|
+| P-198 | Use a collapsible sidebar for primary navigation and a top header for contextual actions, notifications and profile controls. | CEO approved | [Session 030](../03_design/user-flows/030-design-initialization.md#personal-dashboard--uf-02) |
+| P-199 | Use credits for customer-facing beta usage information. Keep the P-133 monetary limit internal across all surfaces. | CEO directed | [Session 030](../03_design/user-flows/030-design-initialization.md#personal-dashboard--uf-02) |
