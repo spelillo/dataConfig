@@ -1,6 +1,16 @@
 # Session 028 · Who should pay for dataConfig?
 
-Stage 02 Research · 02-R1 open · December 18, 2026 · CEO decision brief
+Stage 02 Research · 02-R2 closed · December 18, 2026 · CEO decision brief
+
+## Closeout summary
+
+**The latest proposal is individual pay-as-you-go plus annual organization enrollment with monthly overages.** The research question was who would fund dataConfig, whether buyers could predict charges and whether revenue would cover costs. Desk research and financial scenarios are complete. No buyer or bill-comprehension results were obtained.
+
+The [annual model](../cost-analysis/028-payers.md#annual-organization-enrollment) tests $99, $199 and $499 for 50, 100 and 250 active accounts with shared annual pools of 5,000, 10,000 and 25,000 credits. Each excess credit costs one cent in this proposal. Extra seats cost $3 annually, prorated, without increasing the pool. These terms remain proposals. The earlier monthly employer pool below is a comparison only.
+
+At full use, mixed-workload annual contribution margins are 86.9%, 87.1% and 87.2% before support. At $10 monthly support per organization they fall to −34.3%, 26.8% and 63.2%. Small loses money at that support level in every modeled mix. Measure support before setting terms. No evidence establishes net profit or willingness to enroll. No pricing, Product change or rollout was approved.
+
+## Initial research and comparisons
 
 **Test the employer as buyer and the developer or QA engineer as user.** Start with one company bill for accepted website deliveries. Show the dollar amount before each run and the remaining authorized budget. Test a shared monthly commitment with teams that refresh regularly. Offer the identical work in both exercises. Keep the current script and spending nothing as explicit choices.
 
@@ -51,3 +61,28 @@ No outreach occurred. CISO review precedes artifact collection. A runnable produ
 [027 handoff](027-research-brief.md) recovered on clean main matching live GitHub 8235913. [Prompt Log](../prompt-log.md) R02-001 through 004 v1 completed. Live CEO assignment only, no queued release. CoS integrated the public evidence, reproduced the model and added the employer actual-usage recovery comparison. COO reviewed the Product worker's instrument, revised the scoring and checked the CFO scenarios. CFO directly modeled payer economics and CMO directly checked the procurement evidence and buyer priority. No implementation or fieldwork.
 
 OpenAI requested configurations were gpt-6.2-sol Advanced medium for each executive and gpt-6-luna Standard medium for one bounded Product worker under COO. Four live slots including CoS, commercial review sequenced after Product. Nested delegation succeeded. No fallback or model change. CoS preference Astra 6.3 Premium medium. Actual runtime settings and assignment costs unavailable. Five-hour and weekly usage readings moved from 2% and 0% to 14% and 2% during research. No new spending.
+
+| Role and assignment | Requested OpenAI model, tier, effort | Observed model and effort | Launch and staffing | Evidence | Review and disposition |
+|---|---|---|---|---|---|
+| COO lead, buyer discovery | gpt-6.2-sol Advanced medium | Unknown | Successful, one Product worker for paired task | [Guide](../customer-discovery/028-validation.md) | Product submitted scoring and checks. COO revised error measures and sponsor examples, checked original CFO scenarios. CoS accepted guide for planning only |
+| Product under COO | gpt-6-luna Standard medium | Unknown | Nested launch successful, one bounded draft | [Task and bill exercise](../customer-discovery/028-validation.md) | COO reviewed limitations and revised. No field execution |
+| CFO economics and follow-ups | gpt-6.2-sol Advanced medium | Unknown | Successful, direct modeling within capacity, same executive resumed twice | [Payer and annual models](../cost-analysis/028-payers.md) | CFO checked costs and upgrade points. CoS reproduced calculations. Annual review excluded demand and actual costs |
+| CMO buyer priority | gpt-6.2-sol Advanced medium | Unknown | Successful, direct commercial check, no worker | [Market evidence](#what-the-market-establishes) | CMO verified sponsor agreement and scope. CoS accepted as category evidence only |
+
+Three executives and one worker completed their assignments. No active assignment, substitution, fallback, incident or required engineering QA remained. CoS consolidated and checked evidence, including the later annual calculations. Initial artifacts committed in 1d4182f. Account readings at startup and closeout were 2% → 21% five-hour and 0% → 3% weekly. No warning threshold reached. Per-assignment estimates and measured usage unavailable. No added spend. [Prompt Log](../prompt-log.md) unchanged in execution status. No new milestone, executable prompt or batch.
+
+## Next Session Handoff
+
+**029 · Stage 02 · Organization purchasing, bill comprehension and support costs.** Resume with 02-R1, this record, the [annual scenarios](../cost-analysis/028-payers.md#annual-organization-enrollment), [guide](../customer-discovery/028-validation.md) and [Prompt Log](../prompt-log.md). R02-001 through R02-004 v1 remain Completed for desk research. No pending release.
+
+1. COO should adapt the original monthly exercise for annual pooling, extra seats, renewal and a month crossing the pool. Verify the last comparable purchase, payer and approval path. CEO authorization precedes recruitment. CISO reviews artifact handling before collection.
+2. CFO should measure support and seat administration by tier and test Small against the mixed $7.17 monthly ceiling before overhead. CMO should check whether company billing justifies enrollment versus individual reimbursement. Keep sponsor funding separate.
+3. Product should resolve the proposal below with the CEO before changing requirements. Design could then test account context and bill visibility. Development remains unreleased. CTO needs a runnable product, fixed fixtures and independent verification for any later performance comparison.
+
+## Feature Specifications
+
+### FS-028-01 · Organization registration and enrollment workflow
+
+**Proposed for Product review, discussion only.** The CEO identified the need for organization registration if annual enrollment is adopted. Allow an authorized representative to register an organization, select a tier, establish billing responsibility, invite members and review the shared annual allowance. Distinguish personal usage from organization-funded work. Explain when excess usage begins and who pays.
+
+Candidate workflow details are research assumptions. Resolve registration authority, identity across organizations, active membership, seat changes, renewal, overage consent, removal and ownership boundaries against [Session 007](../../00_architecting_sessions/007-gap-analysis.md) and the [business model](../../01_product/business-model.md). Do not assume transfer of private configurations or datasets. Prices and credit rules are separate commercial proposals. No approved Product edit, implementation or billing authorization.

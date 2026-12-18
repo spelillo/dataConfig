@@ -2040,6 +2040,24 @@
       "tooltip": "Session 028 buyer evidence and pricing scenarios.",
       "from": "02_research/sessions/028-pricing.md",
       "to": "02_research/CONTEXT.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 028 reconciles prior completed briefs without a new release.",
+      "from": "02_research/prompt-log.md",
+      "to": "02_research/sessions/028-pricing.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 028 uses the prior cost function to model full annual credit use.",
+      "from": "02_research/cost-analysis/027-simulation.md",
+      "to": "02_research/sessions/028-pricing.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Existing Sites and personal workspace boundaries inform proposed organization registration.",
+      "from": "00_architecting_sessions/007-gap-analysis.md",
+      "to": "02_research/sessions/028-pricing.md"
     }
   ]
 }

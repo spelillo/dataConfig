@@ -90,3 +90,49 @@ for heavy in (0, 2, 10):
 ```
 
 CFO direct analysis and arithmetic self-check submitted for CoS verification and COO review. No worker slot available; runtime model, individual usage and buyer conversion are unobserved. No new external rate lookup, spend, customer outreach, pricing approval, or implementation.
+
+## Annual organization enrollment
+
+December 18, 2026 · Later CEO discussion and CFO follow-up · First-year USD simulation, unapproved. The earlier monthly employer and platform examples above remain comparisons. The CEO proposed individual pay-as-you-go, annual organization enrollment, pooled annual credits and monthly overages. The CEO suggested the three fees, 50 Small accounts and 100 credits per included account as a placeholder. CFO and CoS tested proportional capacities, credit value and extra seats.
+
+| Tier | Annual fee | Included active accounts | Shared annual credits | Retail value at $0.01 per credit |
+|---|---:|---:|---:|---:|
+| Small | $99 | 50 | 5,000 | $50 |
+| Medium | $199 | 100 | 10,000 | $100 |
+| Large | $499 | 250 | 25,000 | $250 |
+
+Assume the full pool is available at enrollment regardless of seats filled. One person could use it all. Charge authorized excess monthly at $0.01 per credit and expire unused credits at renewal. Proposed extra member fee is $3 annually, prorated for remaining term, without new credits. Comparing full-year fees alone, 84 Small members cost $201 versus $199 for Medium. At 200 members Medium ties Large at $499. Higher allowances can favor earlier upgrades. Active membership, overage authorization, proration and expiration remain open.
+
+### Full use of the pool
+
+No overage or extra seats. One annual payment costs 2.9% plus $0.30. Deduct modeled service cost and that fee from annual revenue for contribution. Divide by revenue for margin. Support sensitivity deducts another $120 per organization per year. The monthly support ceiling divides pre-support contribution by 12 and leaves nothing for other costs.
+
+| Tier | Service | Payment | Contribution | Margin | Monthly support ceiling | After $120 support | Margin after support |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Small | $9.79 | $3.17 | $86.04 | 86.9% | $7.17 | −$33.96 | −34.3% |
+| Medium | $19.58 | $6.07 | $173.35 | 87.1% | $14.45 | $53.35 | 26.8% |
+| Large | $48.94 | $14.77 | $435.29 | 87.2% | $36.27 | $315.29 | 63.2% |
+
+Use [027 modeled costs](027-simulation.md#reproduce) and [rate assumptions](027-economics.md) reviewed December 17. Assume fresh configurations and even monthly activity, with 6.5 months of retained storage on average including the delivery month. Carry over the modeled retries. In order, 100K simple, 100K complex, 1.2M simple and 1.2M complex accepted deliveries consume 50, 100, 200 and 400 credits. Each 5,000-credit mixed basket contains 20, 10, 5 and 5 deliveries respectively. This is an illustrative mix. The simple case spends everything on 100K simple jobs. The complex case maximizes 1.2M complex jobs and spends any remaining 200 credits on a large simple job.
+
+| Tier | Simple margin before support | Complex margin before support | Simple after $120 support | Complex after $120 support |
+|---|---:|---:|---:|---:|
+| Small | 94.6% | 79.9% | −$26.32 | −$40.95 |
+| Medium | 94.8% | 79.6% | $68.64 | $38.32 |
+| Large | 94.9% | 79.8% | $353.51 | $278.24 |
+
+Reproduce with the Python definitions above, using unrounded amounts until display.
+
+```python
+for fee, pool in [(99, 5000), (199, 10000), (499, 25000)]:
+    baskets = [[n * (pool // 5000) for n in (20, 10, 5, 5)],
+               [pool // 50, 0, 0, 0], [0, 0, pool % 400 // 200, pool // 400]]
+    for counts in baskets:
+        assert sum(n*q for n,q in zip(counts, (50,100,200,400))) == pool
+        service = sum(n*cost(i, 1, months=5.5) for i,n in enumerate(counts))
+        payment = .029*fee + .30
+        c = fee - service - payment
+        print(fee, counts, service, payment, c, c/fee, c/12, c-120, (c-120)/fee)
+```
+
+Confidence is high in conditional arithmetic and low in actual margins. The complex case is not a worst-case bound. No measured support burden, seat administration, failed-only usage, long-term storage, customer acquisition, beta subsidy, fixed overhead or tax is established here. The earlier flat 30% cost illustration is superseded for this test. Positive contribution cannot establish net profit.

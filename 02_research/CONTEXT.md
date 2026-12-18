@@ -6,6 +6,6 @@ This is the stage for evidence-based SWOT analyses, competitor research, market 
 
 Research tests the Product-stage proposition against market reality. Findings may lead to revisions, but changes to the product vision or business foundation should be explicitly fed back into the appropriate earlier-stage decisions.
 
-[Session 027 closeout and handoff](sessions/027-research-brief.md) consolidates the four completed [v1 briefs](prompt-log.md), buyer evidence, IBM comparison, local reference and pricing simulations. Usage-only remains a hypothesis. Session 028 should examine purchasing authority and bill comprehension. No queued release.
+[Session 027 closeout and handoff](sessions/027-research-brief.md) consolidates the four completed [v1 briefs](prompt-log.md), buyer evidence, IBM comparison, local reference and pricing simulations. Usage-only remains a hypothesis.
 
-[Session 028 pricing debrief](sessions/028-pricing.md) · Open under 02-R1. Employer-funded usage and third-party sponsorship are hypotheses. Buyer interviews and paid validation remain unperformed.
+[Session 028 closed](sessions/028-pricing.md) · The latest hypothesis pairs individual usage billing with annual organization enrollment and monthly overages. [Full-use estimates](cost-analysis/028-payers.md#annual-organization-enrollment) flag Small support costs. FS-028-01 remains proposed. No buyer interviews, pricing approval or queued release. [Session 029 handoff](sessions/028-pricing.md#next-session-handoff) prioritizes purchasing authority, annual bill comprehension and support costs.
