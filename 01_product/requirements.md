@@ -33,6 +33,7 @@ This document is the living summary of approved product requirements. Detailed r
 ## 4. Workbench and interruption
 - [P-198](../03_design/user-flows/030-design-initialization.md#personal-dashboard--uf-02) establishes a collapsible sidebar for primary navigation and a top header for contextual actions, notifications and profile controls.
 - Automatically save configuration progress throughout the Workbench.
+- [P-200](../03_design/user-flows/030-design-initialization.md#personal-dashboard--uf-02) switches the Personal Dashboard to the returning experience as soon as the first configuration is saved successfully, including an autosaved Draft.
 - Unfinished configuration must be resumable from a dashboard entry after the customer returns.
 - Active generation stops when the customer confirms closing the tab/browser or logging out; no background generation continues after close/logout.
 - Closing tab/browser during active generation requests native browser confirmation; logout during active generation uses a dataConfig confirmation.

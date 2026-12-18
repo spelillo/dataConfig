@@ -343,3 +343,4 @@ Add decisions here when sufficiently established. Keep detailed rationale, alter
 |---|---|---|---|
 | P-198 | Use a collapsible sidebar for primary navigation and a top header for contextual actions, notifications and profile controls. | CEO approved | [Session 030](../03_design/user-flows/030-design-initialization.md#personal-dashboard--uf-02) |
 | P-199 | Use credits for customer-facing beta usage information. Keep the P-133 monetary limit internal across all surfaces. | CEO directed | [Session 030](../03_design/user-flows/030-design-initialization.md#personal-dashboard--uf-02) |
+| P-200 | Switch the Personal Dashboard to the returning experience on the first successful configuration save, including an autosaved Draft. | CEO approved | [Session 030](../03_design/user-flows/030-design-initialization.md#personal-dashboard--uf-02) |

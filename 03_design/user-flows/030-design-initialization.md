@@ -111,6 +111,8 @@ Preserve their words through industry changes. Use the description as background
 
 **P-199 · CEO direction for beta.** Refer to free generation usage as credits across all customer-facing surfaces. Never expose its internal dollar value in registration, onboarding, the dashboard, Workbench, usage pages, help, emails or alerts. “Beta credits” is the working label. A percentage remaining is proposed until credit units are defined. This does not change the internal limit or establish a conversion rate.
 
+**P-200 · CEO approved.** The first successful configuration save immediately switches the Personal Dashboard to the returning experience. An autosaved Draft qualifies. Opening the editor, a pending or failed save, and signing in again do not trigger the transition. The customer can continue editing without a redirect.
+
 #### Proposed dashboard behavior
 
 Use one private dashboard. Base its content on available personal work, independent of sign-in count, onboarding completion and shared Site activity.
@@ -125,6 +127,19 @@ Use one private dashboard. Base its content on available personal work, independ
 | No remaining personal work after deletion | Create a configuration | Use neutral empty-state copy. Preserve any accessible history and credit status. |
 
 Keep shared Sites separate. Display “Beta credits” consistently across states. When work is loading or unavailable, show loading or retry feedback before deciding that a workspace is empty. Test skipping onboarding, leaving before creating anything, returning to a draft, and retrieving an accepted file without generating again.
+
+#### Dashboard statistics proposal
+
+Show four personal totals on the returning dashboard. Keep Resume prominent after the first save. Exclude shared Site work. Use a loading state or retry action for unavailable figures. Keep Beta Credits separate.
+
+| Statistic | Proposed meaning |
+|---|---|
+| Configurations | Count each retained personal configuration once across Draft, Ready and Archived. Versions and autosaves do not add to the count. |
+| Datasets | Count each retained, complete Check-All-accepted dataset once, regardless of format or repeat downloads. Exclude previews, failed and cancelled output. |
+| Rows stored | Sum rows across all tables of those datasets once per dataset. Removing a dataset reduces this total. Deleting only its history entry leaves it unchanged. |
+| Storage used | Show measured personal storage in MB or GB once the scope is defined. Metering and thresholds remain open under [Session 017](../../00_architecting_sessions/017-storage-history-and-delivery.md#38-storage-limits-and-long-term-usage-based-billing). |
+
+Test the first Draft, another autosave, a multi-format dataset, repeat download, history-only deletion and dataset deletion. The key open choice is whether the row figure should describe retained work or lifetime output.
 
 ## Next design work
 
