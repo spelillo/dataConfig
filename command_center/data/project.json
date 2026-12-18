@@ -2115,13 +2115,13 @@
     },
     {
       "kind": "informs",
-      "tooltip": "Session 029 CEO decisions P-176–180 govern organization accounts and Sites.",
+      "tooltip": "Session 029 CEO decisions P-176–183 govern organization accounts and Sites.",
       "from": "02_research/sessions/029-organization-purchasing.md",
       "to": "01_product/requirements.md"
     },
     {
       "kind": "informs",
-      "tooltip": "Session 029 CEO decisions P-176–180 govern organization accounts and Sites.",
+      "tooltip": "Session 029 CEO decisions P-176–183 govern organization accounts and Sites.",
       "from": "02_research/sessions/029-organization-purchasing.md",
       "to": "_shared/decision-log.md"
     }

@@ -56,19 +56,31 @@ This document is the living summary of approved product requirements. Detailed r
 
 ## 8. Organization accounts and Sites
 
-[Session 029 CEO decisions](../02_research/sessions/029-organization-purchasing.md#organization-accounts-and-sites) · [P-176–180](../_shared/decision-log.md#session-029--organization-accounts-and-sites). These requirements refine [Session 007](../00_architecting_sessions/007-gap-analysis.md#210-site-ownership-permissions-invitations-and-deletion) for organization Sites only.
+[Session 029 CEO decisions](../02_research/sessions/029-organization-purchasing.md#organization-accounts-and-sites) · [P-176–183](../_shared/decision-log.md#session-029--organization-accounts-and-sites). These requirements refine [Session 007](../00_architecting_sessions/007-gap-analysis.md#210-site-ownership-permissions-invitations-and-deletion) for organization Sites only.
 
 | Rule | Individual account | Organization account |
 |---|---|---|
-| Membership and billing | Billed individually when charges apply. Cannot join an organization. | Can join organizations only. Never billed individually. Can register before joining. With no memberships, only organization search and requests to join are available. |
+| Membership and billing | Billed individually when charges apply. Cannot join an organization. | Can join organizations only. Never billed individually. Can register before joining. With no memberships, the only actions are searching for organizations, requesting to join one and applying to create one. |
 | Site creation | Existing individual Site rules apply. | Any organization member can create a Site for that organization. |
-| Site Owner account deleted | Delete the Sites that individual owns and their Site contents under Session 007. | Preserve each Site and its contents. For each Site separately, assign the Site Owner role to the remaining member with the longest membership in that Site. |
+| Site Owner account deleted | Delete the Sites that individual owns and their Site contents under Session 007. | Preserve the Site and its contents. Apply the succession rules below. |
 
 The organization permanently owns its Sites and all Site contents, including configurations, datasets and Generation History. Show who created each resource and who contributed what, including after Site Owner succession. Organizational ownership does not confer ownership on dataConfig or require indefinite retention of deliberately deleted content. Copy to Site and Replicate retain their [existing behavior](../00_architecting_sessions/007-gap-analysis.md#211-copy-versus-replicate).
 
 Organization Owners and Administrators automatically have read access to every Site in their organization without explicit Site membership. This rule grants no additional edit, delete or spending privileges. The organization creator can view billing. There is no separate Billing Admin role.
 
-Site tenure controls succession, irrespective of account age or organization tenure. Automatic read access alone does not make an administrator a Site member. Losing the last organization membership returns the account to search/request access. Leaving an organization and deleting an account are distinct events. See Session 029 for unresolved succession cases, registration and attribution after deletion.
+### Organization Site succession
+
+When the Site Owner leaves the organization, is removed from it or has their account deleted, transfer the Site Owner role immediately and automatically. Evaluate each affected Site separately.
+
+1. Assign the role to the longest-tenured remaining member of that Site. Account age and time with the organization do not count. Automatic administrative read access alone does not establish Site membership.
+2. If no Site members remain, assign the role to the Organization Owner.
+3. Preserve the organization's ownership, Site contents and contribution history. A later deletion of the former owner's account does not trigger a second transfer.
+
+These rules apply only to organization Sites. Individual Sites retain the Session 007 deletion rule.
+
+### Applying to create an organization
+
+An organization account with no memberships, including one that has left its last organization, can select **Apply to create an organization** alongside search and request-to-join. Submitting the application starts CISO security review. Creation requires CISO approval. Pending applications grant no membership, generation or billing privileges.
 
 ## Source sessions
 - [Session 019 — Requirements & Roadmap](./sessions/019-requirements-and-roadmap.md)
