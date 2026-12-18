@@ -88,6 +88,7 @@ An organization account with no memberships, including one that has left its las
 - [P-186](../03_design/user-flows/030-design-initialization.md#registration-sequence) requires first name, last name and email for individual registration across all three methods. Use email as the login identifier.
 - [P-187–188](../03_design/user-flows/030-design-initialization.md#passwords-and-sitewide-input-safety) require secure hashing of dataConfig-managed passwords and SQL injection prevention throughout the site, including every text box. CISO owns security review.
 - [P-189](../03_design/user-flows/030-design-initialization.md#beta-password-policy) applies only during beta. Individual dataConfig passwords require at least 8 characters, including at least one uppercase letter, one lowercase letter, one number and one symbol. Google and Microsoft manage their own passwords. Post-beta rules remain open.
+- [P-190](../03_design/user-flows/030-design-initialization.md#individual-registration-password-field) requires one password field with a Show/Hide toggle and no password confirmation field for individual email registration.
 
 ## Source sessions
 - [Session 019 — Requirements & Roadmap](./sessions/019-requirements-and-roadmap.md)

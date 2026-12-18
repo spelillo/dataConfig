@@ -48,6 +48,16 @@ Planning review cannot verify actual browser behavior or assistive technology. N
 
 **Proposed form behavior.** Show the five requirements before entry and identify unmet rules in text. Test an otherwise valid seven-character password, exactly eight characters meeting every rule, and four examples each missing one required type. Provider sign-in should never prompt for the provider password inside dataConfig.
 
+### Individual registration password field
+
+**P-190 · CEO approved.** Email registration uses one password field with a Show/Hide toggle. Omit the confirmation field. The proposed interaction starts masked, switches between Show password and Hide password, and preserves the typed value and keyboard focus.
+
+### Email verification proposal
+
+**Open for CEO discussion.** Confirm control of the login address before onboarding. For email registration, send a single-use, expiring verification link. For provider registration, skip the email only when the provider reliably establishes control of the exact address. [Google guidance](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token) supports this for Gmail and qualifying verified Workspace accounts. For other Google addresses and [Microsoft sign-in](https://learn.microsoft.com/en-us/entra/identity-platform/id-token-claims-reference), confirm the address with the customer and use the same link flow. Request missing addresses and verify any edited address.
+
+Show the destination, offer resend and correction, and invalidate superseded links. On expiry offer a fresh link. Confirm success in the original registration session or ask the customer to sign in on another device. Never merge identities based on matching email alone. Timing, retry limits and account recovery remain open. See [OWASP email verification guidance](https://cheatsheetseries.owasp.org/cheatsheets/Email_Validation_and_Verification_Cheat_Sheet.html).
+
 ## Next design work
 
 Use the [roadmap decision points](../roadmap.md#decisions-before-detailed-design) to scope the next pass. Map the first and repeat paths with interruption and retry branches before screen design. Keep unresolved access, identifier retention, commercial and continuity questions visible to the CEO. No stage transition or R2 closeout is implied.
