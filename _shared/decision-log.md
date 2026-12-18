@@ -312,3 +312,9 @@ Add decisions here when sufficiently established. Keep detailed rationale, alter
 | P-181 | If no Site members remain to succeed the departing Site Owner, automatically assign the organization Site Owner role to the Organization Owner. | Approved Product direction | [Session 029](../02_research/sessions/029-organization-purchasing.md#succession-and-organization-applications) |
 | P-182 | Immediately transfer each organization Site Owner role on departure or removal from the organization, even when the account remains active. Apply P-178 and P-181 per Site. | Approved Product direction | [Session 029](../02_research/sessions/029-organization-purchasing.md#succession-and-organization-applications) |
 | P-183 | An unaffiliated organization account can also apply to create an organization. Submission initiates CISO security review before creation. | Approved Product direction | [Session 029](../02_research/sessions/029-organization-purchasing.md#succession-and-organization-applications) |
+
+## Session 030 — Registration sequence
+
+| ID | Decision | Status | Origin |
+|---|---|---|---|
+| P-184 | Get Started leads immediately to a choice between Individual and Organization before the visitor enters any registration information. | CEO approved | [Session 030](../03_design/user-flows/030-design-initialization.md#registration-sequence) |

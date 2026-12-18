@@ -2,7 +2,7 @@
 
 **Open · Stage 03 · User flows · December 18, 2026 · [03-R1](../../_shared/codex-session-prompts.md#03-r1-design-session-starter-prompt)**
 
-The CEO requested a complete Design workstream plan, customer journey inventory and deliverable sequence. The [roadmap](../roadmap.md) organizes all four areas. The [inventory](inventory.md) names the actors, actions, outcomes and exceptions. The [worked example](first-delivery.md) follows an individual tester from registration through a second accepted file. These are internal design materials. No new Product decision or explicit FEATURE SPEC was requested.
+The CEO requested a complete Design workstream plan, customer journey inventory and deliverable sequence. The [roadmap](../roadmap.md) organizes all four areas. The [inventory](inventory.md) names the actors, actions, outcomes and exceptions. The [worked example](first-delivery.md) follows an individual tester from registration through a second accepted file. These are internal design materials. The opening brief requested no new Product decision or explicit FEATURE SPEC.
 
 ## Startup and scope
 
@@ -21,6 +21,12 @@ The CEO requested a complete Design workstream plan, customer journey inventory 
 | CoS | Integrated roadmap and walkthrough, reconciled the Research fixture with Product scope and maintained repository navigation. |
 
 Planning review cannot verify actual browser behavior or assistive technology. No Engineering or Data & Generation work occurred. No worker fallback, new provider or model switch. At review, account usage was 52% five-hour and 12% weekly.
+
+## Registration sequence
+
+**P-184 · CEO approved.** Immediately after Get Started, show Individual and Organization. The visitor chooses one before entering any registration information. Individual leads to the individual registration form.
+
+**Under discussion.** Offer Google, Microsoft and email registration. For email, consider first and last name, email and a password with a visibility control. Keep business context for onboarding. Name requirements, providers, terms acknowledgement, verification and onboarding behavior remain proposals.
 
 ## Next design work
 
