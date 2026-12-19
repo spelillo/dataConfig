@@ -16,7 +16,7 @@ Check [UF-02, UF-07 and UF-33](inventory.md) with six eligible items plus a feat
 
 ## Phase 3.6 · Recent Datasets
 
-**Proposal awaiting CEO decision.** Below Recent Configurations, show the five most recently completed retained personal datasets that passed full Check-All. Each successful run has its own row, even for the same configuration version. A ZIP containing several formats uses one row. Repeat downloads leave order and totals unchanged.
+**P-204 · CEO approved as proposed.** Below Recent Configurations, show the five most recently completed retained personal datasets that passed full Check-All. Each successful run has its own row, even for the same configuration version. A ZIP containing several formats uses one row. Repeat downloads leave order and totals unchanged.
 
 Show source configuration and version, completion date and time, total rows across tables and **Download ZIP**. Distinguish coincident runs by a short dataset identifier when necessary. **View all datasets** opens personal dataset inventory. Keep retained results from archived configurations. Exclude Site work, previews, incomplete, failed, cancelled and deleted results. Omit the section only after confirming it is empty. Show loading and retry states separately.
 
@@ -27,8 +27,25 @@ Show source configuration and version, completion date and time, total rows acro
 | Delete a dataset or its source configuration | Remove affected results and invalidate access immediately. If a stale action fails, announce the problem and restore keyboard focus. |
 | Return on mobile or with a keyboard | Keep version, time and action together. Give each download control a distinct accessible name. Offer retry for temporary failures without suggesting regeneration. |
 
-Trace to [Session 017](../../00_architecting_sessions/017-storage-history-and-delivery.md), [Product §4](../../01_product/requirements.md#4-workbench-and-interruption), [P-201–202](030-design-initialization.md#dashboard-statistics) and [UF-25, UF-35–36 and UF-38](inventory.md). After the list decision, continue with usage visibility.
+Trace to [Session 017](../../00_architecting_sessions/017-storage-history-and-delivery.md), [Product §4](../../01_product/requirements.md#4-workbench-and-interruption), [P-201–202](030-design-initialization.md#dashboard-statistics) and [UF-25, UF-35–36 and UF-38](inventory.md). The short identifier for simultaneous results is a suggested way to distinguish runs. Test the list with two runs of one version, one archived source and deletion of only a history entry.
+
+## Phase 3.7 · Usage Visibility and Beta Credits
+
+**Proposal awaiting CEO decision.** Place a compact, labelled meter near the top of every personal dashboard, including the welcome and empty states. Keep it separate from the four current inventory totals. Show “Beta credits · 75% remaining” with **View usage**. The number is illustrative. The Usage page explains the beta allowance and shows lifetime activity separately from current storage. Keep the meter and its accessible text consistent across views.
+
+| State | Customer experience |
+|---|---|
+| Available | Show the verified percentage remaining. Use “Less than 1% remaining” for a positive balance below 1%. The percentage does not guarantee that a particular request fits. |
+| Low | Show a text warning alongside the meter and link to Usage. The warning threshold remains open. |
+| Request exceeds remaining credits | If preflight can establish the shortfall, explain it before approval. Let the customer adjust the request and check again without losing the configuration. |
+| Exhausted | Show “0% remaining. You’ve used all your beta credits. You can still edit configurations and download saved datasets.” Block new beta generation. Keep access to existing work. |
+| Loading or unavailable | Announce loading, then show the verified balance or “Beta credits unavailable” with Retry. Never infer exhaustion from a failed lookup. |
+| Production rollover | Replace the beta meter with the free allowance of up to 5,000 output rows. Explain that beta credits expire and no paid enrollment occurs. |
+
+Test welcome, returning and empty dashboards with keyboard and screen reader access. Verify status without color, no monetary equivalents in labels or errors, and separate storage and credit warnings. Unit conversion, estimation, reservation, treatment of interrupted runs, lifetime metrics after deletion and renewal mechanics remain open. No paid plan or reset schedule is implied.
+
+Sources include [Part A P-199 and P-201](030-design-initialization.md#personal-dashboard--uf-02), [Session 019 §6](../../01_product/sessions/019-requirements-and-roadmap.md#6-beta-registration-and-release-strategy), [Session 016 preflight](../../00_architecting_sessions/016-generation-program-and-execution-orchestration.md) and [UF-38](inventory.md).
 
 ## Session evidence
 
-Clean main matched GitHub at 06c9f31 on startup. Account usage was 2% five-hour and 20% weekly. CoS integrated both phases. COO led the experience review, CTO checked version and retained-file feasibility, and CISO independently reviewed access and accessible recovery. All three returned read-only reviews with no workers. OpenAI GPT-6.2 Sol, Advanced medium requested for each bounded review. Actual runtime details and assignment usage were not independently observable. No spending or implementation. These were document reviews only. [Prompt Log](../../02_research/prompt-log.md) R02-001–004 remain completed for desk scope. No executable prompt or release.
+Clean main matched GitHub at 06c9f31 on startup. Account usage was 2% five-hour and 20% weekly. CoS integrated Phases 3.5–3.7. COO led the experience review, CTO checked version handling, retained files and credit preflight, and CISO independently reviewed access and accessible recovery. All three returned read-only reviews with no workers. OpenAI GPT-6.2 Sol, Advanced medium requested for each bounded review. Actual runtime details and assignment usage were not independently observable. No spending or implementation. These were document reviews only. [Prompt Log](../../02_research/prompt-log.md) R02-001–004 remain completed for desk scope. No executable prompt or release.

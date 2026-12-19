@@ -6,4 +6,4 @@ Flows should expose missing steps and workflow dependencies before wireframes an
 
 [Session 030 Part A](030-design-initialization.md) closed with a [Part B handoff](030-design-initialization.md#next-session-handoff) for Recent Configurations, a [flow inventory](inventory.md) and [worked journey](first-delivery.md). Use the stable flow IDs to connect future screens and tests to the [roadmap](../roadmap.md).
 
-[Session 030 Part B](030-personal-dashboard.md) · Phase 3.5 approved under P-203. Phase 3.6 Recent Datasets is proposed.
+[Session 030 Part B](030-personal-dashboard.md) records Recent Configurations (P-203) and Recent Datasets (P-204) as approved. Phase 3.7 Usage Visibility and Beta Credits awaits review.

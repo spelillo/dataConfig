@@ -2217,13 +2217,13 @@
     },
     {
       "kind": "informs",
-      "tooltip": "Part B records the Recent Configurations decision.",
+      "tooltip": "Part B records Recent Configurations and Recent Datasets decisions.",
       "from": "03_design/user-flows/030-personal-dashboard.md",
       "to": "_shared/decision-log.md"
     },
     {
       "kind": "informs",
-      "tooltip": "P-203 defines Recent Configurations.",
+      "tooltip": "P-203 and P-204 define the two recent lists.",
       "from": "03_design/user-flows/030-personal-dashboard.md",
       "to": "01_product/requirements.md"
     },

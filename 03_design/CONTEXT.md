@@ -8,4 +8,4 @@ The goal is a coherent, testable representation of the product before developmen
 
 ## Session 030 Part A · Closed under 03-R2
 
-Start with the [Design roadmap](roadmap.md), [customer journey inventory](user-flows/inventory.md) and [first delivery and repeat](user-flows/first-delivery.md). The [session record](user-flows/030-design-initialization.md) records P-184–202 and the [Part B handoff](user-flows/030-design-initialization.md#next-session-handoff). [Part B](user-flows/030-personal-dashboard.md) records approval of Recent Configurations (P-203) and proposes Recent Datasets. The sequence is proposed.
+Start with the [Design roadmap](roadmap.md), [customer journey inventory](user-flows/inventory.md) and [first delivery and repeat](user-flows/first-delivery.md). The [session record](user-flows/030-design-initialization.md) records P-184–202 and the [Part B handoff](user-flows/030-design-initialization.md#next-session-handoff). [Part B](user-flows/030-personal-dashboard.md) records Recent Configurations (P-203) and Recent Datasets (P-204) as approved. Phase 3.7 Usage Visibility and Beta Credits awaits review. The sequence is proposed.

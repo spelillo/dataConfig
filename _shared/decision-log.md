@@ -352,3 +352,4 @@ Add decisions here when sufficiently established. Keep detailed rationale, alter
 | ID | Decision | Status | Source |
 |---|---|---|---|
 | P-203 | Show up to five distinct personal configurations by latest deliberate use, excluding the featured configuration, archived, deleted and Site work. Prioritize Draft resume and offer version-specific Ready review in the same row. | CEO approved | [Session 030 Part B](../03_design/user-flows/030-personal-dashboard.md#phase-35--recent-configurations) |
+| P-204 | Below Recent Configurations, show up to five retained personal Check-All-accepted datasets by newest completion. List runs separately, preserve archived-source results and history-independent access, and offer Download ZIP and View all datasets. | CEO approved | [Session 030 Part B](../03_design/user-flows/030-personal-dashboard.md#phase-36--recent-datasets) |
