@@ -2217,13 +2217,13 @@
     },
     {
       "kind": "informs",
-      "tooltip": "Part B records P-203 through P-222, including Copy to Site and Replicate.",
+      "tooltip": "Part B records P-203 through P-225, including the Datasets list and available actions.",
       "from": "03_design/user-flows/030-personal-dashboard.md",
       "to": "_shared/decision-log.md"
     },
     {
       "kind": "informs",
-      "tooltip": "P-203 through P-222 define dashboard lists, credits, Usage, Sites and configuration sharing.",
+      "tooltip": "P-203 through P-225 define dashboard lists, credits, Usage, Sites, configuration sharing and dataset management.",
       "from": "03_design/user-flows/030-personal-dashboard.md",
       "to": "01_product/requirements.md"
     },

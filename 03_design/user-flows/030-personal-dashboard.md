@@ -237,17 +237,44 @@ Open with focus on Cancel. Require the labelled confirmation field **Type DELETE
 
 ### 3.9.1 · Datasets list and available actions
 
-**Proposal for CEO review.** A tester needs to retrieve the right file among several runs or find a large file to manage storage. Use one layout with separate inventories. Personal **Datasets**, **View all datasets** from Recent Datasets and **Manage datasets** from Usage open the personal list. Site Overview and Site navigation open that Site’s list. Show “Personal › Datasets” or “Sites › Retail QA › Datasets” with current access. Never combine workspaces in results or counts.
+**CEO approved 3.9.1 A–C as proposed.** A tester needs to retrieve the right file among several runs or find a large file to manage storage. Use one layout with separate inventories. Personal **Datasets**, **View all datasets** from Recent Datasets and **Manage datasets** from Usage open the personal list. Site Overview and Site navigation open that Site’s list. Show “Personal › Datasets” or “Sites › Retail QA › Datasets” with current access. Never combine workspaces in results or counts.
 
-**A · Inventory.** Show one row per accessible, retained, complete Check-All-accepted dataset, newest completion first. Show configuration and version, a short dataset ID, localized generation date and time, total rows, included formats and ZIP size. Repeat runs have distinct IDs. Multiple formats and downloads do not add rows. Include results from archived configurations and after history-only deletion. Omit previews, failed, cancelled and deleted results. Label Site copies **Imported** and retain the original generation time. Do not expose unauthorized source links. ZIP size describes the download, not the full storage charge.
+**P-223 · A · Inventory.** Show one row per accessible, retained, complete Check-All-accepted dataset, newest completion first. Show configuration and version, a short dataset ID, localized generation date and time, total rows, included formats and ZIP size. Repeat runs have distinct IDs. Multiple formats and downloads do not add rows. Include results from archived configurations and after history-only deletion. Omit previews, failed, cancelled and deleted results. Label Site copies **Imported** and retain the original generation time. Do not expose unauthorized source links. ZIP size describes the download, not the full storage charge.
 
-**B · Finding a file.** Search by configuration name or dataset ID. Filter by date range and included format. In Sites, also filter by Generated here or Imported. Sort by generation date, total rows or ZIP size. Break ties by dataset ID. Preserve filters and focus when returning to the same authorized workspace. Offer Clear filters for no matches and Retry on failure. For an empty inventory, explain when accepted results appear and link to Workbench. Announce loading and result counts. On mobile stack labelled fields, with keyboard-accessible sorting and actions.
+**P-224 · B · Finding a file.** Search by configuration name or dataset ID. Filter by date range and included format. In Sites, also filter by Generated here or Imported. Sort by generation date, total rows or ZIP size. Break ties by dataset ID. Preserve filters and focus when returning to the same authorized workspace. Offer Clear filters for no matches and Retry on failure. For an empty inventory, explain when accepted results appear and link to Workbench. Announce loading and result counts. On mobile stack labelled fields, with keyboard-accessible sorting and actions.
 
-**C · Actions.** Open details from the dataset name or ID. Show **Download ZIP** when authorized and use a labelled menu for View configuration, View history and Delete dataset when applicable. Only link to accessible, retained records. Never reconstruct erased history. Require separate confirmation for deletion. Verify current authorization and file integrity on retrieval, issue a fresh temporary link to the same ZIP and allow downloads at the storage limit. If verification fails, block download and explain recovery. A visible row alone grants no export or deletion right.
+**P-225 · C · Actions.** Open details from the dataset name, ID or View details menu action. Show **Download ZIP** when authorized and use a labelled menu for View configuration, View history and Delete dataset when applicable. Only link to accessible, retained records. Never reconstruct erased history. Require separate confirmation for deletion. Verify current authorization and file integrity on retrieval, issue a fresh temporary link to the same ZIP and allow downloads at the storage limit. If verification fails, block download and explain recovery. A visible row alone grants no export or deletion right.
 
 **Walkthrough.** Generate two Retail Orders v2 datasets on the same day. Download the older ZIP twice and delete only its history entry. Both datasets remain listed. The older one has no history link. Copy v2 to Retail QA and verify both Site files show Imported without creating a generation event. Sort largest first and return from details. Revoke Site access and confirm no stale details or file access remain.
 
 **Sources.** [P-204](#phase-36--recent-datasets), [P-207–208](#phase-373--usage-page-metrics), [P-213](#384--site-overview-and-internal-navigation), [P-220–222](#387--copy-to-site-and-replicate), [Session 017](../../00_architecting_sessions/017-storage-history-and-delivery.md) and [UF-24–25, UF-35–36 and UF-38](inventory.md). Detailed dataset view and deletion confirmation follow separately. COO reviewed the list and actions. CISO independently reviewed privacy and accessibility. After the initial CTO check stalled, CTO confirmed feasibility from prior reviews of P-204 and FS-006. Same read-only executive configuration, zero workers. CoS checked manifest and file metadata in Session 017. No runtime testing.
+
+### 3.9.2 · Dataset Details page
+
+**Proposal for CEO review.** A tester has two runs of Retail Orders v3 and wants to confirm the correct package before downloading. Open a dedicated, linkable page for the selected dataset in the active workspace. Keep Datasets active. The page describes the saved result even if a newer configuration version exists.
+
+**A · Identify the result.** Lead with Back to datasets, the personal or named Site context, configuration name and exact version, dataset ID and authorized **Download ZIP** action. Show the original generation date and time, Check-All acceptance, total rows, included formats and ZIP size. Identify Site imports in text and show permitted attribution. Keep validation of generated data distinct from file integrity, which is checked on retrieval.
+
+**B · Inspect the contents.** Show a table with readable headers and one row per included table. Use only verified retained metadata. Example for a 100,000-row dataset exported twice within one ZIP:
+
+| Table | Rows | Formats |
+|---|---:|---|
+| Customers | 10,000 | CSV, JSON |
+| Orders | 30,000 | CSV, JSON |
+| Order items | 60,000 | CSV, JSON |
+
+Count each table once across formats. If table counts are unavailable, label them unavailable and retain the verified summary. Do not infer counts from a current configuration or recreate deleted history. Use labelled stacked rows on narrow screens. No automatic record preview or internal diagnostics.
+
+**C · Actions and recovery.** Use the approved list actions. View configuration opens the exact authorized version or Site snapshot. View history opens only a retained, authorized entry. Keep Delete dataset in a separate menu with explicit confirmation. Download ZIP reuses the original package after current access and integrity checks. Announce progress and failures. If integrity fails, block delivery and offer retry or support. Back to datasets restores the filtered list, sort, position and focus when opened from that list. A direct visit returns to the matching workspace list.
+
+| Check | Expected behavior |
+|---|---|
+| Same configuration and version, different runs | Each ID opens its own package, timestamp and counts. |
+| Only history deleted | Details and authorized download remain. Omit the history link and deleted metadata. |
+| Imported Site result | Show Imported and the original generation time. Never expose a private source link or imply another run. |
+| Access lost or dataset removed | Clear stale details and actions, announce unavailability and return to an authorized destination. A temporary lookup failure instead offers Retry. |
+
+**Evidence.** [P-223–225](#391--datasets-list-and-available-actions), [Session 017](../../00_architecting_sessions/017-storage-history-and-delivery.md) and [UF-24–25, UF-35–36](inventory.md). COO reviewed the page and return path, CTO flagged that per-table counts require verified retained data, and CISO independently reviewed accessible presentation and privacy. Same executive configuration, existing evidence only, zero workers. CoS integrated the proposal. No runtime testing.
 
 ## Session evidence
 
