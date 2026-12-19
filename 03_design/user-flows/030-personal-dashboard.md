@@ -76,6 +76,30 @@ Sources include [Part A P-199 and P-201](030-design-initialization.md#personal-d
 
 See [P-201](030-design-initialization.md#dashboard-statistics), [Session 017](../../00_architecting_sessions/017-storage-history-and-delivery.md) and [UF-35, UF-36 and UF-38](inventory.md).
 
+## Phase 3.8 · Sites and shared workspace navigation
+
+### 3.8.1 · Entering and leaving a Site
+
+**Proposal for CEO review.** Give Sites one primary sidebar destination and the equivalent mobile drawer entry. Keep the personal dashboard private and focused on personal inventory. A dedicated list lets people check where they are going and what access they have before acting. Keep the list even for a single Site so its destination remains predictable.
+
+**Individual walkthrough.** From Personal Dashboard, select **Sites**. Choose **Retail QA** from the list. The header reads **Sites › Retail QA › Configurations** and shows **Shared Site** and the current access level. The Sites entry stays active. Open a configuration in the Site Workbench or select Site datasets. Generation History remains secondary in the Workbench. All three views stay within Retail QA. A personal configuration with the same name stays private. Entering a Site never copies personal work or changes the destination of an existing draft.
+
+Select **All Sites** to return to the list and restore focus to the original row when available. Select **Personal Dashboard** to return directly to private work. An explicit **Copy to Site** action remains separate under UF-29. Keep the Site name visible even with the sidebar collapsed or mobile drawer closed.
+
+| Entry or event | Response |
+|---|---|
+| Individual opens Sites | List owned and shared Sites with name, ownership context and effective access. Offer Create Site. With no Sites, explain creation and invitation access. Distinguish loading and retry from an empty list. |
+| Organization member opens Sites | Show the applicable organization and only accessible Sites. Any member can create a Site in that organization. Identify automatic administrative Read separately from explicit membership and respect additional grants. Return to organization Sites without offering a personal workspace. |
+| Organization account has no memberships | Use UF-03. Allow only organization search, join request or application to create an organization. |
+| Customer follows a resource link or uses browser Back | Restore the requested Site and resource only after checking current access. Show the workspace name and effective access before actions. Keep keyboard navigation and visible focus available. |
+| Access is lost while viewing a Site | Remove inaccessible content and block old downloads immediately. Show “This Site is no longer available to you.” Announce the message and move focus to the authorized Sites list or UF-03. If access only changes, refresh the permitted actions. |
+
+**Design checks.** Use two Sites with identically named configurations. Verify that opening one, returning to the list and entering the other never mixes resources. Test an invitation link after revocation, an administrator with automatic Read and a keyboard-only return on mobile. Do not infer editing, export or spending privileges from visibility.
+
+**Still open.** List layout, Site creation details, multiple-organization navigation and switching during active generation need separate decisions. Never silently move a run between workspaces. [Session 019 §9](../../01_product/sessions/019-requirements-and-roadmap.md#9-feature-spec--generation-interruption-configuration-autosave--resume) governs tab closure and logout.
+
+**Sources and review.** [FS-005](../../00_architecting_sessions/007-gap-analysis.md#fs-005--user-accounts-private-dashboards-and-shared-sites), [Product §8](../../01_product/requirements.md#8-organization-accounts-and-sites), [P-198](030-design-initialization.md#personal-dashboard--uf-02) and [UF-03, UF-27–32](inventory.md). The same three executives returned read-only reviews without workers. COO reviewed entry and return, CTO identified the active-run question and CISO independently checked access revocation and accessible recovery. CoS integrated the proposal. No prototype test or new approval.
+
 ## Session evidence
 
 Clean main matched GitHub at 06c9f31 on startup. Account usage was 2% five-hour and 20% weekly. CoS integrated Phases 3.5–3.7. COO led the experience review, CTO checked version handling, retained files and credit preflight, and CISO independently reviewed access and accessible recovery. All three returned read-only reviews with no workers. OpenAI GPT-6.2 Sol, Advanced medium requested for each bounded review. Actual runtime details and assignment usage were not independently observable. No spending or implementation. For Phase 3.7.3, COO reviewed metric scope, CTO checked counting and CISO independently reviewed deletion and accessibility. All three recommended separate approval for retaining aggregate counts. Reviews covered design documents only. CoS recorded the subsequent CEO-approved sidebar revision. Its interaction design still needs prototype testing. [Prompt Log](../../02_research/prompt-log.md) R02-001–004 remain completed for desk scope. No executable prompt or release.
