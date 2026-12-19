@@ -251,11 +251,11 @@ Open with focus on Cancel. Require the labelled confirmation field **Type DELETE
 
 ### 3.9.2 · Dataset Details page
 
-**Proposal for CEO review.** A tester has two runs of Retail Orders v3 and wants to confirm the correct package before downloading. Open a dedicated, linkable page for the selected dataset in the active workspace. Keep Datasets active. The page describes the saved result even if a newer configuration version exists.
+**CEO approved 3.9.2 A–C as proposed.** A tester has two runs of Retail Orders v3 and wants to confirm the correct package before downloading. Open a dedicated, linkable page for the selected dataset in the active workspace. Keep Datasets active. The page describes the saved result even if a newer configuration version exists.
 
-**A · Identify the result.** Lead with Back to datasets, the personal or named Site context, configuration name and exact version, dataset ID and authorized **Download ZIP** action. Show the original generation date and time, Check-All acceptance, total rows, included formats and ZIP size. Identify Site imports in text and show permitted attribution. Keep validation of generated data distinct from file integrity, which is checked on retrieval.
+**P-226 · A · Identify the result.** Lead with Back to datasets, the personal or named Site context, configuration name and exact version, dataset ID and authorized **Download ZIP** action. Show the original generation date and time, Check-All acceptance, total rows, included formats and ZIP size. Identify Site imports in text and show permitted attribution. Keep validation of generated data distinct from file integrity, which is checked on retrieval.
 
-**B · Inspect the contents.** Show a table with readable headers and one row per included table. Use only verified retained metadata. Example for a 100,000-row dataset exported twice within one ZIP:
+**P-227 · B · Inspect the contents.** Show a table with readable headers and one row per included table. Use only verified retained metadata. Example for a 100,000-row dataset exported twice within one ZIP:
 
 | Table | Rows | Formats |
 |---|---:|---|
@@ -265,7 +265,7 @@ Open with focus on Cancel. Require the labelled confirmation field **Type DELETE
 
 Count each table once across formats. If table counts are unavailable, label them unavailable and retain the verified summary. Do not infer counts from a current configuration or recreate deleted history. Use labelled stacked rows on narrow screens. No automatic record preview or internal diagnostics.
 
-**C · Actions and recovery.** Use the approved list actions. View configuration opens the exact authorized version or Site snapshot. View history opens only a retained, authorized entry. Keep Delete dataset in a separate menu with explicit confirmation. Download ZIP reuses the original package after current access and integrity checks. Announce progress and failures. If integrity fails, block delivery and offer retry or support. Back to datasets restores the filtered list, sort, position and focus when opened from that list. A direct visit returns to the matching workspace list.
+**P-228 · C · Actions and recovery.** Use the approved list actions. View configuration opens the exact authorized version or Site snapshot. View history opens only a retained, authorized entry. Keep Delete dataset in a separate menu with explicit confirmation. Download ZIP reuses the original package after current access and integrity checks. Announce progress and failures. If integrity fails, block delivery and offer retry or support. Back to datasets restores the filtered list, sort, position and focus when opened from that list. A direct visit returns to the matching workspace list.
 
 | Check | Expected behavior |
 |---|---|
@@ -275,6 +275,20 @@ Count each table once across formats. If table counts are unavailable, label the
 | Access lost or dataset removed | Clear stale details and actions, announce unavailability and return to an authorized destination. A temporary lookup failure instead offers Retry. |
 
 **Evidence.** [P-223–225](#391--datasets-list-and-available-actions), [Session 017](../../00_architecting_sessions/017-storage-history-and-delivery.md) and [UF-24–25, UF-35–36](inventory.md). COO reviewed the page and return path, CTO flagged that per-table counts require verified retained data, and CISO independently reviewed accessible presentation and privacy. Same executive configuration, existing evidence only, zero workers. CoS integrated the proposal. No runtime testing.
+
+### 3.9.3 · Dataset preview capability
+
+**Proposal awaiting CEO review.** A tester wants to check the saved Orders columns and example values before downloading a large ZIP. This is an inspection of an accepted result. The [Workbench preview](../../00_architecting_sessions/015-workbench-architecture-and-workflow.md#34-preview-behavior) continues to reflect configuration settings during Steps 4 and 5.
+
+**A · Open on request.** Add **Preview rows** beside each supported table in Dataset Contents. The initial page loads metadata only. Selecting Orders opens one inline read-only panel below the table list. Show dataset ID, table name and original column headings. Selecting another table replaces the panel and clears the previous rows. Close preview returns focus to the invoking button. Keep Download ZIP available when authorized.
+
+**B · Show the first 25 saved rows at most.** Preserve original order for the selected table. Display “Showing the first 25 of 30,000 rows” or “Showing all 8 rows” when verified. If the total is unknown, show only the count displayed. The first rows do not establish the distribution of the full dataset. Show a single table view across equivalent formats. Distinguish nulls from empty strings and let users expand long values. Keep horizontal scrolling inside the labelled table with keyboard access and visible focus. No editing, pagination, generation, new history entry or inventory change.
+
+**C · Access and recovery.** Require current download permission for the exact retained result before each preview. Apply the active Site’s permissions to imports. Check integrity before showing values. No rows are exposed by list visibility alone. Clear visible data immediately on revocation or deletion. Preserve authorized previews after history-only deletion without reconstructing history. Announce loading, result counts and errors. Distinguish a verified empty table from an unsupported format or failed retrieval. Offer Retry on transient failure and an authorized ZIP download if preview alone is unsupported. Block both actions on failed integrity verification.
+
+**Checks.** Test 0, 8, 25 and 26 rows, wide tables, switching tables before loading finishes, an imported dataset, two versions of the same configuration and revoked access. Never substitute generated examples for unavailable rows. Whether each retained format supports efficient, ordered extraction remains a Stage 04 feasibility question.
+
+**Review.** [Session 017](../../00_architecting_sessions/017-storage-history-and-delivery.md), [P-226–228](#392--dataset-details-page) and [UF-25](inventory.md). COO reviewed the interaction, CTO reviewed the extraction constraint and CISO independently reviewed authorization and accessibility. Same read-only executive configuration using existing evidence, zero workers. CoS issued the usage warning at 76% of the five-hour window. No implementation or runtime testing.
 
 ## Session evidence
 

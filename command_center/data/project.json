@@ -2217,13 +2217,13 @@
     },
     {
       "kind": "informs",
-      "tooltip": "Part B records P-203 through P-225, including the Datasets list and available actions.",
+      "tooltip": "Part B records P-203 through P-228, including the Datasets list and Dataset Details.",
       "from": "03_design/user-flows/030-personal-dashboard.md",
       "to": "_shared/decision-log.md"
     },
     {
       "kind": "informs",
-      "tooltip": "P-203 through P-225 define dashboard lists, credits, Usage, Sites, configuration sharing and dataset management.",
+      "tooltip": "P-203 through P-228 define dashboard lists, credits, Usage, Sites, configuration sharing and Dataset Details.",
       "from": "03_design/user-flows/030-personal-dashboard.md",
       "to": "01_product/requirements.md"
     },
