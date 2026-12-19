@@ -52,25 +52,27 @@ The following examples illustrate the flow. Detailed recovery copy and preflight
 | Loading or unavailable | Announce loading, then show the verified balance or “Beta credits unavailable” with Retry. Never infer exhaustion from a failed lookup. |
 | Production rollover | Replace the beta meter with the free allowance of up to 5,000 output rows. Explain that beta credits expire and no paid enrollment occurs. |
 
-Test welcome, returning and empty dashboards and Workbench. Check that the collapsed ring announces the remaining percentage and status, the mobile target is at least 44 × 44 px, and Escape closes the summary and restores focus to its trigger. Verify status without color, no monetary equivalents in labels or errors, and separate storage and credit warnings. Unit conversion, estimation, reservation, treatment of interrupted runs, lifetime metrics after deletion and renewal mechanics remain open. No paid plan or reset schedule is implied.
+Test welcome, returning and empty dashboards and Workbench. Check that the collapsed ring announces the remaining percentage and status, the mobile target is at least 44 × 44 px, and Escape closes the summary and restores focus to its trigger. Verify status without color, no monetary equivalents in labels or errors, and separate storage and credit warnings. Unit conversion, estimation, reservation, treatment of interrupted runs and renewal mechanics remain open. No paid plan or reset schedule is implied.
 
 Sources include [Part A P-199 and P-201](030-design-initialization.md#personal-dashboard--uf-02), [Session 019 §6](../../01_product/sessions/019-requirements-and-roadmap.md#6-beta-registration-and-release-strategy), [Session 016 preflight](../../00_architecting_sessions/016-generation-program-and-execution-orchestration.md) and [UF-38](inventory.md).
 
 ### Phase 3.7.3 · Usage page metrics
 
-**Proposal awaiting CEO review.** From the sidebar summary, select **View usage** to open personal Usage. Separate remaining capacity from work completed since account creation. Keep shared Site activity out of personal inventory and lifetime totals.
+**P-207 · CEO approved 3.7.3-A.** From the sidebar summary, select **View usage** to open personal Usage. Separate remaining capacity from work completed since account creation. Keep shared Site activity out of personal inventory and lifetime totals.
 
 | Group | Metric | Counting rule |
 |---|---|---|
-| Beta credits | Remaining and used | Show complementary percentages from the same verified balance, with remaining first and P-206 status. A positive balance below 1% pairs with “>99% used”. |
-| Current storage | Storage used | Match dashboard MB or GB. Add the limit and remaining space only once defined. Link to personal dataset management. |
+| Beta credits | Remaining and used | Show a progress bar, a brief explanation of beta credits and complementary percentages from the same verified balance, with remaining first and P-206 status. A positive balance below 1% pairs with “>99% used”. |
+| Current storage | Storage used | Match dashboard MB or GB. Add the limit and remaining space only once defined. Link **Manage datasets** to personal dataset management. |
 | Lifetime activity | Configurations created | Count each new personal configuration at first successful save, including autosave. Versions and later saves add nothing. |
 | Lifetime activity | Datasets generated | Count each completed full Check-All-accepted run once, even for repeated use of one configuration. Exclude previews, failed and cancelled runs. |
 | Lifetime activity | Rows generated | Sum rows across every table of each accepted dataset once. Formats and repeat downloads never add datasets or rows. |
 
-**Deletion decision proposed separately.** Keep only aggregate lifetime counts after individual deletions. Explain that behavior in Usage and deletion confirmations. Deleting a dataset reduces current inventory. Deleting only a history entry leaves inventory intact. Neither would reduce lifetime totals. Never preserve deleted event metadata or provide a way to reconstruct deleted entries through Usage. Purge private totals with account closure or applicable inactivity deletion. This proposal grants no new retention authority.
+**P-208 · CEO approved 3.7.3-B.** Deleting an individual configuration, dataset or history entry leaves the three personal lifetime counts unchanged. Usage keeps only aggregate counts for deleted items. It cannot expose deleted details or reconstruct deleted history. Existing rules for retained history markers still apply. Deleting a configuration removes its associated datasets from current inventory. Deleting only history leaves inventory intact. Purge private lifetime totals at account closure under the existing deletion policy.
 
-**Walkthrough.** Save one personal configuration three times. Generate 1,000 rows in two formats, download twice, then generate 500 more rows in a separate run. Lifetime totals read 1 configuration, 2 datasets and 1,500 rows. Delete the first dataset. Current inventory shows 1 dataset and 500 rows. Under the proposed rule lifetime totals remain unchanged. If a metric cannot be verified, label it unavailable with Retry. Use zero only for confirmed empty activity.
+**Proposed confirmation copy.** “Your lifetime activity totals will stay the same.” Include this alongside the action-specific deletion consequences.
+
+**Walkthrough.** Save one personal configuration three times. Generate 1,000 rows in two formats, download twice, then generate 500 more rows in a separate run. Lifetime totals read 1 configuration, 2 datasets and 1,500 rows. Delete the first dataset. Current inventory shows 1 dataset and 500 rows. Lifetime totals remain unchanged. Delete the remaining history entry for the second run and verify that its dataset stays available. Delete the configuration and verify that inventory is empty while lifetime totals still read 1, 2 and 1,500. If a metric cannot be verified, label it unavailable with Retry. Use zero only for confirmed empty activity.
 
 See [P-201](030-design-initialization.md#dashboard-statistics), [Session 017](../../00_architecting_sessions/017-storage-history-and-delivery.md) and [UF-35, UF-36 and UF-38](inventory.md).
 

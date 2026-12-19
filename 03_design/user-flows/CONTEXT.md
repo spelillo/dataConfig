@@ -6,4 +6,4 @@ Flows should expose missing steps and workflow dependencies before wireframes an
 
 [Session 030 Part A](030-design-initialization.md) closed with a [Part B handoff](030-design-initialization.md#next-session-handoff) for Recent Configurations, a [flow inventory](inventory.md) and [worked journey](first-delivery.md). Use the stable flow IDs to connect future screens and tests to the [roadmap](../roadmap.md).
 
-[Session 030 Part B](030-personal-dashboard.md) records Recent Configurations (P-203) and Recent Datasets (P-204) as approved. P-205 approves the Phase 3.7 sidebar credit indicator. P-206 sets the 20% low-credit warning. Phase 3.7.3 Usage metrics and lifetime counting after deletion await review.
+[Session 030 Part B](030-personal-dashboard.md) records Recent Configurations (P-203) and Recent Datasets (P-204) as approved. P-205 approves the Phase 3.7 sidebar credit indicator. P-206 sets the 20% low-credit warning. P-207 and P-208 approve Usage metrics and aggregate lifetime counts after individual deletions. Sites is next in the Part B handoff.

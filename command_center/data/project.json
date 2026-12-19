@@ -2217,13 +2217,13 @@
     },
     {
       "kind": "informs",
-      "tooltip": "Part B records P-203 through P-206, including beta credit warnings.",
+      "tooltip": "Part B records P-203 through P-208, including Usage metrics and lifetime totals after deletion.",
       "from": "03_design/user-flows/030-personal-dashboard.md",
       "to": "_shared/decision-log.md"
     },
     {
       "kind": "informs",
-      "tooltip": "P-203 through P-206 define the recent lists, sidebar credit indicator and warning states.",
+      "tooltip": "P-203 through P-208 define recent lists, beta credit visibility and personal Usage.",
       "from": "03_design/user-flows/030-personal-dashboard.md",
       "to": "01_product/requirements.md"
     },
