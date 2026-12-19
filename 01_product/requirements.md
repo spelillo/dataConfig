@@ -48,6 +48,7 @@ This document is the living summary of approved product requirements. Detailed r
 - First public release is an open, free beta; anyone can register without invitation/manual approval.
 - [Session 030 · P-184–185](../03_design/user-flows/030-design-initialization.md#registration-sequence) requires account type selection immediately after Get Started, before any registration details. Individual registration supports Google, Microsoft and email with password from the initial beta.
 - [P-199](../03_design/user-flows/030-design-initialization.md#personal-dashboard--uf-02) requires credit-based wording throughout the customer experience. Never disclose the monetary amount. The [P-133](../_shared/decision-log.md) generation limit remains internal and free during beta.
+- [P-205](../03_design/user-flows/030-personal-dashboard.md#phase-37--usage-visibility-and-beta-credits) keeps Beta credits above the profile in the authenticated sidebar, including Workbench. Show a small bar and percentage remaining when expanded, a ring when collapsed and the indicator in the mobile drawer. Open a compact summary linking to Usage. Pair amber and red with accessible low and exhausted states. The low threshold remains open.
 - Beta accounts roll into production free accounts; beta credits do not carry over.
 - Rollover accounts receive the existing free-tier allowance of up to 5,000 output rows.
 - Develop and verify in a dedicated `/test` environment; promote validated releases to the normal production URL.

@@ -31,7 +31,13 @@ Trace to [Session 017](../../00_architecting_sessions/017-storage-history-and-de
 
 ## Phase 3.7 · Usage Visibility and Beta Credits
 
-**Proposal awaiting CEO decision.** Place a compact, labelled meter near the top of every personal dashboard, including the welcome and empty states. Keep it separate from the four current inventory totals. Show “Beta credits · 75% remaining” with **View usage**. The number is illustrative. The Usage page explains the beta allowance and shows lifetime activity separately from current storage. Keep the meter and its accessible text consistent across views.
+**P-205 · CEO approved the revised sidebar design.** Keep Beta credits accessible throughout the signed-in experience, including Workbench. The CEO wanted a quieter indicator so the dashboard stays focused on personal work. This replaces the proposed dashboard-top meter. Keep the four inventory statistics unchanged.
+
+- At the bottom of the expanded sidebar, above the profile area, show **Beta credits**, a small progress bar and the percentage remaining. Use a compact progress ring when collapsed. On mobile, place the indicator inside the navigation drawer.
+- Selecting the indicator opens a compact usage summary with **View usage** leading to the full Usage page. Support click, tap and keyboard activation. Keep the indicator directly accessible outside the profile menu.
+- Pair amber with a low-credit label and red with an explanation at exhaustion. Keep monetary amounts private under P-199.
+
+**Proposed details for review.** Start the low warning at 20% remaining, with no dashboard banner or pop-up on threshold crossing. Reserve the exhausted state for verified zero. The exact threshold and detailed Usage page metrics await CEO review. The following examples illustrate the flow within existing beta rules.
 
 | State | Customer experience |
 |---|---|
@@ -42,10 +48,10 @@ Trace to [Session 017](../../00_architecting_sessions/017-storage-history-and-de
 | Loading or unavailable | Announce loading, then show the verified balance or “Beta credits unavailable” with Retry. Never infer exhaustion from a failed lookup. |
 | Production rollover | Replace the beta meter with the free allowance of up to 5,000 output rows. Explain that beta credits expire and no paid enrollment occurs. |
 
-Test welcome, returning and empty dashboards with keyboard and screen reader access. Verify status without color, no monetary equivalents in labels or errors, and separate storage and credit warnings. Unit conversion, estimation, reservation, treatment of interrupted runs, lifetime metrics after deletion and renewal mechanics remain open. No paid plan or reset schedule is implied.
+Test welcome, returning and empty dashboards and Workbench. Check that the collapsed ring announces the remaining percentage and status, the mobile target is at least 44 × 44 px, and Escape closes the summary and restores focus to its trigger. Verify status without color, no monetary equivalents in labels or errors, and separate storage and credit warnings. Unit conversion, estimation, reservation, treatment of interrupted runs, lifetime metrics after deletion and renewal mechanics remain open. No paid plan or reset schedule is implied.
 
 Sources include [Part A P-199 and P-201](030-design-initialization.md#personal-dashboard--uf-02), [Session 019 §6](../../01_product/sessions/019-requirements-and-roadmap.md#6-beta-registration-and-release-strategy), [Session 016 preflight](../../00_architecting_sessions/016-generation-program-and-execution-orchestration.md) and [UF-38](inventory.md).
 
 ## Session evidence
 
-Clean main matched GitHub at 06c9f31 on startup. Account usage was 2% five-hour and 20% weekly. CoS integrated Phases 3.5–3.7. COO led the experience review, CTO checked version handling, retained files and credit preflight, and CISO independently reviewed access and accessible recovery. All three returned read-only reviews with no workers. OpenAI GPT-6.2 Sol, Advanced medium requested for each bounded review. Actual runtime details and assignment usage were not independently observable. No spending or implementation. These were document reviews only. [Prompt Log](../../02_research/prompt-log.md) R02-001–004 remain completed for desk scope. No executable prompt or release.
+Clean main matched GitHub at 06c9f31 on startup. Account usage was 2% five-hour and 20% weekly. CoS integrated Phases 3.5–3.7. COO led the experience review, CTO checked version handling, retained files and credit preflight, and CISO independently reviewed access and accessible recovery. All three returned read-only reviews with no workers. OpenAI GPT-6.2 Sol, Advanced medium requested for each bounded review. Actual runtime details and assignment usage were not independently observable. No spending or implementation. These were document reviews of the initial proposals. CoS recorded the subsequent CEO-approved sidebar revision. Its interaction design still needs prototype testing. [Prompt Log](../../02_research/prompt-log.md) R02-001–004 remain completed for desk scope. No executable prompt or release.

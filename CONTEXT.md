@@ -117,4 +117,4 @@ The session archive explains **why**. Current-state documents define **what is c
 
 ## Design
 
-[Session 030 Part A](03_design/user-flows/030-design-initialization.md) closed under 03-R2 with a proposed [Design sequence](03_design/roadmap.md) and [journey inventory](03_design/user-flows/inventory.md). P-184–202 cover registration, onboarding and the personal dashboard through quick actions. [Session 030 Part B](03_design/user-flows/030-personal-dashboard.md) records Recent Configurations (P-203) and Recent Datasets (P-204) as approved. Phase 3.7 Usage Visibility and Beta Credits awaits review.
+[Session 030 Part A](03_design/user-flows/030-design-initialization.md) closed under 03-R2 with a proposed [Design sequence](03_design/roadmap.md) and [journey inventory](03_design/user-flows/inventory.md). P-184–202 cover registration, onboarding and the personal dashboard through quick actions. [Session 030 Part B](03_design/user-flows/030-personal-dashboard.md) records Recent Configurations (P-203) and Recent Datasets (P-204) as approved. P-205 approves the Phase 3.7 sidebar credit indicator. The low-credit threshold and detailed Usage metrics remain open.
