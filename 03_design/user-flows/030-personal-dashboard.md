@@ -112,7 +112,7 @@ Select **All Sites** to return to the list and restore focus to the original row
 
 Invitations offer Read or Edit. Ownership follows Site creation and succession. An administrator with automatic Read and explicit Edit appears once under Edit. If that Edit grant is revoked while administrative access remains, show Read. Automatic Read alone does not establish Site membership.
 
-**Remaining listing proposal awaiting CEO review.** Let customers find the right workspace, confirm access and open it. Keep management actions inside that workspace so the customer sees the Site name before changing access or deleting content.
+**P-211 · CEO approved the listing with the P-210 correction.** Let customers find the right workspace, confirm access and open it. Keep management actions inside that workspace so the customer sees the Site name before changing access or deleting content.
 
 **Page header.** Show **Sites**, the organization name where applicable and **Create Site** when eligible. Individual customers create independent Sites. Organization members create within their selected organization. Confirm eligibility and destination before starting creation. An unaffiliated organization account stays in UF-03.
 
@@ -136,7 +136,26 @@ These fictional examples show an individual account. For an organization, distin
 | Search or filter has no matches | Announce “No matching Sites” and offer Clear filters to reset both controls. |
 | Loading or failed | Announce loading. On failure, offer Retry and preserve the search and filter. |
 
-**Review checks.** Test two Sites called Retail QA with different owners, an administrator who also has an explicit grant, a revoked result opened from browser Back and an empty filtered list on mobile. COO reviewed action placement, CTO reviewed access and return behavior, and CISO independently reviewed accessible controls and privacy. Same read-only executive configuration, zero workers. CoS integrated the proposal against [Product §8](../../01_product/requirements.md#8-organization-accounts-and-sites) and [UF-27, UF-28, UF-30 and UF-32](inventory.md). No implementation or user testing.
+**Review checks.** Test two Sites called Retail QA with different owners, an administrator who also has an explicit grant, a revoked result opened from browser Back and an empty filtered list on mobile. COO reviewed action placement, CTO reviewed access and return behavior, and CISO independently reviewed accessible controls and privacy. Same read-only executive configuration, zero workers. CoS checked the listing against [Product §8](../../01_product/requirements.md#8-organization-accounts-and-sites) and [UF-27, UF-28, UF-30 and UF-32](inventory.md). No implementation or user testing.
+
+### 3.8.3 · Site creation workflow
+
+**Proposal awaiting CEO review.** Use a short dialog from **Create Site** in the Sites header or empty state. Keep the list and filters in place behind it. Give the customer a chance to check ownership before creating anything. Inviting collaborators is a separate action inside the Site.
+
+1. **Confirm the destination.** Display the current account context as read-only text. For an individual, show “You’ll own this Site. Your personal configurations and datasets stay private.” For an organization, show “Northwind owns this Site and its contents. You’ll manage it as Site Owner. Northwind’s Owner and Administrators can read it.” Substitute the selected organization’s name. Require a clear, eligible destination before submission. Never default to another organization.
+2. **Describe the Site.** Focus **Site name (required)**. Provide **Description (optional)** for the purpose of the workspace. Reject a name that is blank after trimming spaces. Announce “Enter a Site name” at the field. Allow intentional duplicate names and distinguish accessible Sites by owner, organization or short reference as in P-211. Do not reveal inaccessible matches. Exact character limits remain open.
+3. **Cancel or create.** Cancel or Escape before submission returns focus to the invoking control with the list unchanged. Keep keyboard focus inside the open dialog. On **Create Site**, verify the destination and current membership again. Announce “Creating Site…” and prevent repeat submission.
+4. **Open the confirmed Site.** Assign the creator the Owner role and preserve creator attribution. For an organization, ownership remains with the organization. Open the new empty workspace with focus on its heading and announce “Retail QA created.” Offer **Create configuration** and **Invite members** as optional next steps. No automatic copy, invitation, generation or change to personal inventory. Existing organizational Read access applies immediately.
+
+| Exception | Recovery |
+|---|---|
+| Recoverable error | Keep both fields intact and explain how to retry. |
+| Creation outcome unknown | Check whether this submission succeeded before allowing a retry. Open the confirmed Site once. A matching name alone cannot identify it. |
+| Access or destination changes | Stop submission to the old destination. Recheck access before displaying any result. Return to eligible Sites or UF-03 if membership ended. Never redirect the submission to a different workspace. |
+
+**Checks.** Cancel from a filtered list, submit a blank name, create two identically named Sites intentionally, retry after a lost response and lose organization membership while the dialog is open. Verify that one submission creates at most one Site and that only intentional invitations add members.
+
+**Review.** [UF-27 and UF-28](inventory.md), [FS-005](../../00_architecting_sessions/007-gap-analysis.md#fs-005--user-accounts-private-dashboards-and-shared-sites) and [Product §8](../../01_product/requirements.md#8-organization-accounts-and-sites) govern ownership and access. COO reviewed the short flow, CTO reviewed duplicate names and uncertain submissions, and CISO independently reviewed ownership disclosure and keyboard recovery. Same executive configuration, read-only, zero workers. CoS integrated the proposal. No prototype or runtime testing.
 
 ## Session evidence
 

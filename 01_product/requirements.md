@@ -78,6 +78,8 @@ This document is the living summary of approved product requirements. Detailed r
 
 [P-210](../03_design/user-flows/030-personal-dashboard.md#382--sites-listing-page-and-available-actions) defines three cumulative Site access levels, superseding the earlier combined permission in FS-005. **Read** allows viewing authorized resources. **Edit** includes Read and existing editing and invitation rights. **Owner** includes Edit and controls existing permissions, revocation and Site deletion. Invitations grant Read or Edit. Show one effective level per Site. Organization ownership and automatic administrative Read follow the rules below.
 
+[P-211](../03_design/user-flows/030-personal-dashboard.md#382--sites-listing-page-and-available-actions) lists each authorized Site once, A–Z, with name, Site Owner and effective access. Search by name and filter by Read, Edit or Owner. Offer Create Site when eligible and Open Site per entry. Manage invitations, permissions and deletion inside the Site. Preserve search and filters on return and recheck access.
+
 | Rule | Individual account | Organization account |
 |---|---|---|
 | Membership and billing | Billed individually when charges apply. Cannot join an organization. | Can join organizations only. Never billed individually. Can register before joining. With no memberships, the only actions are searching for organizations, requesting to join one and applying to create one. |
