@@ -1,0 +1,34 @@
+# Session 030 Part B · Personal Dashboard and User Flow Planning
+
+Stage 03 · User flows · December 19, 2026 · In progress under [03-R1](../../_shared/codex-session-prompts.md#03-r1-design-session-starter-prompt)
+
+Resumed the [Part A handoff](030-design-initialization.md#next-session-handoff) with P-184–202 intact. A returning individual needs to resume edits or retrieve an existing result without accidentally starting another run. [Research 027](../../02_research/customer-discovery/027-followup.md) suggests recurring work. The [discount exercise](first-delivery.md) is a design scenario, not measured customer behavior.
+
+## Phase 3.5 · Recent Configurations
+
+**P-203 · CEO approved as proposed.** Below Continue Working, show up to five distinct personal configurations, most recent deliberate activity first. Opening, editing or approving a run counts. Background autosaves, automatic previews and dashboard impressions do not. The first successful autosave still triggers the returning dashboard under P-200.
+
+Exclude archived, deleted and shared Site configurations and the entire configuration featured in Continue Working before taking five. Omit the section if none qualify. Keep Workbench → Configurations reachable through navigation. **View all configurations** opens that list.
+
+Show the configuration name, version, status, last activity and contextual action. For Retail Orders with v3 Draft and v2 Ready, show both versions in one row. **Resume** restores v3 at its saved step. The menu offers **Review & Generate v2** for the immutable Ready version. For Ready alone, offer review directly. Review opens the specific version for preflight and explicit run approval. It never starts generation or resumes a stopped job.
+
+Check [UF-02, UF-07 and UF-33](inventory.md) with six eligible items plus a featured Draft. The featured configuration consumes no slot. An automatic preview leaves the order unchanged. If only the featured Draft remains, the section disappears. Recheck access on selection and return focus to a useful control if access changes. Tie handling remains a design detail.
+
+## Phase 3.6 · Recent Datasets
+
+**Proposal awaiting CEO decision.** Below Recent Configurations, show the five most recently completed retained personal datasets that passed full Check-All. Each successful run has its own row, even for the same configuration version. A ZIP containing several formats uses one row. Repeat downloads leave order and totals unchanged.
+
+Show source configuration and version, completion date and time, total rows across tables and **Download ZIP**. Distinguish coincident runs by a short dataset identifier when necessary. **View all datasets** opens personal dataset inventory. Keep retained results from archived configurations. Exclude Site work, previews, incomplete, failed, cancelled and deleted results. Omit the section only after confirming it is empty. Show loading and retry states separately.
+
+| Customer action or change | Expected response |
+|---|---|
+| Download again or retry an expired link | Check current identity, ownership and ZIP integrity. Provide a fresh temporary link to the existing file. No new generation, ZIP or history entry. Existing downloads remain available at the storage limit. |
+| Delete history only | Keep the dataset discoverable using its own metadata. Omit the deleted history link and metadata. |
+| Delete a dataset or its source configuration | Remove affected results and invalidate access immediately. If a stale action fails, announce the problem and restore keyboard focus. |
+| Return on mobile or with a keyboard | Keep version, time and action together. Give each download control a distinct accessible name. Offer retry for temporary failures without suggesting regeneration. |
+
+Trace to [Session 017](../../00_architecting_sessions/017-storage-history-and-delivery.md), [Product §4](../../01_product/requirements.md#4-workbench-and-interruption), [P-201–202](030-design-initialization.md#dashboard-statistics) and [UF-25, UF-35–36 and UF-38](inventory.md). After the list decision, continue with usage visibility.
+
+## Session evidence
+
+Clean main matched GitHub at 06c9f31 on startup. Account usage was 2% five-hour and 20% weekly. CoS integrated both phases. COO led the experience review, CTO checked version and retained-file feasibility, and CISO independently reviewed access and accessible recovery. All three returned read-only reviews with no workers. OpenAI GPT-6.2 Sol, Advanced medium requested for each bounded review. Actual runtime details and assignment usage were not independently observable. No spending or implementation. These were document reviews only. [Prompt Log](../../02_research/prompt-log.md) R02-001–004 remain completed for desk scope. No executable prompt or release.

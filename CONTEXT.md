@@ -117,4 +117,4 @@ The session archive explains **why**. Current-state documents define **what is c
 
 ## Design
 
-[Session 030 Part A](03_design/user-flows/030-design-initialization.md) closed under 03-R2 with a proposed [Design sequence](03_design/roadmap.md) and [journey inventory](03_design/user-flows/inventory.md). P-184–202 cover registration, onboarding and the personal dashboard through quick actions. [Resume 030 Part B](03_design/user-flows/030-design-initialization.md#next-session-handoff) at Recent Configurations when requested.
+[Session 030 Part A](03_design/user-flows/030-design-initialization.md) closed under 03-R2 with a proposed [Design sequence](03_design/roadmap.md) and [journey inventory](03_design/user-flows/inventory.md). P-184–202 cover registration, onboarding and the personal dashboard through quick actions. [Session 030 Part B](03_design/user-flows/030-personal-dashboard.md) records P-203 for Recent Configurations. Recent Datasets awaits review.

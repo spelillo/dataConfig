@@ -346,3 +346,9 @@ Add decisions here when sufficiently established. Keep detailed rationale, alter
 | P-200 | Switch the Personal Dashboard to the returning experience on the first successful configuration save, including an autosaved Draft. | CEO approved | [Session 030](../03_design/user-flows/030-design-initialization.md#personal-dashboard--uf-02) |
 | P-201 | Show current personal configurations, datasets, rows stored and storage used on the returning dashboard. Show lifetime activity separately on the Usage page. | CEO approved | [Session 030](../03_design/user-flows/030-design-initialization.md#dashboard-statistics) |
 | P-202 | Use hybrid dashboard quick actions with persistent New Configuration, dedicated Continue Working and contextual actions on each resource. | CEO approved | [Session 030](../03_design/user-flows/030-design-initialization.md#hybrid-quick-actions) |
+
+## Session 030 Part B · Personal Dashboard
+
+| ID | Decision | Status | Source |
+|---|---|---|---|
+| P-203 | Show up to five distinct personal configurations by latest deliberate use, excluding the featured configuration, archived, deleted and Site work. Prioritize Draft resume and offer version-specific Ready review in the same row. | CEO approved | [Session 030 Part B](../03_design/user-flows/030-personal-dashboard.md#phase-35--recent-configurations) |

@@ -944,6 +944,12 @@
             },
             {
               "type": "file",
+              "name": "030-personal-dashboard.md",
+              "path": "03_design/user-flows/030-personal-dashboard.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/user-flows/030-personal-dashboard.md"
+            },
+            {
+              "type": "file",
               "name": "first-delivery.md",
               "path": "03_design/user-flows/first-delivery.md",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/user-flows/first-delivery.md"
@@ -2208,6 +2214,18 @@
       "tooltip": "Session 030 Part A supplies P-184 through P-202.",
       "from": "03_design/user-flows/030-design-initialization.md",
       "to": "_shared/decision-log.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Part B records the Recent Configurations decision.",
+      "from": "03_design/user-flows/030-personal-dashboard.md",
+      "to": "_shared/decision-log.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "P-203 defines Recent Configurations.",
+      "from": "03_design/user-flows/030-personal-dashboard.md",
+      "to": "01_product/requirements.md"
     },
     {
       "kind": "informs",
