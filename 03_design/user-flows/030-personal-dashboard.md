@@ -96,7 +96,7 @@ Select **All Sites** to return to the list and restore focus to the original row
 
 **Design checks.** Use two Sites with identically named configurations. Verify that opening one, returning to the list and entering the other never mixes resources. Test an invitation link after revocation, an administrator with automatic Read and a keyboard-only return on mobile. Do not infer editing, export or spending privileges from visibility.
 
-**Still open.** Detailed workspace menu and landing view, multiple-organization navigation and switching during active generation need separate decisions. Never silently move a run between workspaces. [Session 019 §9](../../01_product/sessions/019-requirements-and-roadmap.md#9-feature-spec--generation-interruption-configuration-autosave--resume) governs tab closure and logout.
+**Still open.** Multiple-organization navigation and switching during active generation need separate decisions. Never silently move a run between workspaces. [Session 019 §9](../../01_product/sessions/019-requirements-and-roadmap.md#9-feature-spec--generation-interruption-configuration-autosave--resume) governs tab closure and logout.
 
 **Sources and review.** [FS-005](../../00_architecting_sessions/007-gap-analysis.md#fs-005--user-accounts-private-dashboards-and-shared-sites), [Product §8](../../01_product/requirements.md#8-organization-accounts-and-sites), [P-198](030-design-initialization.md#personal-dashboard--uf-02) and [UF-03, UF-27–32](inventory.md). The same three executives returned read-only reviews without workers. COO reviewed entry and return, CTO identified the active-run question and CISO independently checked access revocation and accessible recovery. CoS integrated the proposal. No prototype test was performed.
 
@@ -128,7 +128,7 @@ These fictional examples show an individual account. For an organization, distin
 
 **Opening and returning.** Use one keyboard-accessible Open Site link per row with the Site name and distinguishing context in its accessible name. Recheck access before showing content. Return through All Sites or browser Back with search, filter and focus restored if still authorized. If access was lost, remove the entry, announce the change and focus the list heading. On mobile, stack the same labelled fields with a 44 px minimum touch target.
 
-**Actions inside the Site.** Owners and members with Edit can invite. Only the Site Owner can change or revoke existing permissions or delete the Site. Keep those controls off the list. Placement inside the workspace remains open.
+**Actions inside the Site.** Owners and members with Edit can invite. Only the Site Owner can change or revoke existing permissions or delete the Site. Keep those controls off the list. See P-213 for placement.
 
 | State | Response |
 |---|---|
@@ -159,11 +159,11 @@ These fictional examples show an individual account. For an organization, distin
 
 ### 3.8.4 · Site Overview and internal navigation
 
-**Proposal awaiting CEO review.** Open Site and successful creation both lead to **Overview**. A direct link opens its authorized destination within the named Site. Keep the existing sidebar and header. Expand the active Sites section to show the current workspace destinations. Keep **All Sites** available above them and **Personal Dashboard** available for individuals. Show the Site name, Shared Site label and current access in text even when the sidebar is collapsed. Indicate the active page in the mobile drawer and header.
+**P-213 · CEO approved as proposed.** Open Site and successful creation both lead to **Overview**. A direct link opens its authorized destination within the named Site. Keep the existing sidebar and header. Expand the active Sites section to show the current workspace destinations. Keep **All Sites** available above them and **Personal Dashboard** available for individuals. Show the Site name, Shared Site label and current access in text even when the sidebar is collapsed. Indicate the active page in the mobile drawer and header.
 
 **Overview.** Show the optional description, current Site Owner and owning organization when applicable. Identify automatic administrative Read separately. Two linked inventory totals help the customer choose the next destination. Count each accessible retained configuration once across versions and each accessible retained complete dataset once across formats. Include authorized copied resources in inventory with their imported status in the lists. Copying never counts as a new generation. Keep personal statistics and other Sites out of these totals.
 
-| Destination | Access proposed | What opens |
+| Destination | Access | What opens |
 |---|---|---|
 | Overview | Read, Edit, Owner | Site identity, access, description, linked Configurations and Datasets counts and permitted actions |
 | Workbench | Read, Edit, Owner | Site Configurations list. Keep Generation History as a secondary Workbench button. Show imported snapshots as immutable, including for the Owner. |
@@ -173,11 +173,33 @@ These fictional examples show an individual account. For an organization, distin
 
 **Example.** Retail QA shows 12 configurations and 24 datasets. Select **12 configurations** to open Retail QA → Workbench → Configurations. Open a copied configuration to inspect its snapshot. An editor can choose Replicate to create an editable version with a new identity. Browser Back restores the prior authorized list and then Overview. The Site stays visible throughout.
 
-**Empty and restricted states.** A new Owner sees Create configuration and Invite members per P-212. Offer the same shortcuts to Edit as a proposal. Read sees a clear empty message without creation controls. Do not grant generation, export or spending rights through navigation. Distinguish loading and retry from zero. If an Owner becomes a reader, remove restricted actions and move focus to Overview if needed. On loss of all access follow P-209. Announce changes and verify keyboard, touch, deep links and two identically named Sites.
+**Empty and restricted states.** A new Owner sees Create configuration and Invite members per P-212. Offer the same shortcuts to Edit. Read sees a clear empty message without creation controls. Do not grant generation, export or spending rights through navigation. Distinguish loading and retry from zero. If an Owner becomes a reader, remove restricted actions and move focus to Overview if needed. On loss of all access follow P-209. Announce changes and verify keyboard, touch, deep links and two identically named Sites.
 
-**Open decisions.** This proposal covers navigation and shortcuts. Broader member directory visibility, detailed settings, generation authority, organization switching and switching during active generation remain separate.
+**Open decisions.** P-213 covers navigation and shortcuts. Broader member directory visibility, detailed settings, generation authority, organization switching and switching during active generation remain separate.
 
 **Review.** [Session 015 §3.8](../../00_architecting_sessions/015-workbench-architecture-and-workflow.md#38-generation-history-navigation-and-organization), [Product §8](../../01_product/requirements.md#8-organization-accounts-and-sites) and [UF-27–32](inventory.md). COO reviewed the landing view, CTO checked Workbench and permission boundaries, and CISO independently reviewed privacy and accessible navigation. Same read-only executive configuration, zero workers. CoS integrated the recommendations. No prototype testing or implementation.
+
+### 3.8.5 · Site membership and invitation workflow
+
+**Established rules.** Owners and Editors may invite with Read or Edit from Overview. Owners also have Members. Valid acceptance grants access immediately without another approval. Only the Owner can change or revoke an existing membership. A Site invitation cannot grant ownership, organization membership or spending rights.
+
+**A · Proposed invitation flow.** Select **Invite members**. Show the Site and owning organization if applicable. Enter one recipient email address and select **Read** by default or **Edit**. Explain that Edit includes inviting others and deleting configurations and associated datasets. Choose **Create link**, then **Copy link** to share it directly. Show expiry and confirm copying. If clipboard access fails, offer a selectable link. The application sends no automatic email. Editor feedback must not reveal whether an account or membership exists.
+
+**B · Proposed link and acceptance rules.** Bind each link to one Site, recipient email and access level. Expire it after seven days or one successful acceptance. Opening a link does not consume it. Ask the recipient to sign in or register with the appropriate account type and verify the matching email. Preserve the return path through sign-in. For an organization Site, require current membership in that organization. After eligibility checks show the Site, organization where relevant, inviter and offered access. On **Join Site**, recheck eligibility, identity, invitation status, Site availability and inviter authority. Open Overview with the granted level. Cancel leaves membership unchanged.
+
+**C · Proposed Members page.** Only the Site Owner sees the full roster and pending invitations. Show current members by name, Site access and joined date. Allow changes between Read and Edit and removal with confirmation, excluding the Owner. Show pending recipient, offered access, inviter and expiry with **Revoke invitation**. Replacing a pending invitation invalidates its old link. Removing a member invalidates outstanding invitations for that person. Revoking an unused link does not remove an accepted member.
+
+| Case | Expected outcome |
+|---|---|
+| Existing member opens a different grant | Keep their current role and offer Open Site. A Reader cannot become an Editor through an invitation. Refer changes to the Owner. |
+| Organization administrator has automatic Read only | Allow an explicit membership if eligible. Removing it leaves automatic Read while the administrative role remains. Distinguish this in the confirmation. |
+| Signed in with the wrong account | Offer Switch account without revealing the intended address or private Site details. |
+| Expired, revoked, already consumed or unavailable | Grant no new access. Provide a neutral message with a route to Sites or instructions to ask for a fresh invitation. Invalidate pending links when the inviter loses invitation rights. |
+| Owner removes access | Remove the explicit grant immediately and block inaccessible content and prior downloads. Preserve any independent authorized access. |
+
+**Review checks.** Test forwarded links, repeated acceptance, a revoked inviter, an existing Reader invited with Edit and an organization member leaving before acceptance. Include keyboard navigation, visible labels, announced copy and error feedback and focus return. Seven days is a proposed collaboration window, independent of the registration verification deadline.
+
+**Evidence.** [Session 007 FS-005](../../00_architecting_sessions/007-gap-analysis.md#fs-005--user-accounts-private-dashboards-and-shared-sites), [Product §8](../../01_product/requirements.md#8-organization-accounts-and-sites) and [UF-28 and UF-31](inventory.md). COO reviewed the flow, CTO checked acceptance and access transitions, and CISO independently reviewed privacy and accessibility. Same read-only executive configuration, zero workers. CoS integrated the proposal. No invitation was sent or feature implemented.
 
 ## Session evidence
 

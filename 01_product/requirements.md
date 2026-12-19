@@ -82,6 +82,8 @@ This document is the living summary of approved product requirements. Detailed r
 
 [P-212](../03_design/user-flows/030-personal-dashboard.md#383--site-creation-workflow) opens a Create Site dialog with required nonblank name, optional description and visible ownership context. Allow duplicate names. Recheck eligibility, prevent duplicate submissions and preserve input on recoverable errors. The creator becomes Site Owner. Open the confirmed empty Site immediately with Create configuration and Invite members. No automatic copying or invitations.
 
+[P-213](../03_design/user-flows/030-personal-dashboard.md#384--site-overview-and-internal-navigation) opens new and existing Sites on Overview with Site identity, description, Owner, organization when applicable, current access and linked configuration and dataset totals. Read, Edit and Owner see Overview, Workbench and Datasets. History stays secondary in Workbench. Edit and Owner can create configurations and invite from Overview. Members management, Site settings and Site deletion are Owner-only. Generation and spending permissions remain separate.
+
 | Rule | Individual account | Organization account |
 |---|---|---|
 | Membership and billing | Billed individually when charges apply. Cannot join an organization. | Can join organizations only. Never billed individually. Can register before joining. With no memberships, the only actions are searching for organizations, requesting to join one and applying to create one. |
