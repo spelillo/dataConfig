@@ -102,19 +102,29 @@ Select **All Sites** to return to the list and restore focus to the original row
 
 ### 3.8.2 · Sites listing page and available actions
 
-**Proposal awaiting CEO review.** Let customers find the right workspace, confirm access and open it. Keep management actions inside that workspace so the customer sees the Site name before changing access or deleting content.
+**P-210 · CEO direction.** Use exactly three Site access levels throughout the product. This supersedes the separate combined permission in [Session 007](../../00_architecting_sessions/007-gap-analysis.md#fs-005--user-accounts-private-dashboards-and-shared-sites). Edit includes Read. Show one effective level per Site.
+
+| Access | Capabilities |
+|---|---|
+| Read | View permitted Site resources. |
+| Edit | Includes Read. Replicate or delete configurations and associated datasets, and invite members with Read or Edit. Existing snapshot restrictions apply. |
+| Owner | Includes Edit. Manage existing permissions, revoke access and delete the Site. |
+
+Invitations offer Read or Edit. Ownership follows Site creation and succession. An administrator with automatic Read and explicit Edit appears once under Edit. If that Edit grant is revoked while administrative access remains, show Read. Automatic Read alone does not establish Site membership.
+
+**Remaining listing proposal awaiting CEO review.** Let customers find the right workspace, confirm access and open it. Keep management actions inside that workspace so the customer sees the Site name before changing access or deleting content.
 
 **Page header.** Show **Sites**, the organization name where applicable and **Create Site** when eligible. Individual customers create independent Sites. Organization members create within their selected organization. Confirm eligibility and destination before starting creation. An unaffiliated organization account stays in UF-03.
 
-**Finding a Site.** Default to all authorized Sites sorted A–Z by Site name. Provide labelled **Search Sites** by name and a **Your access** filter with All, Owner, Read, Edit and Read + Edit. Match the displayed access level exactly. Restrict suggestions, counts and results to authorized Sites. A Site appears once even when several grants apply.
+**Finding a Site.** Default to all authorized Sites sorted A–Z by Site name. Provide labelled **Search Sites** by name and a **Your access** filter with All Sites (no filter), Read, Edit and Owner. Match the displayed access level exactly. Restrict suggestions, counts and results to authorized Sites. A Site appears once even when several grants apply.
 
 | Site name | Site Owner | Your access | Action |
 |---|---|---|---|
-| Banking Validation | Sarah Mitchell | Read + Edit | Open Site |
+| Banking Validation | Sarah Mitchell | Edit | Open Site |
 | Healthcare Testing | James Wilson | Read | Open Site |
 | Retail QA | You | Owner | Open Site |
 
-These fictional examples show an individual account. For an organization, distinguish the owning organization from the person holding the Site Owner role. Identify automatic administrative Read in text without implying membership. Show any additional effective access. Distinguish duplicate names with owner or organization and a short Site reference if still ambiguous.
+These fictional examples show an individual account. For an organization, distinguish the owning organization from the person holding the Site Owner role. Identify automatic administrative Read in text without implying membership. Show only the highest applicable level in Your access. Distinguish duplicate names with owner or organization and a short Site reference if still ambiguous.
 
 **Opening and returning.** Use one keyboard-accessible Open Site link per row with the Site name and distinguishing context in its accessible name. Recheck access before showing content. Return through All Sites or browser Back with search, filter and focus restored if still authorized. If access was lost, remove the entry, announce the change and focus the list heading. On mobile, stack the same labelled fields with a 44 px minimum touch target.
 
