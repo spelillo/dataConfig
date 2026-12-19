@@ -37,12 +37,16 @@ Trace to [Session 017](../../00_architecting_sessions/017-storage-history-and-de
 - Selecting the indicator opens a compact usage summary with **View usage** leading to the full Usage page. Support click, tap and keyboard activation. Keep the indicator directly accessible outside the profile menu.
 - Pair amber with a low-credit label and red with an explanation at exhaustion. Keep monetary amounts private under P-199.
 
-**Proposed details for review.** Start the low warning at 20% remaining, with no dashboard banner or pop-up on threshold crossing. Reserve the exhausted state for verified zero. The exact threshold and detailed Usage page metrics await CEO review. The following examples illustrate the flow within existing beta rules.
+### Phase 3.7.2 · Credit warning thresholds
+
+**P-206 · CEO approved as proposed.** Keep the standard indicator above 20% remaining. At 20% or below, use amber while the verified balance is positive. Below 1%, show “<1% remaining” until verified zero. At zero, show red with an explanation. No automatic pop-ups, dashboard banners or email warnings for beta credit thresholds. Explain a shortfall directly when the customer attempts generation. Storage and inactivity notices follow their own rules.
+
+The following examples illustrate the flow. Detailed recovery copy and preflight estimation remain design proposals.
 
 | State | Customer experience |
 |---|---|
 | Available | Show the verified percentage remaining. Use “Less than 1% remaining” for a positive balance below 1%. The percentage does not guarantee that a particular request fits. |
-| Low | Show a text warning alongside the meter and link to Usage. The warning threshold remains open. |
+| Low | Pair the amber indicator with accessible low-credit text. Keep View usage available. |
 | Request exceeds remaining credits | If preflight can establish the shortfall, explain it before approval. Let the customer adjust the request and check again without losing the configuration. |
 | Exhausted | Show “0% remaining. You’ve used all your beta credits. You can still edit configurations and download saved datasets.” Block new beta generation. Keep access to existing work. |
 | Loading or unavailable | Announce loading, then show the verified balance or “Beta credits unavailable” with Retry. Never infer exhaustion from a failed lookup. |
@@ -52,6 +56,24 @@ Test welcome, returning and empty dashboards and Workbench. Check that the colla
 
 Sources include [Part A P-199 and P-201](030-design-initialization.md#personal-dashboard--uf-02), [Session 019 §6](../../01_product/sessions/019-requirements-and-roadmap.md#6-beta-registration-and-release-strategy), [Session 016 preflight](../../00_architecting_sessions/016-generation-program-and-execution-orchestration.md) and [UF-38](inventory.md).
 
+### Phase 3.7.3 · Usage page metrics
+
+**Proposal awaiting CEO review.** From the sidebar summary, select **View usage** to open personal Usage. Separate remaining capacity from work completed since account creation. Keep shared Site activity out of personal inventory and lifetime totals.
+
+| Group | Metric | Counting rule |
+|---|---|---|
+| Beta credits | Remaining and used | Show complementary percentages from the same verified balance, with remaining first and P-206 status. A positive balance below 1% pairs with “>99% used”. |
+| Current storage | Storage used | Match dashboard MB or GB. Add the limit and remaining space only once defined. Link to personal dataset management. |
+| Lifetime activity | Configurations created | Count each new personal configuration at first successful save, including autosave. Versions and later saves add nothing. |
+| Lifetime activity | Datasets generated | Count each completed full Check-All-accepted run once, even for repeated use of one configuration. Exclude previews, failed and cancelled runs. |
+| Lifetime activity | Rows generated | Sum rows across every table of each accepted dataset once. Formats and repeat downloads never add datasets or rows. |
+
+**Deletion decision proposed separately.** Keep only aggregate lifetime counts after individual deletions. Explain that behavior in Usage and deletion confirmations. Deleting a dataset reduces current inventory. Deleting only a history entry leaves inventory intact. Neither would reduce lifetime totals. Never preserve deleted event metadata or provide a way to reconstruct deleted entries through Usage. Purge private totals with account closure or applicable inactivity deletion. This proposal grants no new retention authority.
+
+**Walkthrough.** Save one personal configuration three times. Generate 1,000 rows in two formats, download twice, then generate 500 more rows in a separate run. Lifetime totals read 1 configuration, 2 datasets and 1,500 rows. Delete the first dataset. Current inventory shows 1 dataset and 500 rows. Under the proposed rule lifetime totals remain unchanged. If a metric cannot be verified, label it unavailable with Retry. Use zero only for confirmed empty activity.
+
+See [P-201](030-design-initialization.md#dashboard-statistics), [Session 017](../../00_architecting_sessions/017-storage-history-and-delivery.md) and [UF-35, UF-36 and UF-38](inventory.md).
+
 ## Session evidence
 
-Clean main matched GitHub at 06c9f31 on startup. Account usage was 2% five-hour and 20% weekly. CoS integrated Phases 3.5–3.7. COO led the experience review, CTO checked version handling, retained files and credit preflight, and CISO independently reviewed access and accessible recovery. All three returned read-only reviews with no workers. OpenAI GPT-6.2 Sol, Advanced medium requested for each bounded review. Actual runtime details and assignment usage were not independently observable. No spending or implementation. These were document reviews of the initial proposals. CoS recorded the subsequent CEO-approved sidebar revision. Its interaction design still needs prototype testing. [Prompt Log](../../02_research/prompt-log.md) R02-001–004 remain completed for desk scope. No executable prompt or release.
+Clean main matched GitHub at 06c9f31 on startup. Account usage was 2% five-hour and 20% weekly. CoS integrated Phases 3.5–3.7. COO led the experience review, CTO checked version handling, retained files and credit preflight, and CISO independently reviewed access and accessible recovery. All three returned read-only reviews with no workers. OpenAI GPT-6.2 Sol, Advanced medium requested for each bounded review. Actual runtime details and assignment usage were not independently observable. No spending or implementation. For Phase 3.7.3, COO reviewed metric scope, CTO checked counting and CISO independently reviewed deletion and accessibility. All three recommended separate approval for retaining aggregate counts. Reviews covered design documents only. CoS recorded the subsequent CEO-approved sidebar revision. Its interaction design still needs prototype testing. [Prompt Log](../../02_research/prompt-log.md) R02-001–004 remain completed for desk scope. No executable prompt or release.
