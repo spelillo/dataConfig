@@ -58,7 +58,7 @@ The four approved uses share the same journey and flexible configuration steps. 
 
 ## 4. Collaboration, organization and permissions
 
-[Phase 3.8.1](030-personal-dashboard.md#381--entering-and-leaving-a-site) proposes navigation for UF-27 and UF-30. Session 007 controls individual Sites. Session 029 adds organization-specific ownership, access and succession. These decisions are approved product behavior; the [initial release roadmap](../../01_product/roadmap.md) does not expressly sequence all Site/organization capabilities.
+[Phase 3.8.1](030-personal-dashboard.md#381--entering-and-leaving-a-site) records approved navigation under P-209 for UF-27 and UF-30. [Phase 3.8.2](030-personal-dashboard.md#382--sites-listing-page-and-available-actions) proposes list controls and actions. Session 007 controls individual Sites. Session 029 adds organization-specific ownership, access and succession. These decisions are approved product behavior; the [initial release roadmap](../../01_product/roadmap.md) does not expressly sequence all Site/organization capabilities.
 
 | ID | Actor and goal | Entry → actions → system response / outcome | Alternate, error, permission or recovery paths | Source |
 |---|---|---|---|---|

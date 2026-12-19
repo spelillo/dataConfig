@@ -80,9 +80,9 @@ See [P-201](030-design-initialization.md#dashboard-statistics), [Session 017](..
 
 ### 3.8.1 · Entering and leaving a Site
 
-**Proposal for CEO review.** Give Sites one primary sidebar destination and the equivalent mobile drawer entry. Keep the personal dashboard private and focused on personal inventory. A dedicated list lets people check where they are going and what access they have before acting. Keep the list even for a single Site so its destination remains predictable.
+**P-209 · CEO approved navigation.** Give Sites one primary sidebar destination and the equivalent mobile drawer entry. Keep the personal dashboard private and focused on personal inventory. A dedicated list lets people check where they are going and what access they have before acting. Keep the list even for a single Site so its destination remains predictable.
 
-**Individual walkthrough.** From Personal Dashboard, select **Sites**. Choose **Retail QA** from the list. The header reads **Sites › Retail QA › Configurations** and shows **Shared Site** and the current access level. The Sites entry stays active. Open a configuration in the Site Workbench or select Site datasets. Generation History remains secondary in the Workbench. All three views stay within Retail QA. A personal configuration with the same name stays private. Entering a Site never copies personal work or changes the destination of an existing draft.
+**Illustrative walkthrough.** From Personal Dashboard, select **Sites**. Choose **Retail QA** from the list. The header reads **Sites › Retail QA › Configurations** and shows **Shared Site** and the current access level. The Sites entry stays active. Open a configuration in the Site Workbench or select Site datasets. Generation History remains secondary in the Workbench. All three views stay within Retail QA. A personal configuration with the same name stays private. Entering a Site never copies personal work or changes the destination of an existing draft.
 
 Select **All Sites** to return to the list and restore focus to the original row when available. Select **Personal Dashboard** to return directly to private work. An explicit **Copy to Site** action remains separate under UF-29. Keep the Site name visible even with the sidebar collapsed or mobile drawer closed.
 
@@ -96,9 +96,37 @@ Select **All Sites** to return to the list and restore focus to the original row
 
 **Design checks.** Use two Sites with identically named configurations. Verify that opening one, returning to the list and entering the other never mixes resources. Test an invitation link after revocation, an administrator with automatic Read and a keyboard-only return on mobile. Do not infer editing, export or spending privileges from visibility.
 
-**Still open.** List layout, Site creation details, multiple-organization navigation and switching during active generation need separate decisions. Never silently move a run between workspaces. [Session 019 §9](../../01_product/sessions/019-requirements-and-roadmap.md#9-feature-spec--generation-interruption-configuration-autosave--resume) governs tab closure and logout.
+**Still open.** Detailed workspace menu and landing view, Site creation details, multiple-organization navigation and switching during active generation need separate decisions. Never silently move a run between workspaces. [Session 019 §9](../../01_product/sessions/019-requirements-and-roadmap.md#9-feature-spec--generation-interruption-configuration-autosave--resume) governs tab closure and logout.
 
-**Sources and review.** [FS-005](../../00_architecting_sessions/007-gap-analysis.md#fs-005--user-accounts-private-dashboards-and-shared-sites), [Product §8](../../01_product/requirements.md#8-organization-accounts-and-sites), [P-198](030-design-initialization.md#personal-dashboard--uf-02) and [UF-03, UF-27–32](inventory.md). The same three executives returned read-only reviews without workers. COO reviewed entry and return, CTO identified the active-run question and CISO independently checked access revocation and accessible recovery. CoS integrated the proposal. No prototype test or new approval.
+**Sources and review.** [FS-005](../../00_architecting_sessions/007-gap-analysis.md#fs-005--user-accounts-private-dashboards-and-shared-sites), [Product §8](../../01_product/requirements.md#8-organization-accounts-and-sites), [P-198](030-design-initialization.md#personal-dashboard--uf-02) and [UF-03, UF-27–32](inventory.md). The same three executives returned read-only reviews without workers. COO reviewed entry and return, CTO identified the active-run question and CISO independently checked access revocation and accessible recovery. CoS integrated the proposal. No prototype test was performed.
+
+### 3.8.2 · Sites listing page and available actions
+
+**Proposal awaiting CEO review.** Let customers find the right workspace, confirm access and open it. Keep management actions inside that workspace so the customer sees the Site name before changing access or deleting content.
+
+**Page header.** Show **Sites**, the organization name where applicable and **Create Site** when eligible. Individual customers create independent Sites. Organization members create within their selected organization. Confirm eligibility and destination before starting creation. An unaffiliated organization account stays in UF-03.
+
+**Finding a Site.** Default to all authorized Sites sorted A–Z by Site name. Provide labelled **Search Sites** by name and a **Your access** filter with All, Owner, Read, Edit and Read + Edit. Match the displayed access level exactly. Restrict suggestions, counts and results to authorized Sites. A Site appears once even when several grants apply.
+
+| Site name | Site Owner | Your access | Action |
+|---|---|---|---|
+| Banking Validation | Sarah Mitchell | Read + Edit | Open Site |
+| Healthcare Testing | James Wilson | Read | Open Site |
+| Retail QA | You | Owner | Open Site |
+
+These fictional examples show an individual account. For an organization, distinguish the owning organization from the person holding the Site Owner role. Identify automatic administrative Read in text without implying membership. Show any additional effective access. Distinguish duplicate names with owner or organization and a short Site reference if still ambiguous.
+
+**Opening and returning.** Use one keyboard-accessible Open Site link per row with the Site name and distinguishing context in its accessible name. Recheck access before showing content. Return through All Sites or browser Back with search, filter and focus restored if still authorized. If access was lost, remove the entry, announce the change and focus the list heading. On mobile, stack the same labelled fields with a 44 px minimum touch target.
+
+**Actions inside the Site.** Owners and members with Edit can invite. Only the Site Owner can change or revoke existing permissions or delete the Site. Keep those controls off the list. Placement inside the workspace and the creation form remain open.
+
+| State | Response |
+|---|---|
+| No accessible Sites | Explain how to create a Site or use an invitation. Show Create Site when eligible. |
+| Search or filter has no matches | Announce “No matching Sites” and offer Clear filters to reset both controls. |
+| Loading or failed | Announce loading. On failure, offer Retry and preserve the search and filter. |
+
+**Review checks.** Test two Sites called Retail QA with different owners, an administrator who also has an explicit grant, a revoked result opened from browser Back and an empty filtered list on mobile. COO reviewed action placement, CTO reviewed access and return behavior, and CISO independently reviewed accessible controls and privacy. Same read-only executive configuration, zero workers. CoS integrated the proposal against [Product §8](../../01_product/requirements.md#8-organization-accounts-and-sites) and [UF-27, UF-28, UF-30 and UF-32](inventory.md). No implementation or user testing.
 
 ## Session evidence
 

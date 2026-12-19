@@ -74,6 +74,8 @@ This document is the living summary of approved product requirements. Detailed r
 
 [Session 029 CEO decisions](../02_research/sessions/029-organization-purchasing.md#organization-accounts-and-sites) · [P-176–183](../_shared/decision-log.md#session-029--organization-accounts-and-sites). These requirements refine [Session 007](../00_architecting_sessions/007-gap-analysis.md#210-site-ownership-permissions-invitations-and-deletion) for organization Sites only.
 
+[P-209](../03_design/user-flows/030-personal-dashboard.md#381--entering-and-leaving-a-site) places Sites in the sidebar and mobile drawer. Show the authorized Sites list even for a single Site. Keep the active Site visible and scope navigation, configurations, datasets and Generation History to it. Provide All Sites and a direct Personal Dashboard return for individuals. Preserve browser Back and deep links with current access checks. Entering a Site never transfers personal work.
+
 | Rule | Individual account | Organization account |
 |---|---|---|
 | Membership and billing | Billed individually when charges apply. Cannot join an organization. | Can join organizations only. Never billed individually. Can register before joining. With no memberships, the only actions are searching for organizations, requesting to join one and applying to create one. |
