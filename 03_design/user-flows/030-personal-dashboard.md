@@ -169,13 +169,13 @@ These fictional examples show an individual account. For an organization, distin
 | Workbench | Read, Edit, Owner | Site Configurations list. Keep Generation History as a secondary Workbench button. Show imported snapshots as immutable, including for the Owner. |
 | Datasets | Read, Edit, Owner | Site dataset inventory. Verify permissions separately for downloads and other actions. |
 | Members | All Site members | P-216 opens the collaborator directory to all members. Only the Site Owner manages membership and pending invitations. Edit can invite directly from Overview. |
-| Site settings | Owner | Site details and a separate deletion action with confirmation. See the Phase 3.8.6 proposal for editable fields. |
+| Site settings | Owner | Site details and a separate deletion action with confirmation. See P-217–219 for editing and deletion. |
 
 **Example.** Retail QA shows 12 configurations and 24 datasets. Select **12 configurations** to open Retail QA → Workbench → Configurations. Open a copied configuration to inspect its snapshot. An editor can choose Replicate to create an editable version with a new identity. Browser Back restores the prior authorized list and then Overview. The Site stays visible throughout.
 
 **Empty and restricted states.** A new Owner sees Create configuration and Invite members per P-212. Offer the same shortcuts to Edit. Read sees a clear empty message without creation controls. Do not grant generation, export or spending rights through navigation. Distinguish loading and retry from zero. If an Owner becomes a reader, remove restricted actions and move focus to Overview if needed. On loss of all access follow P-209. Announce changes and verify keyboard, touch, deep links and two identically named Sites.
 
-**Open decisions.** P-213 covers navigation and shortcuts. Detailed settings, generation authority, organization switching and switching during active generation remain separate.
+**Open decisions.** P-213 covers navigation and shortcuts. Generation authority, organization switching and switching during active generation remain separate.
 
 **Review.** [Session 015 §3.8](../../00_architecting_sessions/015-workbench-architecture-and-workflow.md#38-generation-history-navigation-and-organization), [Product §8](../../01_product/requirements.md#8-organization-accounts-and-sites) and [UF-27–32](inventory.md). COO reviewed the landing view, CTO checked Workbench and permission boundaries, and CISO independently reviewed privacy and accessible navigation. Same read-only executive configuration, zero workers. CoS integrated the recommendations. No prototype testing or implementation.
 
@@ -203,19 +203,35 @@ These fictional examples show an individual account. For an organization, distin
 
 ### 3.8.6 · Site settings and deletion
 
-**Proposal awaiting CEO review.** The handoff did not assign a title to 3.8.6. This flow covers the remaining Owner-only destination in the Site sidebar.
+**CEO approved all three decisions as proposed.** Only the current Site Owner can use Site settings.
 
-**A · Site details.** Open Site settings as the current Site Owner. Edit the required nonblank name and optional description. Display the current Site Owner, owning organization when applicable and short Site reference as read-only context. Save changes explicitly or cancel to restore saved values. Confirm success and update the list and workspace header without changing membership, resources or links. Retain input on recoverable errors. Check access again on save. A change of Owner closes restricted controls.
+**P-217 · A · Site details.** Open Site settings as the current Site Owner. Edit the required nonblank name and optional description. Display the current Site Owner, owning organization when applicable and Site ID as read-only context. Save changes explicitly or cancel to restore saved values. Confirm success and update the list and workspace header without changing membership, resources or links. Retain input on recoverable errors. Check access again on save. A change of Owner closes restricted controls.
 
-**B · Permanent deletion.** Separate Delete Site from ordinary edits. Identify the exact Site by current name, organization or individual owner and short reference even when names match. Show the affected configuration and dataset counts when available. Explain that Site configurations, generation sessions, history and datasets including ZIPs will be permanently removed for everyone. Personal originals and independent copies elsewhere are unaffected. Access ends immediately. The existing 30-calendar-day purge window for applicable backups and replicas offers no restoration period.
+**P-218 · B · Permanent deletion.** Separate Delete Site from ordinary edits. Identify the exact Site by current name, organization or individual owner and short reference even when names match. Show the affected configuration and dataset counts when available. Explain that Site configurations, generation sessions, history and datasets including ZIPs will be permanently removed for everyone. Personal originals and independent copies elsewhere are unaffected. Access ends immediately. The existing 30-calendar-day purge window for applicable backups and replicas offers no restoration period.
 
 Open with focus on Cancel. Require the labelled confirmation field **Type DELETE** and a final **Permanently delete Site** action. Cancel or Escape restores focus to the trigger. Recheck the exact Site, current Owner and generation state on confirmation. If the context changed, stop and refresh. Prevent repeated submission. If the outcome is unknown, verify it before retrying. On success immediately invalidate member access, all pending invitations and download links. Clear the workspace, return to the authorized Sites list and announce deletion.
 
-**C · Active generation.** Block deletion while a run is active in that Site. Link to Generation Progress and allow the Owner to return after the run ends. Never silently cancel a run or schedule automatic deletion. Require a fresh confirmation afterward. Other Sites’ runs do not block this action.
+**P-219 · C · Active generation.** Block deletion while a run is active in that Site. Link to Generation Progress and allow the Owner to return after the run ends. Never silently cancel a run or schedule automatic deletion. Require a fresh confirmation afterward. Other Sites’ runs do not block this action.
 
 **Checks.** Use two identically named Sites, cancel a deletion, remove ownership during confirmation, start a run during confirmation and retry an old invitation after deletion. An organization administrator with only automatic Read cannot delete. Explicit Site deletion is distinct from succession when an organization Site Owner leaves.
 
 **Review.** [FS-005](../../00_architecting_sessions/007-gap-analysis.md#fs-005--user-accounts-private-dashboards-and-shared-sites), [Session 017](../../00_architecting_sessions/017-storage-history-and-delivery.md), [Product §8](../../01_product/requirements.md#8-organization-accounts-and-sites) and [UF-31–32](inventory.md). COO reviewed settings and confirmation, CTO reviewed rename and active-run cases, and CISO independently reviewed directory privacy and accessible deletion. Same read-only executive configuration, zero workers. CoS integrated the proposal. No runtime testing or Site changes.
+
+### 3.8.7 · Copy to Site and Replicate
+
+**Proposed scope.** The handoff leaves this phase unnamed. [UF-29](inventory.md) connects private configurations with shared work. [FS-006](../../00_architecting_sessions/007-gap-analysis.md#fs-006--copy-configuration-to-another-site) and P-021 establish independent immutable copies and editable replicas. The following choices concern the customer workflow.
+
+**A · Choose what to share.** In personal Workbench, select **Copy to Site** on a saved configuration. Show the exact saved version and require an explicit choice when several exist. Propose one version per operation with its associated retained datasets and remaining Generation History. Show only eligible destinations where the customer has Edit or Owner access. Distinguish same-name Sites by ownership and Site ID. Select one destination per confirmation. Repeat for another independent copy. This flow grants no new transfers between Sites, organizations or account types.
+
+**B · Review and confirm.** For example, Retail Orders v2 → Retail QA (Site ST-004821, Owner Sarah Mitchell). Display the actual dataset and history counts, a list of included items and storage required when verified. State that people with access to the destination can see the shared material according to their permissions. Explain that the snapshot will stay unchanged even if the original changes or is deleted. Cancel returns focus to the source. **Copy to Site** rechecks access, source version, included items and destination capacity. If the selection changed, refresh the review before proceeding.
+
+- Include retained datasets even if their history was separately deleted. Preserve existing deletion markers without reconstructing deleted content. If an expected retained file is missing, stop and offer retry. Never silently share an incomplete snapshot.
+- Announce progress and prevent duplicate submission. If access or storage is insufficient, explain the issue and allow a different eligible destination. Verify an uncertain result before retrying. Do not expose partial work.
+- Stay in the source workspace on success. Offer **View copy** to open the destination snapshot. Label it **Imported · Read-only** and mark copied history as imported. No generation has occurred.
+
+**C · Create an editable Draft.** In the Site, Edit and Owner can select **Replicate** on the snapshot. Show source version, current Site and an editable new configuration name. **Create Draft** opens a separate configuration in that Site’s Workbench. Preserve source attribution without exposing private links. The source retains its results and history. The Draft starts without inherited results or approval. Only a subsequent separately approved generation produces a new run and history entry under [Session 015 §3.8](../../00_architecting_sessions/015-workbench-architecture-and-workflow.md#38-generation-history-navigation-and-organization).
+
+**Checks and review.** Copy v2 while a v3 Draft exists, verify v3 stays private, change the original, then replicate the snapshot and verify all three remain independent. Test duplicate names, a revoked destination and history-only deletion. COO reviewed the experience, CTO checked storage, versions and retry behavior, and CISO independently reviewed disclosure and accessible confirmation. Same read-only executive configuration, zero workers. CoS integrated the proposal. No implementation or runtime testing.
 
 ## Session evidence
 
