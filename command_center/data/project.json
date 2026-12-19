@@ -2217,15 +2217,51 @@
     },
     {
       "kind": "informs",
-      "tooltip": "Part B records P-203 through P-228, including the Datasets list and Dataset Details.",
+      "tooltip": "Part B records P-203 through P-231, including saved dataset preview.",
       "from": "03_design/user-flows/030-personal-dashboard.md",
       "to": "_shared/decision-log.md"
     },
     {
       "kind": "informs",
-      "tooltip": "P-203 through P-228 define dashboard lists, credits, Usage, Sites, configuration sharing and Dataset Details.",
+      "tooltip": "P-203 through P-231 define dashboard lists, credits, Usage, Sites, sharing and saved dataset access.",
       "from": "03_design/user-flows/030-personal-dashboard.md",
       "to": "01_product/requirements.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Part A hands the dashboard and Sites flows to Part B.",
+      "from": "03_design/user-flows/030-design-initialization.md",
+      "to": "03_design/user-flows/030-personal-dashboard.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Repeat testing informs the saved work journey.",
+      "from": "02_research/customer-discovery/027-followup.md",
+      "to": "03_design/user-flows/030-personal-dashboard.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization ownership and succession inform Site flows.",
+      "from": "02_research/sessions/029-organization-purchasing.md",
+      "to": "03_design/user-flows/030-personal-dashboard.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Retention and delivery decisions govern saved datasets.",
+      "from": "00_architecting_sessions/017-storage-history-and-delivery.md",
+      "to": "03_design/user-flows/030-personal-dashboard.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Part B refines the customer flows through saved dataset preview.",
+      "from": "03_design/user-flows/030-personal-dashboard.md",
+      "to": "03_design/user-flows/inventory.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Part B identifies validation dependencies. Design remains incomplete.",
+      "from": "03_design/user-flows/030-personal-dashboard.md",
+      "to": "04_development_planning/CONTEXT.md"
     },
     {
       "kind": "informs",

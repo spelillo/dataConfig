@@ -2,7 +2,7 @@
 
 **Start with one repeatable job.** A tester needs linked records for a release, then needs a second dataset after a discount rule changes. The first design test is whether the tester can tell what was saved, what they approved, and which file belongs to each run. A successful first download alone misses the reason to keep a configuration.
 
-[Flow inventory](user-flows/inventory.md) · [First delivery and repeat](user-flows/first-delivery.md) · [Session record](user-flows/030-design-initialization.md)
+[Flow inventory](user-flows/inventory.md) · [First delivery and repeat](user-flows/first-delivery.md) · [Part A](user-flows/030-design-initialization.md) · [Part B](user-flows/030-personal-dashboard.md) · [Part C handoff](user-flows/030-personal-dashboard.md#next-session-handoff)
 
 This is a proposed order of Design work. [Product scope](../01_product/requirements.md) and the [release roadmap](../01_product/roadmap.md) govern what ships. [Research 029](../02_research/sessions/029-organization-purchasing.md#next-session-handoff) supports starting now, while buyer authority, switching effort, support costs and performance remain unmeasured. The COO owns the experience across all four areas. CoS coordinates review and records decisions.
 

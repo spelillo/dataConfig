@@ -1,6 +1,8 @@
 # Session 030 Part B · Personal Dashboard and User Flow Planning
 
-Stage 03 · User flows · December 19, 2026 · In progress under [03-R1](../../_shared/codex-session-prompts.md#03-r1-design-session-starter-prompt)
+Stage 03 · User flows · December 19, 2026 · **Closed under [03-R2](../../_shared/codex-session-prompts.md#03-r2-design-session-ender-prompt)** · [Next Session Handoff](#next-session-handoff)
+
+**Outcome.** The CEO approved 29 decisions and directives, P-203–231, across Phases 3.5–3.9.3. The objective was to define how returning users find work, collaborate without sharing private resources, and inspect completed datasets. The CEO paused Session 030 here. Stage 03 continues when requested. No new explicit FEATURE SPEC was issued.
 
 Resumed the [Part A handoff](030-design-initialization.md#next-session-handoff) with P-184–202 intact. A returning individual needs to resume edits or retrieve an existing result without accidentally starting another run. [Research 027](../../02_research/customer-discovery/027-followup.md) suggests recurring work. The [discount exercise](first-delivery.md) is a design scenario, not measured customer behavior.
 
@@ -278,13 +280,13 @@ Count each table once across formats. If table counts are unavailable, label the
 
 ### 3.9.3 · Dataset preview capability
 
-**Proposal awaiting CEO review.** A tester wants to check the saved Orders columns and example values before downloading a large ZIP. This is an inspection of an accepted result. The [Workbench preview](../../00_architecting_sessions/015-workbench-architecture-and-workflow.md#34-preview-behavior) continues to reflect configuration settings during Steps 4 and 5.
+**CEO approved 3.9.3 A–C as proposed.** A tester wants to check the saved Orders columns and example values before downloading a large ZIP. This is an inspection of an accepted result. The [Workbench preview](../../00_architecting_sessions/015-workbench-architecture-and-workflow.md#34-preview-behavior) continues to reflect configuration settings during Steps 4 and 5.
 
-**A · Open on request.** Add **Preview rows** beside each supported table in Dataset Contents. The initial page loads metadata only. Selecting Orders opens one inline read-only panel below the table list. Show dataset ID, table name and original column headings. Selecting another table replaces the panel and clears the previous rows. Close preview returns focus to the invoking button. Keep Download ZIP available when authorized.
+**P-229 · A · Open on request.** Add **Preview rows** beside each supported table in Dataset Contents. The initial page loads metadata only. Selecting Orders opens one inline read-only panel below the table list. Show dataset ID, table name and original column headings. Selecting another table replaces the panel and clears the previous rows. Close preview returns focus to the invoking button. Keep Download ZIP available when authorized.
 
-**B · Show the first 25 saved rows at most.** Preserve original order for the selected table. Display “Showing the first 25 of 30,000 rows” or “Showing all 8 rows” when verified. If the total is unknown, show only the count displayed. The first rows do not establish the distribution of the full dataset. Show a single table view across equivalent formats. Distinguish nulls from empty strings and let users expand long values. Keep horizontal scrolling inside the labelled table with keyboard access and visible focus. No editing, pagination, generation, new history entry or inventory change.
+**P-230 · B · Show the first 25 saved rows at most.** Preserve original order for the selected table. Display “Showing the first 25 of 30,000 rows” or “Showing all 8 rows” when verified. If the total is unknown, show only the count displayed. The first rows do not establish the distribution of the full dataset. Show a single table view across equivalent formats. Distinguish nulls from empty strings and let users expand long values. Keep horizontal scrolling inside the labelled table with keyboard access and visible focus. Allow one read-only preview at a time. No editing, pagination, generation, new history entry or inventory change.
 
-**C · Access and recovery.** Require current download permission for the exact retained result before each preview. Apply the active Site’s permissions to imports. Check integrity before showing values. No rows are exposed by list visibility alone. Clear visible data immediately on revocation or deletion. Preserve authorized previews after history-only deletion without reconstructing history. Announce loading, result counts and errors. Distinguish a verified empty table from an unsupported format or failed retrieval. Offer Retry on transient failure and an authorized ZIP download if preview alone is unsupported. Block both actions on failed integrity verification.
+**P-231 · C · Access and recovery.** Require current download permission for the exact retained result before each preview. Apply the active Site’s permissions to imports. Check integrity before showing values. No rows are exposed by list visibility alone. Clear visible data immediately on revocation or deletion. Preserve authorized previews after history-only deletion without reconstructing history. Announce loading, result counts and errors. Distinguish a verified empty table from an unsupported format or failed retrieval. Offer Retry on transient failure and an authorized ZIP download if preview alone is unsupported. Block both actions on failed integrity verification.
 
 **Checks.** Test 0, 8, 25 and 26 rows, wide tables, switching tables before loading finishes, an imported dataset, two versions of the same configuration and revoked access. Never substitute generated examples for unavailable rows. Whether each retained format supports efficient, ordered extraction remains a Stage 04 feasibility question.
 
@@ -292,4 +294,42 @@ Count each table once across formats. If table counts are unavailable, label the
 
 ## Session evidence
 
-Clean main matched GitHub at 06c9f31 on startup. Account usage was 2% five-hour and 20% weekly. CoS integrated Phases 3.5–3.7. COO led the experience review, CTO checked version handling, retained files and credit preflight, and CISO independently reviewed access and accessible recovery. All three returned read-only reviews with no workers. OpenAI GPT-6.2 Sol, Advanced medium requested for each bounded review. Actual runtime details and assignment usage were not independently observable. No spending or implementation. For Phase 3.7.3, COO reviewed metric scope, CTO checked counting and CISO independently reviewed deletion and accessibility. All three recommended separate approval for retaining aggregate counts. Reviews covered design documents only. CoS recorded the subsequent CEO-approved sidebar revision. Its interaction design still needs prototype testing. [Prompt Log](../../02_research/prompt-log.md) R02-001–004 remain completed for desk scope. No executable prompt or release.
+Clean main matched GitHub at 06c9f31 on startup. Account usage was 2% five-hour and 20% weekly. CoS integrated Phases 3.5–3.9.3. COO led the experience review, CTO checked version handling, retained files and credit preflight, and CISO independently reviewed access and accessible recovery. All three returned read-only reviews with no workers. OpenAI GPT-6.2 Sol, Advanced medium requested for each bounded review. Actual runtime details and assignment usage were not independently observable. No spending or implementation. For Phase 3.7.3, COO reviewed metric scope, CTO checked counting and CISO independently reviewed deletion and accessibility. All three recommended separate approval for retaining aggregate counts. Reviews covered design documents only. CoS recorded the subsequent CEO-approved sidebar revision. Its interaction design still needs prototype testing. [Prompt Log](../../02_research/prompt-log.md) R02-001–004 remain completed for desk scope. No executable prompt or release.
+
+### Assignment and review evidence
+
+All three executives returned. No open assignments, workers, substitutions or CoS-launched fallback workers. Branch reviews covered design documents. No Engineering or Data & Generation work required independent QA. CISO reviewed privacy and accessible interactions independently. No participant, prototype, browser or production validation occurred.
+
+| Role and task | Requested provider, model, tier and effort | Observed model and effort | Launch and rationale | Evidence | Review and remaining work |
+|---|---|---|---|---|---|
+| COO · customer experience | OpenAI GPT-6.2 Sol, Advanced medium | Unknown | Successful, 0 workers, direct flow review | [Inventory](inventory.md), [Sites](#phase-38--sites-and-shared-workspace-navigation), [datasets](#phase-39--dataset-management) | CoS integrated CEO revisions. COO owns future walkthroughs. |
+| CTO · feasibility | OpenAI GPT-6.2 Sol, Advanced medium | Unknown | Successful, 0 workers, scoped checks | [Sharing](#387--copy-to-site-and-replicate), [inventory](#391--datasets-list-and-available-actions), [preview](#393--dataset-preview-capability) | Initial 3.9.1 follow-up stalled and was interrupted. Same CTO returned findings from prior evidence. Format extraction and performance remain unverified. |
+| CISO · privacy and independent usability review | OpenAI GPT-6.2 Sol, Advanced medium | Unknown | Successful, 0 workers, focused review | [Invitations](#385--site-membership-and-invitation-workflow), [deletion](#386--site-settings-and-deletion), [preview](#393--dataset-preview-capability) | CoS incorporated access rechecks and accessible recovery. Test denial, keyboard focus and revocation in prototypes. |
+| CoS · integration and closeout | Active desktop model, no override | Unknown | Primary session, coordinated 3 executives | [Decision log](../../_shared/decision-log.md#session-030-part-b--personal-dashboard), [requirements](../../01_product/requirements.md) | CEO approved through P-231. No pending acceptance for these design decisions. |
+
+**Resources.** Account-wide five-hour and weekly usage started at 2% and 20%. Closeout opened at 78% and 31%. Final validation readings were 82% and 32%. CoS warned the CEO at 76% five-hour usage. Assignment-level estimates and actuals were unavailable. No additional spending authorized or initiated.
+
+### Decision rationale and readiness
+
+- The sidebar meter leaves space for the customer’s work. Separate lifetime totals explain why deleting files changes current storage without changing past activity. The CEO chose a quiet 20% warning.
+- Three cumulative permissions remove the ambiguity of a combined role. The CEO extended the proposed seven-day link to 21 days and opened collaborator visibility to all members while retaining Owner control. [Research 029](../../02_research/sessions/029-organization-purchasing.md#organization-accounts-and-sites) governs organization ownership and succession.
+- Explicit copy review prevents accidental sharing of outputs and history. Replicate creates a separate editable Draft. A bounded, on-demand preview keeps records off the initial details page. The first rows may not represent the full distribution.
+
+**Artifacts.** This record, [flow inventory](inventory.md) and [roadmap](../roadmap.md) trace the approved direction. Updated [root](../../CONTEXT.md), [Design](../CONTEXT.md) and [flow](CONTEXT.md) context, Product requirements, decision log, [Prompt Log](../../02_research/prompt-log.md) and [Command Center](../../command_center/data/project.json). The reviewed preview proposal was at 0ebfc80. This 03-R2 revision records approval. Examples and proposed copy remain illustrative. No wireframes, design system or prototypes changed.
+
+**[Development Planning](../../04_development_planning/CONTEXT.md) is not ready.** COO owns the flows below. Before acceptance, validate with CTO and CISO against this revision and [Product §§4–8](../../01_product/requirements.md#4-workbench-and-interruption).
+
+| Direction | Validation and dependencies |
+|---|---|
+| P-203–208 · Return and usage | Test first save, separate versions, repeat downloads, deletion and unavailable balances. Resolve metering, storage scope and interrupted-run accounting. |
+| P-209–222 · Collaboration | Test duplicate Site names, invitation expiry, revoked access and downloads, succession, active-run deletion block and independent snapshots. Resolve organization switching, tied tenure, attribution after closure, spending and transfer authority. |
+| P-223–231 · Dataset access | Test filtered return, imported results, missing history, wide tables, 0/25/26 rows and revocation during preview. Verify per-format extraction, integrity, performance and export permissions before implementation. |
+
+## Next Session Handoff
+
+**Session 030 Part C · Stage 03 Design · User flows · Phase 3.9.4 — Dataset Deletion Workflow.** Paused at CEO request. Resume only when requested under [03-R1](../../_shared/codex-session-prompts.md#03-r1-design-session-starter-prompt). No Phase 3.9.4 design or execution has begun.
+
+1. CoS refreshes branch, live resources and staffing. Read [P-203–231](../../_shared/decision-log.md#session-030-part-b--personal-dashboard), [Dataset Details](#392--dataset-details-page), [preview](#393--dataset-preview-capability), [UF-25, 34–36 and 38](inventory.md) and [Session 017](../../00_architecting_sessions/017-storage-history-and-delivery.md). Preserve P-184–202 from Part A.
+2. COO maps deletion from the list and details. Preserve separate explicit confirmation, configuration retention, existing history marked Dataset Deleted, immediate access loss and the 30-day purge rule. Distinguish history-only deletion and Site deletion. Do not inherit the Site-specific typed confirmation by default. Test inventory versus lifetime counts.
+3. CTO checks stale links, interrupted requests and storage updates. CISO checks scoped permissions, preview clearance and accessible cancellation and recovery. Return unresolved policy choices to the CEO. Then continue the Part A sequence of support, profile controls and notifications.
+4. R02-001–004 v1 remain Completed for desk scope. No new executable prompt, readiness transition, eligible batch, execution or implementation release. No new approvals needed to close Part B.
