@@ -88,6 +88,8 @@ This document is the living summary of approved product requirements. Detailed r
 
 [P-217–219](../03_design/user-flows/030-personal-dashboard.md#386--site-settings-and-deletion) restrict Site settings to the Site Owner. Only the name and description are editable. Renaming preserves membership, resources, permissions and links. Block deletion during active generation in that Site and require a fresh attempt afterward. Show the Site ID, ownership context and permanent consequences, require typed DELETE and final confirmation, then immediately revoke access, invitations and downloads. Purge affected data including backups and replicas within 30 calendar days. Personal originals and independent copies survive.
 
+[P-220–222](../03_design/user-flows/030-personal-dashboard.md#387--copy-to-site-and-replicate) define the personal Copy to Site flow. Confirm one saved version, its retained datasets and remaining history, storage impact and one eligible destination with Edit or Owner access. Preserve the original. Mark the independent snapshot read-only and its copied history imported. Offer View copy. Edit and Owner can Replicate to a named, attributed Draft in the current Site without prior outputs, history or approvals. Generation requires separate approval.
+
 | Rule | Individual account | Organization account |
 |---|---|---|
 | Membership and billing | Billed individually when charges apply. Cannot join an organization. | Can join organizations only. Never billed individually. Can register before joining. With no memberships, the only actions are searching for organizations, requesting to join one and applying to create one. |
