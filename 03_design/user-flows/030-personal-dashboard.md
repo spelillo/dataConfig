@@ -82,7 +82,7 @@ See [P-201](030-design-initialization.md#dashboard-statistics), [Session 017](..
 
 **P-209 · CEO approved navigation.** Give Sites one primary sidebar destination and the equivalent mobile drawer entry. Keep the personal dashboard private and focused on personal inventory. A dedicated list lets people check where they are going and what access they have before acting. Keep the list even for a single Site so its destination remains predictable.
 
-**Illustrative walkthrough.** From Personal Dashboard, select **Sites**. Choose **Retail QA** from the list. The header reads **Sites › Retail QA › Configurations** and shows **Shared Site** and the current access level. The Sites entry stays active. Open a configuration in the Site Workbench or select Site datasets. Generation History remains secondary in the Workbench. All three views stay within Retail QA. A personal configuration with the same name stays private. Entering a Site never copies personal work or changes the destination of an existing draft.
+**Illustrative walkthrough.** From Personal Dashboard, select **Sites**. Choose **Retail QA** from the list and open Workbench. The header reads **Sites › Retail QA › Configurations** and shows **Shared Site** and the current access level. The Sites entry stays active. Open a configuration in the Site Workbench or select Site datasets. Generation History remains secondary in the Workbench. All three views stay within Retail QA. A personal configuration with the same name stays private. Entering a Site never copies personal work or changes the destination of an existing draft.
 
 Select **All Sites** to return to the list and restore focus to the original row when available. Select **Personal Dashboard** to return directly to private work. An explicit **Copy to Site** action remains separate under UF-29. Keep the Site name visible even with the sidebar collapsed or mobile drawer closed.
 
@@ -96,7 +96,7 @@ Select **All Sites** to return to the list and restore focus to the original row
 
 **Design checks.** Use two Sites with identically named configurations. Verify that opening one, returning to the list and entering the other never mixes resources. Test an invitation link after revocation, an administrator with automatic Read and a keyboard-only return on mobile. Do not infer editing, export or spending privileges from visibility.
 
-**Still open.** Detailed workspace menu and landing view, Site creation details, multiple-organization navigation and switching during active generation need separate decisions. Never silently move a run between workspaces. [Session 019 §9](../../01_product/sessions/019-requirements-and-roadmap.md#9-feature-spec--generation-interruption-configuration-autosave--resume) governs tab closure and logout.
+**Still open.** Detailed workspace menu and landing view, multiple-organization navigation and switching during active generation need separate decisions. Never silently move a run between workspaces. [Session 019 §9](../../01_product/sessions/019-requirements-and-roadmap.md#9-feature-spec--generation-interruption-configuration-autosave--resume) governs tab closure and logout.
 
 **Sources and review.** [FS-005](../../00_architecting_sessions/007-gap-analysis.md#fs-005--user-accounts-private-dashboards-and-shared-sites), [Product §8](../../01_product/requirements.md#8-organization-accounts-and-sites), [P-198](030-design-initialization.md#personal-dashboard--uf-02) and [UF-03, UF-27–32](inventory.md). The same three executives returned read-only reviews without workers. COO reviewed entry and return, CTO identified the active-run question and CISO independently checked access revocation and accessible recovery. CoS integrated the proposal. No prototype test was performed.
 
@@ -128,7 +128,7 @@ These fictional examples show an individual account. For an organization, distin
 
 **Opening and returning.** Use one keyboard-accessible Open Site link per row with the Site name and distinguishing context in its accessible name. Recheck access before showing content. Return through All Sites or browser Back with search, filter and focus restored if still authorized. If access was lost, remove the entry, announce the change and focus the list heading. On mobile, stack the same labelled fields with a 44 px minimum touch target.
 
-**Actions inside the Site.** Owners and members with Edit can invite. Only the Site Owner can change or revoke existing permissions or delete the Site. Keep those controls off the list. Placement inside the workspace and the creation form remain open.
+**Actions inside the Site.** Owners and members with Edit can invite. Only the Site Owner can change or revoke existing permissions or delete the Site. Keep those controls off the list. Placement inside the workspace remains open.
 
 | State | Response |
 |---|---|
@@ -140,7 +140,7 @@ These fictional examples show an individual account. For an organization, distin
 
 ### 3.8.3 · Site creation workflow
 
-**Proposal awaiting CEO review.** Use a short dialog from **Create Site** in the Sites header or empty state. Keep the list and filters in place behind it. Give the customer a chance to check ownership before creating anything. Inviting collaborators is a separate action inside the Site.
+**P-212 · CEO approved as proposed.** Use a short dialog from **Create Site** in the Sites header or empty state. Keep the list and filters in place behind it. Give the customer a chance to check ownership before creating anything. Inviting collaborators is a separate action inside the Site.
 
 1. **Confirm the destination.** Display the current account context as read-only text. For an individual, show “You’ll own this Site. Your personal configurations and datasets stay private.” For an organization, show “Northwind owns this Site and its contents. You’ll manage it as Site Owner. Northwind’s Owner and Administrators can read it.” Substitute the selected organization’s name. Require a clear, eligible destination before submission. Never default to another organization.
 2. **Describe the Site.** Focus **Site name (required)**. Provide **Description (optional)** for the purpose of the workspace. Reject a name that is blank after trimming spaces. Announce “Enter a Site name” at the field. Allow intentional duplicate names and distinguish accessible Sites by owner, organization or short reference as in P-211. Do not reveal inaccessible matches. Exact character limits remain open.
@@ -156,6 +156,28 @@ These fictional examples show an individual account. For an organization, distin
 **Checks.** Cancel from a filtered list, submit a blank name, create two identically named Sites intentionally, retry after a lost response and lose organization membership while the dialog is open. Verify that one submission creates at most one Site and that only intentional invitations add members.
 
 **Review.** [UF-27 and UF-28](inventory.md), [FS-005](../../00_architecting_sessions/007-gap-analysis.md#fs-005--user-accounts-private-dashboards-and-shared-sites) and [Product §8](../../01_product/requirements.md#8-organization-accounts-and-sites) govern ownership and access. COO reviewed the short flow, CTO reviewed duplicate names and uncertain submissions, and CISO independently reviewed ownership disclosure and keyboard recovery. Same executive configuration, read-only, zero workers. CoS integrated the proposal. No prototype or runtime testing.
+
+### 3.8.4 · Site Overview and internal navigation
+
+**Proposal awaiting CEO review.** Open Site and successful creation both lead to **Overview**. A direct link opens its authorized destination within the named Site. Keep the existing sidebar and header. Expand the active Sites section to show the current workspace destinations. Keep **All Sites** available above them and **Personal Dashboard** available for individuals. Show the Site name, Shared Site label and current access in text even when the sidebar is collapsed. Indicate the active page in the mobile drawer and header.
+
+**Overview.** Show the optional description, current Site Owner and owning organization when applicable. Identify automatic administrative Read separately. Two linked inventory totals help the customer choose the next destination. Count each accessible retained configuration once across versions and each accessible retained complete dataset once across formats. Include authorized copied resources in inventory with their imported status in the lists. Copying never counts as a new generation. Keep personal statistics and other Sites out of these totals.
+
+| Destination | Access proposed | What opens |
+|---|---|---|
+| Overview | Read, Edit, Owner | Site identity, access, description, linked Configurations and Datasets counts and permitted actions |
+| Workbench | Read, Edit, Owner | Site Configurations list. Keep Generation History as a secondary Workbench button. Show imported snapshots as immutable, including for the Owner. |
+| Datasets | Read, Edit, Owner | Site dataset inventory. Verify permissions separately for downloads and other actions. |
+| Members | Owner | Invitations and management of existing Site permissions. Edit can use Invite members directly on Overview without opening a directory. |
+| Site settings | Owner | Site details and a separate deletion action with confirmation. Editable fields remain open. |
+
+**Example.** Retail QA shows 12 configurations and 24 datasets. Select **12 configurations** to open Retail QA → Workbench → Configurations. Open a copied configuration to inspect its snapshot. An editor can choose Replicate to create an editable version with a new identity. Browser Back restores the prior authorized list and then Overview. The Site stays visible throughout.
+
+**Empty and restricted states.** A new Owner sees Create configuration and Invite members per P-212. Offer the same shortcuts to Edit as a proposal. Read sees a clear empty message without creation controls. Do not grant generation, export or spending rights through navigation. Distinguish loading and retry from zero. If an Owner becomes a reader, remove restricted actions and move focus to Overview if needed. On loss of all access follow P-209. Announce changes and verify keyboard, touch, deep links and two identically named Sites.
+
+**Open decisions.** This proposal covers navigation and shortcuts. Broader member directory visibility, detailed settings, generation authority, organization switching and switching during active generation remain separate.
+
+**Review.** [Session 015 §3.8](../../00_architecting_sessions/015-workbench-architecture-and-workflow.md#38-generation-history-navigation-and-organization), [Product §8](../../01_product/requirements.md#8-organization-accounts-and-sites) and [UF-27–32](inventory.md). COO reviewed the landing view, CTO checked Workbench and permission boundaries, and CISO independently reviewed privacy and accessible navigation. Same read-only executive configuration, zero workers. CoS integrated the recommendations. No prototype testing or implementation.
 
 ## Session evidence
 

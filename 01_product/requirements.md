@@ -80,6 +80,8 @@ This document is the living summary of approved product requirements. Detailed r
 
 [P-211](../03_design/user-flows/030-personal-dashboard.md#382--sites-listing-page-and-available-actions) lists each authorized Site once, A–Z, with name, Site Owner and effective access. Search by name and filter by Read, Edit or Owner. Offer Create Site when eligible and Open Site per entry. Manage invitations, permissions and deletion inside the Site. Preserve search and filters on return and recheck access.
 
+[P-212](../03_design/user-flows/030-personal-dashboard.md#383--site-creation-workflow) opens a Create Site dialog with required nonblank name, optional description and visible ownership context. Allow duplicate names. Recheck eligibility, prevent duplicate submissions and preserve input on recoverable errors. The creator becomes Site Owner. Open the confirmed empty Site immediately with Create configuration and Invite members. No automatic copying or invitations.
+
 | Rule | Individual account | Organization account |
 |---|---|---|
 | Membership and billing | Billed individually when charges apply. Cannot join an organization. | Can join organizations only. Never billed individually. Can register before joining. With no memberships, the only actions are searching for organizations, requesting to join one and applying to create one. |
