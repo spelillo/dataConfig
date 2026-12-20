@@ -86,7 +86,7 @@ These are proposed tests, not observed outcomes. Also try skipping intended use 
 |---|---|
 | Preview and approval | COO tests the step 4 readiness cue and stale preview. CTO checks pilot placement. Dependency resolution and preflight precede explicit run approval. A pilot must pass before full generation. |
 | Continuity | Preserve the confirmed exit stop rule. CTO and COO must distinguish queued, paused, validating, repairing, packaging, lost connection and multiple tabs. Test conflicting saves and unsaved recovery. Escalate any proposed change to the stop rule to the CEO. |
-| Membership and identity | Before finalizing access screens, resolve join adjudication, invitation authority, multiple memberships, tied or interrupted tenure, unavailable Organization Owner, and surviving contributor identifiers with CISO and CEO. Separate automatic read from Site membership. |
+| Membership and identity | Before finalizing access screens, resolve directory visibility, multiple memberships, tied or interrupted tenure, unavailable Organization Owner, and surviving contributor identifiers with CISO and CEO. Separate automatic read from Site membership. |
 | Retention and release | Resolve free-account deletion scope, exceptions and interaction with shared assets. Confirm release timing for organization and collaboration paths. They must not gate individual beta registration. |
 | Commercial terms | CEO retains enrollment, renewal, payer succession and spending decisions. Keep [bill exercises](../02_research/customer-discovery/029-purchasing.md) isolated from beta. No paid checkout, seat cap, conversion promise or automatic overage follows from this plan. |
 

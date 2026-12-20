@@ -104,6 +104,14 @@ The organization permanently owns its Sites and all Site contents, including con
 
 Organization Owners and Administrators automatically have read access to every Site in their organization without explicit Site membership. This rule grants no additional edit, delete or spending privileges. The organization creator can view billing. There is no separate Billing Admin role.
 
+### Organization invitations and admission
+
+[P-249–251](../03_design/user-flows/030-dataset-management.md#313--organization-registration-and-membership) approve two ways to join an organization.
+
+- Owners and Administrators can send an invitation through dataConfig email, copy its link or do both. One revocable invitation, one verified recipient email, one acceptance and one 21-day expiry. Explicit acceptance grants membership immediately. Site invitations remain copy-only under P-214.
+- Customers can find an organization by name or code and request membership. Owners and Administrators approve or decline requests. Both paths grant standard Member access only, without automatic Site or spending rights.
+- Owners and Administrators can revoke pending invitations and remove standard Members. Only the Owner can promote Members to Administrator or remove Administrators. The Owner can review invitations, admissions and who authorized them.
+
 ### Organization Site succession
 
 When the Site Owner leaves the organization, is removed from it or has their account deleted, transfer the Site Owner role immediately and automatically. Evaluate each affected Site separately.
