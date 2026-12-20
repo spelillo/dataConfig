@@ -48,7 +48,7 @@ Near term, finish support, profile controls and notifications from the [Part A s
 
 ### Update after P-246 and delegated items 3–4
 
-UF-41 now includes [feedback and restricted reporting](user-flows/030-dataset-management.md#3104--feedback-and-security-or-privacy-reporting). UF-06 now includes [profile and session controls](user-flows/030-dataset-management.md#311--profile-and-account-controls). This brings main-path coverage to **11 of 41**, with **30 remaining** including partially designed paths. Notifications span existing flows. Item 5 is still proposed and adds no completed path to this count. Credential recovery and exception testing remain outstanding.
+UF-41 now includes [feedback and restricted reporting](user-flows/030-dataset-management.md#3104--feedback-and-security-or-privacy-reporting). UF-06 now includes [profile and session controls](user-flows/030-dataset-management.md#311--profile-and-account-controls). This brings main-path coverage to **11 of 41**, with **30 remaining** including partially designed paths. Notifications span existing flows. P-248 later settled immediate creation. UF-04 still awaits confirmation of the form and initial Owner role, so this count is unchanged. Credential recovery and exception testing remain outstanding.
 
 ## Part C review order
 
@@ -86,7 +86,7 @@ These are proposed tests, not observed outcomes. Also try skipping intended use 
 |---|---|
 | Preview and approval | COO tests the step 4 readiness cue and stale preview. CTO checks pilot placement. Dependency resolution and preflight precede explicit run approval. A pilot must pass before full generation. |
 | Continuity | Preserve the confirmed exit stop rule. CTO and COO must distinguish queued, paused, validating, repairing, packaging, lost connection and multiple tabs. Test conflicting saves and unsaved recovery. Escalate any proposed change to the stop rule to the CEO. |
-| Membership and identity | Before finalizing access screens, resolve join adjudication, application review details, multiple memberships, tied or interrupted tenure, unavailable Organization Owner, and surviving contributor identifiers with CISO and CEO. Separate automatic read from Site membership. |
+| Membership and identity | Before finalizing access screens, resolve join adjudication, invitation authority, multiple memberships, tied or interrupted tenure, unavailable Organization Owner, and surviving contributor identifiers with CISO and CEO. Separate automatic read from Site membership. |
 | Retention and release | Resolve free-account deletion scope, exceptions and interaction with shared assets. Confirm release timing for organization and collaboration paths. They must not gate individual beta registration. |
 | Commercial terms | CEO retains enrollment, renewal, payer succession and spending decisions. Keep [bill exercises](../02_research/customer-discovery/029-purchasing.md) isolated from beta. No paid checkout, seat cap, conversion promise or automatic overage follows from this plan. |
 

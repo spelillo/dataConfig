@@ -96,7 +96,7 @@ This document is the living summary of approved product requirements. Detailed r
 
 | Rule | Individual account | Organization account |
 |---|---|---|
-| Membership and billing | Billed individually when charges apply. Cannot join an organization. | Can join organizations only. Never billed individually. Can register before joining. With no memberships, the only actions are searching for organizations, requesting to join one and applying to create one. |
+| Membership and billing | Billed individually when charges apply. Cannot join an organization. | Can join organizations only. Never billed individually. Can register before joining. With no memberships, the only actions are searching for organizations, requesting to join one and creating one immediately. |
 | Site creation | Existing individual Site rules apply. | Any organization member can create a Site for that organization. |
 | Site Owner account deleted | Delete the Sites that individual owns and their Site contents under Session 007. | Preserve the Site and its contents. Apply the succession rules below. |
 
@@ -116,11 +116,11 @@ These rules apply only to organization Sites. Individual Sites retain the Sessio
 
 ### Organization scope and membership responsibility
 
-[P-247](../03_design/user-flows/030-dataset-management.md#313--organization-registration-and-membership) allows a team, project or other group to form its own organization. Multiple independent teams can share an employer. The creator is responsible for naming the group clearly and overseeing invited and admitted users. Do not require proof of employment, corporate representation or matching company domains from creators or participants. Email verification confirms address control only. A shared domain confers no access. CISO creation review under P-183 remains separate from company affiliation.
+[P-247](../03_design/user-flows/030-dataset-management.md#313--organization-registration-and-membership) allows a team, project or other group to form its own organization. Multiple independent teams can share an employer. The creator is responsible for naming the group clearly and overseeing invited and admitted users. Do not require proof of employment, corporate representation or matching company domains from creators or participants. Email verification confirms address control only. A shared domain confers no access.
 
-### Applying to create an organization
+### Creating an organization
 
-An organization account with no memberships, including one that has left its last organization, can select **Apply to create an organization** alongside search and request-to-join. Submitting the application starts CISO security review. Creation requires CISO approval. Pending applications grant no membership, generation or billing privileges.
+[P-248](../03_design/user-flows/030-dataset-management.md#313--organization-registration-and-membership) supersedes P-183. An unaffiliated organization account, including one that left its last organization, can select **Create an organization** and create it immediately. No application or routine CISO approval is required. CISO handles suspicious activity and reported abuse as needed. Joining an existing organization remains a separate process.
 
 ## 9. Individual identity and sitewide input safety
 
