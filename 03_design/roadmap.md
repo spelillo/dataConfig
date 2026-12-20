@@ -50,6 +50,10 @@ Near term, finish support, profile controls and notifications from the [Part A s
 
 UF-41 now includes [feedback and restricted reporting](user-flows/030-dataset-management.md#3104--feedback-and-security-or-privacy-reporting). UF-06 now includes [profile and session controls](user-flows/030-dataset-management.md#311--profile-and-account-controls). This brings main-path coverage to **11 of 41**, with **30 remaining** including partially designed paths. Notifications span existing flows. P-248 later settled immediate creation. UF-04 still awaits confirmation of the form and initial Owner role, so this count is unchanged. Credential recovery and exception testing remain outstanding.
 
+### Update after P-255
+
+UF-31 now covers departure, transfer and Site succession. This brings main-path coverage to 12 of 41 with 29 remaining. Keep UF-03 and UF-04 partial pending registration, discovery and creation form details. The combined Workbench proposal does not advance approved coverage yet.
+
 ## Part C review order
 
 CEO direction after P-243. These numbers identify work items in the remaining sequence, independent of the UF inventory IDs.
@@ -58,8 +62,8 @@ CEO direction after P-243. These numbers identify work items in the remaining se
 |---|---|---|
 | 1–2 | Customer feedback and security or privacy reporting | Approved in [3.10.4](user-flows/030-dataset-management.md#3104--feedback-and-security-or-privacy-reporting), separate destinations |
 | 3–4 | Profile and account controls, notifications and preferences | [3.11–3.12](user-flows/030-dataset-management.md#311--profile-and-account-controls) decided by CoS under delegation. Log decisions and rationale at 03-R2 closeout. |
-| 5 | Organization registration and membership | [3.13](user-flows/030-dataset-management.md#313--organization-registration-and-membership) in CEO review. Wait for approval or revisions before advancing. |
-| 6–7 | Workbench and configuration management plus the five configuration steps | Review together |
+| 5 | Organization registration and membership | [3.13](user-flows/030-dataset-management.md#313--organization-registration-and-membership) approved through P-255 for switching, departure, transfer and billing visibility. CEO advanced to 6–7. |
+| 6–7 | Workbench and configuration management plus the five configuration steps | [Combined proposal](user-flows/030-workbench.md) in CEO review |
 | 8–9 | Generation, validation and interruption plus results, Generation History and repeat generation | Review together. CoS interpreted “a and 9” as 8 and 9 based on the adjacent sequence. |
 | 10–11 | Remaining deletion, retention and account lifecycle workflows plus cross-flow reconciliation | Review together |
 
@@ -86,7 +90,7 @@ These are proposed tests, not observed outcomes. Also try skipping intended use 
 |---|---|
 | Preview and approval | COO tests the step 4 readiness cue and stale preview. CTO checks pilot placement. Dependency resolution and preflight precede explicit run approval. A pilot must pass before full generation. |
 | Continuity | Preserve the confirmed exit stop rule. CTO and COO must distinguish queued, paused, validating, repairing, packaging, lost connection and multiple tabs. Test conflicting saves and unsaved recovery. Escalate any proposed change to the stop rule to the CEO. |
-| Membership and identity | Before finalizing access screens, resolve directory visibility, multiple memberships, tied or interrupted tenure, unavailable Organization Owner, and surviving contributor identifiers with CISO and CEO. Separate automatic read from Site membership. |
+| Membership and identity | Before finalizing access screens, resolve directory visibility, registration details, tied or interrupted tenure, unavailable Organization Owner, and surviving contributor identifiers with CISO and CEO. Separate automatic read from Site membership. |
 | Retention and release | Resolve free-account deletion scope, exceptions and interaction with shared assets. Confirm release timing for organization and collaboration paths. They must not gate individual beta registration. |
 | Commercial terms | CEO retains enrollment, renewal, payer succession and spending decisions. Keep [bill exercises](../02_research/customer-discovery/029-purchasing.md) isolated from beta. No paid checkout, seat cap, conversion promise or automatic overage follows from this plan. |
 

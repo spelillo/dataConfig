@@ -956,6 +956,12 @@
             },
             {
               "type": "file",
+              "name": "030-workbench.md",
+              "path": "03_design/user-flows/030-workbench.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/user-flows/030-workbench.md"
+            },
+            {
+              "type": "file",
               "name": "first-delivery.md",
               "path": "03_design/user-flows/first-delivery.md",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/user-flows/first-delivery.md"
@@ -2283,13 +2289,13 @@
     },
     {
       "kind": "informs",
-      "tooltip": "Part C records P-232–234 for UF-35 and P-235–246 for UF-41. Items 3–4 are delegated. P-248 revises UF-04. P-249–251 cover organization invitations and admission. Switching and departure remain in review.",
+      "tooltip": "Part C records P-232–234 for UF-35 and P-235–246 for UF-41. Items 3–4 are delegated. P-248 revises UF-04. P-249–251 cover organization invitations and admission. P-252–255 cover switching, departure, ownership and billing visibility.",
       "from": "03_design/user-flows/030-dataset-management.md",
       "to": "03_design/user-flows/inventory.md"
     },
     {
       "kind": "informs",
-      "tooltip": "Part C records P-232 through P-251, including organization creation and membership authority.",
+      "tooltip": "Part C records P-232 through P-255, including current Owner billing visibility.",
       "from": "03_design/user-flows/030-dataset-management.md",
       "to": "_shared/decision-log.md"
     },
@@ -2298,6 +2304,18 @@
       "tooltip": "Part C defines dataset deletion, Help, support requests, feedback and restricted reporting.",
       "from": "03_design/user-flows/030-dataset-management.md",
       "to": "01_product/requirements.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Part C continues into the combined Workbench review.",
+      "from": "03_design/user-flows/030-dataset-management.md",
+      "to": "03_design/user-flows/030-workbench.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "The proposed Workbench flows cover UF-07\u201319 and UF-33.",
+      "from": "03_design/user-flows/030-workbench.md",
+      "to": "03_design/user-flows/inventory.md"
     }
   ]
 }
