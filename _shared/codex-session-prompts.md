@@ -110,6 +110,8 @@ Submission is not completion. Completion requires the deliverable, required revi
 
 The organizational task registry and detailed performance framework remain proposed unless a later decision explicitly approves them. Do not create or treat a task registry as authoritative without approval.
 
+Apply [P-264 executive-authored reporting](../AGENTS.md#executive-authored-reporting) across stages. The lead executive drafts the report. CoS verifies and links it with a concise decision summary.
+
 ## 7. Prompt Log and Codex execution governance
 
 **Live assignments and queued execution.** Delegate the work needed for the current authorized objective immediately within stage limits, including evidence gathering and review. This does not release queued work. An executive assignment cannot bypass an existing prompt’s readiness checks, a milestone or a stage restriction. Stage 05 implementation always requires the approved specification and ready implementation prompt.

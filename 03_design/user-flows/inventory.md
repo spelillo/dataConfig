@@ -48,7 +48,7 @@ The four approved uses share the same journey and flexible configuration steps. 
 
 ## 3. Run, validate and deliver
 
-[Items 8–9 proposal](030-generation.md) covers UF-20–26 from approved version through repeat delivery.
+[P-260–263](030-generation.md) cover UF-20–26 from approved version through repeat delivery.
 
 | ID | Actor and goal | Entry → actions → system response / outcome | Alternate, error, permission or recovery paths | Source |
 |---|---|---|---|---|
@@ -74,6 +74,8 @@ The four approved uses share the same journey and flexible configuration steps. 
 | UF-32 | Site Owner intentionally deletes Site | Owner → Site settings → check for active runs → identify Site and permanent consequences → type DELETE and confirm → remove Site configurations, linked generation sessions and attached datasets; revoke access. | Block deletion during active generation in that Site. Require fresh confirmation afterward. Invalidate invitations and downloads on deletion. Personal originals remain separate; Site contents do not return to personal dashboards. Individual Site owner account deletion also deletes their Sites and contents; organization Site succession follows UF-31. | [007 §2.10](../../00_architecting_sessions/007-gap-analysis.md#210-site-ownership-permissions-invitations-and-deletion), [017](../../00_architecting_sessions/017-storage-history-and-delivery.md), [Product §8](../../01_product/requirements.md#8-organization-accounts-and-sites) |
 
 ## 5. Data lifecycle, allowance and support
+
+[Items 10–11](030-lifecycle.md) reconcile the remaining paths.
 
 | ID | Actor and goal | Entry → actions → system response / outcome | Alternate, error, permission or recovery paths | Source |
 |---|---|---|---|---|

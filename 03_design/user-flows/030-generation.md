@@ -1,10 +1,10 @@
 # Session 030 Part C · Generation, results and repeat work
 
-**Items 8–9 · Phases 3.16–3.17 · Proposed for one CEO review.** A tester has approved Retail Orders v2 with a 10% discount on every order. They need linked Customers, Orders and Items, then a second run using a $100 discount threshold.
+**Items 8–9 · Phases 3.16–3.17 · CEO approved A–D · P-260–263.** A tester has approved Retail Orders v2 with a 10% discount on every order. They need linked Customers, Orders and Items, then a second run using a $100 discount threshold.
 
 [Flow inventory](inventory.md) UF-20–26 · [Worked example](first-delivery.md) · [Workbench decisions](030-workbench.md) · [Product §4](../../01_product/requirements.md#4-workbench-and-interruption)
 
-[Sessions 015–017](../../00_architecting_sessions/015-workbench-architecture-and-workflow.md) establish separate approval, progress, accepted results and retained history. Proposed controls follow those boundaries.
+[Sessions 015–017](../../00_architecting_sessions/015-workbench-architecture-and-workflow.md) establish separate approval, progress, accepted results and retained history. Approved controls follow those boundaries.
 
 ## 3.16 · A · Review and authorize one run
 
@@ -39,7 +39,7 @@ Offer authorized Details, configuration and retained history links. Follow P-204
 
 ## D · Review history or repeat with a new request
 
-The secondary History button opens one chronological list across authorized configurations in the current workspace, newest first. Include event and engine versions where applicable. Propose search by configuration, event or dataset ID and filters for date, outcome and origin where applicable. Show exact version, date, status, resolved settings, seed and authorized result links. Omit internal diagnostics. Label imported history as Imported. Preserve Failed, Cancelled, Dataset Deleted and Configuration Deleted outcomes when retained. Back restores filters and focus.
+The secondary History button opens one chronological list across authorized configurations in the current workspace, newest first. Include event and engine versions where applicable. Provide search by configuration, event or dataset ID and filters for date, outcome and origin where applicable. Show exact version, date, status, resolved settings, seed and authorized result links. Omit internal diagnostics. Label imported history as Imported. Preserve Failed, Cancelled, Dataset Deleted and Configuration Deleted outcomes when retained. Back restores filters and focus.
 
 **Download again** retrieves the existing verified ZIP through a fresh temporary link. For an authorized, active Ready version, **Review & Generate again** opens approved settings for fresh preflight and approval. Edit the $100 threshold as a new Draft, approve the next Ready version, then authorize a new run. Keep earlier versions, events and results intact. No guarantee of reproducibility across engine versions.
 

@@ -31,6 +31,10 @@ For authorized delegation, summarize the CEO's goal, constraints, scope, sources
 
 Use fresh context for explicit model or effort overrides when the runtime requires it. Give each agent its role, authority limits and relevant repository paths. Check live capacity across the entire hierarchy before parallel work. If the executive cannot launch a worker, the CoS may launch the executive's selection, send the result back to that executive for review and explicitly note the fallback, reason and reviewer in the assignment record and CEO report. If independent review is required and unavailable, report the gap and pause acceptance.
 
+### Executive-authored reporting
+
+P-264 · Session 030 Part C. For substantive work, CoS briefs one accountable executive on the objective, audience, deliverable and decision needed. That executive writes the CEO-facing report directly in the assigned artifact, integrating specialist findings, evidence, remaining risks and clearly marked proposals. Return the artifact location and a short decision summary. CoS verifies the report against the directive, resolves material gaps and presents a link with the essential decisions, approval request and any exceptions. Avoid a second full write-up. Existing review, authority, resource and publication requirements still apply. Routine answers remain with CoS.
+
 ## 4. Model routing and resource governance
 
 Use the approved initial routing defaults below as catalog preferences, not hardcoded model identifiers or guarantees of availability.

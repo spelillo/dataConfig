@@ -59,6 +59,15 @@ This document is the living summary of approved product requirements. Detailed r
 - Default imports to schema only. Require local Synthetic Replacement, explicit sample approval and the privacy gate before transmitting rows. Approve a versioned profile separately.
 - Use a five-part review with field-level return paths and reviewed AI edits. Block approval on critical issues or material unresolved questions. Approve the saved version as immutable Ready separately from any run.
 
+### Generation through repeat delivery
+
+[Session 030 Part C · P-260–263](../03_design/user-flows/030-generation.md)
+
+- Show resolved scope, dependencies and preflight before Generate Data authorizes one immutable request. Recheck changes and prevent duplicate runs.
+- Show verified progress, pause for clarification and reapprove consequential changes. Confirm cancellation, preserve event lineage and restart interrupted work as a new linked event.
+- Require independent Check-All acceptance before results. Deliver one integrity-verified ZIP with all selected formats and manifest under current authorization. Never deliver partial work.
+- Provide scoped chronological history. Download again retrieves the same package. Repeat runs require fresh approval. Changed business rules require a new Draft and Ready approval first.
+
 ## 5. Beta and release
 - First public release is an open, free beta; anyone can register without invitation/manual approval.
 - [Session 030 · P-184–185](../03_design/user-flows/030-design-initialization.md#registration-sequence) requires account type selection immediately after Get Started, before any registration details. Individual registration supports Google, Microsoft and email with password from the initial beta.

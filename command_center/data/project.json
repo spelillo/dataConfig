@@ -962,6 +962,12 @@
             },
             {
               "type": "file",
+              "name": "030-lifecycle.md",
+              "path": "03_design/user-flows/030-lifecycle.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/user-flows/030-lifecycle.md"
+            },
+            {
+              "type": "file",
               "name": "030-workbench.md",
               "path": "03_design/user-flows/030-workbench.md",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/user-flows/030-workbench.md"
@@ -2343,8 +2349,26 @@
     },
     {
       "kind": "informs",
-      "tooltip": "Items 8–9 propose UF-20 through UF-26.",
+      "tooltip": "P-260–263 approve UF-20 through UF-26.",
       "from": "03_design/user-flows/030-generation.md",
+      "to": "03_design/user-flows/inventory.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Approved run and delivery flows.",
+      "from": "03_design/user-flows/030-generation.md",
+      "to": "01_product/requirements.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "P-260–263 approve generation and repeat.",
+      "from": "03_design/user-flows/030-generation.md",
+      "to": "_shared/decision-log.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Final eight main paths proposed.",
+      "from": "03_design/user-flows/030-lifecycle.md",
       "to": "03_design/user-flows/inventory.md"
     }
   ]
