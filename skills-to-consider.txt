@@ -15,3 +15,5 @@ https://github.com/The-Web-Scraping-Insider/awesome-web-scraping-skills -- data 
 https://resend.com/ -- emails
 
 https://github.com/topics/content-marketing -- marketing
+
+https://www.cloudflare.com/ -- hosting
