@@ -134,6 +134,12 @@ An organization account with no memberships, including one that has left its las
 - Offer searchable documentation and direct routes to Customer Success, restricted CISO reporting and the separate Feedback page. Escalate technical failures to CTO and preserve the COO → CoS → CEO feedback route. Keep dave focused on generation. A separate chatbot remains undecided.
 - Use only generic topics or safe error categories for guidance. Opening Help submits nothing and grants no access. Never attach private context automatically. Review optional references explicitly. Announce errors and no matches, keep contact routes available, clear revoked context and restore authorized state and keyboard focus.
 
+[Session 030 Part C · P-238–240](../03_design/user-flows/030-dataset-management.md#3102--support-request-intake-and-confirmation)
+
+- Collect a verified reply email, category, subject and description. Allow one explicitly selected, authorized run or dataset reference. No uploads or automatic diagnostics. Signed-out or restricted customers may request account access help after verifying a reachable address via an expiring single-use link. Never reveal account existence. Security reporting remains available without verification.
+- Review recipient and all content before explicit submission. Allow edits and cancellation, recheck identity, contact and permissions, require renewed review after reference removal and prevent duplicate sends. Preserve active generation throughout.
+- Confirm receipt only after acceptance with a reference, category and localized time. Preserve permitted input on rejection. Check the original attempt before retrying an uncertain submission. Signed-out checks require renewed address verification bound to that attempt. A reference alone grants no access.
+
 ## Source sessions
 - [Session 019 — Requirements & Roadmap](./sessions/019-requirements-and-roadmap.md)
 - [Session 018 — Business Model & Problem Definition](./sessions/018-business-model-and-problem-definition.md)

@@ -2283,19 +2283,19 @@
     },
     {
       "kind": "informs",
-      "tooltip": "Part C records P-232–234 for UF-35 and P-235–237 for UF-41. Support request intake is proposed.",
+      "tooltip": "Part C records P-232–234 for UF-35 and P-235–240 for UF-41. Support tracking and replies are proposed.",
       "from": "03_design/user-flows/030-dataset-management.md",
       "to": "03_design/user-flows/inventory.md"
     },
     {
       "kind": "informs",
-      "tooltip": "Part C records the approved deletion and Help decisions P-232 through P-237.",
+      "tooltip": "Part C records the approved deletion, Help and intake decisions P-232 through P-240.",
       "from": "03_design/user-flows/030-dataset-management.md",
       "to": "_shared/decision-log.md"
     },
     {
       "kind": "informs",
-      "tooltip": "Part C defines individual dataset deletion, Help access and routing.",
+      "tooltip": "Part C defines individual dataset deletion, Help routing and support intake.",
       "from": "03_design/user-flows/030-dataset-management.md",
       "to": "01_product/requirements.md"
     }

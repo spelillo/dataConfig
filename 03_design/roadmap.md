@@ -29,6 +29,23 @@ Work in small passes. Once the first path has been reviewed, its wireframes can 
 | [27–32 · Collaboration](user-flows/inventory.md#4-collaboration-organization-and-permissions) | Site selector, permissions, invitation, snapshot, ownership and departure | Distinguish Copy from Replicate. Test removal, two different successors and an invalid old link. |
 | [33–41 · Lifecycle](user-flows/inventory.md#5-data-lifecycle-allowance-and-support) | Versions, confirmations, usage, inactivity email, consent and contextual help | Restore an archive, predict each deletion scope, handle a limit and find support without exposing sensitive inputs. |
 
+## User flow coverage after P-240
+
+**Planning estimate for Session 030 Part C.** All 41 [inventory](user-flows/inventory.md) entries have an outline. Count a main path once where [Part A](user-flows/030-design-initialization.md), [Part B](user-flows/030-personal-dashboard.md) or [Part C](user-flows/030-dataset-management.md) records detailed Design decisions for the central customer action. Product policy and a proposed walkthrough alone do not qualify. This measures breadth, not hours, acceptance or prototype readiness.
+
+| Group | Main path covered (UF IDs) | Still need detailed work (UF IDs) | Remaining |
+|---|---|---|---:|
+| Access | 01, 02, 05 | 03, 04, 06 | 3 of 6 |
+| Configuration | — | 07–19 | 13 of 13 |
+| Generation | — | 20–26 | 7 of 7 |
+| Collaboration | 27–30, 32 | 31 | 1 of 6 |
+| Lifecycle and support | 35 | 33, 34, 36–41 | 8 of 9 |
+| **Total** | **9** | **Includes partially designed paths** | **32 of 41** |
+
+The approved dashboard covers individual resume. The Site roles cover resource access, with configuration deletion tracked separately under UF-34. These paths still need exception checks. UF-25 has repeat download but needs the full history journey. UF-38 has Usage but needs limit handling. UF-41 has Help and intake, with tracking proposed and separate Feedback and incident flows outstanding.
+
+Near term, finish support, profile controls and notifications from the [Part A sequence](user-flows/030-design-initialization.md#next-session-handoff). Across the full inventory, the largest block is Workbench through repeat delivery (20 IDs). Use the [worked journey](user-flows/first-delivery.md) to review those paths together. Reconcile permissions, interruption, denial and recovery before handoff. These counts exclude wireframes, design systems and prototypes.
+
 ## Screen sequence and test coverage
 
 **Core route** — Account choice → registration and business context → dashboard → Configurations → five-step workspace ↔ Review & Generate → Generation Progress → Completion & Results. Generation History opens from secondary navigation across configurations. Returning customers can resume a Draft from the dashboard or find an accepted output without generating again.
