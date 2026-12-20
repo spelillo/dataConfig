@@ -380,3 +380,11 @@ Add decisions here when sufficiently established. Keep detailed rationale, alter
 | P-229 | Offer Preview rows per supported table on Dataset Details. Open one inline panel only on request and restore focus when closed. | CEO approved | [Session 030 Part B](../03_design/user-flows/030-personal-dashboard.md#393--dataset-preview-capability) |
 | P-230 | Show up to the first 25 saved rows in original order, read-only and without pagination or regeneration. Preserve column names, row count context and accessible wide-table navigation. | CEO approved | [Session 030 Part B](../03_design/user-flows/030-personal-dashboard.md#393--dataset-preview-capability) |
 | P-231 | Require current download authorization and integrity checks for each preview. Respect Site access and history-only deletion. Clear rows on deletion or revocation. | CEO approved | [Session 030 Part B](../03_design/user-flows/030-personal-dashboard.md#393--dataset-preview-capability) |
+
+## Session 030 Part C · Dataset management and support
+
+| ID | Decision | Status | Source |
+|---|---|---|---|
+| P-232 | Allow personal owners and Site Edit or Owner to delete one dataset from the list or Details, including individual imported Site results. Preserve the configuration, originals, other runs and independent copies. | CEO approved | [Session 030 Part C](../03_design/user-flows/030-dataset-management.md#394--dataset-deletion-workflow) |
+| P-233 | Identify the exact result and workspace in a detailed warning. Focus Cancel and require separate explicit confirmation without typing. Recheck permission. Revoke access immediately and purge affected data including applicable backups and replicas within 30 calendar days. | CEO approved | [Session 030 Part C](../03_design/user-flows/030-dataset-management.md#394--dataset-deletion-workflow) |
+| P-234 | Clear links and previews, mark retained history Dataset Deleted and never recreate erased history. Restore authorized list state, refresh inventory and verified storage, preserve lifetime totals and verify uncertain outcomes before retry. | CEO approved | [Session 030 Part C](../03_design/user-flows/030-dataset-management.md#394--dataset-deletion-workflow) |
