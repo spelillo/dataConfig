@@ -944,6 +944,12 @@
             },
             {
               "type": "file",
+              "name": "030-dataset-management.md",
+              "path": "03_design/user-flows/030-dataset-management.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/user-flows/030-dataset-management.md"
+            },
+            {
+              "type": "file",
               "name": "030-personal-dashboard.md",
               "path": "03_design/user-flows/030-personal-dashboard.md",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/user-flows/030-personal-dashboard.md"
@@ -2268,6 +2274,18 @@
       "tooltip": "Part A flags unresolved planning dependencies. Design remains incomplete.",
       "from": "03_design/user-flows/030-design-initialization.md",
       "to": "04_development_planning/CONTEXT.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Part B hands off the approved dataset actions and preview rules to Part C.",
+      "from": "03_design/user-flows/030-personal-dashboard.md",
+      "to": "03_design/user-flows/030-dataset-management.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Part C proposes the single-dataset deletion workflow for UF-35.",
+      "from": "03_design/user-flows/030-dataset-management.md",
+      "to": "03_design/user-flows/inventory.md"
     }
   ]
 }
