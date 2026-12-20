@@ -42,9 +42,22 @@ Work in small passes. Once the first path has been reviewed, its wireframes can 
 | Lifecycle and support | 35 | 33, 34, 36–41 | 8 of 9 |
 | **Total** | **9** | **Includes partially designed paths** | **32 of 41** |
 
-The approved dashboard covers individual resume. The Site roles cover resource access, with configuration deletion tracked separately under UF-34. These paths still need exception checks. UF-25 has repeat download but needs the full history journey. UF-38 has Usage but needs limit handling. UF-41 has Help and intake, with tracking proposed and separate Feedback and incident flows outstanding.
+The approved dashboard covers individual resume. The Site roles cover resource access, with configuration deletion tracked separately under UF-34. These paths still need exception checks. UF-25 has repeat download but needs the full history journey. UF-38 has Usage but needs limit handling. UF-41 now has approved Help, intake and tracking through P-243. Feedback and restricted reporting remain under review, so the count is unchanged.
 
 Near term, finish support, profile controls and notifications from the [Part A sequence](user-flows/030-design-initialization.md#next-session-handoff). Across the full inventory, the largest block is Workbench through repeat delivery (20 IDs). Use the [worked journey](user-flows/first-delivery.md) to review those paths together. Reconcile permissions, interruption, denial and recovery before handoff. These counts exclude wireframes, design systems and prototypes.
+
+## Part C review order
+
+CEO direction after P-243. These numbers identify work items in the remaining sequence, independent of the UF inventory IDs.
+
+| Order | Work | Review |
+|---|---|---|
+| 1–2 | Customer feedback and security or privacy reporting | One [3.10.4 review](user-flows/030-dataset-management.md#3104--feedback-and-security-or-privacy-reporting), separate destinations |
+| 3–4 | Profile and account controls, notifications and preferences | CoS decides routine design details with executive review. No separate CEO chat. Record choices and rationale as delegated decisions at 03-R2 closeout. |
+| 5 | Organization registration and membership | Present in chat and wait for CEO approval or revisions before advancing. |
+| 6–7 | Workbench and configuration management plus the five configuration steps | Review together |
+| 8–9 | Generation, validation and interruption plus results, Generation History and repeat generation | Review together. CoS interpreted “a and 9” as 8 and 9 based on the adjacent sequence. |
+| 10–11 | Remaining deletion, retention and account lifecycle workflows plus cross-flow reconciliation | Review together |
 
 ## Screen sequence and test coverage
 

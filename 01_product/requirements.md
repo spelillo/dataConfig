@@ -140,6 +140,12 @@ An organization account with no memberships, including one that has left its las
 - Review recipient and all content before explicit submission. Allow edits and cancellation, recheck identity, contact and permissions, require renewed review after reference removal and prevent duplicate sends. Preserve active generation throughout.
 - Confirm receipt only after acceptance with a reference, category and localized time. Preserve permitted input on rejection. Check the original attempt before retrying an uncertain submission. Signed-out checks require renewed address verification bound to that attempt. A reference alone grants no access.
 
+[Session 030 Part C · P-241–243](../03_design/user-flows/030-dataset-management.md#3103--support-request-tracking-and-follow-up)
+
+- Provide requester-only My support requests and View request. Signed-out account-access requests require renewed verification scoped to one request. No automatic linking by email, inherited Site access, internal notes, feedback or security reports.
+- Show chronological messages and five statuses — Received, In progress, Awaiting your reply, Resolved and Closed. Review text replies before sending. A customer can reopen a resolved request by replying or close it by confirming resolution. No automatic closure. Closed requests are read-only while retained.
+- Mark unread updates in Help. Recheck access, remove revoked details, preserve active generation and reconcile interrupted sends before retry. Email alerts remain undecided.
+
 ## Source sessions
 - [Session 019 — Requirements & Roadmap](./sessions/019-requirements-and-roadmap.md)
 - [Session 018 — Business Model & Problem Definition](./sessions/018-business-model-and-problem-definition.md)

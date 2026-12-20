@@ -145,9 +145,9 @@ Announce receipt and focus its heading. Confirm copying with an accessible messa
 
 ### 3.10.3 · Support Request Tracking and Follow-Up
 
-**A–C proposed for CEO review.** The tester who reported a failed ZIP needs to see what Customer Success asked, reply once and return to the correct run. [P-238–240](#3102--support-request-intake-and-confirmation) govern the original receipt. **Check status** reconciles an uncertain submission. **View request** opens an accepted case.
+**CEO approved 3.10.3 A–C, including all five statuses and customer-controlled closure.** The tester who reported a failed ZIP needs to see what Customer Success asked, reply once and return to the correct run. [P-238–240](#3102--support-request-intake-and-confirmation) govern the original receipt. **Check status** reconciles an uncertain submission. **View request** opens an accepted case.
 
-#### A · Find a request
+#### P-241 · A · Find a request
 
 Add **View request** to an accepted receipt and **My support requests** to Help. Show signed-in customers only the ordinary requests they filed while signed in, newest update first. Show reference, safe subject, category, text status, localized last update and an explicit Unread label for unseen updates. Offer a status filter. Distinguish no requests (Get support), no matches (Clear filter) and lookup failure (Retry). Restore filters and focus on Back.
 
@@ -155,7 +155,7 @@ For signed-out Account access cases, use **Help → Find your request**. Ask for
 
 Recheck authorization on every visit, refresh and reply. A reference, Site role or organization role grants no access to anyone else’s requests. Keep Feedback and restricted security reports out of this list.
 
-#### B · Read and reply
+#### P-242 · B · Read and reply
 
 Show the current status, last update and chronological customer-visible messages with sender and local time. Exclude internal notes. Customer Success manages the conversation even when a technical team investigates. Use the following states to tell the requester what to do.
 
@@ -167,9 +167,9 @@ Show the current status, last update and chronological customer-visible messages
 | Resolved | Show the proposed solution. Choose **Still need help** to reply and reopen after acceptance, or **Confirm resolution** to close. |
 | Closed | Read-only while retained. Offer **Start a new request** without copying previous contents. |
 
-Example for SR-K7M4Q — “Did verification fail again after you selected Retry verification?” The tester replies “Yes, twice.” Review the text and recipient before **Send reply**. Allow Edit or Cancel. Preserve the original request reference. Use the intake warning and text-only replies without uploads or automatic diagnostics. Never ask for the ZIP. No automatic closure deadline is proposed.
+Example for SR-K7M4Q — “Did verification fail again after you selected Retry verification?” The tester replies “Yes, twice.” Review the text and recipient before **Send reply**. Allow Edit or Cancel. Preserve the original request reference. Use the intake warning and text-only replies without uploads or automatic diagnostics. Never ask for the ZIP. Only the customer confirms closure. No automatic closure deadline applies.
 
-#### C · Follow updates and recover
+#### P-243 · C · Follow updates and recover
 
 Use the Help list and thread for updates. Keep email alerts and notification preferences for the notifications phase. Signed-out verification messages serve only to establish access. No response deadline is implied.
 
@@ -181,7 +181,48 @@ Use the Help list and thread for updates. Keep email alerts and notification pre
 
 **Scope.** [UF-41](inventory.md), [Customer Success](../../01_product/roles/COO/roles/Customer_Success/README.md) and [Product §10](../../01_product/requirements.md#10-help-and-support) guide the proposal. Retention, account closure handling, restricted incident follow-up and notification delivery remain open. Stage 04 must verify authorization, redaction, delivery and recovery.
 
+### 3.10.4 · Feedback and security or privacy reporting
+
+**Items 1–2 · A–C proposed together for CEO review.** A tester wants a format filter in Recent Datasets. Another tester sees a file belonging to someone else. Both start in Help. The choice of destination determines who receives the message and what information is safe to include.
+
+| Customer intent | Action | Destination |
+|---|---|---|
+| Suggest a change or describe friction | Give feedback | Feedback page → COO → CoS → CEO |
+| Report possible exposure, unauthorized access or a privacy concern | Report a security or privacy issue | Restricted CISO intake |
+| Get help with a failed download or another ordinary issue | Get support | [Customer Success](#3102--support-request-intake-and-confirmation) |
+
+#### A · Give feedback
+
+Propose signed-in feedback. Open the dedicated Feedback page or show its form in the active task panel. Ask for a category (Idea, Usability or Other) and a required message. A subject is optional. For example, “Let me filter Recent Datasets by format so I can find my CSV downloads.”
+
+Offer an unchecked **Customer Success may contact me about this feedback** option. Show the verified reply address for review only when selected. Without consent, send the feedback without a reply address. Explain that the product team reviews suggestions and that submission carries no promise of a reply or roadmap change. Follow [P-159](../../01_product/sessions/022-agentic-orchestration.md#51-feedback-and-escalation-boundary).
+
+#### B · Report a security or privacy issue
+
+Keep the restricted form available to signed-in, restricted and signed-out visitors before any verification step. Start with “Describe what you noticed without copying anyone’s records, passwords, links or file contents.” For example, “A dataset I don’t recognize appeared in my personal list.”
+
+- Require an issue type (Unexpected access or exposure, Possible vulnerability, Privacy concern or Other) and a short description. Offer optional feature name and approximate occurrence time.
+- Offer a blank optional reply email for CISO follow-up. No address or verification is required to report. If an entered address is invalid, offer correction or removal. Verify contact separately before sharing protected information. Never reveal whether an account exists or promise anonymity.
+- Send only to restricted CISO intake. If staff recognize an incident in feedback or ordinary support, restrict further distribution and refer the minimum necessary information to CISO. Exclude incident content from ordinary feedback summaries and threads.
+
+#### C · Review, send and recover
+
+1. Show the three destinations before entry. Never copy a draft between them. If someone switches or cancels after typing, offer **Keep editing** or **Discard draft**. Open the new form blank. No uploads, automatic diagnostics, URLs, workspace details or dave transcripts.
+2. Show the recipient, complete message, optional details and contact choice. Provide **Edit**, **Cancel** and the appropriate **Send feedback** or **Send report** action. Label required fields and announce errors near each field. Show confirmation only after verified acceptance.
+3. Disable repeated sends while pending. On acceptance, focus **Feedback received** or **Security or privacy report received**. Show a copyable reference and local time without echoing sensitive content. Explain who reviews it. Offer **Return to task** or **Back to Help**. Neither submission appears in My support requests. A reference grants no access.
+4. On definite failure, retain input only in the current authorized session for correction and retry. For uncertain delivery, offer **Check receipt** for that attempt only. Return receipt status without report contents. Allow a resend only after confirming the original attempt was not accepted. For a visitor without contact details, explain before sending that the check is limited to this session. If that session expires, say “We can’t confirm whether your report arrived.” Never automatically resend or imply success. Clear sensitive drafts when identity changes.
+
+**Walkthroughs.** Switch from Feedback to reporting with text entered and check both discard choices. Send without a contact address while signed out. Interrupt delivery, then verify one receipt and no support-list entry. Test an expired session and a misdirected report. At 320 px and by keyboard, check visible focus, 44 px targets, announced results and safe return. Throughout an active run, keep progress and cancellation available in the original view.
+
+**Scope.** [UF-41](inventory.md), [Product §10](../../01_product/requirements.md#10-help-and-support), [Customer Success](../../01_product/roles/COO/roles/Customer_Success/README.md) and [CISO responsibilities](../../01_product/roles/CISO/overview.txt) govern routing. Retention, secure evidence exchange, incident follow-up and abuse controls remain open. No public tracker, promised response time or implementation release.
+
+## Review sequence and closeout
+
+Follow the [Part C review order](../roadmap.md#part-c-review-order). After the combined 1–2 review, decide routine profile controls and notification preferences (3–4) without a separate CEO discussion. At 03-R2, log the actual choices, rationale and delegated authority. These choices are pending. Present organization registration and membership (5) in chat for approval or revision before continuing. Then group 6–7, 8–9 and 10–11.
+
 ## Session controls
+
+For 3.10.4 the same executive team reviewed the grouped topic without workers. CTO checked separate delivery and recovery. CISO independently reviewed privacy, accessibility and misdirected reports. COO reviewed the combined proposal and CoS clarified retry eligibility. Account usage at continuation was 34% five-hour and 5% weekly. No runtime testing.
 
 For 3.10.3 the same executive team reviewed the flow without workers. CTO reviewed status and reply reliability. CISO independently reviewed privacy and accessibility. COO reviewed the consolidated proposal and the CoS estimate of [remaining flow coverage](../roadmap.md#user-flow-coverage-after-p-240). Usage at continuation was 26% five-hour and 4% weekly. The clean local branch was advanced to upstream 6f6426a, preserving the separate design-system document.
 
@@ -191,4 +232,4 @@ For 3.10.1 the same executive team reviewed UF-41. CTO checked active-run contin
 
 COO owns the flow. CTO reviewed feasibility and CISO independently reviewed privacy, usability and accessibility. CoS integrates. CoS requested OpenAI GPT-6.2 Sol, Advanced medium for each executive. Actual runtime versions and effort were not independently verified. Each chose zero workers for bounded document review. COO reviewed the consolidated proposal. CoS incorporated the lifetime totals warning and clarified model reporting. CoS used the active desktop model. Four available slots including CoS, no nested launch needed. Initial main matched local upstream and GitHub at cf382b3 with a clean tree. Account usage opened at 3% five-hour and 0% weekly. Assignment usage unavailable. No new spending.
 
-[Prompt Log](../../02_research/prompt-log.md) checked. R02-001–004 v1 remain Completed for desk scope. Live design only. No new executable prompt, readiness change, implementation or runtime testing. Stage 04 still needs to verify concurrent deletion and copying, in-flight transfers, cache clearance, purge evidence and storage timing. P-232–234 record CEO approval of 3.9.4. P-235–237 record CEO approval of 3.10.1. P-238–240 record CEO approval of 3.10.2. Phase 3.10.3 remains in review.
+[Prompt Log](../../02_research/prompt-log.md) checked. R02-001–004 v1 remain Completed for desk scope. Live design only. No new executable prompt, readiness change, implementation or runtime testing. Stage 04 still needs to verify concurrent deletion and copying, in-flight transfers, cache clearance, purge evidence and storage timing. P-232–234 record CEO approval of 3.9.4. P-235–237 record CEO approval of 3.10.1. P-238–240 record CEO approval of 3.10.2. P-241–243 record CEO approval of 3.10.3. Phase 3.10.4 remains in review.
