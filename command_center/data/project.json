@@ -2283,19 +2283,19 @@
     },
     {
       "kind": "informs",
-      "tooltip": "Part C records P-232–234 for UF-35 and P-235–243 for UF-41. Feedback and restricted reporting are proposed together.",
+      "tooltip": "Part C records P-232–234 for UF-35 and P-235–246 for UF-41. Items 3–4 are delegated. Organization membership is in review.",
       "from": "03_design/user-flows/030-dataset-management.md",
       "to": "03_design/user-flows/inventory.md"
     },
     {
       "kind": "informs",
-      "tooltip": "Part C records the approved deletion, Help, intake and tracking decisions P-232 through P-243.",
+      "tooltip": "Part C records the approved dataset and support decisions P-232 through P-246.",
       "from": "03_design/user-flows/030-dataset-management.md",
       "to": "_shared/decision-log.md"
     },
     {
       "kind": "informs",
-      "tooltip": "Part C defines individual dataset deletion, Help routing, support intake and tracking.",
+      "tooltip": "Part C defines dataset deletion, Help, support requests, feedback and restricted reporting.",
       "from": "03_design/user-flows/030-dataset-management.md",
       "to": "01_product/requirements.md"
     }

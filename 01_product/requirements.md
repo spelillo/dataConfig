@@ -146,6 +146,12 @@ An organization account with no memberships, including one that has left its las
 - Show chronological messages and five statuses — Received, In progress, Awaiting your reply, Resolved and Closed. Review text replies before sending. A customer can reopen a resolved request by replying or close it by confirming resolution. No automatic closure. Closed requests are read-only while retained.
 - Mark unread updates in Help. Recheck access, remove revoked details, preserve active generation and reconcile interrupted sends before retry. Email alerts remain undecided.
 
+[Session 030 Part C · P-244–246](../03_design/user-flows/030-dataset-management.md#3104--feedback-and-security-or-privacy-reporting)
+
+- Signed-in feedback uses a category, message, optional subject and unchecked contact opt-in. Preserve the Feedback page → COO → CoS → CEO route.
+- Accept restricted security and privacy reports without sign-in or verified contact. Require issue type and description, allow optional feature, approximate time and reply address. Limit misdirected incident content to authorized handling.
+- Show each recipient and submission for review. Keep drafts and receipts separate. No uploads or automatic private context. Confirm verified acceptance only. Check uncertain attempts before retrying, preserve active work and keep both paths out of ordinary support history.
+
 ## Source sessions
 - [Session 019 — Requirements & Roadmap](./sessions/019-requirements-and-roadmap.md)
 - [Session 018 — Business Model & Problem Definition](./sessions/018-business-model-and-problem-definition.md)

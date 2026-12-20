@@ -183,7 +183,7 @@ Use the Help list and thread for updates. Keep email alerts and notification pre
 
 ### 3.10.4 · Feedback and security or privacy reporting
 
-**Items 1–2 · A–C proposed together for CEO review.** A tester wants a format filter in Recent Datasets. Another tester sees a file belonging to someone else. Both start in Help. The choice of destination determines who receives the message and what information is safe to include.
+**Items 1–2 · CEO approved 3.10.4 A–C as proposed.** A tester wants a format filter in Recent Datasets. Another tester sees a file belonging to someone else. Both start in Help. The choice of destination determines who receives the message and what information is safe to include.
 
 | Customer intent | Action | Destination |
 |---|---|---|
@@ -191,13 +191,13 @@ Use the Help list and thread for updates. Keep email alerts and notification pre
 | Report possible exposure, unauthorized access or a privacy concern | Report a security or privacy issue | Restricted CISO intake |
 | Get help with a failed download or another ordinary issue | Get support | [Customer Success](#3102--support-request-intake-and-confirmation) |
 
-#### A · Give feedback
+#### P-244 · A · Give feedback
 
-Propose signed-in feedback. Open the dedicated Feedback page or show its form in the active task panel. Ask for a category (Idea, Usability or Other) and a required message. A subject is optional. For example, “Let me filter Recent Datasets by format so I can find my CSV downloads.”
+Require sign-in for ordinary feedback. Open the dedicated Feedback page or show its form in the active task panel. Ask for a category (Idea, Usability or Other) and a required message. A subject is optional. For example, “Let me filter Recent Datasets by format so I can find my CSV downloads.”
 
 Offer an unchecked **Customer Success may contact me about this feedback** option. Show the verified reply address for review only when selected. Without consent, send the feedback without a reply address. Explain that the product team reviews suggestions and that submission carries no promise of a reply or roadmap change. Follow [P-159](../../01_product/sessions/022-agentic-orchestration.md#51-feedback-and-escalation-boundary).
 
-#### B · Report a security or privacy issue
+#### P-245 · B · Report a security or privacy issue
 
 Keep the restricted form available to signed-in, restricted and signed-out visitors before any verification step. Start with “Describe what you noticed without copying anyone’s records, passwords, links or file contents.” For example, “A dataset I don’t recognize appeared in my personal list.”
 
@@ -205,7 +205,7 @@ Keep the restricted form available to signed-in, restricted and signed-out visit
 - Offer a blank optional reply email for CISO follow-up. No address or verification is required to report. If an entered address is invalid, offer correction or removal. Verify contact separately before sharing protected information. Never reveal whether an account exists or promise anonymity.
 - Send only to restricted CISO intake. If staff recognize an incident in feedback or ordinary support, restrict further distribution and refer the minimum necessary information to CISO. Exclude incident content from ordinary feedback summaries and threads.
 
-#### C · Review, send and recover
+#### P-246 · C · Review, send and recover
 
 1. Show the three destinations before entry. Never copy a draft between them. If someone switches or cancels after typing, offer **Keep editing** or **Discard draft**. Open the new form blank. No uploads, automatic diagnostics, URLs, workspace details or dave transcripts.
 2. Show the recipient, complete message, optional details and contact choice. Provide **Edit**, **Cancel** and the appropriate **Send feedback** or **Send report** action. Label required fields and announce errors near each field. Show confirmation only after verified acceptance.
@@ -216,11 +216,65 @@ Keep the restricted form available to signed-in, restricted and signed-out visit
 
 **Scope.** [UF-41](inventory.md), [Product §10](../../01_product/requirements.md#10-help-and-support), [Customer Success](../../01_product/roles/COO/roles/Customer_Success/README.md) and [CISO responsibilities](../../01_product/roles/CISO/overview.txt) govern routing. Retention, secure evidence exchange, incident follow-up and abuse controls remain open. No public tracker, promised response time or implementation release.
 
+## 3.11 · Profile and account controls
+
+**Item 3 · CoS decision under CEO delegation · UF-06.** Use the labelled Account button in the header on desktop and mobile. Show account type and current authorized context, then Profile and settings, Notification preferences and Sign out. An unaffiliated organization account retains essential identity, Help and session controls only.
+
+- **Profile and settings.** Allow edits to first and last name. Show login email, verification state, sign-in method and account type read-only. Individual users can update their equal-weight industries and optional project description using the onboarding controls. Allow clearing optional context. These edits never rewrite a saved configuration, historical author or Site permission.
+- **Save changes** validates required names, preserves punctuation and checks identity again. Announce success only after acceptance. Keep input on recoverable failure, focus the first error and prevent duplicate saves. Cancel restores saved values. Ask before discarding unsaved changes. Clear private state when identity changes.
+- **Account security.** Indicate who manages credentials. Google and Microsoft passwords stay with the provider. No inline login change, account conversion, linking or deletion. Credential recovery and closure require their own verified flows.
+- **Sign out.** Preserve saved Draft progress. During generation, open settings alongside the run. Confirm sign-out with “Signing out stops this run. You can reopen the saved configuration, but this run can’t resume.” Focus Cancel. Cancel returns to the same run. Confirmation stops the run and signs out under [Product §4](../../01_product/requirements.md#4-workbench-and-interruption). Clear protected views and recheck authorization on Back.
+
+**Rationale and checks.** An explicit save keeps profile edits independent of identity and permissions. Walk through provider sign-in, clearing optional context, a rejected save, a different account opening the browser, and cancelling sign-out during a run.
+
+## 3.12 · Notifications and preferences
+
+**Item 4 · CoS decision under CEO delegation.** A labelled header bell opens a private panel with an unread count, newest authorized updates first, localized times, text labels and All or Unread filters. Show loading, Retry on failure, “No notifications yet” or “You’re all caught up” as appropriate. Offer Mark read, Mark unread and Mark all read for the displayed scope. Keep unread state until the update is opened or marked read. Reading an alert never accepts an invitation, replies to support or approves a run.
+
+| Event | Default and control |
+|---|---|
+| Support replies and status changes | In-app alerts on for signed-in requests. Allow muting the bell category. My support requests retains its own unread state. No incident, feedback or signed-out case details. |
+| Generation outcomes and authorized Site changes | In-app alerts on, independently mutable. Include completion, failure and confirmed access changes only when visible to this recipient. Do not duplicate progress ticks. Keep required questions, errors and storage blocks visible at the task. |
+| Verification, security and retention | Existing required messages are independent of preferences. Preserve the free-account day-60 email warning about day 90. No optional email subscriptions enabled or introduced here. |
+| Exclusions | Preserve manual Site invitation links, quiet beta credit indicators and no routine Library contribution updates. Never display beta dollar values. |
+
+**Notification preferences** uses labelled switches and explicit Save or Cancel. On failure, retain changes for retry and keep the last verified settings active. Use neutral summaries such as “Support replied.” Recheck access before opening a destination. Remove revoked details and stale links, announce unavailability and return to an authorized view. Keep account updates separate from the active workspace. Never interrupt generation to open a destination. Leave cross-workspace destinations until the run ends.
+
+**Rationale and checks.** Separate optional alerts from essential messages so muting the bell cannot hide a required action. Test a revoked link, muted support alerts with unread replies, an empty filter and a failed settings save. For both items, verify keyboard operation, Escape and focus return, screen-reader announcements and 44 px targets at 320 px. See P-061, P-198–199, P-206, P-214, P-243 and [Product §6](../../01_product/requirements.md#6-free-tier-retention).
+
+## 3.13 · Organization registration and membership
+
+**Item 5 · A–C proposed for CEO discussion.** [Session 029](../../02_research/sessions/029-organization-purchasing.md#organization-accounts-and-sites) and [Product §8](../../01_product/requirements.md#8-organization-accounts-and-sites) already establish account separation, restricted access, CISO review, ownership and succession. The choices below concern how customers enter and leave organizations. No release date, price or spending entitlement is implied.
+
+### A · Register and find an organization
+
+**Established.** Get Started → Organization precedes registration fields. Individual accounts cannot join. Organization accounts are never billed individually. After registration or loss of the final membership, restrict product actions to finding an organization, requesting membership or applying to create one. Preserve Help and session access. No personal dashboard, Workbench, Sites, generation or billing access in this state.
+
+**Proposed.** Reuse first name, last name and email with Google, Microsoft or email/password. Require verified email before discovery. Reuse the 24-hour email link with resend and original-tab recognition for email registration. Never merge identities by email or infer membership from a domain. Show **Find your organization** with a secondary **Apply to create an organization** action. Permit name search only for organizations whose Owner opted in. Otherwise require an exact organization code shared by the organization. Show only its approved display name and distinguishing short ID before review. A code locates an organization and grants no access. On no match, offer to check the spelling or ask the organization for its code.
+
+### B · Request membership or apply to create
+
+**Request to join.** Proposed review shows the target name and ID, applicant name and verified email, plus an optional short reason. Explain who will see it. Send once per pending applicant and organization. Owner or Administrator may approve or decline after a fresh authority check. Show Pending with Withdraw, then Approved, Declined or Withdrawn. Allow a fresh request after a concluded one. Approval grants standard Member access only. No automatic Site membership, elevated role or spending authority. A Site invitation still requires current organization membership under P-215.
+
+**Apply to create.** An unaffiliated applicant reviews the proposed organization name, a brief purpose and their verified contact before sending to CISO. No attachments. Show Pending, Needs information, Declined or Withdrawn with the appropriate action to update, correct and reapply, or withdraw. Only confirmed CISO approval and completed creation grant access. Propose making the applicant the first Organization Owner. The existing creator billing visibility stands independently. Recheck eligibility if a join request succeeds while creation is pending. Pause an ineligible application for review without creating another organization.
+
+**Example.** Two companies use the name Northstar. A tester confirms the short ID supplied by their team, requests membership and returns to Pending. Once approved, they can create a Site. Opening the team’s existing QA Site still requires separate access.
+
+### C · Membership, switching and departure
+
+**Proposed.** Show the active organization by name and ID. In My organizations, switch explicitly among verified memberships or find another organization to join. Clear the prior workspace’s filters, alerts, previews and protected data from the active view. Preserve authorized account notifications and read state. Finish or explicitly cancel active generation before switching or voluntarily leaving. No silent cancellation. Owner and Administrators can remove standard Members. Only the Owner can remove an Administrator. Require a confirmed ownership handoff before voluntary Owner departure. Show the selected organization, affected person, access loss and affected Site handoffs before confirmation. Focus Cancel first.
+
+**Established.** Revoke access immediately on removal, including old links and pending Site eligibility. Never defer forced revocation for an active run. Preserve the organization’s resources and attribution. Transfer each affected Site to its longest-tenured remaining explicit member, or the Organization Owner if none remain. Automatic administrative Read does not count. Later account deletion cannot repeat the handoff. Return to the remaining organization chooser or restricted home. Owner and Administrator automatic Read, member Site creation and creator billing visibility remain as approved.
+
+**Checks and unresolved policy.** Recheck authority on submission, prevent duplicates, verify ambiguous outcomes before retry, announce verified status changes and restore authorized focus. Test a withdrawal racing approval, a revoked reviewer, a second membership, two Sites with different successors and last membership loss. Separate decisions remain for CISO review criteria, ownership transfer mechanics, tied or interrupted Site tenure, unavailable Owners, in-flight run disposition after removal and attribution after account closure. Do not silently assign privileges in unresolved cases.
+
 ## Review sequence and closeout
 
-Follow the [Part C review order](../roadmap.md#part-c-review-order). After the combined 1–2 review, decide routine profile controls and notification preferences (3–4) without a separate CEO discussion. At 03-R2, log the actual choices, rationale and delegated authority. These choices are pending. Present organization registration and membership (5) in chat for approval or revision before continuing. Then group 6–7, 8–9 and 10–11.
+Follow the [Part C review order](../roadmap.md#part-c-review-order). Items 1–2 are approved. Items 3–4 are decided under delegation. At 03-R2, enter the choices and rationale from [3.11](#311--profile-and-account-controls) and [3.12](#312--notifications-and-preferences) in the decision log as delegated decisions, separate from CEO approvals. Session remains open for item 5. Await CEO approval or revisions before items 6–7, then group 8–9 and 10–11.
 
 ## Session controls
+
+Items 3–5 used the same executive configuration and no workers. CTO reviewed identity and interruption constraints. CISO independently reviewed scoped access, privacy and accessibility. COO reviewed the consolidated designs. CoS clarified notification scope on switching. Usage at continuation was 42% five-hour and 7% weekly. Preserved upstream skills-list additions at 865c79a. No runtime tests.
 
 For 3.10.4 the same executive team reviewed the grouped topic without workers. CTO checked separate delivery and recovery. CISO independently reviewed privacy, accessibility and misdirected reports. COO reviewed the combined proposal and CoS clarified retry eligibility. Account usage at continuation was 34% five-hour and 5% weekly. No runtime testing.
 
@@ -232,4 +286,4 @@ For 3.10.1 the same executive team reviewed UF-41. CTO checked active-run contin
 
 COO owns the flow. CTO reviewed feasibility and CISO independently reviewed privacy, usability and accessibility. CoS integrates. CoS requested OpenAI GPT-6.2 Sol, Advanced medium for each executive. Actual runtime versions and effort were not independently verified. Each chose zero workers for bounded document review. COO reviewed the consolidated proposal. CoS incorporated the lifetime totals warning and clarified model reporting. CoS used the active desktop model. Four available slots including CoS, no nested launch needed. Initial main matched local upstream and GitHub at cf382b3 with a clean tree. Account usage opened at 3% five-hour and 0% weekly. Assignment usage unavailable. No new spending.
 
-[Prompt Log](../../02_research/prompt-log.md) checked. R02-001–004 v1 remain Completed for desk scope. Live design only. No new executable prompt, readiness change, implementation or runtime testing. Stage 04 still needs to verify concurrent deletion and copying, in-flight transfers, cache clearance, purge evidence and storage timing. P-232–234 record CEO approval of 3.9.4. P-235–237 record CEO approval of 3.10.1. P-238–240 record CEO approval of 3.10.2. P-241–243 record CEO approval of 3.10.3. Phase 3.10.4 remains in review.
+[Prompt Log](../../02_research/prompt-log.md) checked. R02-001–004 v1 remain Completed for desk scope. Live design only. No new executable prompt, readiness change, implementation or runtime testing. Stage 04 still needs to verify concurrent deletion and copying, in-flight transfers, cache clearance, purge evidence and storage timing. P-232–234 record CEO approval of 3.9.4. P-235–237 record CEO approval of 3.10.1. P-238–240 record CEO approval of 3.10.2. P-241–243 record CEO approval of 3.10.3. P-244–246 record CEO approval of 3.10.4. Item 5 remains in review.
