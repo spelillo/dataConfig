@@ -52,7 +52,11 @@ UF-41 now includes [feedback and restricted reporting](user-flows/030-dataset-ma
 
 ### Update after P-255
 
-UF-31 now covers departure, transfer and Site succession. This brings main-path coverage to 12 of 41 with 29 remaining. Keep UF-03 and UF-04 partial pending registration, discovery and creation form details. The combined Workbench proposal does not advance approved coverage yet.
+UF-31 now covers departure, transfer and Site succession. This brings main-path coverage to 12 of 41 with 29 remaining. Keep UF-03 and UF-04 partial pending registration, discovery and creation form details. At this point Workbench was still proposed.
+
+### Update after P-259
+
+[Items 6–7](user-flows/030-workbench.md) add UF-07–19 and UF-33, bringing approved or delegated main paths to **26 of 41**. The 15 remaining include UF-03–04, UF-20–26, UF-34 and UF-36–40. [Items 8–9](user-flows/030-generation.md) address the seven generation paths. This count measures design coverage only.
 
 ## Part C review order
 
@@ -63,8 +67,8 @@ CEO direction after P-243. These numbers identify work items in the remaining se
 | 1–2 | Customer feedback and security or privacy reporting | Approved in [3.10.4](user-flows/030-dataset-management.md#3104--feedback-and-security-or-privacy-reporting), separate destinations |
 | 3–4 | Profile and account controls, notifications and preferences | [3.11–3.12](user-flows/030-dataset-management.md#311--profile-and-account-controls) decided by CoS under delegation. Log decisions and rationale at 03-R2 closeout. |
 | 5 | Organization registration and membership | [3.13](user-flows/030-dataset-management.md#313--organization-registration-and-membership) approved through P-255 for switching, departure, transfer and billing visibility. CEO advanced to 6–7. |
-| 6–7 | Workbench and configuration management plus the five configuration steps | [Combined proposal](user-flows/030-workbench.md) in CEO review |
-| 8–9 | Generation, validation and interruption plus results, Generation History and repeat generation | Review together. CoS interpreted “a and 9” as 8 and 9 based on the adjacent sequence. |
+| 6–7 | Workbench and configuration management plus the five configuration steps | [A–D approved](user-flows/030-workbench.md) under P-256–259 |
+| 8–9 | Generation, validation and interruption plus results, Generation History and repeat generation | [Combined proposal](user-flows/030-generation.md) in CEO review. |
 | 10–11 | Remaining deletion, retention and account lifecycle workflows plus cross-flow reconciliation | Review together |
 
 ## Screen sequence and test coverage

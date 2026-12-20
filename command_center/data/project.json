@@ -956,6 +956,12 @@
             },
             {
               "type": "file",
+              "name": "030-generation.md",
+              "path": "03_design/user-flows/030-generation.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/user-flows/030-generation.md"
+            },
+            {
+              "type": "file",
               "name": "030-workbench.md",
               "path": "03_design/user-flows/030-workbench.md",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/user-flows/030-workbench.md"
@@ -2307,14 +2313,38 @@
     },
     {
       "kind": "informs",
-      "tooltip": "Part C continues into the combined Workbench review.",
+      "tooltip": "Part C continues into the approved Workbench flows.",
       "from": "03_design/user-flows/030-dataset-management.md",
       "to": "03_design/user-flows/030-workbench.md"
     },
     {
       "kind": "informs",
-      "tooltip": "The proposed Workbench flows cover UF-07\u201319 and UF-33.",
+      "tooltip": "The approved Workbench flows cover UF-07\u201319 and UF-33.",
       "from": "03_design/user-flows/030-workbench.md",
+      "to": "03_design/user-flows/inventory.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "CEO approved P-256 through P-259.",
+      "from": "03_design/user-flows/030-workbench.md",
+      "to": "_shared/decision-log.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Workbench decisions define configuration approval.",
+      "from": "03_design/user-flows/030-workbench.md",
+      "to": "01_product/requirements.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Ready versions enter run review.",
+      "from": "03_design/user-flows/030-workbench.md",
+      "to": "03_design/user-flows/030-generation.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Items 8–9 propose UF-20 through UF-26.",
+      "from": "03_design/user-flows/030-generation.md",
       "to": "03_design/user-flows/inventory.md"
     }
   ]

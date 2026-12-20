@@ -1,14 +1,14 @@
 # Session 030 Part C · Workbench and five-step configuration
 
-**Items 6–7 · Phases 3.14–3.15 · Proposed for one CEO review.** A tester needs linked Customers, Orders and Items. The first version applies a 10% discount to all orders. A later version limits the discount to subtotals of at least $100. The tester must be able to change the rule without losing the first version or generating a file by mistake.
+**Items 6–7 · Phases 3.14–3.15 · CEO approved A–D as proposed · P-256–259.** A tester needs linked Customers, Orders and Items. The first version applies a 10% discount to all orders. A later version limits the discount to subtotals of at least $100. The tester must be able to change the rule without losing the first version or generating a file by mistake.
 
 [Flow inventory](inventory.md) UF-07–19 and UF-33 · [Worked example](first-delivery.md) · [Part C decisions](030-dataset-management.md) · [Product §4](../../01_product/requirements.md#4-workbench-and-interruption)
 
-The example is a design exercise. [Research 027](../../02_research/customer-discovery/027-followup.md) suggests recurring work but has not established the time saved. [Session 008](../../00_architecting_sessions/008-configuration-model-and-management.md) governs versioning. [Session 015](../../00_architecting_sessions/015-workbench-architecture-and-workflow.md) establishes the flexible steps, preview boundaries and separate review page. The proposed controls below make those decisions testable.
+The example is a design exercise. [Research 027](../../02_research/customer-discovery/027-followup.md) suggests recurring work but has not established the time saved. [Session 008](../../00_architecting_sessions/008-configuration-model-and-management.md) governs versioning. [Session 015](../../00_architecting_sessions/015-workbench-architecture-and-workflow.md) establishes the flexible steps, preview boundaries and separate review page. The approved controls below make those decisions testable.
 
 ## 3.14 · A · Find or start a configuration
 
-Open Workbench → Configurations in the current Personal or Site workspace. Keep the workspace visible and Generation History secondary. Propose one row per configuration with name, description, ID, versions, status and last deliberate activity. Search by name or ID, filter by Draft, Ready or Archived, and sort by activity or name. A matching version keeps its configuration visible. Preserve the selected version, filters, position and focus on return.
+Open Workbench → Configurations in the current Personal or Site workspace. Keep the workspace visible and Generation History secondary. Show one row per configuration with name, description, ID, versions, status and last deliberate activity. Search by name or ID, filter by Draft, Ready or Archived, and sort by activity or name. A matching version keeps its configuration visible. Preserve the selected version, filters, position and focus on return.
 
 | Example | Actions and consequences |
 |---|---|
@@ -43,7 +43,7 @@ Keep the configuration name, version, workspace, lifecycle and save status visib
 
 **dave assistance.** Label dave as AI. On request, explain an input or propose changes with affected values shown before and after. Offer Apply, Revise or Reject. Ask about consequential ambiguity. Disclose defaults and preserve explicit choices. Follow P-053’s combined limit of one to four additional questions across Steps 4–5 when follow-up is needed.
 
-**Preview.** Propose one deliberate Enable preview action in Step 4 instead of guessing confidence. Refresh relevant changes automatically in Steps 4–5. No preview in Steps 1–3. Mark stale results while updating, ignore late responses and provide Retry after failure. Show only the current revision on review. Preview creates no accepted dataset or history entry. A sample or test run requires separate run approval and history.
+**Preview.** Use one deliberate Enable preview action in Step 4 instead of guessing confidence. Refresh relevant changes automatically in Steps 4–5. No preview in Steps 1–3. Mark stale results while updating, ignore late responses and provide Retry after failure. Show only the current revision on review. Preview creates no accepted dataset or history entry. A sample or test run requires separate run approval and history.
 
 ## C · Import and optional historical calibration
 
@@ -56,13 +56,15 @@ Follow [Session 014](../../00_architecting_sessions/014-historical-data-and-priv
 
 ## D · Review and approve the version
 
-After Step 5, **Continue to Review & Generate Data** opens the dedicated summary of all five components, current preview, blockers, warnings and recommendations. Propose **Edit** beside each line to focus its original field and **Return to review** to restore position and still-valid run inputs. A wider dave request shows the proposed changes before acceptance. Reassess affected decisions after any edit.
+After Step 5, **Continue to Review & Generate Data** opens the dedicated summary of all five components, current preview, blockers, warnings and recommendations. Provide **Edit** beside each line to focus its original field and **Return to review** to restore position and still-valid run inputs. A wider dave request shows the proposed changes before acceptance. Reassess affected decisions after any edit.
 
 Link blockers and material unanswered questions to the relevant field. Explain why **Approve configuration** is unavailable while these remain. Warnings alone do not block approval. Recheck authority, successful save and exact revision on approval. If another edit landed, refresh the summary for a new review. If the outcome is uncertain, check the original version before retrying.
 
 On confirmation show **Retail Orders v2 is Ready. No run has started.** Freeze that version. The same page keeps run-specific settings separate. Only the later **Generate Data** action authorizes a particular run after preflight. Items 8–9 cover that boundary onward.
 
 ## Walkthrough and review evidence
+
+Continue with [items 8–9](030-generation.md) after configuration approval.
 
 - Start from all three entry paths. Jump from Structure to Step 5 with a broken key, then follow the blocker back. Test keyboard focus, labelled inputs, 44 px controls at 320 px, announced save errors and safe Back navigation.
 - In an imported file, fail the privacy check and continue schema only. Verify zero rows were transmitted. Reject a new profile and retain the earlier one.

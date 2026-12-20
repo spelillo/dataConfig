@@ -50,6 +50,15 @@ This document is the living summary of approved product requirements. Detailed r
 - Interrupted generation is not resumable as the same job and cannot be shown as successful output.
 - See the complete FEATURE SPEC in [Session 019](./sessions/019-requirements-and-roadmap.md#9-feature-spec--generation-interruption-configuration-autosave--resume).
 
+### Workbench through configuration approval
+
+[Session 030 Part C · P-256–259](../03_design/user-flows/030-workbench.md)
+
+- Show one row per configuration with version-specific actions, searchable lifecycle states and reversible archive. Template, import and scratch starts create independent Drafts.
+- Use five freely navigable steps, four text states, recoverable autosave and reviewed dave changes. Enable preview explicitly in Step 4 and refresh relevant changes automatically in Steps 4–5.
+- Default imports to schema only. Require local Synthetic Replacement, explicit sample approval and the privacy gate before transmitting rows. Approve a versioned profile separately.
+- Use a five-part review with field-level return paths and reviewed AI edits. Block approval on critical issues or material unresolved questions. Approve the saved version as immutable Ready separately from any run.
+
 ## 5. Beta and release
 - First public release is an open, free beta; anyone can register without invitation/manual approval.
 - [Session 030 · P-184–185](../03_design/user-flows/030-design-initialization.md#registration-sequence) requires account type selection immediately after Get Started, before any registration details. Individual registration supports Google, Microsoft and email with password from the initial beta.

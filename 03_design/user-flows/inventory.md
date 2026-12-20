@@ -28,7 +28,7 @@ The four approved uses share the same journey and flexible configuration steps. 
 
 ## 2. Workbench configuration
 
-[Items 6–7 combined review](030-workbench.md) covers UF-07–19 and UF-33 through configuration approval.
+[P-256–259](030-workbench.md) cover UF-07–19 and UF-33 through configuration approval.
 
 | ID | Actor and goal | Entry → actions → system response / outcome | Alternate, error, permission or recovery paths | Source |
 |---|---|---|---|---|
@@ -47,6 +47,8 @@ The four approved uses share the same journey and flexible configuration steps. 
 | UF-19 | Customer reviews and approves configuration | Continue to Review & Generate → consolidated five-part summary, sample preview, readiness, warnings and recommendations → line-item edits or broader AI chat proposes reviewed changes → correct blockers → explicit configuration approval → immutable Ready version. | Failed approval returns to actionable issues. Editing Ready creates new Draft; no overwrite. Sample/test generation requires explicit run approval and history. | [008](../../00_architecting_sessions/008-configuration-model-and-management.md), [015 §3.5](../../00_architecting_sessions/015-workbench-architecture-and-workflow.md#35-review--generate-page) |
 
 ## 3. Run, validate and deliver
+
+[Items 8–9 proposal](030-generation.md) covers UF-20–26 from approved version through repeat delivery.
 
 | ID | Actor and goal | Entry → actions → system response / outcome | Alternate, error, permission or recovery paths | Source |
 |---|---|---|---|---|
