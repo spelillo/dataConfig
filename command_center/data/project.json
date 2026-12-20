@@ -2289,7 +2289,7 @@
     },
     {
       "kind": "informs",
-      "tooltip": "Part C records the approved dataset and support decisions P-232 through P-246.",
+      "tooltip": "Part C records P-232 through P-247, including the organization scope clarification.",
       "from": "03_design/user-flows/030-dataset-management.md",
       "to": "_shared/decision-log.md"
     },

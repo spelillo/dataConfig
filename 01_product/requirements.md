@@ -114,6 +114,10 @@ When the Site Owner leaves the organization, is removed from it or has their acc
 
 These rules apply only to organization Sites. Individual Sites retain the Session 007 deletion rule.
 
+### Organization scope and membership responsibility
+
+[P-247](../03_design/user-flows/030-dataset-management.md#313--organization-registration-and-membership) allows a team, project or other group to form its own organization. Multiple independent teams can share an employer. The creator is responsible for naming the group clearly and overseeing invited and admitted users. Do not require proof of employment, corporate representation or matching company domains from creators or participants. Email verification confirms address control only. A shared domain confers no access. CISO creation review under P-183 remains separate from company affiliation.
+
 ### Applying to create an organization
 
 An organization account with no memberships, including one that has left its last organization, can select **Apply to create an organization** alongside search and request-to-join. Submitting the application starts CISO security review. Creation requires CISO approval. Pending applications grant no membership, generation or billing privileges.
