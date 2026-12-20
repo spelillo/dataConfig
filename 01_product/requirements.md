@@ -126,6 +126,14 @@ An organization account with no memberships, including one that has left its las
 - [P-190](../03_design/user-flows/030-design-initialization.md#individual-registration-password-field) requires one password field with a Show/Hide toggle and no password confirmation field for individual email registration.
 - [P-191](../03_design/user-flows/030-design-initialization.md#email-verification) requires a 24-hour email verification link. The original registration tab automatically recognizes successful verification.
 
+## 10. Help and support
+
+[Session 030 Part C · P-235–237](../03_design/user-flows/030-dataset-management.md#3101--help-access-and-routing)
+
+- Place Help above Beta credits and in the mobile drawer. Offer contextual links during onboarding and at errors. Use a linkable page for browsing and a panel during tasks. Preserve generation progress and cancellation throughout. Signed-out and restricted users can reach guidance, recovery instructions and security reporting without disclosing account existence.
+- Offer searchable documentation and direct routes to Customer Success, restricted CISO reporting and the separate Feedback page. Escalate technical failures to CTO and preserve the COO → CoS → CEO feedback route. Keep dave focused on generation. A separate chatbot remains undecided.
+- Use only generic topics or safe error categories for guidance. Opening Help submits nothing and grants no access. Never attach private context automatically. Review optional references explicitly. Announce errors and no matches, keep contact routes available, clear revoked context and restore authorized state and keyboard focus.
+
 ## Source sessions
 - [Session 019 — Requirements & Roadmap](./sessions/019-requirements-and-roadmap.md)
 - [Session 018 — Business Model & Problem Definition](./sessions/018-business-model-and-problem-definition.md)

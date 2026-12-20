@@ -67,13 +67,13 @@ Update Recent Datasets and current personal counts under P-201 and P-204, or the
 
 ### 3.10.1 · Help access and routing
 
-**A–C proposed for CEO review.** A tester sees “We couldn’t verify this ZIP.” They need to know whether to retry, ask for access or report a problem. Keep the remedy beside the failure and make further help available without losing work.
+**CEO approved 3.10.1 A–C as proposed.** A tester sees “We couldn’t verify this ZIP.” They need to know whether to retry, ask for access or report a problem. Keep the remedy beside the failure and make further help available without losing work.
 
-**A · Find help.** Put **Help** above Beta credits in the signed-in sidebar and in the mobile drawer. Give the collapsed icon an accessible name and a visible label on focus. Offer **Help with this step** during onboarding and **Get help** beside actionable errors. Signed-out and restricted users can reach general guidance, account recovery instructions and security reporting without revealing whether an account exists.
+**P-235 · A · Find help.** Put **Help** above Beta credits in the signed-in sidebar and in the mobile drawer. Give the collapsed icon an accessible name and a visible label on focus. Offer **Help with this step** during onboarding and **Get help** beside actionable errors. Signed-out and restricted users can reach general guidance, account recovery instructions and security reporting without revealing whether an account exists.
 
 Open a linkable Help page for general browsing. From onboarding, a draft, an active run or an error, open the relevant topic in a panel alongside the task. During generation, even the sidebar entry uses the panel. Keep progress and cancellation available. Opening Help never closes the running view, submits changes or starts a new run. Existing [interruption rules](../../01_product/requirements.md#4-workbench-and-interruption) still apply.
 
-**B · Choose the next step.** Lead with a labelled **Search help** field and browse links for Getting started, Workbench, Datasets, Sites and Usage. Use approved documentation. Keep contact options visible without requiring a search. Follow P-199 for beta credit examples. A separate chatbot remains undecided under P-156. Keep dave focused on configuration and generation.
+**P-236 · B · Choose the next step.** Lead with a labelled **Search help** field and browse links for Getting started, Workbench, Datasets, Sites and Usage. Use approved documentation. Keep contact options visible without requiring a search. Follow P-199 for beta credit examples. A separate chatbot remains undecided under P-156. Keep dave focused on configuration and generation.
 
 | Customer need | What Help offers |
 |---|---|
@@ -83,18 +83,72 @@ Open a linkable Help page for general browsing. From onboarding, a draft, an act
 | “I can see someone else’s data.” | **Report a security or privacy issue** leads to restricted CISO intake. Ask the customer to avoid copying or attaching exposed records. |
 | “I have an idea.” | **Give feedback** opens the separate Feedback page. Preserve the P-159 route through COO, CoS and CEO. |
 
-**C · Keep context private and return safely.** Use only a generic topic or safe error category to select guidance. Opening Help sends no support request. Never automatically attach a URL, workspace identifier, credentials, customer data, logs or dave conversation. Show any optional authorized reference before explicit submission. Support gains no additional workspace access. Clear stale context on workspace change or revocation.
+**P-237 · C · Keep context private and return safely.** Use only a generic topic or safe error category to select guidance. Opening Help sends no support request. Never automatically attach a URL, workspace identifier, credentials, customer data, logs or dave conversation. Show any optional authorized reference before explicit submission. Support gains no additional workspace access. Clear stale context on workspace change or revocation.
 
 Announce loading, result counts and failures. For no matches, offer a shorter search, topics and Get support. If guidance fails, keep Retry and contact options available. Give the panel a heading, visible Close and keyboard access. Escape restores focus to the trigger if authorized. Otherwise announce the change and focus the heading of the accessible fallback view. Back returns to the previous authorized view with filters and draft state intact. Use 44 px touch targets and test at 320 px. During an active run, keep all onward destinations from replacing the running view.
 
 **Walkthroughs.** Open Help with the keyboard during generation, follow a topic and return to the same run. Try an unmatched search on mobile. Revoke Site access during download troubleshooting and check that no private context survives. From a locked-out session, distinguish account recovery from incident reporting. Verify that feedback reaches its own page without opening a support request.
 
-**Evidence and scope.** [UF-41](inventory.md), [Session 022](../../01_product/sessions/022-agentic-orchestration.md), [Customer Success](../../01_product/roles/COO/roles/Customer_Success/README.md) and [Research 029](../../02_research/sessions/029-organization-purchasing.md) inform the proposal. Support workload estimates do not establish service commitments. Proposed next step is 3.10.2, support request intake and confirmation. Contact channels, signed-out verification, fields, case tracking, retention, response targets and chatbot adoption remain open.
+**Evidence and scope.** [UF-41](inventory.md), [Session 022](../../01_product/sessions/022-agentic-orchestration.md), [Customer Success](../../01_product/roles/COO/roles/Customer_Success/README.md) and [Research 029](../../02_research/sessions/029-organization-purchasing.md) inform the proposal. Support workload estimates do not establish service commitments. See the [3.10.2 proposal](#3102--support-request-intake-and-confirmation) for ordinary support requests.
+
+### 3.10.2 · Support Request Intake and Confirmation
+
+**A–C proposed for CEO review.** A tester retries ZIP verification and still cannot download a result. They need to tell Customer Success what happened without sending the file, then know whether the request arrived.
+
+#### A · Describe the issue
+
+**Get support** opens **1 of 2 · Describe the issue** in the current Help page or task panel. Keep the same panel through review and receipt during generation. Progress and cancellation stay available. Sending a request never retries a download, changes a configuration or restarts a run.
+
+| Field | Example | Behavior |
+|---|---|---|
+| Reply email | alex@example.com | Show the signed-in customer’s verified address, read-only. If unavailable, offer address verification. |
+| Category (required) | Datasets and downloads | Suggest an editable topic from Help. Other options are Account access, Workbench, Generation, Sites and permissions, Usage and Other. |
+| Subject (required) | ZIP verification failed twice | Brief summary in the customer’s words |
+| Description (required) | I expected the ZIP to download. Retry verification showed the same error. | Ask what happened, what was expected and what they tried. |
+| Related item (optional) | Dataset DS-1042 | Start empty. Allow explicit selection and removal of one currently authorized run or dataset reference. Show the type and ID only. |
+
+Before text entry, say “Leave out passwords, access codes, private links, customer records and file contents.” No uploads or automatic diagnostics, URLs, screenshots, transcripts or workspace details. A reference grants no access to the underlying item.
+
+**Locked out or restricted.** Offer Account access without signing in. Ask for a reachable reply email and use **Send verification link** with a single-use, expiring link. Give the same guidance for every valid address, whether registered or unknown. Offer Resend or Change address if expired. Verify contactability only, with no account lookup, sign-in, ownership change or resource picker. Sending a link creates no request. Ordinary signed-out intake is limited to this category in the proposal.
+
+Keep **Report a security or privacy issue** available before verification and throughout entry. Open restricted CISO intake without copying form contents or requiring a verified address to report. Direct suggestions to **Give feedback**. Ask before discarding entered text when switching routes or cancelling.
+
+#### B · Review and send
+
+**Review request** opens **2 of 2 · Review and send**. Show Customer Success as recipient, the reply address, category, subject, full description and any selected reference. Offer **Edit**, **Cancel** and **Send request**. Back edits without losing input. Cancel returns to the authorized starting point without submitting. Only Send request submits the reviewed content.
+
+Use visible labels and required indicators. Reject blank required values, preserve legitimate punctuation and Unicode under P-188, show inline corrections and announce the error summary. Focus the first invalid field. Keep controls reachable at 320 px with keyboard navigation and 44 px touch targets.
+
+Recheck the sender, verified reply address, workspace and selected reference before accepting. If access changes, clear the stale reference, explain what changed and require another review. Never transfer a draft to a different account. Announce “Sending request…” and prevent repeated sends. Leaving the panel after sending cannot withdraw the request.
+
+#### C · Confirm receipt or recover
+
+Example after confirmed acceptance, with illustrative local time and request reference.
+
+> **Support request received**<br>
+> Request SR-K7M4Q · Datasets and downloads<br>
+> Dec 19, 2026 at 7:24 PM EST<br>
+> Customer Success has received your request. Keep this reference for follow-up.<br>
+> **Copy reference**　 **Return to task**　 **Back to Help**
+
+Announce receipt and focus its heading. Confirm copying with an accessible message. Return to the authorized task or a safe destination if access changed. Receipt confirms submission only. Technical investigations follow the CTO route. The reference alone never unlocks a request or workspace.
+
+| Outcome | Customer experience |
+|---|---|
+| Confirmed rejection | “Request wasn’t sent.” Retain permissible input in the current session. Show the correction or Retry and allow review before sending again. |
+| Timeout, interruption or uncertain delivery | “We couldn’t confirm receipt.” Offer **Check status** for this attempt. Check again after return or refresh with requester verification. For signed-out checks, require renewed reply-address verification tied to this exact submission. Neither an address nor a reference alone is sufficient. Keep another send unavailable while uncertain. Show the existing receipt if accepted. Allow retry only after confirmed non-acceptance, without creating duplicates. |
+| Session or identity lost | Hide private text and receipt details. Require renewed authorization before status checks. Never show the previous requester’s information to another user. |
+
+**Walkthroughs.** Submit the example from a failed download. Verify the reference is absent until selected. Revoke access before Send and review again. Double-tap Send, interrupt the response and check for one receipt. Cancel from review during generation and verify the same run stays visible. Compare registered and unknown email paths, expired verification and a security report before verification. Test keyboard focus, screen-reader announcements and the mobile layout.
+
+**Scope.** [UF-41](inventory.md), [Product §§4, 9–10](../../01_product/requirements.md), [Customer Success](../../01_product/roles/COO/roles/Customer_Success/README.md) and [Research 029](../../02_research/sessions/029-organization-purchasing.md) guide the flow. No automatic receipt email, response deadline, case history or service entitlement is assumed. Follow-up channels, retention, secure evidence transfer and detailed incident intake remain open. Stage 04 must validate abuse prevention, verification, delivery reliability and recovery after interruption.
 
 ## Session controls
+
+For 3.10.2 the same executive team reviewed intake. CTO checked receipt and recovery. CISO independently reviewed privacy and accessibility. CoS proposed limiting signed-out requests to account access while keeping incident reporting available. COO reviewed the consolidated proposal. CoS clarified contact verification at submission and signed-out status checks. Usage at continuation was 20% five-hour and 3% weekly. No workers or runtime tests.
 
 For 3.10.1 the same executive team reviewed UF-41. CTO checked active-run continuity. CISO independently reviewed privacy and accessibility. COO reviewed the combined flow and CoS added fallback focus after revocation. Account usage at continuation was 12% five-hour and 2% weekly. No workers or runtime tests.
 
 COO owns the flow. CTO reviewed feasibility and CISO independently reviewed privacy, usability and accessibility. CoS integrates. CoS requested OpenAI GPT-6.2 Sol, Advanced medium for each executive. Actual runtime versions and effort were not independently verified. Each chose zero workers for bounded document review. COO reviewed the consolidated proposal. CoS incorporated the lifetime totals warning and clarified model reporting. CoS used the active desktop model. Four available slots including CoS, no nested launch needed. Initial main matched local upstream and GitHub at cf382b3 with a clean tree. Account usage opened at 3% five-hour and 0% weekly. Assignment usage unavailable. No new spending.
 
-[Prompt Log](../../02_research/prompt-log.md) checked. R02-001–004 v1 remain Completed for desk scope. Live design only. No new executable prompt, readiness change, implementation or runtime testing. Stage 04 still needs to verify concurrent deletion and copying, in-flight transfers, cache clearance, purge evidence and storage timing. P-232–234 record CEO approval of 3.9.4. Phase 3.10.1 remains in review.
+[Prompt Log](../../02_research/prompt-log.md) checked. R02-001–004 v1 remain Completed for desk scope. Live design only. No new executable prompt, readiness change, implementation or runtime testing. Stage 04 still needs to verify concurrent deletion and copying, in-flight transfers, cache clearance, purge evidence and storage timing. P-232–234 record CEO approval of 3.9.4. P-235–237 record CEO approval of 3.10.1. Phase 3.10.2 remains in review.
