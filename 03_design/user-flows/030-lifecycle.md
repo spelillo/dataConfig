@@ -1,12 +1,12 @@
 # Session 030 Part C · Lifecycle and cross-flow reconciliation
 
-**Items 10–11 · Phases 3.18–3.19 · Proposed for one CEO review.** Remove obsolete work, keep the correct result, manage storage and close an account with explicit scope.
+**Items 10–11 · Phases 3.18–3.19 · A approved under P-265, B–D pending CEO review.** Remove obsolete work, keep the correct result, manage storage and close an account with explicit scope.
 
 [Flow inventory](inventory.md) UF-03–04, UF-34–40 · [Part C decisions](030-dataset-management.md) · [Generation decisions](030-generation.md)
 
 ## 3.18 · A · Delete the intended resource
 
-The [Session 017](../../00_architecting_sessions/017-storage-history-and-delivery.md) deletion scopes and P-232–234 are established. Propose the following consistent controls.
+The [Session 017](../../00_architecting_sessions/017-storage-history-and-delivery.md) deletion scopes and P-232–234 are established. **P-265 · CEO approved Phase 3.18 A as proposed.** These controls apply across all three workflows.
 
 | Entry | Warning and confirmation | Result |
 |---|---|---|
@@ -14,7 +14,7 @@ The [Session 017](../../00_architecting_sessions/017-storage-history-and-deliver
 | Datasets list or Details | Exact run, configuration/version and workspace. Detailed warning, explicit confirmation. | Remove that result and ZIP. Configuration survives; retained history marked Dataset Deleted. |
 | Generation History menu | Exact event, version and time. Explain loss of history and remaining historical metadata. Detailed warning, explicit confirmation. | Remove selected history entry. Configuration and independently retained dataset remain. Never reconstruct history. |
 
-Propose configuration and history deletion for the personal owner or current Site Edit/Owner, consistent with dataset deletion. Check authority again at confirmation. Keep Cancel focused, allow accessible cancellation and block repeated submissions. If affected generation is active, require confirmed terminal state and fresh review before configuration deletion. Revoke access to deleted resources immediately. History-only deletion leaves authorized downloads and previews intact. Purge deleted data and applicable backups/replicas within 30 calendar days. No restoration. Update verified current inventory; personal lifetime counts remain unchanged. Reconcile uncertain outcomes before retry. Return to authorized list and meaningful focus.
+Allow configuration and history deletion for the personal owner or current Site Edit/Owner, consistent with dataset deletion. Check authority again at confirmation. Keep Cancel focused, allow accessible cancellation and block repeated submissions. If affected generation is active, require confirmed terminal state and fresh review before configuration deletion. Revoke access to deleted resources immediately. History-only deletion leaves authorized downloads and previews intact. Purge deleted data and applicable backups/replicas within 30 calendar days. No restoration. Update verified current inventory; personal lifetime counts remain unchanged. Reconcile uncertain outcomes before retry. Return to authorized list and meaningful focus.
 
 ## B · Close an account
 
@@ -32,7 +32,7 @@ For organization members, preserve organization-owned resources and apply Site O
 
 Confirm remaining organization form proposals from [3.13](030-dataset-management.md#313--organization-registration-and-membership). Reuse verified registration methods and basic identity fields. Make discovery opt-in by Owner or exact organization code. For immediate self-service creation require a recognizable name, optional description, distinct ID and initial Owner assignment. No company affiliation check, purchase or routine CISO preapproval. Preserve membership-only access, P-247–255 and [Session 029](../../02_research/sessions/029-organization-purchasing.md).
 
-Thirty-three of 41 main paths are already approved or delegated. This review proposes the remaining eight (UF-03–04, UF-34 and UF-36–40). UF-35 was approved previously. Approval would complete main-path mapping only.
+P-265 adds UF-34 and UF-36, bringing approved or delegated coverage to 35 of 41 main paths. Six remain proposed (UF-03–04 and UF-37–40). UF-35 was approved previously. Approval would complete main-path mapping only.
 
 **Cross-flow checks.** Test each deletion scope, expired links, denied actions, ownership handoff, inactivity warning, privacy gate failure, interrupted submission and verified counters. Check keyboard navigation, 320 px layouts, focus return, explicit approvals and no private data after revocation. Build a requirement → flow → screen → pattern → test crosswalk. Wireframes, design system, prototype validation, feasibility and unresolved policy still precede Stage 04 readiness. No implementation or observed product outcomes.
 
