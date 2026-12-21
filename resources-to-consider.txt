@@ -19,3 +19,25 @@ https://github.com/topics/content-marketing -- marketing
 https://www.cloudflare.com/ -- hosting
 
 https://www.oracle.com/cloud/free/ -- server
+
+
+'''
+protecting your app from AI cloning:
+
+Technical protections:
+Move business logic to the server — don’t run pricing, permissions, or core logic in the browser where it’s exposed.
+Check paid features on the server, not the browser — browser checks can be bypassed.
+Keep AI prompts and API keys off the front end — they should only live on the server.
+Turn off public source maps and strip comments/debug logs from the build.
+Keep admin and unreleased features out of shipped code — don’t send them to every visitor.
+Put every API route behind sign-in and rate-limit the API to prevent scraping.
+Cap how much data one request returns and hide internal API docs.
+
+Legal/ownership protections:
+Add terms that ban copying and scraping.
+Put a copyright notice on the site and code.
+Keep dated commits as proof you built it first.
+Consider trademarking your app name.
+
+Reality check: Decoys only slow cloning down. In an independent test, an AI agent still rebuilt all 15 test apps even with a decoy tool. The final test is to give a fresh AI agent only your live site and ask it to rebuild — it should only be able to copy the front end.
+'''
