@@ -10,7 +10,7 @@
 :root{--line:#e5e7eb;--ink:#111;--secondary:#555b65;--navy:#162456}
 body{margin:0;display:grid;grid-template-columns:248px 1fr;min-width:1220px;color:var(--ink);font:14px Inter,Arial,sans-serif}
 aside{background:#fafafa;border-right:1px solid var(--line);height:100%;min-height:100vh;display:flex;flex-direction:column;padding:0 16px}
-header,.row,button,nav div,.credit,.brand,.person,.table b,.table div{display:flex;align-items:center;gap:12px}
+header,.row,button,nav div,.credit,.brand,.table b,.table div{display:flex;align-items:center;gap:12px}
 .brand{justify-content:space-between;height:81px;margin:0 9px 22px}
 .logo{font:italic 35px 'Times New Roman',serif;letter-spacing:-.7px}
 svg{height:19px;width:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -22,9 +22,16 @@ nav .active svg{stroke-width:2}
 .credits{padding:16px 13px 26px;font-size:13px;font-weight:500}
 .credit{justify-content:space-between}
 .bar{background:var(--navy);height:5px;border-radius:4px;margin:12px 0 7px}
-.person{border-top:1px solid var(--line);padding:21px 9px;font-weight:600}
-small{display:block;color:var(--secondary);font-size:12px;font-weight:400;margin-top:4px}
-.avatar{border-radius:50%;background:#e1e5f1;color:var(--navy);width:36px;height:36px;display:grid;place-items:center;font-size:13px;font-weight:600}
+#profile{height:44px;gap:6px;border-radius:8px;padding:0 9px}
+#profile:hover,#profile:active,#profile:has(+ :popover-open){background:#f3f4f6}
+#profile:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+#profile svg{width:16px}
+#profile:has(+ :popover-open) svg{transform:rotate(180deg)}
+#account{position:absolute;inset:64px 36px auto auto;margin:0;padding:6px 16px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink);box-shadow:0 8px 24px #16245612}
+#account div{padding:13px 0}
+#account div+div{border-top:1px solid var(--line)}
+#account small{display:block;margin-top:5px;font-size:13px;font-weight:400;color:var(--secondary)}
+.number{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#f3f4f6;color:#454950;font-size:14px;font-weight:600}
 header{height:76px;padding:0 36px;border-bottom:1px solid var(--line);font-weight:600;gap:20px}
 header .row{gap:13px}
 header .row span{color:var(--secondary);font-weight:450}
@@ -75,15 +82,18 @@ h3{font-size:19px;margin:21px 0 7px}
  <div class="spacer"></div>
  <div class="help row"><i data-icon="help"></i>Help</div>
  <div class="credits"><div class="credit">Beta credits <span>100% left</span></div><div class="bar"></div></div>
- <div class="person"><span class="avatar">AM</span><div>Alex Morgan<small>Individual account</small></div></div>
 </aside>
 <div>
 <header>
  <div class="row"><i data-icon="user"></i><span>Personal</span><b class="slash">/</b>Dashboard</div>
  <div class="spacer"></div>
  <button class="action" disabled><i data-icon="plus"></i>New Configuration</button>
- <button aria-label="Notifications" disabled><i data-icon="bell"></i></button>
- <button class="avatar" aria-label="Alex Morgan profile" disabled>AM</button>
+ <button id="profile" popovertarget="account" aria-label="Alex M. account menu">Alex M.<i data-icon="chevron"></i></button>
+ <div id="account" popover role="group" aria-label="Account destinations">
+  <div>Account<small>Name, email, password reset, and account deletion</small></div>
+  <div>Usage<small>Usage history</small></div>
+  <div>Billing<small>Billing information</small></div>
+ </div>
 </header>
 <main>
  <h1>Welcome, Alex</h1>
@@ -101,9 +111,9 @@ h3{font-size:19px;margin:21px 0 7px}
  </section>
  <h2>Ways to get started</h2>
  <div class="cards">
-  <article><div class="row"><span class="icon"><i data-icon="layout"></i></span><i data-icon="arrow"></i></div><h3>Use a template</h3><p>Choose a prebuilt configuration and tailor it to your project.</p></article>
-  <article><div class="row"><span class="icon"><i data-icon="upload"></i></span><i data-icon="arrow"></i></div><h3>Import a schema</h3><p>Bring in your existing table structure from a file.</p></article>
-  <article><div class="row"><span class="icon"><i data-icon="spark"></i></span><i data-icon="arrow"></i></div><h3>Start from scratch</h3><p>Build manually or describe what you need to dave, your AI assistant.</p></article>
+  <article><div class="row"><span class="icon"><i data-icon="layout"></i></span><span class="number">1</span></div><h3>Use a template</h3><p>Choose a prebuilt configuration and tailor it to your project.</p></article>
+  <article><div class="row"><span class="icon"><i data-icon="upload"></i></span><span class="number">2</span></div><h3>Import a schema</h3><p>Bring in your existing table structure from a file.</p></article>
+  <article><div class="row"><span class="icon"><i data-icon="spark"></i></span><span class="number">3</span></div><h3>Start from scratch</h3><p>Build manually or describe what you need to dave, your AI assistant.</p></article>
  </div>
 </main>
 </div>
@@ -126,7 +136,7 @@ const paths={
  users:'M5 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M2 21V19Q2 15 7 15H11Q16 15 16 19V21 M16 3Q22 7 16 11M19 15Q22 16 22 21',
  help:'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0 M9 9C9 5 16 5 15 10Q15 11 12 13V14 M12 17h.1',
  plus:'M4 12H20M12 4V20',
- bell:'M5 10a7 7 0 0 1 14 0Q19 15 21 17H3Q5 15 5 10Z M10 20Q12 23 14 20',
+ chevron:'M6 9L12 15L18 9',
  arrow:'M4 12H20M14 6L20 12L14 18',table:'M3 4H21V20H3Z M3 10H21 M3 15H21 M10 10V20',
  key:'M13 7a5 5 0 1 0 10 0a5 5 0 1 0-10 0 M14 10L3 21H8V18H11V15',
  link:'M10 13Q13 16 17 12L21 8A4 4 0 0 0 15 2L12 5M14 11Q11 8 7 12L3 16A4 4 0 0 0 9 22L12 19',
