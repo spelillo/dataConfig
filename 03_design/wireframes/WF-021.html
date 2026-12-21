@@ -100,7 +100,35 @@ dialog::backdrop{background:#11182740}
 dialog p{margin:12px 0}
 dialog button{border:1px solid var(--line);border-radius:8px;padding:11px 14px;margin-left:auto}
 @media(max-width:1350px){main{padding-inline:22px}.layout{grid-template-columns:minmax(0,1fr) 308px;gap:16px}th,td{padding-inline:10px}}
-[hidden]{display:none}</style>
+.ready .edit{display:none}
+.ready #state,.confirmed{background:#edf8f1;color:#1b623e}
+.ready .summary h2{display:flex;align-items:center;justify-content:space-between}
+.ready .summary h2::after{content:"Read only";font:500 12px Inter,sans-serif;letter-spacing:0;color:var(--secondary)}
+#run{font-size:13px;overflow:hidden;display:flex;flex-direction:column}
+.confirmed{padding:15px 21px;border-bottom:1px solid #d8ecdf;gap:10px}
+.confirmed p{color:#306249;margin-top:2px}
+.controls{display:flex;flex-direction:column;justify-content:space-between;padding:19px 21px 21px;flex:1;gap:13px}
+.controls h2:focus{outline:none}
+.controls button[type=reset]{color:var(--navy);font-size:12px;font-weight:550}
+.controls button[type=reset]:hover{text-decoration:underline}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.timeframe{grid-template-columns:1.7fr 1fr}
+.pair label,legend{font-weight:550}
+#run select,#run input:not([type=checkbox]){display:block;margin-top:6px;width:100%;min-width:0;border:1px solid #d6d9de;background:white;color:#171717;font:400 13px Inter,sans-serif;border-radius:7px;height:36px;padding:0 9px}
+#run input:focus-visible,#run select:focus-visible{outline:2px solid var(--navy);outline-offset:1px}
+#run input[type=checkbox]{margin:0;width:15px;height:15px;accent-color:var(--navy)}
+fieldset,legend{margin:0;padding:0;border:0}
+fieldset label{display:flex;gap:8px;align-items:center;cursor:pointer}
+#counts .row{justify-content:space-between;margin-top:8px}
+#counts .row input[type=text]{width:106px;text-align:right;margin:0;height:32px}
+#counts .row input:disabled{opacity:.5}
+.total,.formats{justify-content:space-between;margin-top:12px}
+.total{border-top:1px solid var(--line);padding:11px 10px 0 0}
+output{font-weight:600;font-variant-numeric:tabular-nums}
+.formats label{gap:5px}
+#note{font-size:12px;line-height:1.5;color:var(--secondary)}
+.controls .action{margin:0;font-size:14px}
+[hidden]{display:none!important}</style>
 <body>
 <aside>
  <div class="brand"><span class="logo"><strong>data</strong>Config</span><button aria-label="Collapse sidebar" disabled><i data-icon="panel"></i></button></div>
@@ -164,6 +192,36 @@ dialog button{border:1px solid var(--line);border-radius:8px;padding:11px 14px;m
     <button class="action" disabled>Generate Data</button>
    </section>
   </div>
+  <form id="run" class="box" hidden>
+   <div class="confirmed row" role="status"><i data-icon="saved"></i><div><strong>Retail Orders v1 approved</strong><p>No run has started.</p></div></div>
+   <div class="controls">
+    <div class="row"><h2 tabindex="-1">Run settings</h2><span class="spacer"></span><button type="reset">Reset</button></div>
+    <div class="pair">
+     <label>Run type<select><option>Full dataset</option><option>Sample / test</option></select></label>
+     <label>Scenario<select><option>Baseline</option><option>Holiday rush</option></select></label>
+    </div>
+    <div class="pair timeframe">
+     <label>Period<select><option>Jan – Dec 2026</option><option>Jan – Jun 2026</option><option>Jul – Dec 2026</option></select></label>
+     <label>Seed<input required type="number" value="42"></label>
+    </div>
+    <fieldset>
+     <legend>Tables and rows</legend>
+     <div id="counts"></div>
+     <div class="row total"><strong>Total rows</strong><output>100,000</output></div>
+    </fieldset>
+    <fieldset>
+     <legend>Output formats</legend>
+     <div class="row formats">
+      <label><input type="checkbox" checked>CSV</label>
+      <label><input type="checkbox">SQL</label>
+      <label><input type="checkbox">Excel</label>
+      <label><input type="checkbox">JSON</label>
+     </div>
+    </fieldset>
+    <div id="note" role="status">Check dependencies, storage, and beta credits before generating data.</div>
+    <button class="action">Run preflight <i data-icon="arrow"></i></button>
+   </div>
+  </form>
  </div>
 </main></div>
 <dialog aria-labelledby="dialog-title">
@@ -211,13 +269,45 @@ preview('Orders');
 const dialog=document.querySelector('dialog');
 const approve=document.querySelector('#approve');
 approve.onclick=()=>dialog.showModal();
+const run=document.querySelector('#run');
+const note=document.querySelector('#note');
+const initialNote=note.textContent;
+const counts=document.querySelector('#counts');
+counts.innerHTML=['Customers','Orders','Items'].map((name,i)=>
+ '<div class="row"><label><input type="checkbox" checked>'+name+'</label><input aria-label="'+name+' rows" required type="text" inputmode="numeric" value="'+['10,000','30,000','60,000'][i]+'"></div>').join('');
+const rows=[...counts.children];
+function recalculate(){
+ let total=0;
+ for(const row of rows){
+  const [toggle,amount]=row.querySelectorAll('input');
+  amount.disabled=!toggle.checked;
+  if(amount.disabled)continue;
+  const count=Number(amount.value.replaceAll(',',''));
+  const valid=/^(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)$/.test(amount.value)&&Number.isSafeInteger(count)&&count>0;
+  amount.setCustomValidity(valid?'':'Enter a positive whole number.');
+  total+=valid?count:NaN;
+ }
+ run.querySelector('output').textContent=Number.isSafeInteger(total)?total.toLocaleString('en-US'):'—';
+ note.textContent=initialNote;
+}
+run.oninput=recalculate;
+run.onreset=()=>requestAnimationFrame(recalculate);
+run.onsubmit=event=>{
+ event.preventDefault();
+ const [customers,orders,items]=rows.map(row=>row.querySelector('input').checked);
+ if(!customers&&!orders&&!items)note.textContent='Select at least one table.';
+ else if((items&&!orders)||(orders&&!customers))note.textContent='Items require Orders, and Orders require Customers. Include the parent tables to continue.';
+ else if(!run.querySelector('.formats :checked'))note.textContent='Select at least one output format.';
+ else note.textContent='Demo only. Live preflight is unavailable. No run has started.';
+};
 dialog.onclose=()=>{
  if(dialog.returnValue!=='approve')return;
+ document.querySelector('main').classList.add('ready');
  document.querySelector('#state').textContent='Ready';
- document.querySelector('#message').textContent='Retail Orders v1 is Ready. No run has started.';
- approve.hidden=true;
- document.querySelector('.locked svg').remove();
- document.querySelector('#instructions').textContent='Run setup and preflight follow in the next wireframes. Generate Data stays disabled in this demo.';
+ document.querySelector('#sections').closest('.summary').setAttribute('aria-label','Read-only configuration');
+ approve.parentElement.parentElement.hidden=true;
+ run.hidden=false;
+ run.querySelector('h2').focus({preventScroll:true});
 };
 const paths={
  info:'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0 M12 11v6M12 7v.4',
