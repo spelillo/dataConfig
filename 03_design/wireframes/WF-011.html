@@ -38,7 +38,7 @@ header .row span{color:var(--secondary);font-weight:450}
 .action{border-radius:8px;background:#111;color:white;padding:0 17px;height:44px;gap:9px;font-weight:550}
 header .action{background:white;border:1px solid #d9dadd;color:#171717;height:39px;box-shadow:0 1px 2px #00000009;font-size:13px;padding:0 13px}
 .action svg{width:17px}
-main{padding:30px 36px}
+main{padding:30px 36px 20px}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{font:400 30px 'Cal Sans',Inter,sans-serif;letter-spacing:-.4px}
 h2{font-size:24px}
@@ -71,7 +71,7 @@ td:nth-child(2){width:24%}
 td:nth-child(n+3),th:nth-child(n+3){text-align:center;width:11%}
 td .row{gap:8px}
 td svg{color:#646b76}
-td:last-child svg{stroke-width:3.5;color:#414853}
+tbody td:last-child svg{stroke-width:3.5;color:#414853}
 td .primary svg{color:#996809}
 td:nth-child(2) svg:last-child{margin-left:auto}
 input{accent-color:var(--navy);height:15px;width:15px;vertical-align:middle;pointer-events:none}
@@ -79,7 +79,6 @@ tfoot td{font-weight:550}
 .secondary{font-weight:500;font-size:13px;border:1px solid var(--line);height:40px;padding:0 14px;border-radius:8px}
 .chat{border:1px solid #dfe1e6;border-radius:12px;display:flex;flex-direction:column;font-size:13px}
 .chat>div:first-child{padding:15px 17px;border-bottom:1px solid var(--line);gap:8px}
-.chat .spark{display:grid;place-items:center;background:#fff3d5;color:#624709;width:29px;height:29px;border-radius:8px}
 .chat p{margin:0 18px;color:#333943;line-height:1.65}
 .chat .question{padding:12px 14px;margin:22px 17px 20px 48px;border-radius:12px 12px 3px 12px;background:#f2f3f5;color:#111}
 .chat strong{font-weight:600}
@@ -91,6 +90,33 @@ button:enabled:hover{background:#f1f2f5}
 button:focus-visible{outline:3px solid var(--navy)}
 [hidden]{display:none}
 .workspace:has(.chat[hidden]){grid-template-columns:1fr}
+tfoot td{height:64px}
+tfoot .row{gap:10px}
+tfoot .secondary{background:#f5f5f5;border:1px solid #111;color:#111;height:36px;gap:7px;font-weight:550}
+#add{color:black;border-color:black}
+tfoot button svg{stroke-width:1.8;color:inherit}
+#suggest{background:#e9edf7;color:var(--navy);border-color:var(--navy)}
+#suggest svg{fill:rgb(22 36 86 / 18%);stroke:var(--navy);width:18px;height:18px}
+#add:hover,#suggest:hover{filter:brightness(.95)}
+.more{margin:auto;width:36px;height:36px;border-radius:8px}
+tbody td:first-child{max-width:240px;overflow-wrap:anywhere}
+dialog,#options{border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 40px #080e2120;padding:26px;width:454px;color:var(--ink)}
+dialog::backdrop{background:#080e2140}
+dialog p,dialog small{display:block;margin-top:7px;color:var(--secondary);line-height:1.5}
+dialog label{display:block;font-weight:550;margin-top:20px}
+dialog input:not([type=checkbox]),dialog select{width:100%;font:inherit;font-weight:400;border:1px solid #afb3bb;padding:10px;border-radius:8px;margin-top:8px}
+dialog input{pointer-events:auto;height:auto}
+dialog input[type=checkbox]{width:16px;height:16px;margin:0 5px 0 0}
+dialog footer{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:26px}
+dialog .action:enabled:hover{background:#303030}
+dialog button:disabled,#options button:disabled{opacity:.5;cursor:not-allowed}
+#choices label{display:flex;align-items:center;gap:6px;padding:14px 0;margin:0;border-bottom:1px solid var(--line)}
+#choices span{margin-left:auto;color:var(--secondary);font-weight:400}
+#options{inset:auto;margin:0;width:150px;padding:6px;border-radius:10px;transform:translateX(-100%)}
+#options button{width:100%;justify-content:start;padding:10px;border-radius:6px}
+#remove,#destroy{color:#a32323}
+#destroy{background:#fff0ef}
+#destroy:hover{background:#ffdede}
 </style>
 <body>
 <aside>
@@ -117,7 +143,7 @@ button:focus-visible{outline:3px solid var(--navy)}
  </div>
 </header>
 <main>
- <div class="row"><h1>Retail Orders</h1><span class="tag">v1</span><span class="tag">Draft</span><div class="spacer"></div><span class="row saved"><i data-icon="saved"></i>Saved</span><button class="secondary" id="open" hidden><i data-icon="spark"></i>Ask dave</button></div>
+ <div class="row"><h1>Retail Orders</h1><span class="tag">v1</span><span class="tag">Draft</span><div class="spacer"></div><span class="row saved" role="status"><i data-icon="saved"></i>Saved</span><button class="secondary" id="open" hidden><i data-icon="spark"></i>Ask dave</button></div>
  <div class="steps" aria-label="Configuration steps"></div>
  <div class="workspace">
   <section class="editor">
@@ -130,14 +156,17 @@ button:focus-visible{outline:3px solid var(--navy)}
     <span class="row add"><i data-icon="plus"></i>Add table</span>
    </div>
    <table aria-label="Customers fields">
-    <thead><tr><th>Field name</th><th>Data type</th><th>Required</th><th>Unique</th><th>Key</th><th aria-label="Actions"></th></tr></thead>
+    <thead><tr><th>Field name</th><th>Data type</th><th>Required</th><th>Unique</th><th>Key</th><th>Actions</th></tr></thead>
     <tbody></tbody>
-    <tfoot><tr><td colspan="6"><div class="row"><i data-icon="plus"></i>Add field</div></td></tr></tfoot>
+    <tfoot><tr><td colspan="6"><div class="row">
+     <button class="secondary" id="add" aria-haspopup="dialog"><i data-icon="plus"></i>Add field</button>
+     <button class="secondary" id="suggest" aria-haspopup="dialog"><i data-icon="spark"></i>Suggest fields</button>
+    </div></td></tr></tfoot>
    </table>
    <div class="row"><button disabled class="secondary">Save and exit</button><div class="spacer"></div><button disabled class="action">Next: Relationships <i data-icon="arrow"></i></button></div>
   </section>
   <section class="chat" aria-label="dave AI assistant">
-   <div class="row"><span class="spark"><i data-icon="spark"></i></span><h3>dave</h3><span class="tag">AI assistant</span><div class="spacer"></div><button id="close" aria-label="Collapse dave"><i data-icon="panel"></i></button></div>
+   <div class="row"><h3>dave</h3><span class="tag">AI assistant</span><div class="spacer"></div><button id="close" aria-label="Collapse dave"><i data-icon="panel"></i></button></div>
    <p class="question">Why use customer_id as the primary key?</p>
    <p>Each customer needs an ID that’s unique and never blank. That’s why <strong>Required</strong> and <strong>Unique</strong> are checked for <strong>customer_id</strong>.</p>
    <p class="reply">In Relationships, you can use this ID to link each order to the customer who placed it.</p>
@@ -146,6 +175,32 @@ button:focus-visible{outline:3px solid var(--navy)}
   </section>
  </div>
 </main></div>
+<dialog id="manual" aria-labelledby="manual-title">
+ <form id="definition">
+  <h2 id="manual-title">Add field</h2>
+  <p>Customers · Retail Orders</p>
+  <label>Field name<input name="field" required autofocus maxlength="48" pattern="[A-Za-z_][A-Za-z0-9_]*" placeholder="e.g. postal_code" aria-describedby="hint"></label>
+  <small id="hint">Use letters, numbers and underscores. Start with a letter or underscore.</small>
+  <label>Data type<select name="kind"><option>Text</option><option>Integer</option><option>Decimal</option><option>Date</option><option>Timestamp</option><option>Boolean</option></select></label>
+  <div class="row"><label><input type="checkbox" name="mandatory"> Required</label><label><input type="checkbox" name="distinct"> Unique</label></div>
+  <p id="key-note" hidden>Primary keys must be required and unique.</p>
+  <footer><button type="button" class="secondary" data-cancel>Cancel</button><button class="action" id="submit-field">Add field</button></footer>
+ </form>
+</dialog>
+<dialog id="suggestions" aria-labelledby="suggest-title">
+ <h2 id="suggest-title">Suggested fields for Customers</h2>
+ <p>AI suggestions from dave. Choose which optional fields to add.</p>
+ <div id="choices"></div>
+ <footer><button class="secondary" data-cancel>Cancel</button><button class="action" id="apply">Add selected</button></footer>
+</dialog>
+<div id="options" popover>
+ <button id="edit">Edit field</button><button id="remove">Delete field</button>
+</div>
+<dialog id="confirm" aria-labelledby="delete-title">
+ <h2 id="delete-title">Delete field?</h2>
+ <p id="impact"></p>
+ <footer><button class="secondary" data-cancel autofocus>Cancel</button><button class="action" id="destroy">Delete field</button></footer>
+</dialog>
 <script>
 const steps=['Structure','Relationships','Data Rules','Distributions & Behavior','Generation Preferences'];
 document.querySelector('.steps').innerHTML=steps.map((label,i)=>
@@ -158,10 +213,93 @@ const fields=[
 function check(label,value){
  return '<td><input aria-readonly="true" type="checkbox" aria-label="'+label+'" tabindex="-1" onclick="return false" '+(value?'checked':'')+'></td>';
 }
-document.querySelector('tbody').innerHTML=fields.map(([name,type,required,unique],i)=>
- '<tr><td>'+name+'</td><td><div class="row"><i data-icon="'+({Text:'type',Integer:'hash',Timestamp:'clock'}[type])+'"></i>'+type+'<i data-icon="chevron"></i></div></td>'+
+const find = selector => document.querySelector(selector);
+const bodyRows = find('tbody');
+const manual = find('#manual'), form = find('#definition'), options = find('#options');
+const suggestions = find('#suggestions'), apply = find('#apply');
+const nameInput = form.elements.field;
+let selected;
+function renderFields(){
+ bodyRows.innerHTML=fields.map(([name,type,required,unique],i)=>
+ '<tr><td>'+name+'</td><td><div class="row"><i data-icon="'+({Text:'type',Integer:'hash',Timestamp:'clock',Date:'clock',Boolean:'saved',Decimal:'hash'}[type])+'"></i>'+type+'<i data-icon="chevron"></i></div></td>'+
  check(name+' required',required)+check(name+' unique',unique)+
- '<td>'+(i?'—':'<span class="primary" role="img" aria-label="Primary key"><i data-icon="key"></i></span>')+'</td><td><i data-icon="more"></i></td></tr>').join('');
+ '<td>'+(i?'—':'<span class="primary" role="img" aria-label="Primary key"><i data-icon="key"></i></span>')+'</td><td><button class="more" aria-label="Actions for '+name+'" popovertarget="options"><i data-icon="more"></i></button></td></tr>').join('');
+ drawIcons();
+}
+function update(message,index){
+ renderFields();
+ find('.saved').textContent=message+' · Demo only';
+ (bodyRows.rows[index]?.querySelector('button') || find('#add')).focus();
+}
+bodyRows.onclick=event=>{
+ const button=event.target.closest('.more');
+ if(!button)return;
+ selected=button.closest('tr').sectionRowIndex;
+ const rect=button.getBoundingClientRect();
+ options.style.left=rect.right+'px';
+ options.style.top=Math.min(rect.bottom,innerHeight-105)+"px";
+ find('#remove').disabled=selected===0;
+ find('#remove').title=selected===0?'Replace the primary key before deleting it.':'';
+};
+function editField(index){
+ selected=index;
+ const [name,kind,required,unique]=fields[index] || ['', 'Text', false,false];
+ find('#manual-title').textContent=index<0?'Add field':'Edit field';
+ find('#submit-field').textContent=index<0?'Add field':'Save changes';
+ nameInput.value=name;
+ nameInput.setCustomValidity('');
+ form.elements.kind.value=kind;
+ form.elements.mandatory.checked=required;
+ form.elements.distinct.checked=unique;
+ form.elements.mandatory.disabled=form.elements.distinct.disabled=index===0;
+ find('#key-note').hidden=index!==0;
+ manual.showModal();
+}
+find('#add').onclick=()=>editField(-1);
+find('#edit').onclick=()=>{options.hidePopover();editField(selected)};
+nameInput.oninput=()=>nameInput.setCustomValidity('');
+const exists=name=>fields.some(([n],i)=>i!==selected && n.toLowerCase()===name.toLowerCase());
+form.onsubmit=event=>{
+ event.preventDefault();
+ if(exists(nameInput.value)){
+  nameInput.setCustomValidity('This field already exists in Customers. Choose another name.');
+  nameInput.reportValidity();
+  return;
+ }
+ const index=selected<0?fields.length:selected;
+ fields[index]=[nameInput.value,form.elements.kind.value,form.elements.mandatory.checked,form.elements.distinct.checked];
+ manual.close();
+ update(selected<0?'Field added':'Field updated',index);
+};
+find('#remove').onclick=()=>{
+ options.hidePopover();
+ find('#impact').textContent='Remove '+fields[selected][0]+' from Customers? No relationships have been defined in this draft.';
+ find('#confirm').showModal();
+};
+find('#destroy').onclick=()=>{
+ fields.splice(selected,1);
+ find('#confirm').close();
+ update('Field deleted',Math.min(selected,fields.length-1));
+};
+const ideas=[['postal_code','Text'],['country','Text'],['date_of_birth','Date'],['loyalty_points','Integer']];
+const choices=find('#choices');
+find('#suggest').onclick=()=>{
+ selected=-1;
+ choices.innerHTML=ideas.filter(([name])=>!exists(name)).map(([name,type])=>
+  '<label><input type="checkbox" value="'+name+'">'+name+'<span>'+type+'</span></label>').join('') || '<p>All suggested fields are already in Customers.</p>';
+ apply.disabled=true;
+ suggestions.showModal();
+};
+choices.onchange=()=>apply.disabled=!choices.querySelector(':checked');
+apply.onclick=()=>{
+ const first=fields.length;
+ for(const [name,type] of ideas){
+  if(choices.querySelector('input[value="'+name+'"]:checked'))fields.push([name,type,false,false]);
+ }
+ suggestions.close();
+ update(fields.length-first===1?'Field added':'Fields added',first);
+};
+for(const button of document.querySelectorAll('[data-cancel]'))button.onclick=()=>button.closest('dialog').close();
 const openPanel=document.querySelector('#open'), closePanel=document.querySelector('#close');
 function setPanel(show){
  document.querySelector('.chat').hidden=!show;
@@ -190,8 +328,11 @@ const paths={
  layout:'M3 4H21V20H3ZM3 10H21M10 10V20',upload:'M4 15V20H20V15M12 15V3M7 8L12 3L17 8',
  spark:'M10 4Q11 12 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 4ZM19 2V8M16 5H22'
 };
+function drawIcons(){
 for(const icon of document.querySelectorAll('i')){
  icon.outerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[icon.dataset.icon]+'"/></svg>';
 }
+}
+renderFields();
 </script>
 </body></html>
