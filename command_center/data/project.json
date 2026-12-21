@@ -1188,6 +1188,30 @@
               "name": "WF-033.png",
               "path": "03_design/wireframes/WF-033.png",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-033.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-034-retrieved.png",
+              "path": "03_design/wireframes/WF-034-retrieved.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-034-retrieved.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-034.html",
+              "path": "03_design/wireframes/WF-034.html",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-034.html"
+            },
+            {
+              "type": "file",
+              "name": "WF-034.md",
+              "path": "03_design/wireframes/WF-034.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-034.md"
+            },
+            {
+              "type": "file",
+              "name": "WF-034.png",
+              "path": "03_design/wireframes/WF-034.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-034.png"
             }
           ]
         },
@@ -2826,6 +2850,36 @@
       "from": "03_design/wireframes/WF-033.md",
       "to": "03_design/wireframes/WF-033.png",
       "tooltip": "Desktop preview at 1440 × 900."
+    },
+    {
+      "kind": "informs",
+      "from": "03_design/wireframes/WF-033.md",
+      "to": "03_design/wireframes/WF-034.md",
+      "tooltip": "Open the retained GEN-1048 event for DS-1048."
+    },
+    {
+      "kind": "informs",
+      "from": "03_design/user-flows/030-generation.md",
+      "to": "03_design/wireframes/WF-034.md",
+      "tooltip": "P-263 governs generation history and repeat retrieval."
+    },
+    {
+      "kind": "informs",
+      "from": "03_design/wireframes/WF-034.md",
+      "to": "03_design/wireframes/WF-034.html",
+      "tooltip": "Search personal history and retrieve the saved ZIP."
+    },
+    {
+      "kind": "informs",
+      "from": "03_design/wireframes/WF-034.md",
+      "to": "03_design/wireframes/WF-034.png",
+      "tooltip": "Desktop Generation History at 1440 × 900."
+    },
+    {
+      "kind": "informs",
+      "from": "03_design/wireframes/WF-034.md",
+      "to": "03_design/wireframes/WF-034-retrieved.png",
+      "tooltip": "Repeat download handoff for the same dataset."
     }
   ]
 }

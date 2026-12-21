@@ -249,7 +249,7 @@ nav a{display:flex;align-items:center;gap:12px;width:100%;height:43px;padding:0 
    <p class="file-name">retail-orders-v1-DS-1048.zip</p>
    <p style="font-size:12px;margin-top:10px">ZIP integrity is verified during retrieval.</p>
    <hr class="break">
-   <div class="links"><button data-destination="config"><i data-icon="layers"></i>View configuration<i data-icon="arrow"></i></button><button data-destination="history"><i data-icon="history"></i>View history<i data-icon="arrow"></i></button></div>
+   <div class="links"><button data-destination="config"><i data-icon="layers"></i>View configuration<i data-icon="arrow"></i></button><button id="view-history"><i data-icon="history"></i>View history<i data-icon="arrow"></i></button></div>
   </section>
  </div>
 </main></div>
@@ -325,6 +325,7 @@ paths.close="M6 6l12 12M6 18L18 6";
 for(const icon of document.querySelectorAll('i')){
  icon.outerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[icon.dataset.icon]+'"/></svg>';
 }
+document.querySelector('#view-history').onclick=()=>location.assign('WF-034.html?q=GEN-1048');
 const destinations = {
  workbench:['Workbench','Open your personal Configurations list, including Retail Orders v1.'],
  datasets:['Datasets','Open your personal dataset inventory, including DS-1048.'],
@@ -332,7 +333,6 @@ const destinations = {
  help:['Help','Open dataConfig support and guidance.'],
  new:['New Configuration','Open the Workbench creation choices: template, schema import or start from scratch.'],
  config:['View configuration','Open immutable Retail Orders v1 in the personal Workbench.'],
- history:['View history','Open retained generation event GEN-1048 for Retail Orders v1.'],
  account:['Account','Manage your personal account details.'],
  usage:['Usage','Open your dedicated usage history and beta credit details.'],
  billing:['Billing','Open your billing information.']
