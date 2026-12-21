@@ -27,10 +27,9 @@ nav .active svg{stroke-width:2}
 #profile:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
 #profile svg{width:16px}
 #profile:has(+ :popover-open) svg{transform:rotate(180deg)}
-#account{position:absolute;inset:64px 36px auto auto;margin:0;padding:6px 16px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink);box-shadow:0 8px 24px #16245612}
+#account{width:164px;position:absolute;inset:64px 36px auto auto;margin:0;padding:6px 16px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink);box-shadow:0 8px 24px #16245612}
 #account div{padding:13px 0}
 #account div+div{border-top:1px solid var(--line)}
-#account small{display:block;margin-top:5px;font-size:13px;font-weight:400;color:var(--secondary)}
 .number{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#f3f4f6;color:#454950;font-size:14px;font-weight:600}
 header{height:76px;padding:0 36px;border-bottom:1px solid var(--line);font-weight:600;gap:20px}
 header .row{gap:13px}
@@ -90,9 +89,9 @@ h3{font-size:19px;margin:21px 0 7px}
  <button class="action" disabled><i data-icon="plus"></i>New Configuration</button>
  <button id="profile" popovertarget="account" aria-label="Alex M. account menu">Alex M.<i data-icon="chevron"></i></button>
  <div id="account" popover role="group" aria-label="Account destinations">
-  <div>Account<small>Name, email, password reset, and account deletion</small></div>
-  <div>Usage<small>Usage history</small></div>
-  <div>Billing<small>Billing information</small></div>
+  <div>Account</div>
+  <div>Usage</div>
+  <div>Billing</div>
  </div>
 </header>
 <main>
