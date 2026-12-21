@@ -1,6 +1,6 @@
 # Session 030 Part C · Lifecycle and cross-flow reconciliation
 
-**Items 10–11 · Phases 3.18–3.19 · A approved under P-265, B–D pending CEO review.** Remove obsolete work, keep the correct result, manage storage and close an account with explicit scope.
+**Items 10–11 · Phases 3.18–3.19 · A–B approved under P-265–267, C–D pending CEO review.** Remove obsolete work, keep the correct result, manage storage and close an account with explicit scope.
 
 [Flow inventory](inventory.md) UF-03–04, UF-34–40 · [Part C decisions](030-dataset-management.md) · [Generation decisions](030-generation.md)
 
@@ -18,9 +18,9 @@ Allow configuration and history deletion for the personal owner or current Site 
 
 ## B · Close an account
 
-**P-266 · CEO direction on the closure summary.** Show only what will be deleted. Omit any mention of preserved resources. The rest of Phase 3.18 B awaits approval.
+**P-266 · CEO direction on the closure summary.** Show only what will be deleted. Omit any mention of preserved resources.
 
-**Proposed review.** From Profile and settings, verify identity again. Present required actions before final review. Under “What will be deleted”, list only applicable items for this account.
+**P-267 · CEO approved the revised account closure flow (UF-37).** From Profile and settings, verify identity again. Present required actions before final review. Under “What will be deleted”, list only applicable items for this account.
 
 - Personal configurations and all versions
 - Personal datasets and ZIP files
@@ -30,7 +30,7 @@ Allow configuration and history deletion for the personal owner or current Site 
 
 **Internal rules.** Approved abstracted shared Library knowledge and independent copies survive.
 
-For organization members, preserve organization-owned resources and apply Site Owner succession under P-178/181/182 and P-253. The Organization Owner must complete accepted ownership transfer before voluntary closure under P-254; billing visibility follows the current Owner under P-255. Show required ownership handoffs separately before the deletion summary. Finish or explicitly stop active generation before voluntary closure. Require typed DELETE and separate Close account confirmation. On verified acceptance revoke account access immediately and apply the 30-day purge. Sign out and acknowledge closure without private content. Unavailable succession, attribution after closure, legal exceptions and support/incident retention need policy decisions before affected cases proceed.
+For organization members, preserve organization-owned resources and apply Site Owner succession under P-178/181/182 and P-253. The Organization Owner must complete accepted ownership transfer before voluntary closure under P-254; billing visibility follows the current Owner under P-255. Show required ownership handoffs separately before the deletion summary. Finish or explicitly stop active generation before voluntary closure. Explain that closure is permanent, access ends immediately and deletion completes within 30 calendar days. Require typed DELETE and a separate **Permanently Close Account** confirmation. Offer Cancel. On verified acceptance revoke account access immediately and apply the 30-day purge. Sign out and acknowledge closure without private content. Unavailable succession, attribution after closure, legal exceptions and support/incident retention need policy decisions before affected cases proceed.
 
 ## C · Manage limits, inactivity and contribution
 
@@ -42,7 +42,7 @@ For organization members, preserve organization-owned resources and apply Site O
 
 Confirm remaining organization form proposals from [3.13](030-dataset-management.md#313--organization-registration-and-membership). Reuse verified registration methods and basic identity fields. Make discovery opt-in by Owner or exact organization code. For immediate self-service creation require a recognizable name, optional description, distinct ID and initial Owner assignment. No company affiliation check, purchase or routine CISO preapproval. Preserve membership-only access, P-247–255 and [Session 029](../../02_research/sessions/029-organization-purchasing.md).
 
-P-265 adds UF-34 and UF-36, bringing approved or delegated coverage to 35 of 41 main paths. Six remain proposed (UF-03–04 and UF-37–40). UF-35 was approved previously. Approval would complete main-path mapping only.
+P-265–267 cover UF-34, UF-36 and UF-37, bringing approved or delegated coverage to 36 of 41 main paths. Five remain proposed (UF-03–04 and UF-38–40). UF-35 was approved previously. Approval would complete main-path mapping only.
 
 **Cross-flow checks.** Test each deletion scope, expired links, denied actions, ownership handoff, inactivity warning, privacy gate failure, interrupted submission and verified counters. Check keyboard navigation, 320 px layouts, focus return, explicit approvals and no private data after revocation. Build a requirement → flow → screen → pattern → test crosswalk. Wireframes, design system, prototype validation, feasibility and unresolved policy still precede Stage 04 readiness. No implementation or observed product outcomes.
 
