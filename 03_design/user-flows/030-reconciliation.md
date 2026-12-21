@@ -2,7 +2,7 @@
 
 **COO report to CEO through CoS · Design desk review**
 
-The CEO's approval of P-271 and P-272 brings approved or delegated main-path design coverage to **41 of 41** inventory IDs. This establishes the user-flow baseline for subsequent wireframes, design system and prototype work. Implementation readiness and observed customer outcomes remain outstanding. The decision requested is acceptance of the reconciled baseline for continued Design, subject to the unresolved cases below and the normal 03-R2 closeout.
+The CEO's approval of P-271 and P-272 brings approved or delegated main-path design coverage to **41 of 41** inventory IDs. This establishes the user-flow baseline for subsequent wireframes, design system and prototype work. Implementation readiness and observed customer outcomes remain outstanding. **P-273 · CEO accepted this baseline for continued Design.** The unresolved cases below carry forward through the [03-R2 handoff](030-dataset-management.md#next-session-handoff).
 
 ## Requirement to test crosswalk
 
@@ -15,7 +15,7 @@ The [requirements](../../01_product/requirements.md), [decision log](../../_shar
 | §8 · P-247–251, P-271 | UF-03 Find access | Restricted home, discovery, invitation and join request | Verified identity, search, request review, status | Non-opted-in organization absent from name search; exact code reveals only name and short ID; pending request grants no product access. |
 | §8 · P-248, P-272 | UF-04 Create organization | Create organization, confirmed workspace | Required name, optional description, reviewed submission | Blank name blocked; duplicate display name distinguishable by ID; one confirmed creation assigns initial Owner. Concurrent admission rechecks eligibility. |
 | §2, §4 · P-192–197 | UF-05 Establish context | Individual onboarding | Searchable dropdown, dynamic guidance, skip | Skip and proceed; choose Custom and multiple equal industries; one optional shared description. |
-| §4, §9 · Part C 3.11–3.12 delegated | UF-06 Profile and session | Account menu, Profile and settings, notification panel | Labelled menu, explicit save, switches, sign-out dialog | Reject a save and preserve valid edits; muting optional alerts keeps required notices; cancel sign-out and return to active run. |
+| §4, §9 · P-274–275 delegated | UF-06 Profile and session | Account menu, Profile and settings, notification panel | Labelled menu, explicit save, switches, sign-out dialog | Reject a save and preserve valid edits; muting optional alerts keeps required notices; cancel sign-out and return to active run. |
 | §4 · P-256 | UF-07 Enter Workbench | Configurations landing | Searchable resource table, empty/loading/retry | Resume Draft, inspect exact Ready version, deny stale Site link; retain search and focus on authorized return. |
 | §4 · P-256 | UF-08 Start template | New configuration, template chooser | Entry choices, assumptions review | Inspect template, adapt it and save an independent Draft; missing match permits blank start. |
 | §4 · P-256, 258, 270 | UF-09 Import | Import mapping, structure review | File picker, mapping table, default-off toggle | Unsupported file yields recovery; OFF transmits reviewed schema only, with zero rows. |
@@ -84,7 +84,7 @@ The CTO reviewed feasibility independently and found no blocking contradiction i
 
 ### Documentation reconciliation
 
-Apply the latest approved decisions where earlier documents describe organization applications, routine preapproval or unresolved voluntary organization switching. Part B §§3.8.1 and 3.8.4 and its handoff predate P-248 and P-252. CoS updated Lifecycle §3.19, inventory UF-03/04, Product §8 and the Design roadmap to reflect P-271–272 and the resulting coverage. Earlier session descriptions remain historical evidence; later approved decisions govern current behavior. Preserve remaining unresolved policy distinctions, including account recovery and unexpected interruption. Profile and notifications in Part C §§3.11–3.12 are CoS-delegated decisions for logging at 03-R2.
+Apply the latest approved decisions where earlier documents describe organization applications, routine preapproval or unresolved voluntary organization switching. Part B §§3.8.1 and 3.8.4 and its handoff predate P-248 and P-252. CoS updated Lifecycle §3.19, inventory UF-03/04, Product §8 and the Design roadmap to reflect P-271–272 and the resulting coverage. Earlier session descriptions remain historical evidence; later approved decisions govern current behavior. Preserve remaining unresolved policy distinctions, including account recovery and unexpected interruption. Profile and notifications in Part C §§3.11–3.12 were recorded under P-274–275 as delegated CoS decisions at 03-R2.
 
 ### Assignment and evidence
 

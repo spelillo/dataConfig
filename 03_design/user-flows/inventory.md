@@ -2,7 +2,7 @@
 
 **Session 030 · Design / User flows · COO**
 
-**Status:** All 41 main paths have approved or delegated direction. See [3.19 C](030-reconciliation.md) for cross-flow checks and open decisions. Flow IDs are stable references for subsequent walkthroughs, wireframes and prototypes. Product behavior comes from the linked decisions. The inventory anticipates the entire customer experience. Release sequencing remains governed by the [Product roadmap](../../01_product/roadmap.md).
+**Status:** P-273 accepts all 41 main paths for continued Design. P-274–275 record the delegated profile and notification decisions. See [3.19 C](030-reconciliation.md) for cross-flow checks and open decisions. Flow IDs are stable references for subsequent walkthroughs, wireframes and prototypes. Product behavior comes from the linked decisions. The inventory anticipates the entire customer experience. Release sequencing remains governed by the [Product roadmap](../../01_product/roadmap.md).
 
 ## Actors and entry points
 

@@ -2,7 +2,7 @@
 
 **Start with one repeatable job.** A tester needs linked records for a release, then needs a second dataset after a discount rule changes. The first design test is whether the tester can tell what was saved, what they approved, and which file belongs to each run. A successful first download alone misses the reason to keep a configuration.
 
-[Flow inventory](user-flows/inventory.md) · [First delivery and repeat](user-flows/first-delivery.md) · [Part A](user-flows/030-design-initialization.md) · [Part B](user-flows/030-personal-dashboard.md) · [Part C handoff](user-flows/030-personal-dashboard.md#next-session-handoff)
+[Flow inventory](user-flows/inventory.md) · [First delivery and repeat](user-flows/first-delivery.md) · [Part A](user-flows/030-design-initialization.md) · [Part B](user-flows/030-personal-dashboard.md) · [Part C closeout and handoff](user-flows/030-dataset-management.md#next-session-handoff)
 
 This is a proposed order of Design work. [Product scope](../01_product/requirements.md) and the [release roadmap](../01_product/roadmap.md) govern what ships. [Research 029](../02_research/sessions/029-organization-purchasing.md#next-session-handoff) supports starting now, while buyer authority, switching effort, support costs and performance remain unmeasured. The COO owns the experience across all four areas. CoS coordinates review and records decisions.
 
@@ -31,7 +31,7 @@ Work in small passes. Once the first path has been reviewed, its wireframes can 
 
 ## Current user flow coverage
 
-**41 of 41 main paths as of P-272.** The [3.19 C review](user-flows/030-reconciliation.md) maps each journey to its screen, interaction pattern and proposed test. Prior counts below record progress at each decision point. Exception handling and prototype validation remain open.
+**P-273 · CEO accepted all 41 main paths for continued Design.** The [3.19 C review](user-flows/030-reconciliation.md) maps each journey to its screen, interaction pattern and proposed test. Prior counts below record progress at each decision point. Exception handling and prototype validation remain open.
 
 ### Historical estimate after P-240
 
@@ -73,11 +73,11 @@ CEO direction after P-243. These numbers identify work items in the remaining se
 | Order | Work | Review |
 |---|---|---|
 | 1–2 | Customer feedback and security or privacy reporting | Approved in [3.10.4](user-flows/030-dataset-management.md#3104--feedback-and-security-or-privacy-reporting), separate destinations |
-| 3–4 | Profile and account controls, notifications and preferences | [3.11–3.12](user-flows/030-dataset-management.md#311--profile-and-account-controls) decided by CoS under delegation. Log decisions and rationale at 03-R2 closeout. |
+| 3–4 | Profile and account controls, notifications and preferences | [3.11–3.12](user-flows/030-dataset-management.md#311--profile-and-account-controls) decided by CoS under delegation. Recorded at 03-R2 under P-274–275. |
 | 5 | Organization registration and membership | [3.13](user-flows/030-dataset-management.md#313--organization-registration-and-membership) approved under P-247–255 and P-271–272. |
 | 6–7 | Workbench and configuration management plus the five configuration steps | [A–D approved](user-flows/030-workbench.md) under P-256–259 |
 | 8–9 | Generation, validation and interruption plus results, Generation History and repeat generation | [Approved under P-260–263](user-flows/030-generation.md). |
-| 10–11 | Remaining deletion, retention and account lifecycle workflows plus cross-flow reconciliation | [Combined report](user-flows/030-lifecycle.md) approved through P-272. See [3.19 C checks and open questions](user-flows/030-reconciliation.md). |
+| 10–11 | Remaining deletion, retention and account lifecycle workflows plus cross-flow reconciliation | [Combined report](user-flows/030-lifecycle.md) approved through P-273. See [3.19 C checks and open questions](user-flows/030-reconciliation.md). |
 
 ## Screen sequence and test coverage
 

@@ -173,6 +173,12 @@ These rules apply only to organization Sites. Individual Sites retain the Sessio
 - [P-190](../03_design/user-flows/030-design-initialization.md#individual-registration-password-field) requires one password field with a Show/Hide toggle and no password confirmation field for individual email registration.
 - [P-191](../03_design/user-flows/030-design-initialization.md#email-verification) requires a 24-hour email verification link. The original registration tab automatically recognizes successful verification.
 
+### Delegated account experience decisions
+
+[P-274](../03_design/user-flows/030-dataset-management.md#311--profile-and-account-controls) keeps identity and sign-in method read-only in Profile. Save name and optional individual context changes explicitly. Preserve saved Drafts and confirm stopping an active run before sign-out. Recheck access on return.
+
+[P-275](../03_design/user-flows/030-dataset-management.md#312--notifications-and-preferences) separates optional in-app support, generation and Site alerts from required verification, security and retention messages. Use neutral summaries, independent read state, explicit preference saves and fresh access checks. Reading an update never authorizes a separate action.
+
 ## 10. Help and support
 
 [Session 030 Part C · P-235–237](../03_design/user-flows/030-dataset-management.md#3101--help-access-and-routing)

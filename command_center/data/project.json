@@ -34,9 +34,9 @@
     },
     {
       "type": "file",
-      "name": "skills-to-consider.txt",
-      "path": "skills-to-consider.txt",
-      "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/skills-to-consider.txt"
+      "name": "resources-to-consider.txt",
+      "path": "resources-to-consider.txt",
+      "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/resources-to-consider.txt"
     }
   ],
   "nodes": [
@@ -897,6 +897,12 @@
               "name": "CONTEXT.md",
               "path": "03_design/design-systems/CONTEXT.md",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/design-systems/CONTEXT.md"
+            },
+            {
+              "type": "file",
+              "name": "design_system.md",
+              "path": "03_design/design-systems/design_system.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/design-systems/design_system.md"
             }
           ]
         },
@@ -2307,7 +2313,7 @@
     },
     {
       "kind": "informs",
-      "tooltip": "Part C records P-232–234 for UF-35 and P-235–246 for UF-41. Items 3–4 are delegated. P-248 revises UF-04. P-249–251 cover organization invitations and admission. P-252–255 cover switching, departure, ownership and billing visibility.",
+      "tooltip": "Part C records P-232–234 for UF-35 and P-235–246 for UF-41. P-274–275 record delegated items 3–4. P-248 revises UF-04. P-249–251 cover organization invitations and admission. P-252–255 cover switching, departure, ownership and billing visibility.",
       "from": "03_design/user-flows/030-dataset-management.md",
       "to": "03_design/user-flows/inventory.md"
     },
@@ -2331,7 +2337,7 @@
     },
     {
       "kind": "informs",
-      "tooltip": "The approved Workbench flows cover UF-07\u201319 and UF-33.",
+      "tooltip": "The approved Workbench flows cover UF-07–19 and UF-33.",
       "from": "03_design/user-flows/030-workbench.md",
       "to": "03_design/user-flows/inventory.md"
     },
@@ -2388,6 +2394,42 @@
       "tooltip": "Lifecycle and registration approvals P-265–272.",
       "from": "03_design/user-flows/030-lifecycle.md",
       "to": "_shared/decision-log.md"
+    },
+    {
+      "kind": "records",
+      "tooltip": "P-273 accepts the 41-journey Design baseline.",
+      "from": "03_design/user-flows/030-reconciliation.md",
+      "to": "_shared/decision-log.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Product requirements govern journey checks.",
+      "from": "01_product/requirements.md",
+      "to": "03_design/user-flows/030-reconciliation.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization research informs access and purchasing boundaries.",
+      "from": "02_research/sessions/029-organization-purchasing.md",
+      "to": "03_design/user-flows/030-reconciliation.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Proposed Session 031 first-delivery and repeat wireframes.",
+      "from": "03_design/user-flows/030-reconciliation.md",
+      "to": "03_design/wireframes/CONTEXT.md"
+    },
+    {
+      "kind": "updates",
+      "tooltip": "03-R2 records desk scope and no batch release.",
+      "from": "03_design/user-flows/030-dataset-management.md",
+      "to": "02_research/prompt-log.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Part C closeout and downstream handoff.",
+      "from": "03_design/user-flows/030-reconciliation.md",
+      "to": "03_design/user-flows/030-dataset-management.md"
     }
   ]
 }

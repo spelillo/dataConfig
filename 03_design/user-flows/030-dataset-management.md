@@ -1,6 +1,8 @@
 # Session 030 Part C · Dataset Management and User Flow Planning
 
-Stage 03 · User flows · December 19, 2026 · **Open under [03-R1](../../_shared/codex-session-prompts.md#03-r1-design-session-starter-prompt)**
+Stage 03 · User flows · December 19–21, 2026 · **Closed under [03-R2](../../_shared/codex-session-prompts.md#03-r2-design-session-ender-prompt)**
+
+[Closeout and execution evidence](#session-030-part-c-closeout) · [Next Session Handoff](#next-session-handoff)
 
 ## 3.9.4 · Dataset Deletion Workflow
 
@@ -290,7 +292,7 @@ Keep the restricted form available to signed-in, restricted and signed-out visit
 
 ## Review sequence and closeout
 
-Follow the [Part C review order](../roadmap.md#part-c-review-order). Items 1–2 are approved. Items 3–4 are decided under delegation. At 03-R2, enter the choices and rationale from [3.11](#311--profile-and-account-controls) and [3.12](#312--notifications-and-preferences) in the decision log as delegated decisions, separate from CEO approvals. The CEO directed progression to [items 6–7](030-workbench.md). Review 8–9 together next, then 10–11.
+The [Part C review order](../roadmap.md#part-c-review-order) is complete. The CEO approved the reconciled baseline under P-273. P-274–275 record the CoS decisions in §§3.11–3.12 under the original delegation. Recording them at closeout preserves their earlier authority and rationale.
 
 ## Session controls
 
@@ -298,7 +300,7 @@ Items 3–5 used the same executive configuration and no workers. CTO reviewed i
 
 For 3.10.4 the same executive team reviewed the grouped topic without workers. CTO checked separate delivery and recovery. CISO independently reviewed privacy, accessibility and misdirected reports. COO reviewed the combined proposal and CoS clarified retry eligibility. Account usage at continuation was 34% five-hour and 5% weekly. No runtime testing.
 
-For 3.10.3 the same executive team reviewed the flow without workers. CTO reviewed status and reply reliability. CISO independently reviewed privacy and accessibility. COO reviewed the consolidated proposal and the CoS estimate of [remaining flow coverage](../roadmap.md#user-flow-coverage-after-p-240). Usage at continuation was 26% five-hour and 4% weekly. The clean local branch was advanced to upstream 6f6426a, preserving the separate design-system document.
+For 3.10.3 the same executive team reviewed the flow without workers. CTO reviewed status and reply reliability. CISO independently reviewed privacy and accessibility. COO reviewed the consolidated proposal and the CoS estimate of [remaining flow coverage](../roadmap.md#historical-estimate-after-p-240). Usage at continuation was 26% five-hour and 4% weekly. The clean local branch was advanced to upstream 6f6426a, preserving the separate design-system document.
 
 For 3.10.2 the same executive team reviewed intake. CTO checked receipt and recovery. CISO independently reviewed privacy and accessibility. CoS proposed limiting signed-out requests to account access while keeping incident reporting available. COO reviewed the consolidated proposal. CoS clarified contact verification at submission and signed-out status checks. Usage at continuation was 20% five-hour and 3% weekly. No workers or runtime tests.
 
@@ -307,3 +309,43 @@ For 3.10.1 the same executive team reviewed UF-41. CTO checked active-run contin
 COO owns the flow. CTO reviewed feasibility and CISO independently reviewed privacy, usability and accessibility. CoS integrates. CoS requested OpenAI GPT-6.2 Sol, Advanced medium for each executive. Actual runtime versions and effort were not independently verified. Each chose zero workers for bounded document review. COO reviewed the consolidated proposal. CoS incorporated the lifetime totals warning and clarified model reporting. CoS used the active desktop model. Four available slots including CoS, no nested launch needed. Initial main matched local upstream and GitHub at cf382b3 with a clean tree. Account usage opened at 3% five-hour and 0% weekly. Assignment usage unavailable. No new spending.
 
 [Prompt Log](../../02_research/prompt-log.md) checked. R02-001–004 v1 remain Completed for desk scope. Live design only. No new executable prompt, readiness change, implementation or runtime testing. Stage 04 still needs to verify concurrent deletion and copying, in-flight transfers, cache clearance, purge evidence and storage timing. P-232–234 record CEO approval of 3.9.4. P-235–237 record CEO approval of 3.10.1. P-238–240 record CEO approval of 3.10.2. P-241–243 record CEO approval of 3.10.3. P-244–246 record CEO approval of 3.10.4. P-247 clarifies creator responsibility. P-248 approves immediate creation. COO, CTO and CISO reviewed the change and invitation proposal without workers. P-249–251 approve organization invitations, admission and membership authority. P-252–255 approve switching, departure, ownership transfer and billing visibility. COO, CTO and CISO reviewed invitation delivery and departure as design only. No workers or runtime tests. Account usage at continuation was 63% five-hour and 10% weekly.
+
+## Session 030 Part C closeout
+
+**Stage 03 · User flows · 03-R2 · December 21, 2026 · CEO decision P-273.** The objective was to finish the customer journeys from dataset deletion through organization registration and reconcile them with Parts A and B. The CEO accepted all 41 main paths for continued Design. [P-232–275](../../_shared/decision-log.md#session-030-part-c--dataset-management-and-support) include operating decision P-264 and the delegated profile and notification decisions P-274–275. No new explicit FEATURE SPEC was issued. No Stage 04 or implementation release.
+
+### Design decisions and evidence
+
+The [Product requirements](../../01_product/requirements.md) govern behavior. [Research 027](../../02_research/customer-discovery/027-followup.md) suggests repeat work but does not measure dataConfig demand. [Research 029](../../02_research/sessions/029-organization-purchasing.md) informs the separation of membership, authority and billing. The [discount example](first-delivery.md) is a proposed usability exercise. Its customer and amounts are illustrative.
+
+| Reviewed artifact at 8421aef | Choice and rationale | Evidence still needed |
+|---|---|---|
+| This record §§3.9.4–3.13 · P-232–255, P-271–272 and delegated §§3.11–3.12 | A tester can delete one result without losing their configuration. Separate support, feedback and restricted reports to limit disclosure. Owner opt-in discovery and exact codes let teams find the right group without inferring privileges from an employer. Self-service creation replaces routine application review. | Exercise stale links, failed receipts, identity changes, duplicate names, membership races and unavailable successors. |
+| [Workbench](030-workbench.md) and [generation](030-generation.md) · P-256–263 | A new Draft preserves the earlier Ready version. Separate configuration approval from run authorization so review and repeat download cannot trigger new work. Independent Check-All acceptance precedes delivery. | Test concurrent saves, interruption, cancellation and rejected or incomplete packages. Validate accessible progress and focus return. |
+| [Lifecycle](030-lifecycle.md) · P-265–270 | Keep three resource deletions distinct. Show only losses at closure. The CEO chose full free-account deletion over a retained login, with a day-83 reminder and no recovery after day 90. One contribution toggle keeps sample approval and privacy review explicit. | Resolve exceptional succession, legal and incident retention and backup timing. Test day-89 return, storage boundaries, failed privacy checks and revoked access. |
+| [Inventory](inventory.md) and [COO reconciliation](030-reconciliation.md) · P-273 | Each journey maps to an intended screen or response, reusable pattern and test. Earlier Part B references to applications and unresolved switching yield to P-248 and P-252. | Validate the paths with users, keyboard navigation, announcements, focus recovery, mobile layouts and current authorization. No prototype or runtime evidence yet. |
+
+The closeout updates the [roadmap](../roadmap.md), [wireframe entry](../wireframes/CONTEXT.md), root and Design contexts, requirements, decision log, [Prompt Log](../../02_research/prompt-log.md) and [Command Center](../../command_center/data/project.json). The existing [alpha design reference](../design-systems/design_system.md) is an input for evaluation only.
+
+### Assignment and resource evidence
+
+| Role and assignment | Requested provider, model, tier, effort | Observed model and effort | Launch, workers and rationale | Deliverable and evidence | Review and disposition |
+|---|---|---|---|---|---|
+| CoS · integration, delegated items 3–4 and closeout | Active OpenAI desktop session, no override | Unknown | Existing session, no worker needed | §§3.11–3.12, session controls and repository checks | CoS logged delegated decisions separately. CEO accepted baseline. |
+| COO · experience lead | OpenAI GPT-6.2 Sol, Advanced medium | Unknown | Successful, zero departmental workers. Two specialist executives for final reconciliation | [41-row report](030-reconciliation.md), Workbench and lifecycle records | COO integrated reviews, CoS verified, CEO approved. Exceptions carried forward. |
+| CTO · feasibility | OpenAI GPT-6.2 Sol, Advanced medium | Unknown | Successful, zero workers for bounded review | Session controls, generation record and reconciliation | COO reviewed. Disconnect reliability, save races, capacity and purge feasibility remain untested. |
+| CISO · independent privacy, access and accessibility | OpenAI GPT-6.2 Sol, Advanced medium | Unknown | Successful, zero workers for independent desk review | Session controls and reconciliation | COO reviewed. No blocking main-path conflict. Identity, policy and hands-on accessibility checks remain. |
+
+Three executive roles, zero departmental workers. All final assignments returned. No active or orphaned assignments, model substitution or launch fallback reported. The initial lifecycle proposal had no separate specialist test. Later CTO and CISO reviews covered the reconciled design. No Engineering or Data & Generation implementation assignment or independent runtime QA occurred.
+
+Part C opened at 3% five-hour and 0% weekly. The Workbench record documents a warning at 78% five-hour. The last recorded generation review showed 89% five-hour and 14% weekly. Resumed-session and closing readings were unavailable. These account readings do not measure assignment usage. Estimates and actual assignment usage are unknown. No additional spending or provider change reported.
+
+## Next Session Handoff
+
+**Recommended Session 031 · Stage 03 · 03-R1 · Wireframes for first delivery and repeat.** Remain in Design. Start with the [approved baseline](030-reconciliation.md), [inventory](inventory.md), [roadmap](../roadmap.md) and [wireframe context](../wireframes/CONTEXT.md). Refresh live branch, capacity and account limits. Reuse the documented findings without assuming live agents persist.
+
+1. **COO** owns a proposed annotated page map and low-fidelity desktop and mobile screens for UF-01–02, UF-05, UF-07–26 and UF-33 as applicable. Follow one tester through first delivery, repeat download and the changed discount rule. Identify the workspace, version, request, event and result. Show Back, loading, blocked, failed, interrupted and recovery paths. Record unused branches for later coverage.
+2. **CTO** checks save conflicts, interruption, verified outcomes, capacity and delivery. **CISO** independently reviews permissions, privacy, keyboard and mobile recovery. Include a role matrix and state transitions for affected screens. Test denied access, 320 px layout, focus return and no disclosure from late responses. These are proposed checks, not passed tests.
+3. **CoS** routes unresolved authority, retention, succession and commercial choices to the CEO before dependent work. Preserve P-269 and P-273. No approval is pending for the 41 main paths. The next exercise and sequence remain recommendations.
+4. **Development Planning** may use the crosswalk for traceability only. Keep Stage 04 pending reviewed wireframes, design-system states, prototype findings, feasibility checks and resolution of relevant exceptions. No technology choice or production change authorized.
+5. **Prompt Log** R02-001–004 v1 remain Completed for desk scope. No new executable prompt, eligible batch, readiness change or queued execution. No automatic restart.
