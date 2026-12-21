@@ -31,7 +31,7 @@ This document is the living summary of approved product requirements. Detailed r
 - Do not silently reduce requested counts or relax customer rules. Only accepted complete output is deliverable.
 
 ## 4. Workbench and interruption
-- [P-198](../03_design/user-flows/030-design-initialization.md#personal-dashboard--uf-02) establishes a collapsible sidebar for primary navigation and a top header for contextual actions, notifications and profile controls.
+- [P-198](../03_design/user-flows/030-design-initialization.md#personal-dashboard--uf-02) establishes a collapsible sidebar for primary navigation and a top header for contextual actions and profile controls. [P-277](../03_design/wireframes/031-desktop-wireframes.md#direction-and-rationale) removes the header bell and sidebar profile. Use first name, last initial and a chevron for Account, Usage and Billing. Notification access remains open under P-275.
 - Automatically save configuration progress throughout the Workbench.
 - [P-200](../03_design/user-flows/030-design-initialization.md#personal-dashboard--uf-02) switches the Personal Dashboard to the returning experience as soon as the first configuration is saved successfully, including an autosaved Draft.
 - [P-201](../03_design/user-flows/030-design-initialization.md#dashboard-statistics) shows current personal inventory on the returning dashboard (Configurations, Datasets, Rows Stored and Storage Used). Lifetime activity belongs on the Usage page.

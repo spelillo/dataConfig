@@ -540,3 +540,9 @@ Avatar photos use `{rounded.full}` (perfect circles) at 36px or 40px. Product UI
 - Form validation states beyond `{component.text-input-focused}` are not extracted — error / success states would need a sign-up or booking flow to confirm.
 - The actual booking widget surface (cal.com/{username}) is the product, not a marketing surface; its spec is out of scope.
 - Avatar photos in testimonial sections sometimes carry pastel circular fills with initials instead of photographs; both treatments coexist on the same page.
+
+## dataConfig desktop application · Session 031
+
+[Decisions P-276–279](../wireframes/031-desktop-wireframes.md#direction-and-rationale) take precedence over marketing examples for these screens. Use Times New Roman italic for the wordmark, with bold “data” and regular “Config” in the reviewed example. Keep Cal Sans headings and Inter controls. Use the Personal header name menu and collapsible sidebar from [WF-005](../wireframes/WF-005.md). Omit the bell and duplicate profile.
+
+Use compact Workbench spacing and a collapsible right dave panel labelled AI assistant without a yellow icon. [WF-011](../wireframes/WF-011.md) pairs rounded manual actions in soft gray with black text and outline, and suggested actions in light navy with navy text, border and a translucent outlined sparkle. Show text alongside state colors. [WF-021](../wireframes/WF-021.md) separates configuration approval and run authorization. Mobile and full interaction states remain pending.

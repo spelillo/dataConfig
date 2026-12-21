@@ -4,6 +4,6 @@ Define the structure, hierarchy, and layout of product screens and major interfa
 
 Wireframes translate user flows and product requirements into screen-level structure. They should identify information, controls, navigation, feedback, and important empty, loading, success, and error states.
 
-## Proposed Session 031 entry
+## Session 031 · Desktop wireframes
 
-Use the [030 handoff](../user-flows/030-dataset-management.md#next-session-handoff), [accepted crosswalk](../user-flows/030-reconciliation.md) and [worked example](../user-flows/first-delivery.md) for first delivery and repeat. Preserve UF IDs on the page map and annotate decisions, permissions, interruption and recovery. Scope awaits session start.
+[031 record and screen index](031-desktop-wireframes.md) closed under 03-R2. P-276–279 cover WF-005, WF-011 and WF-021. The CEO advanced through WF-027. WF-030 awaits feedback and fresh specialist review. [Session 032 handoff](031-desktop-wireframes.md#next-session-handoff) proposes delivery and return. Stage 04 remains pending.

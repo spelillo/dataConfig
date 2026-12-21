@@ -107,3 +107,7 @@ These are proposed tests, not observed outcomes. Also try skipping intended use 
 | Commercial terms | CEO retains enrollment, renewal, payer succession and spending decisions. Keep [bill exercises](../02_research/customer-discovery/029-purchasing.md) isolated from beta. No paid checkout, seat cap, conversion promise or automatic overage follows from this plan. |
 
 **Research return.** Once a usable prototype exists, return the [paired task](../02_research/customer-discovery/028-validation.md) to Research. Compare initial and repeat setup, corrections, waiting, export and import against the cheapest [adequate alternative](../02_research/competitors/027-alternatives.md). Separate observed effort from simulated waits. Require CEO outreach authorization and CISO handling review before collecting artifacts. The [local exercise](../02_research/technology/027-reference.md) cannot establish product throughput. API access, integrations and full business simulations stay future scope. This plan sets no implementation architecture or release dates.
+
+## Session 031 · Desktop wireframes
+
+[031 record and screen index](wireframes/031-desktop-wireframes.md) closed under 03-R2. P-276–279 cover WF-005, WF-011 and WF-021. The CEO advanced through WF-027. WF-030 awaits feedback and fresh specialist review. [Session 032 handoff](wireframes/031-desktop-wireframes.md#next-session-handoff) proposes delivery and return. Stage 04 remains pending.

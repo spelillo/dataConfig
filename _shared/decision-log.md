@@ -429,3 +429,12 @@ Add decisions here when sufficiently established. Keep detailed rationale, alter
 | P-273 | Accept the reconciled 41-journey baseline for continued Design. Keep exception policy, feasibility and prototype validation outstanding. | CEO approved 3.19 C | [Reconciliation](../03_design/user-flows/030-reconciliation.md) |
 | P-274 | Use the Account menu, explicit profile saves, read-only identity and verified sign-out. Separate optional profile context from credentials and permissions. Confirm before stopping a run to sign out. | CoS decision under CEO delegation, item 3 recorded at 03-R2 | [Profile and account controls](../03_design/user-flows/030-dataset-management.md#311--profile-and-account-controls) |
 | P-275 | Use a private, scoped notification panel with read controls and explicit preference saves. Separate optional categories from required messages so muting alerts never hides mandatory actions. Recheck access on open. | CoS decision under CEO delegation, item 4 recorded at 03-R2 | [Notifications and preferences](../03_design/user-flows/030-dataset-management.md#312--notifications-and-preferences) |
+
+## Session 031 · Desktop wireframes
+
+| ID | Decision | Status | Source |
+|---|---|---|---|
+| P-276 | Use the customized Cal.com design system, Times New Roman italic wordmark, generous dashboard, compact editors and collapsible right dave panel. Desktop first. | CEO direction | [031](../03_design/wireframes/031-desktop-wireframes.md#direction-and-rationale) |
+| P-277 | Use one header name menu with Account, Usage and Billing. Remove duplicate profile and bell. Number the dashboard choices. Notification placement remains open. | CEO direction, updates P-198/205 placement | [WF-005](../03_design/wireframes/WF-005.md) |
+| P-278 | Separate manual and AI field dialogs with gray and navy actions. Remove the yellow dave icon. | CEO direction | [WF-011](../03_design/wireframes/WF-011.md) |
+| P-279 | Include contextual AI help for run settings and streamline the passed preflight copy. Preserve P-259–260 authorization. | CEO direction, control design delegated | [WF-021](../03_design/wireframes/WF-021.md) |

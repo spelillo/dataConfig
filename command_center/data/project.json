@@ -1014,6 +1014,132 @@
               "name": "CONTEXT.md",
               "path": "03_design/wireframes/CONTEXT.md",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/CONTEXT.md"
+            },
+            {
+              "type": "file",
+              "name": "031-desktop-wireframes.md",
+              "path": "03_design/wireframes/031-desktop-wireframes.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/031-desktop-wireframes.md"
+            },
+            {
+              "type": "file",
+              "name": "WF-005-menu.png",
+              "path": "03_design/wireframes/WF-005-menu.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-005-menu.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-005.html",
+              "path": "03_design/wireframes/WF-005.html",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-005.html"
+            },
+            {
+              "type": "file",
+              "name": "WF-005.md",
+              "path": "03_design/wireframes/WF-005.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-005.md"
+            },
+            {
+              "type": "file",
+              "name": "WF-005.png",
+              "path": "03_design/wireframes/WF-005.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-005.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-011-add.png",
+              "path": "03_design/wireframes/WF-011-add.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-011-add.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-011-suggest.png",
+              "path": "03_design/wireframes/WF-011-suggest.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-011-suggest.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-011.html",
+              "path": "03_design/wireframes/WF-011.html",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-011.html"
+            },
+            {
+              "type": "file",
+              "name": "WF-011.md",
+              "path": "03_design/wireframes/WF-011.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-011.md"
+            },
+            {
+              "type": "file",
+              "name": "WF-011.png",
+              "path": "03_design/wireframes/WF-011.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-011.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-021-preflight.png",
+              "path": "03_design/wireframes/WF-021-preflight.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-021-preflight.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-021-ready.png",
+              "path": "03_design/wireframes/WF-021-ready.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-021-ready.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-021.html",
+              "path": "03_design/wireframes/WF-021.html",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-021.html"
+            },
+            {
+              "type": "file",
+              "name": "WF-021.md",
+              "path": "03_design/wireframes/WF-021.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-021.md"
+            },
+            {
+              "type": "file",
+              "name": "WF-021.png",
+              "path": "03_design/wireframes/WF-021.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-021.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-027.html",
+              "path": "03_design/wireframes/WF-027.html",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-027.html"
+            },
+            {
+              "type": "file",
+              "name": "WF-027.md",
+              "path": "03_design/wireframes/WF-027.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-027.md"
+            },
+            {
+              "type": "file",
+              "name": "WF-027.png",
+              "path": "03_design/wireframes/WF-027.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-027.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-030.html",
+              "path": "03_design/wireframes/WF-030.html",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-030.html"
+            },
+            {
+              "type": "file",
+              "name": "WF-030.md",
+              "path": "03_design/wireframes/WF-030.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-030.md"
+            },
+            {
+              "type": "file",
+              "name": "WF-030.png",
+              "path": "03_design/wireframes/WF-030.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-030.png"
             }
           ]
         },
@@ -2430,6 +2556,156 @@
       "tooltip": "Part C closeout and downstream handoff.",
       "from": "03_design/user-flows/030-reconciliation.md",
       "to": "03_design/user-flows/030-dataset-management.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Desktop design basis and traceability.",
+      "from": "01_product/requirements.md",
+      "to": "03_design/wireframes/031-desktop-wireframes.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Desktop design basis and traceability.",
+      "from": "02_research/customer-discovery/028-validation.md",
+      "to": "03_design/wireframes/031-desktop-wireframes.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Desktop design basis and traceability.",
+      "from": "03_design/user-flows/030-reconciliation.md",
+      "to": "03_design/wireframes/031-desktop-wireframes.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Desktop design basis and traceability.",
+      "from": "03_design/design-systems/design_system.md",
+      "to": "03_design/wireframes/031-desktop-wireframes.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Screen decisions and review scope.",
+      "from": "03_design/wireframes/031-desktop-wireframes.md",
+      "to": "03_design/wireframes/WF-005.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Desktop example with fictional data.",
+      "from": "03_design/wireframes/WF-005.md",
+      "to": "03_design/wireframes/WF-005-menu.png"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Desktop example with fictional data.",
+      "from": "03_design/wireframes/WF-005.md",
+      "to": "03_design/wireframes/WF-005.html"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Desktop example with fictional data.",
+      "from": "03_design/wireframes/WF-005.md",
+      "to": "03_design/wireframes/WF-005.png"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Screen decisions and review scope.",
+      "from": "03_design/wireframes/031-desktop-wireframes.md",
+      "to": "03_design/wireframes/WF-011.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Desktop example with fictional data.",
+      "from": "03_design/wireframes/WF-011.md",
+      "to": "03_design/wireframes/WF-011-add.png"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Desktop example with fictional data.",
+      "from": "03_design/wireframes/WF-011.md",
+      "to": "03_design/wireframes/WF-011-suggest.png"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Desktop example with fictional data.",
+      "from": "03_design/wireframes/WF-011.md",
+      "to": "03_design/wireframes/WF-011.html"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Desktop example with fictional data.",
+      "from": "03_design/wireframes/WF-011.md",
+      "to": "03_design/wireframes/WF-011.png"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Screen decisions and review scope.",
+      "from": "03_design/wireframes/031-desktop-wireframes.md",
+      "to": "03_design/wireframes/WF-021.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Desktop example with fictional data.",
+      "from": "03_design/wireframes/WF-021.md",
+      "to": "03_design/wireframes/WF-021-preflight.png"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Desktop example with fictional data.",
+      "from": "03_design/wireframes/WF-021.md",
+      "to": "03_design/wireframes/WF-021-ready.png"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Desktop example with fictional data.",
+      "from": "03_design/wireframes/WF-021.md",
+      "to": "03_design/wireframes/WF-021.html"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Desktop example with fictional data.",
+      "from": "03_design/wireframes/WF-021.md",
+      "to": "03_design/wireframes/WF-021.png"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Screen decisions and review scope.",
+      "from": "03_design/wireframes/031-desktop-wireframes.md",
+      "to": "03_design/wireframes/WF-027.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Desktop example with fictional data.",
+      "from": "03_design/wireframes/WF-027.md",
+      "to": "03_design/wireframes/WF-027.html"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Desktop example with fictional data.",
+      "from": "03_design/wireframes/WF-027.md",
+      "to": "03_design/wireframes/WF-027.png"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Screen decisions and review scope.",
+      "from": "03_design/wireframes/031-desktop-wireframes.md",
+      "to": "03_design/wireframes/WF-030.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Desktop example with fictional data.",
+      "from": "03_design/wireframes/WF-030.md",
+      "to": "03_design/wireframes/WF-030.html"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Desktop example with fictional data.",
+      "from": "03_design/wireframes/WF-030.md",
+      "to": "03_design/wireframes/WF-030.png"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Traceability only. Design validation remains open.",
+      "from": "03_design/wireframes/031-desktop-wireframes.md",
+      "to": "04_development_planning/CONTEXT.md"
     }
   ]
 }
