@@ -18,9 +18,19 @@ Allow configuration and history deletion for the personal owner or current Site 
 
 ## B · Close an account
 
-From Profile and settings, propose a dedicated closure review with renewed identity verification. Explain private configurations, datasets, history including tombstones, private revisions, validation records and lifetime totals will be deleted. Approved abstracted shared Library knowledge remains. Name individual-owned Sites and explain their deletion; independent copies survive.
+**P-266 · CEO direction on the closure summary.** Show only what will be deleted. Omit any mention of preserved resources. The rest of Phase 3.18 B awaits approval.
 
-For organization members, preserve organization-owned resources and apply Site Owner succession under P-178/181/182 and P-253. The Organization Owner must complete accepted ownership transfer before voluntary closure under P-254; billing visibility follows the current Owner under P-255. Show verified affected handoffs. Finish or explicitly stop active generation before voluntary closure. Require typed DELETE and separate Close account confirmation. On verified acceptance revoke account access immediately and apply the 30-day purge. Sign out and acknowledge closure without private content. Unavailable succession, attribution after closure, legal exceptions and support/incident retention need policy decisions before affected cases proceed.
+**Proposed review.** From Profile and settings, verify identity again. Present required actions before final review. Under “What will be deleted”, list only applicable items for this account.
+
+- Personal configurations and all versions
+- Personal datasets and ZIP files
+- Generation history, including records of past deletions, execution details and validation records
+- Lifetime usage statistics
+- Each individually owned Site by name and all its contents
+
+**Internal rules.** Approved abstracted shared Library knowledge and independent copies survive.
+
+For organization members, preserve organization-owned resources and apply Site Owner succession under P-178/181/182 and P-253. The Organization Owner must complete accepted ownership transfer before voluntary closure under P-254; billing visibility follows the current Owner under P-255. Show required ownership handoffs separately before the deletion summary. Finish or explicitly stop active generation before voluntary closure. Require typed DELETE and separate Close account confirmation. On verified acceptance revoke account access immediately and apply the 30-day purge. Sign out and acknowledge closure without private content. Unavailable succession, attribution after closure, legal exceptions and support/incident retention need policy decisions before affected cases proceed.
 
 ## C · Manage limits, inactivity and contribution
 
