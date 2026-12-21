@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WF-005 · Personal Dashboard — dataConfig</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cal+Sans&amp;family=Inter:wght@400..700&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+:root{--line:#e5e7eb;--ink:#111;--secondary:#555b65;--navy:#162456}
+body{margin:0;display:grid;grid-template-columns:248px 1fr;min-width:1220px;color:var(--ink);font:14px Inter,Arial,sans-serif}
+aside{background:#fafafa;border-right:1px solid var(--line);height:100%;min-height:100vh;display:flex;flex-direction:column;padding:0 16px}
+header,.row,button,nav div,.credit,.brand,.person,.table b,.table div{display:flex;align-items:center;gap:12px}
+.brand{justify-content:space-between;height:81px;margin:0 9px 22px}
+.logo{font:italic 35px 'Times New Roman',serif;letter-spacing:-.7px}
+svg{height:19px;width:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+button{background:none;border:none;font:inherit;color:inherit;padding:0;justify-content:center}
+nav div,.help{height:43px;padding:0 13px;color:#454950;font-weight:500;margin-bottom:4px;border-radius:8px}
+nav .active{background:#eaeaec;color:#111;font-weight:600}
+nav .active svg{stroke-width:2}
+.spacer{flex:1}
+.credits{padding:16px 13px 26px;font-size:13px;font-weight:500}
+.credit{justify-content:space-between}
+.bar{background:var(--navy);height:5px;border-radius:4px;margin:12px 0 7px}
+.person{border-top:1px solid var(--line);padding:21px 9px;font-weight:600}
+small{display:block;color:var(--secondary);font-size:12px;font-weight:400;margin-top:4px}
+.avatar{border-radius:50%;background:#e1e5f1;color:var(--navy);width:36px;height:36px;display:grid;place-items:center;font-size:13px;font-weight:600}
+header{height:76px;padding:0 36px;border-bottom:1px solid var(--line);font-weight:600;gap:20px}
+header .row{gap:13px}
+header .row span{color:var(--secondary);font-weight:450}
+.slash{color:#c6c8cd;font-weight:400}
+.action{border-radius:8px;background:#111;color:white;padding:0 17px;height:44px;gap:9px;font-weight:550}
+header .action{background:white;border:1px solid #d9dadd;color:#171717;height:39px;box-shadow:0 1px 2px #00000009;font-size:13px;padding:0 13px}
+.action svg{width:17px}
+main{width:calc(100% - 116px);max-width:1040px;margin:55px auto 75px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:'Cal Sans',Inter,sans-serif;font-weight:400}
+h1{font-size:36px;letter-spacing:-.65px;margin-bottom:26px}
+h2{font-size:23px;letter-spacing:-.25px}
+.hero{border:1px solid #dedfe3;border-radius:16px;background:linear-gradient(100deg,#fafafa 36%,transparent 70%),radial-gradient(#d6d9e2 .85px,transparent 1px) 0 0/16px 16px,#f8f9fa;position:relative;display:flex;align-items:center;height:310px;padding:0 4%;margin-bottom:45px}
+.hero h2{font-size:29px;letter-spacing:-.5px}
+p{color:var(--secondary);line-height:1.6}
+.hero p{margin:13px 0 25px;max-width:385px;font-size:16px}
+.diagram{position:absolute;right:2%;width:51%;height:100%;font-size:12px}
+.wires{display:block;width:100%;height:100%;stroke:#737f9f;stroke-width:1.5}
+.table{border:1px solid #d6dae3;border-radius:10px;position:absolute;background:white;width:31%;box-shadow:0 5px 12px #1624560b,0 1px 3px #1624560a;padding-bottom:9px}
+.table b{padding:11px 12px;background:#e9ecf6;border-radius:9px 9px 0 0;border-bottom:1px solid var(--line);font-size:13px;font-weight:600;color:var(--navy);gap:7px;margin-bottom:5px}
+.table div{padding:0 12px;height:26px;color:#454a55;gap:9px}
+.table svg{width:15px;height:15px}
+.table div svg{color:#777f90}
+.table div:first-of-type svg{color:#996809}
+.orders{left:34.5%;top:12%}
+.orders b{background:#162456;color:white}
+.customers{top:34%}
+.items{right:0;top:45%}
+.items b{background:#fff3d5;color:#473409}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:19px}
+article{padding:24px;border:1px solid #dfe1e5;border-radius:12px;box-shadow:0 2px 3px #00000004}
+article .row{justify-content:space-between;color:#555b65;align-items:flex-start}
+.icon{width:43px;height:43px;display:grid;place-items:center;background:#e9ecf6;color:var(--navy);border-radius:10px}
+.icon svg{width:23px;height:23px}
+article:nth-child(2) .icon{background:#f1f2f4;color:#313641}
+article:last-child .icon{background:#fff3d5;color:#624709}
+h3{font-size:19px;margin:21px 0 7px}
+</style>
+<body>
+<aside>
+ <div class="brand"><span class="logo"><strong>data</strong>Config</span><button aria-label="Collapse sidebar" disabled><i data-icon="panel"></i></button></div>
+ <nav aria-label="Main">
+  <div aria-current="page" class="active"><i data-icon="grid"></i>Dashboard</div>
+  <div><i data-icon="layers"></i>Workbench</div>
+  <div><i data-icon="db"></i>Datasets</div>
+  <div><i data-icon="users"></i>Sites</div>
+ </nav>
+ <div class="spacer"></div>
+ <div class="help row"><i data-icon="help"></i>Help</div>
+ <div class="credits"><div class="credit">Beta credits <span>100% left</span></div><div class="bar"></div></div>
+ <div class="person"><span class="avatar">AM</span><div>Alex Morgan<small>Individual account</small></div></div>
+</aside>
+<div>
+<header>
+ <div class="row"><i data-icon="user"></i><span>Personal</span><b class="slash">/</b>Dashboard</div>
+ <div class="spacer"></div>
+ <button class="action" disabled><i data-icon="plus"></i>New Configuration</button>
+ <button aria-label="Notifications" disabled><i data-icon="bell"></i></button>
+ <button class="avatar" aria-label="Alex Morgan profile" disabled>AM</button>
+</header>
+<main>
+ <h1>Welcome, Alex</h1>
+ <section class="hero">
+  <div><h2>Build your first dataset</h2>
+  <p>Define your tables, relationships, and rules in a reusable configuration. Then generate synthetic data whenever you need it.</p>
+  <button class="action" disabled>Create your first configuration <i data-icon="arrow"></i></button></div>
+  <div class="diagram" role="img" aria-label="Example configuration linking customers to orders and orders to items">
+   <span style="position:absolute;top:18%;left:0;color:#555b65;font-weight:500;background:#f8f9fa;padding:3px">Example configuration</span>
+   <svg class="wires" viewBox="0 0 530 308" preserveAspectRatio="none">
+    <path d="M150 164H165Q174 164 174 155V132Q174 123 183 123H200 M330 97H350Q356 97 356 103V219Q356 225 362 225H395"/>
+    <g fill="#fff"><circle cx="164" cy="164" r="3.5"/><circle cx="183" cy="123" r="3.5"/><circle cx="347" cy="97" r="3.5"/><circle cx="366" cy="225" r="3.5"/></g>
+   </svg>
+  </div>
+ </section>
+ <h2>Ways to get started</h2>
+ <div class="cards">
+  <article><div class="row"><span class="icon"><i data-icon="layout"></i></span><i data-icon="arrow"></i></div><h3>Use a template</h3><p>Choose a prebuilt configuration and tailor it to your project.</p></article>
+  <article><div class="row"><span class="icon"><i data-icon="upload"></i></span><i data-icon="arrow"></i></div><h3>Import a schema</h3><p>Bring in your existing table structure from a file.</p></article>
+  <article><div class="row"><span class="icon"><i data-icon="spark"></i></span><i data-icon="arrow"></i></div><h3>Start from scratch</h3><p>Build manually or describe what you need to dave, your AI assistant.</p></article>
+ </div>
+</main>
+</div>
+<script>
+const tables = [
+ ['Customers','customer_id','name','email'],
+ ['Orders','order_id','customer_id','total'],
+ ['Items','item_id','order_id','quantity']
+];
+for(const [name,...fields] of tables){
+ document.querySelector('.diagram').insertAdjacentHTML('beforeend',
+  '<div class="table '+name.toLowerCase()+'"><b><i data-icon="table"></i>'+name+'</b>'+
+  fields.map((field,index)=>'<div><i data-icon="'+(!index?'key':field.endsWith('_id')?'link':index===2&&name!=='Customers'?'hash':'type')+'"></i>'+field+'</div>').join('')+'</div>');
+}
+const paths={
+ panel:'M3 4H21V20H3Z M9 4V20',grid:'M3 3H10V10H3Z M14 3H21V10H14Z M3 14H10V21H3Z M14 14H21V21H14Z',
+ layers:'M2 7L12 2L22 7L12 12Z M2 12L12 17L22 12 M2 17L12 22L22 17',
+ db:'M3 6a9 3.5 0 1 0 18 0a9 3.5 0 1 0-18 0V18a9 3.5 0 0 0 18 0V6 M3 12a9 3.5 0 0 0 18 0',
+ user:'M8 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M4 21V19Q4 15 9 15H15Q20 15 20 19V21',
+ users:'M5 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M2 21V19Q2 15 7 15H11Q16 15 16 19V21 M16 3Q22 7 16 11M19 15Q22 16 22 21',
+ help:'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0 M9 9C9 5 16 5 15 10Q15 11 12 13V14 M12 17h.1',
+ plus:'M4 12H20M12 4V20',
+ bell:'M5 10a7 7 0 0 1 14 0Q19 15 21 17H3Q5 15 5 10Z M10 20Q12 23 14 20',
+ arrow:'M4 12H20M14 6L20 12L14 18',table:'M3 4H21V20H3Z M3 10H21 M3 15H21 M10 10V20',
+ key:'M13 7a5 5 0 1 0 10 0a5 5 0 1 0-10 0 M14 10L3 21H8V18H11V15',
+ link:'M10 13Q13 16 17 12L21 8A4 4 0 0 0 15 2L12 5M14 11Q11 8 7 12L3 16A4 4 0 0 0 9 22L12 19',
+ hash:'M10 3L6 21M18 3L14 21M4 9H21M3 15H20',type:'M5 7V4H19V7M12 4V20M9 20H15',
+ layout:'M3 4H21V20H3ZM3 10H21M10 10V20',upload:'M4 15V20H20V15M12 15V3M7 8L12 3L17 8',
+ spark:'M10 4Q11 12 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 4ZM19 2V8M16 5H22'
+};
+for(const icon of document.querySelectorAll('i')){
+ icon.outerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[icon.dataset.icon]+'"/></svg>';
+}
+</script>
+</body></html>
