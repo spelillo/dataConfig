@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WF-027 · Generation Progress — dataConfig</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cal+Sans&amp;family=Inter:wght@400..700&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+:root{--line:#e5e7eb;--ink:#111;--secondary:#555b65;--navy:#162456}
+body{margin:0;display:grid;grid-template-columns:248px 1fr;min-width:1220px;color:var(--ink);font:14px Inter,Arial,sans-serif}
+aside{background:#fafafa;border-right:1px solid var(--line);height:100%;min-height:100vh;display:flex;flex-direction:column;padding:0 16px}
+header,.row,button,nav div,.credit,.brand,.table b,.table div{display:flex;align-items:center;gap:12px}
+.brand{justify-content:space-between;height:81px;margin:0 9px 22px}
+.logo{font:italic 35px 'Times New Roman',serif;letter-spacing:-.7px}
+svg{height:19px;width:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+button{background:none;border:none;font:inherit;color:inherit;padding:0;justify-content:center}
+nav div,.help{height:43px;padding:0 13px;color:#454950;font-weight:500;margin-bottom:4px;border-radius:8px}
+nav .active{background:#eaeaec;color:#111;font-weight:600}
+nav .active svg{stroke-width:2}
+.spacer{flex:1}
+.credits{padding:16px 13px 26px;font-size:13px;font-weight:500}
+.credit{justify-content:space-between}
+.bar{background:var(--navy);height:5px;border-radius:4px;margin:12px 0 7px}
+#profile{height:44px;gap:6px;border-radius:8px;padding:0 9px}
+#profile:hover,#profile:active,#profile:has(+ :popover-open){background:#f3f4f6}
+#profile:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+#profile svg{width:16px}
+#profile:has(+ :popover-open) svg{transform:rotate(180deg)}
+#account{width:164px;position:absolute;inset:64px 36px auto auto;margin:0;padding:6px 16px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink);box-shadow:0 8px 24px #16245612}
+#account div{padding:13px 0}
+#account div+div{border-top:1px solid var(--line)}
+.number{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#f3f4f6;color:#454950;font-size:14px;font-weight:600}
+header{height:76px;padding:0 36px;border-bottom:1px solid var(--line);font-weight:600;gap:20px}
+header .row{gap:13px}
+header .row span{color:var(--secondary);font-weight:450}
+.slash{color:#c6c8cd;font-weight:400}
+.action{border-radius:8px;background:#111;color:white;padding:0 17px;height:44px;gap:9px;font-weight:550}
+header .action{background:white;border:1px solid #d9dadd;color:#171717;height:39px;box-shadow:0 1px 2px #00000009;font-size:13px;padding:0 13px}
+.action svg{width:17px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font:400 30px 'Cal Sans',Inter,sans-serif;letter-spacing:-.4px}
+h2{font-size:24px}
+h3{font-size:20px}
+p{color:var(--secondary);line-height:1.55}
+.tag{font-size:12px;border-radius:6px;font-weight:550;padding:4px 8px;background:#f0f1f3}
+.saved{color:var(--secondary);gap:6px;font-size:13px}
+.saved svg{color:#236544}
+main{padding:29px 36px 20px;font-variant-numeric:tabular-nums}
+h1{font-size:32px}
+h2{font-size:21px}
+.title{margin-bottom:24px;justify-content:space-between}
+.subhead{margin-top:8px;gap:9px;font-size:15px;font-weight:550}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:24px}
+.box{border:1px solid #dfe1e6;border-radius:12px;box-shadow:0 1px 2px #10182805}
+.box+.box{margin-top:20px}
+button:enabled{cursor:pointer}
+button:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.outline{border:1px solid #d9dadd;border-radius:8px;padding:0 15px;font-size:13px;font-weight:550;height:40px;gap:8px}
+.outline:hover{background:#f6f6f7}
+.outline svg{width:16px}
+.status{display:inline-flex;align-items:center;gap:7px;border-radius:6px;padding:5px 9px;font-size:12px;font-weight:550;background:#f2f3f5;color:#505762}
+.status:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.activeRun{background:#e9eefb;color:#253f85}
+.done{background:#eaf7ef;color:#206344}
+.lead{padding:24px 25px}
+.lead .row{justify-content:space-between}
+.lead p{font-size:13px}
+.metric{font:400 40px 'Cal Sans',Inter,sans-serif;letter-spacing:-1px;margin:20px 0 12px}
+.metric b{font-weight:400}
+.metric span{font:400 14px Inter,sans-serif;letter-spacing:0;color:var(--secondary);margin-left:10px}
+.meter{height:11px;border-radius:8px;background:#eaeef5}
+.meter div{height:100%;background:var(--navy);border-radius:inherit}
+.lead>.row:last-child{margin-top:16px;color:var(--secondary);font-size:13px}
+.lead .row span{display:flex;gap:7px;align-items:center}
+.lead svg{width:16px}
+.tables h2{padding:21px 24px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}
+th,td{padding:0 16px;border-top:1px solid var(--line);height:64px}
+th{font-size:12px;font-weight:550;color:var(--secondary);background:#f8f9fa;height:40px}
+th:first-child,td:first-child{padding-left:24px;font-weight:550}
+th:last-child,td:last-child{text-align:right;padding-right:24px}
+td svg{color:var(--navy);width:17px}
+td .meter{flex:1;height:6px}
+td .row{gap:9px}
+td:nth-child(3){width:27%}
+td:nth-child(3) span{min-width:39px;text-align:right}
+td .doneBar{background:#31835c}
+tfoot td{height:50px;font-weight:600}
+.notice{margin-top:20px;background:#f2f5fb;color:var(--navy);padding:17px 20px;border-radius:10px;font-size:13px;line-height:1.6;align-items:flex-start}
+.notice svg{margin-top:2px}
+.notice strong{font-weight:600}
+.side{padding:21px 22px}
+ol{list-style:none;padding:0;margin:21px 0 0}
+li{display:flex;position:relative;align-items:flex-start;gap:14px;min-height:61px;font-size:14px;font-weight:550}
+li:not(:last-child):before{content:"";position:absolute;width:1px;height:39px;background:#d6dae0;left:12px;top:24px}
+li:last-child{min-height:0}
+li small{display:block;color:var(--secondary);font-size:12px;font-weight:400;margin-top:4px}
+.node{display:grid;place-items:center;width:25px;height:25px;border:1px solid #d3d7dd;border-radius:50%;font-size:12px;color:#555b65}
+li:first-child .node{color:#206344;background:#eaf7ef;border:0}
+li:nth-child(2) .node{background:var(--navy);color:white;border:none;box-shadow:0 0 0 4px #e9eefb}
+li:nth-child(2){color:var(--navy)}
+dl{display:grid;grid-template-columns:auto 1fr;margin:19px 0 0;gap:13px;font-size:13px}
+dt{color:var(--secondary)}
+dd{margin:0;text-align:right;font-weight:550;overflow-wrap:anywhere}
+dialog{border:1px solid var(--line);border-radius:14px;padding:24px;width:425px}
+dialog::backdrop{background:#11182740}
+dialog p{margin:14px 0 24px}
+dialog form{justify-content:flex-end}
+.danger{color:#a32226}
+.cancelled .activeRun,.cancelled li:nth-child(2) .node{color:#525761;background:#eff0f2;box-shadow:none}
+[hidden]{display:none}
+</style>
+<body>
+<aside>
+ <div class="brand"><span class="logo"><strong>data</strong>Config</span><button aria-label="Collapse sidebar" disabled><i data-icon="panel"></i></button></div>
+ <nav aria-label="Main">
+  <div><i data-icon="grid"></i>Dashboard</div>
+  <div aria-current="page" class="active"><i data-icon="layers"></i>Workbench</div>
+  <div><i data-icon="db"></i>Datasets</div>
+  <div><i data-icon="users"></i>Sites</div>
+ </nav>
+ <div class="spacer"></div>
+ <div class="help row"><i data-icon="help"></i>Help</div>
+ <div class="credits"><div class="credit">Beta credits <span>100% left</span></div><div class="bar"></div></div>
+</aside>
+<div>
+<header>
+ <div class="row"><i data-icon="user"></i><span>Personal</span><b class="slash">/</b><span>Workbench</span><b class="slash">/</b>Generation Progress</div>
+ <div class="spacer"></div>
+ <button id="profile" popovertarget="account" aria-label="Alex M. account menu">Alex M.<i data-icon="chevron"></i></button>
+ <div id="account" popover role="group" aria-label="Account destinations">
+  <div>Account</div>
+  <div>Usage</div>
+  <div>Billing</div>
+ </div>
+</header>
+<main>
+ <div class="row title">
+  <div><h1>Generation Progress</h1>
+   <div class="row subhead">Retail Orders <span class="tag">v1</span><span class="status activeRun" id="status" role="status">Running</span></div>
+  </div>
+  <button class="outline" id="cancel"><i data-icon="stop"></i>Cancel generation</button>
+ </div>
+ <div class="layout">
+  <div>
+   <section class="box lead">
+    <div class="row"><h2>Rows generated</h2><p class="row"><i data-icon="clock"></i>Elapsed 00:42</p></div>
+    <div class="metric"><b id="percent"></b><span id="count"></span></div>
+    <div id="overall"></div>
+    <div class="row"><span id="current"></span><span id="completed"></span></div>
+   </section>
+   <section class="box tables">
+    <h2>Table progress</h2>
+    <table aria-label="Table progress">
+     <thead><tr><th>Table</th><th>Status</th><th>Progress</th><th>Rows generated</th></tr></thead>
+     <tbody></tbody>
+     <tfoot><tr><td colspan="3">Total</td><td id="total"></td></tr></tfoot>
+    </table>
+   </section>
+   <div class="row notice"><i data-icon="info"></i><div id="warning"><strong>Keep this tab open.</strong> Closing it or signing out stops generation. Your configuration stays saved, but you’ll need to start a new run.</div></div>
+  </div>
+  <div>
+   <section class="box side">
+    <h2>Generation stages</h2>
+    <ol>
+     <li><span class="node"><i data-icon="check"></i></span><div>Preparation<small>Completed</small></div></li>
+     <li aria-current="step"><span class="node">2</span><div>Generation<small id="stage"></small></div></li>
+     <li><span class="node">3</span><div>Validation<small>Check-All verification</small></div></li>
+     <li><span class="node">4</span><div>Repair<small>Only if needed</small></div></li>
+     <li><span class="node">5</span><div>Packaging<small>Prepare ZIP for download</small></div></li>
+    </ol>
+   </section>
+   <section class="box side">
+    <h2>Run details</h2><dl></dl>
+   </section>
+  </div>
+ </div>
+</main></div>
+<dialog aria-labelledby="cancel-title">
+ <h2 id="cancel-title">Cancel generation?</h2>
+ <p>This run cannot resume. Your configuration stays saved, but partial results won’t be available.</p>
+ <form method="dialog" class="row"><button class="outline" value="keep" autofocus>Keep running</button><button class="outline danger" value="cancel">Cancel generation</button></form>
+</dialog>
+<script>
+const q=selector=>document.querySelector(selector);
+const params=new URLSearchParams(location.hash.slice(1));
+const format=n=>n.toLocaleString('en-US');
+const demo=[['Customers',10000],['Orders',30000],['Items',60000]];
+const tables=demo.map(([name,n])=>[name,params.has('event')?Number((params.get(name)||'0').replaceAll(',','')):n])
+ .filter(([,n])=>Number.isSafeInteger(n)&&n>0);
+if(!tables.length)tables.push(...demo);
+const total=tables.reduce((sum,[,n])=>sum+n,0);
+const generated=Math.floor(total*.28);
+let remaining=generated;
+const percent=(a,b)=>a===b?100:Math.min(99,Math.floor(100*a/b));
+function meter(label,n,max){
+ const track=document.createElement('div');
+ track.className='meter';
+ track.setAttribute('role','progressbar');
+ track.setAttribute('aria-label',label);
+ track.setAttribute('aria-valuenow',n);
+ track.setAttribute('aria-valuemax',max);
+ const fill=document.createElement('div');
+ fill.style.width=(100*n/max)+'%';
+ if(n===max)fill.className='doneBar';
+ track.append(fill);
+ return track;
+}
+q('#overall').append(meter('Rows generated',generated,total));
+q('#percent').textContent=percent(generated,total)+'%';
+q('#count').textContent=format(generated)+' of '+format(total)+' rows';
+q('#total').textContent=format(generated)+' / '+format(total);
+let active='',complete=0;
+for(const [name,n] of tables){
+ const value=Math.min(n,remaining);
+ remaining-=value;
+ const done=value===n,working=!done&&!active;
+ if(done)complete++;
+ if(working)active=name;
+ const row=q('tbody').insertRow();
+ row.insertCell().innerHTML='<div class="row"><i data-icon="table"></i>'+name+'</div>';
+ const badge=document.createElement('span');
+ badge.className='status '+(done?'done':working?'activeRun':'');
+ badge.textContent=done?'Completed':working?'Active':'Pending';
+ row.insertCell().append(badge);
+ const progress=document.createElement('div');
+ progress.className='row';
+ const label=document.createElement('span');
+ label.textContent=percent(value,n)+'%';
+ progress.append(meter(name,value,n),label);
+ row.insertCell().append(progress);
+ row.insertCell().textContent=format(value)+' / '+format(n);
+}
+q('#stage').textContent='Processing '+active;
+q('#current').textContent='Adding rows to '+active;
+q('#completed').textContent=complete+' of '+tables.length+' tables complete';
+for(const [label,key,fallback] of [
+ ['Event ID','event','GEN-1048'],['Request ID','request','REQ-1048'],['Run type','type','Full dataset'],
+ ['Scenario','scenario','Baseline'],['Period','period','Jan – Dec 2026'],['Seed','seed','42'],['Output','formats','CSV']
+]){
+ const dt=document.createElement('dt'),dd=document.createElement('dd');
+ dt.textContent=label;
+ dd.textContent=params.get(key)||fallback;
+ q('dl').append(dt,dd);
+}
+const dialog=q('dialog');
+q('#cancel').onclick=()=>dialog.showModal();
+dialog.onclose=()=>{
+ if(dialog.returnValue!=='cancel')return;
+ document.body.classList.add('cancelled');
+ q('#cancel').hidden=true;
+ q('#status').textContent=q('#stage').textContent='Cancelled';
+ q('#current').textContent='Generation stopped';
+ q('#warning').textContent='This run was cancelled. No dataset is available. Retail Orders v1 remains saved.';
+ for(const badge of document.querySelectorAll('tbody .status:not(.done)'))badge.textContent='Cancelled';
+ q('li[aria-current]').removeAttribute('aria-current');
+};
+const paths={
+ check:'M5 12l4 4L19 6',
+ stop:'M5 5H19V19H5Z',
+ info:'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0 M12 11v6M12 7v.4',
+ pen:'M4 16L17 3L21 7L8 20L3 21Z M14 6L18 10',
+ rules:'M4 6l2 2 4-4M4 16l2 2 4-4 M13 7h8M13 17h8',
+ chart:'M4 20V12M10 20V4M16 20V8M22 20V16',
+ sliders:'M3 7h5m4 0h9M8 5h4v4H8ZM3 17h10m4 0h4M13 15h4v4h-4Z',
+ block:'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M5 5l14 14',
+ warn:'M12 3L1 21H23ZM12 10v4m0 3v.4',
+ bulb:'M9 18h6q0-2 2-4a7 7 0 1 0-10 0q2 2 2 4M10 21h4',
+ lock:'M5 10H19V21H5ZM8 10V7a4 4 0 1 1 8 0v3M12 15v2',
+ empty:'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0',half:'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M12 2V22M9 4V20M6 6V18',
+ saved:'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M7 12l3 3 7-7',
+ clock:'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M12 6V12L16 14',
+ up:'M12 20V4M6 10L12 4L18 10',more:'M4 12h1M12 12h1M20 12h1',
+ panel:'M3 4H21V20H3Z M9 4V20',grid:'M3 3H10V10H3Z M14 3H21V10H14Z M3 14H10V21H3Z M14 14H21V21H14Z',
+ layers:'M2 7L12 2L22 7L12 12Z M2 12L12 17L22 12 M2 17L12 22L22 17',
+ db:'M3 6a9 3.5 0 1 0 18 0a9 3.5 0 1 0-18 0V18a9 3.5 0 0 0 18 0V6 M3 12a9 3.5 0 0 0 18 0',
+ user:'M8 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M4 21V19Q4 15 9 15H15Q20 15 20 19V21',
+ users:'M5 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M2 21V19Q2 15 7 15H11Q16 15 16 19V21 M16 3Q22 7 16 11M19 15Q22 16 22 21',
+ help:'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0 M9 9C9 5 16 5 15 10Q15 11 12 13V14 M12 17h.1',
+ plus:'M4 12H20M12 4V20',
+ chevron:'M6 9L12 15L18 9',
+ arrow:'M4 12H20M14 6L20 12L14 18',table:'M3 4H21V20H3Z M3 10H21 M3 15H21 M10 10V20',
+ key:'M13 7a5 5 0 1 0 10 0a5 5 0 1 0-10 0 M14 10L3 21H8V18H11V15',
+ link:'M10 13Q13 16 17 12L21 8A4 4 0 0 0 15 2L12 5M14 11Q11 8 7 12L3 16A4 4 0 0 0 9 22L12 19',
+ hash:'M10 3L6 21M18 3L14 21M4 9H21M3 15H20',type:'M5 7V4H19V7M12 4V20M9 20H15',
+ layout:'M3 4H21V20H3ZM3 10H21M10 10V20',upload:'M4 15V20H20V15M12 15V3M7 8L12 3L17 8',
+ spark:'M10 4Q11 12 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 4ZM19 2V8M16 5H22'
+};
+function drawIcons(){
+for(const icon of document.querySelectorAll('i')){
+ icon.outerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[icon.dataset.icon]+'"/></svg>';
+}
+}
+drawIcons();
+</script>
+</body></html>

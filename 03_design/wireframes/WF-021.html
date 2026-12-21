@@ -140,7 +140,7 @@ output{font-weight:600;font-variant-numeric:tabular-nums}
 .result h2{font-size:20px}
 .result h3{font:600 14px Inter,Arial,sans-serif;letter-spacing:0}
 .result dl{display:grid;grid-template-columns:auto 1fr;gap:10px;margin:0}
-.result dt,#authorize{color:var(--secondary)}
+.result dt{color:var(--secondary)}
 .result dd{margin:0;text-align:right;font-weight:550;overflow-wrap:anywhere}
 .scope{background:#f8f9fb;border-radius:9px;padding:12px 14px;border:1px solid var(--line);font-variant-numeric:tabular-nums}
 .scope .row{justify-content:space-between;margin-bottom:10px}
@@ -149,7 +149,6 @@ output{font-weight:600;font-variant-numeric:tabular-nums}
 .checks{display:grid;gap:9px}
 .checks .row{gap:8px}
 .checks svg{height:16px;width:16px;color:#237348}
-#authorize{border-top:1px solid var(--line);padding-top:12px;font-size:12px}
 #generate{margin-top:12px;font-size:14px}
 #generate:disabled{background:#555b65}
 [hidden]{display:none!important}</style>
@@ -248,7 +247,7 @@ output{font-weight:600;font-variant-numeric:tabular-nums}
   </form>
   <section id="preflight" class="box" hidden>
    <div class="row confirmed" role="status">
-    <i data-icon="saved"></i><div><h2 tabindex="-1">Preflight passed</h2><p>Ready to generate · No run started</p></div>
+    <i data-icon="saved"></i><div><h2 tabindex="-1">Preflight passed</h2><p>Ready to generate</p></div>
    </div>
    <div class="result">
     <div class="row"><h2>Run summary</h2><span class="spacer"></span><button id="revise"><i data-icon="pen"></i>Edit settings</button></div>
@@ -265,7 +264,6 @@ output{font-weight:600;font-variant-numeric:tabular-nums}
      <div class="row"><i data-icon="saved"></i>Sufficient beta credits</div>
     </div>
     <div>
-     <p id="authorize" role="status">Generate Data starts one run using these settings and your personal beta credits.</p>
      <button class="action" id="generate">Generate Data <i data-icon="arrow"></i></button>
     </div>
    </div>
@@ -358,8 +356,6 @@ run.onsubmit=event=>{
 };
 const preflight=document.querySelector('#preflight');
 const generate=document.querySelector('#generate');
-const authorization=document.querySelector('#authorize');
-const authorizationText=authorization.textContent;
 function describe(id,entries){
  const list=document.querySelector(id);
  list.replaceChildren();
@@ -370,6 +366,7 @@ function describe(id,entries){
   list.append(dt,dd);
  }
 }
+let request;
 function showPreflight(){
  const values=Array.from(run.querySelectorAll('select,input[type=number]'),input=>input.value);
  const formats=Array.from(run.querySelectorAll('.formats :checked'),input=>input.parentElement.textContent);
@@ -380,8 +377,8 @@ function showPreflight(){
  const selected=rows.filter(row=>row.querySelector('input').checked).map(row=>[
   row.querySelector('label').textContent,Number(row.querySelector('[type=text]').value.replaceAll(',','')).toLocaleString('en-US')
  ]);
+ request=new URLSearchParams({event:'GEN-1048',type:values[0],scenario:values[1],period:values[2],seed:values[3],formats:formats.join(', '),...Object.fromEntries(selected)});
  describe('#totals',[...selected,['Total rows',run.querySelector('output').textContent]]);
- authorization.textContent=authorizationText;
  run.hidden=true;
  preflight.hidden=false;
  preflight.querySelector('h2').focus({preventScroll:true});
@@ -393,8 +390,11 @@ document.querySelector('#revise').onclick=()=>{
  run.querySelector('h2').focus({preventScroll:true});
 };
 generate.onclick=()=>{
- authorization.textContent='Demo only. No data was generated and no credits were used.';
+ if(generate.disabled || preflight.hidden)return;
+ generate.disabled=true;
+ location.assign('WF-027.html#'+request);
 };
+window.addEventListener('pageshow',()=>{generate.disabled=false});
 dialog.onclose=()=>{
  if(dialog.returnValue!=='approve')return;
  document.querySelector('main').classList.add('ready');
