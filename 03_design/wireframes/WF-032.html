@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WF-032 · Personal Dashboard — dataConfig</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cal+Sans&amp;family=Inter:wght@400..700&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+:root{--line:#e5e7eb;--ink:#111;--secondary:#555b65;--navy:#162456}
+body{margin:0;display:grid;grid-template-columns:248px 1fr;min-width:1220px;color:var(--ink);font:14px Inter,Arial,sans-serif}
+aside{background:#fafafa;border-right:1px solid var(--line);height:100%;min-height:100vh;display:flex;flex-direction:column;padding:0 16px}
+header,.row,button,nav div,.credit,.brand,.table b,.table div{display:flex;align-items:center;gap:12px}
+.brand{justify-content:space-between;height:81px;margin:0 9px 22px}
+.logo{font:italic 35px 'Times New Roman',serif;letter-spacing:-.7px}
+svg{height:19px;width:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+button{background:none;border:none;font:inherit;color:inherit;padding:0;justify-content:center}
+nav div,.help{height:43px;padding:0 13px;color:#454950;font-weight:500;margin-bottom:4px;border-radius:8px}
+nav .active{background:#eaeaec;color:#111;font-weight:600}
+nav .active svg{stroke-width:2}
+.spacer{flex:1}
+.credits{padding:16px 13px 26px;font-size:13px;font-weight:500}
+.credit{justify-content:space-between}
+.bar{background:var(--navy);height:5px;border-radius:4px;margin:12px 0 7px}
+#profile{height:44px;gap:6px;border-radius:8px;padding:0 9px}
+#profile:hover,#profile:active,#profile:has(+ :popover-open){background:#f3f4f6}
+#profile:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+#profile svg{width:16px}
+#profile:has(+ :popover-open) svg{transform:rotate(180deg)}
+#account{width:164px;position:absolute;inset:64px 36px auto auto;margin:0;padding:6px 16px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink);box-shadow:0 8px 24px #16245612}
+#account div{padding:13px 0}
+#account div+div{border-top:1px solid var(--line)}
+.number{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#f3f4f6;color:#454950;font-size:14px;font-weight:600}
+header{height:76px;padding:0 36px;border-bottom:1px solid var(--line);font-weight:600;gap:20px}
+header .row{gap:13px}
+header .row span{color:var(--secondary);font-weight:450}
+.slash{color:#c6c8cd;font-weight:400}
+.action{border-radius:8px;background:#111;color:white;padding:0 17px;height:44px;gap:9px;font-weight:550}
+header .action{background:white;border:1px solid #d9dadd;color:#171717;height:39px;box-shadow:0 1px 2px #00000009;font-size:13px;padding:0 13px}
+.action svg{width:17px}
+main{width:calc(100% - 116px);max-width:1040px;margin:55px auto 75px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:'Cal Sans',Inter,sans-serif;font-weight:400}
+h1{font-size:36px;letter-spacing:-.65px;margin-bottom:26px}
+h2{font-size:23px;letter-spacing:-.25px}
+
+body{min-height:100vh} aside{height:100vh;min-height:900px}
+main{margin:55px auto 65px} h1{margin-bottom:7px}
+p{color:var(--secondary);line-height:1.6}
+button,a{cursor:pointer} a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+button:hover,a:hover{background:#f3f4f6}
+button:active,a:active{transform:translateY(1px)}
+nav button,.help{justify-content:flex-start;width:100%;height:43px;text-align:left;padding:0 13px;color:#454950;font-weight:500;margin-bottom:4px;border-radius:8px}
+nav .active{background:#eaeaec;color:#111}
+.credits{display:block;text-align:left;width:100%;border-radius:8px}
+.bar{background:#e2e5ec;overflow:hidden}
+.bar span{display:block;background:var(--navy);width:100%;height:100%;border-radius:4px}
+#account button{justify-content:flex-start;padding:12px 8px;width:100%;height:44px}
+#account button+button{border-top:1px solid var(--line)}
+#credit-summary{width:240px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink);padding:20px;inset:auto auto 90px 16px;margin:0;box-shadow:0 8px 24px #16245612}
+#credit-summary h2{font-size:18px;margin-bottom:10px}
+#credit-summary button{width:100%;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:30px 0 48px}
+.stat{border:1px solid #dfe1e5;border-radius:12px;padding:20px 23px;min-height:132px;box-shadow:0 1px 2px #00000004}
+.stat dt{display:flex;align-items:center;justify-content:space-between;color:#555b65;font-weight:500}
+.stat dt svg{color:var(--navy)}
+.stat dd{font:34px 'Cal Sans',Inter,sans-serif;margin:17px 0 0;line-height:1.15;letter-spacing:-.5px}
+.stat small{font:14px Inter,Arial,sans-serif;color:#555b65;letter-spacing:0}
+.section{margin-bottom:38px}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.text-link{font-weight:550;color:var(--navy);gap:8px;padding:8px 0;border-radius:5px}
+.text-link svg{width:16px}
+.panel{border:1px solid #dfe1e5;border-radius:12px;overflow:hidden;box-shadow:0 1px 2px #00000004}
+table{border-collapse:collapse;width:100%;text-align:left;table-layout:fixed}
+th{height:43px;background:#fafafa;color:#555b65;font-weight:500;font-size:12px;white-space:nowrap}
+th,td{padding:0 19px}
+td{height:88px;border-top:1px solid var(--line);vertical-align:middle}
+td .row{gap:13px}
+td strong{font-weight:600;font-size:14px}
+td p{font-size:12px;margin-top:5px}
+td:last-child,th:last-child{text-align:right}
+.icon{display:grid;place-items:center;width:42px;height:42px;border-radius:9px;background:#e9ecf6;color:var(--navy);flex:none}
+.icon svg{width:22px;height:22px}
+.status{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;background:#e8f4eb;color:#24643b;border-radius:6px;font-size:12px;font-weight:550}
+.status svg{width:13px;height:13px}
+.outline{border:1px solid #d9dadd;border-radius:8px;justify-content:center;min-height:42px;padding:0 13px;white-space:nowrap;font-size:13px;font-weight:550;background:white;display:inline-flex;align-items:center;gap:8px}
+.outline svg{width:16px}
+.download{display:inline-flex;align-items:center;justify-content:center;background:#111;color:white;gap:8px;padding:0 15px;min-height:42px;border-radius:8px;font-size:13px;font-weight:550;white-space:nowrap}
+.download:hover{background:#333}
+.download svg{width:17px}
+dialog{max-width:420px;width:calc(100% - 40px);border:1px solid var(--line);border-radius:14px;padding:26px}
+dialog::backdrop{background:#11182755}
+dialog p{margin:12px 0 22px}
+dialog .action{margin-left:auto;background:#111;color:#fff}
+.skip{position:absolute;left:16px;top:-100px;background:white;padding:12px;z-index:20}
+.skip:focus{top:16px}
+body.collapsed{grid-template-columns:74px 1fr}
+.collapsed aside{padding:0 10px}
+.collapsed .brand{margin:0 8px 22px;justify-content:center}
+.collapsed .logo,.collapsed .nav-label,.collapsed .credit{display:none}
+.collapsed nav button,.collapsed .help{padding:0;justify-content:center}
+.collapsed .credits{padding:10px 0 26px}
+.credits .compact{display:none}
+.collapsed .credits .compact{display:grid;place-items:center;width:46px;height:46px;margin:auto;border:3px solid var(--navy);border-radius:50%;font-size:11px;text-align:center}
+.collapsed .credits .bar{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<body>
+<a class="skip" href="#dashboard">Skip to main content</a>
+<aside>
+ <div class="brand"><span class="logo"><strong>data</strong>Config</span><button id="collapse" aria-label="Collapse sidebar" aria-expanded="true"><i data-icon="panel"></i></button></div>
+ <nav aria-label="Main">
+  <button aria-current="page" class="active" aria-label="Dashboard"><i data-icon="grid"></i><span class="nav-label">Dashboard</span></button>
+  <button data-destination="workbench" aria-label="Workbench"><i data-icon="layers"></i><span class="nav-label">Workbench</span></button>
+  <button data-destination="datasets" aria-label="Datasets"><i data-icon="db"></i><span class="nav-label">Datasets</span></button>
+  <button data-destination="sites" aria-label="Sites"><i data-icon="users"></i><span class="nav-label">Sites</span></button>
+ </nav>
+ <div class="spacer"></div>
+ <button class="help row" data-destination="help" aria-label="Help"><i data-icon="help"></i><span class="nav-label">Help</span></button>
+ <button class="credits" popovertarget="credit-summary" aria-label="Beta credits, 100 percent left"><span class="credit">Beta credits <span>100% left</span></span><span class="compact">100%</span><span class="bar" style="display:block"><span></span></span></button>
+ <section id="credit-summary" popover aria-label="Beta credits summary"><h2>Beta credits</h2><p>100% remaining</p><button class="outline" data-destination="usage">View usage</button></section>
+</aside>
+<div>
+<header>
+ <div class="row"><i data-icon="user"></i><span>Personal</span><b class="slash">/</b>Dashboard</div>
+ <div class="spacer"></div>
+ <button class="action" data-destination="new"><i data-icon="plus"></i>New Configuration</button>
+ <button id="profile" popovertarget="account" aria-label="Alex M. account menu">Alex M.<i data-icon="chevron"></i></button>
+ <div id="account" popover role="group" aria-label="Account destinations"><button data-destination="account">Account</button><button data-destination="usage">Usage</button><button data-destination="billing">Billing</button></div>
+</header>
+<main id="dashboard" tabindex="-1">
+ <h1>Welcome back, Alex</h1>
+ <p>Download your saved dataset or review Retail Orders v1 for another run.</p>
+ <dl class="stats" aria-label="Current personal inventory">
+  <div class="stat"><dt>Configurations<i data-icon="layers"></i></dt><dd>1</dd></div>
+  <div class="stat"><dt>Datasets<i data-icon="db"></i></dt><dd>1</dd></div>
+  <div class="stat"><dt>Rows stored<i data-icon="table"></i></dt><dd>100,000</dd></div>
+  <div class="stat"><dt>Storage used<i data-icon="file"></i></dt><dd>6.4 <small>MB</small></dd></div>
+ </dl>
+ <section class="section" aria-labelledby="configs-title">
+  <div class="section-title"><h2 id="configs-title">Recent Configurations</h2><button class="text-link" data-destination="workbench">View all configurations <i data-icon="arrow"></i></button></div>
+  <div class="panel"><table aria-labelledby="configs-title">
+    <colgroup><col style="width:32%"><col style="width:11%"><col style="width:15%"><col style="width:20%"><col style="width:22%"></colgroup>
+    <thead><tr><th scope="col">Configuration</th><th scope="col">Version</th><th scope="col">Status</th><th scope="col">Last activity</th><th scope="col">Action</th></tr></thead>
+    <tbody><tr><td><div class="row"><span class="icon"><i data-icon="layers"></i></span><div><strong>Retail Orders</strong><p>Customers, Orders and Items</p></div></div></td><td>v1</td><td><span class="status"><i data-icon="check"></i>Ready</span></td><td>Dec 21, 2026<p>10:00 AM</p></td><td><button class="outline" data-destination="review">Review &amp; Generate <i data-icon="arrow"></i></button></td></tr></tbody>
+  </table></div>
+ </section>
+ <section class="section" aria-labelledby="datasets-title">
+  <div class="section-title"><h2 id="datasets-title">Recent Datasets</h2><button class="text-link" data-destination="datasets">View all datasets <i data-icon="arrow"></i></button></div>
+  <div class="panel"><table aria-labelledby="datasets-title">
+    <colgroup><col style="width:32%"><col style="width:11%"><col style="width:15%"><col style="width:23%"><col style="width:19%"></colgroup>
+    <thead><tr><th scope="col">Source configuration</th><th scope="col">Version</th><th scope="col">Rows</th><th scope="col">Completed</th><th scope="col">Action</th></tr></thead>
+    <tbody><tr><td><div class="row"><span class="icon"><i data-icon="db"></i></span><div><strong>Retail Orders</strong><p>DS-1048 · CSV</p></div></div></td><td>v1</td><td>100,000</td><td>Dec 21, 2026<p>10:04 AM</p></td><td><a class="download" href="WF-031.html?start=ready" aria-label="Download ZIP for Retail Orders v1 dataset DS-1048"><i data-icon="download"></i>Download ZIP</a></td></tr></tbody>
+  </table></div>
+ </section>
+</main></div>
+<dialog aria-labelledby="dialog-title"><h2 id="dialog-title"></h2><p></p><form method="dialog"><button class="action">Close</button></form></dialog>
+<script>
+const paths={
+ panel:'M3 4H21V20H3Z M9 4V20',grid:'M3 3H10V10H3Z M14 3H21V10H14Z M3 14H10V21H3Z M14 14H21V21H14Z',
+ layers:'M2 7L12 2L22 7L12 12Z M2 12L12 17L22 12 M2 17L12 22L22 17',
+ db:'M3 6a9 3.5 0 1 0 18 0a9 3.5 0 1 0-18 0V18a9 3.5 0 0 0 18 0V6 M3 12a9 3.5 0 0 0 18 0',
+ user:'M8 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M4 21V19Q4 15 9 15H15Q20 15 20 19V21',
+ users:'M5 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M2 21V19Q2 15 7 15H11Q16 15 16 19V21 M16 3Q22 7 16 11M19 15Q22 16 22 21',
+ help:'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0 M9 9C9 5 16 5 15 10Q15 11 12 13V14 M12 17h.1',
+ plus:'M4 12H20M12 4V20',
+ chevron:'M6 9L12 15L18 9',
+ arrow:'M4 12H20M14 6L20 12L14 18',table:'M3 4H21V20H3Z M3 10H21 M3 15H21 M10 10V20',
+ key:'M13 7a5 5 0 1 0 10 0a5 5 0 1 0-10 0 M14 10L3 21H8V18H11V15',
+ link:'M10 13Q13 16 17 12L21 8A4 4 0 0 0 15 2L12 5M14 11Q11 8 7 12L3 16A4 4 0 0 0 9 22L12 19',
+ hash:'M10 3L6 21M18 3L14 21M4 9H21M3 15H20',type:'M5 7V4H19V7M12 4V20M9 20H15',
+ layout:'M3 4H21V20H3ZM3 10H21M10 10V20',upload:'M4 15V20H20V15M12 15V3M7 8L12 3L17 8',
+ spark:'M10 4Q11 12 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 4ZM19 2V8M16 5H22'
+};
+
+paths.file='M5 2H14L19 7V22H5ZM14 2V7H19M9 12H15M9 16H15';
+paths.check='M4 12L9 17L20 6';
+paths.download='M12 3V15M7 10L12 15L17 10M4 16V21H20V16';
+for(const icon of document.querySelectorAll('i')){
+ icon.outerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[icon.dataset.icon]+'"/></svg>';
+}
+const destinations = {
+ workbench:['Workbench','Open your personal Configurations list, including Retail Orders v1.'],
+ datasets:['Datasets','Open your personal dataset inventory, including DS-1048.'],
+ sites:['Sites','Open your shared workspace list.'],
+ help:['Help','Open dataConfig support and guidance.'],
+ new:['New Configuration','Open the Workbench creation choices: template, schema import or start from scratch.'],
+ review:['Review & Generate','Review Retail Orders v1. A new generation requires preflight and your explicit approval.'],
+ account:['Account','Manage your personal account details.'],
+ usage:['Usage','Open your dedicated usage history and beta credit details.'],
+ billing:['Billing','Open your billing information.']
+};
+const dialog=document.querySelector('dialog');
+let previousFocus;
+document.querySelectorAll('[data-destination]').forEach(button=>button.addEventListener('click',()=>{
+ previousFocus=button;
+ const popover=button.closest('[popover]');
+ if(popover){
+  previousFocus=document.querySelector('[popovertarget="'+popover.id+'"]');
+  popover.hidePopover();
+ }
+ const [title,description]=destinations[button.dataset.destination];
+ dialog.querySelector('h2').textContent=title;
+ dialog.querySelector('p').textContent=description+' This destination is outside the current wireframe.';
+ dialog.showModal();
+}));
+dialog.addEventListener('close',()=>previousFocus?.focus());
+const collapse=document.querySelector('#collapse');
+collapse.addEventListener('click',()=>{
+ const collapsed=document.body.classList.toggle('collapsed');
+ collapse.setAttribute('aria-expanded',String(!collapsed));
+ collapse.setAttribute('aria-label',collapsed?'Expand sidebar':'Collapse sidebar');
+});
+</script>
+</body>
+</html>

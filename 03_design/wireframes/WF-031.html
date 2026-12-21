@@ -288,7 +288,7 @@ download.onclick=()=>{
  setTimeout(()=>{
   if(scenario==='denied'){
    document.querySelector('main').innerHTML='<h1>Dataset unavailable</h1><p style="margin:12px 0 24px">This dataset is no longer available in your workspace.</p><button class="outline" id="safe-return">Back to Dashboard</button>';
-   document.querySelector('#safe-return').onclick=showDashboard;
+   document.querySelector('#safe-return').onclick=showUnavailableDashboard;
    document.querySelector('h1').tabIndex=-1;
    document.querySelector('h1').focus();
    return;
@@ -305,12 +305,12 @@ download.onclick=()=>{
   // Design simulation: no file transfer or backend. This represents browser handoff, not proof of local save.
  },700);
 };
-function showDashboard(){
+function showUnavailableDashboard(){
  dialog.querySelector('h2').textContent='Back to Dashboard';
- dialog.querySelector('p').textContent='The next wireframe will show your returning dashboard with Retail Orders v1 and saved dataset DS-1048.';
+ dialog.querySelector('p').textContent='This demo ends here. Your dashboard would refresh to show only work you can still access.';
  dialog.showModal();
 }
-document.querySelector('#return-dashboard').onclick=showDashboard;
+document.querySelector('#return-dashboard').onclick=()=>location.assign('WF-032.html');
 if(new URLSearchParams(location.search).get('start')!=='ready')download.click();
 </script>
 </body></html>

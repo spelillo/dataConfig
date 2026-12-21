@@ -1152,6 +1152,24 @@
               "name": "WF-031.md",
               "path": "03_design/wireframes/WF-031.md",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-031.md"
+            },
+            {
+              "type": "file",
+              "name": "WF-032.html",
+              "path": "03_design/wireframes/WF-032.html",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-032.html"
+            },
+            {
+              "type": "file",
+              "name": "WF-032.md",
+              "path": "03_design/wireframes/WF-032.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-032.md"
+            },
+            {
+              "type": "file",
+              "name": "WF-032.png",
+              "path": "03_design/wireframes/WF-032.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-032.png"
             }
           ]
         },
@@ -2736,6 +2754,30 @@
       "from": "03_design/wireframes/WF-031.md",
       "to": "03_design/wireframes/WF-031.html",
       "tooltip": "Illustrative browser-handoff and recovery states; no actual ZIP or generation."
+    },
+    {
+      "kind": "informs",
+      "from": "03_design/wireframes/WF-031.md",
+      "to": "03_design/wireframes/WF-032.md",
+      "tooltip": "Return after the first browser handoff for DS-1048."
+    },
+    {
+      "kind": "informs",
+      "from": "03_design/user-flows/030-personal-dashboard.md",
+      "to": "03_design/wireframes/WF-032.md",
+      "tooltip": "P-203–205 define personal recents and Beta credits."
+    },
+    {
+      "kind": "informs",
+      "from": "03_design/wireframes/WF-032.md",
+      "to": "03_design/wireframes/WF-032.html",
+      "tooltip": "Desktop dashboard after the first successful run."
+    },
+    {
+      "kind": "informs",
+      "from": "03_design/wireframes/WF-032.md",
+      "to": "03_design/wireframes/WF-032.png",
+      "tooltip": "Desktop preview at 1440 × 900."
     }
   ]
 }
