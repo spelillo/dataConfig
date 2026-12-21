@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WF-011 · Structure — dataConfig</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cal+Sans&amp;family=Inter:wght@400..700&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+:root{--line:#e5e7eb;--ink:#111;--secondary:#555b65;--navy:#162456}
+body{margin:0;display:grid;grid-template-columns:248px 1fr;min-width:1220px;color:var(--ink);font:14px Inter,Arial,sans-serif}
+aside{background:#fafafa;border-right:1px solid var(--line);height:100%;min-height:100vh;display:flex;flex-direction:column;padding:0 16px}
+header,.row,button,nav div,.credit,.brand,.table b,.table div{display:flex;align-items:center;gap:12px}
+.brand{justify-content:space-between;height:81px;margin:0 9px 22px}
+.logo{font:italic 35px 'Times New Roman',serif;letter-spacing:-.7px}
+svg{height:19px;width:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+button{background:none;border:none;font:inherit;color:inherit;padding:0;justify-content:center}
+nav div,.help{height:43px;padding:0 13px;color:#454950;font-weight:500;margin-bottom:4px;border-radius:8px}
+nav .active{background:#eaeaec;color:#111;font-weight:600}
+nav .active svg{stroke-width:2}
+.spacer{flex:1}
+.credits{padding:16px 13px 26px;font-size:13px;font-weight:500}
+.credit{justify-content:space-between}
+.bar{background:var(--navy);height:5px;border-radius:4px;margin:12px 0 7px}
+#profile{height:44px;gap:6px;border-radius:8px;padding:0 9px}
+#profile:hover,#profile:active,#profile:has(+ :popover-open){background:#f3f4f6}
+#profile:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+#profile svg{width:16px}
+#profile:has(+ :popover-open) svg{transform:rotate(180deg)}
+#account{width:164px;position:absolute;inset:64px 36px auto auto;margin:0;padding:6px 16px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink);box-shadow:0 8px 24px #16245612}
+#account div{padding:13px 0}
+#account div+div{border-top:1px solid var(--line)}
+.number{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#f3f4f6;color:#454950;font-size:14px;font-weight:600}
+header{height:76px;padding:0 36px;border-bottom:1px solid var(--line);font-weight:600;gap:20px}
+header .row{gap:13px}
+header .row span{color:var(--secondary);font-weight:450}
+.slash{color:#c6c8cd;font-weight:400}
+.action{border-radius:8px;background:#111;color:white;padding:0 17px;height:44px;gap:9px;font-weight:550}
+header .action{background:white;border:1px solid #d9dadd;color:#171717;height:39px;box-shadow:0 1px 2px #00000009;font-size:13px;padding:0 13px}
+.action svg{width:17px}
+main{padding:30px 36px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font:400 30px 'Cal Sans',Inter,sans-serif;letter-spacing:-.4px}
+h2{font-size:24px}
+h3{font-size:20px}
+p{color:var(--secondary);line-height:1.55}
+.tag{font-size:12px;border-radius:6px;font-weight:550;padding:4px 8px;background:#f0f1f3}
+.saved{color:var(--secondary);gap:6px;font-size:13px}
+.saved svg{color:#236544}
+.steps{display:grid;grid-template-columns:1fr 1.13fr 1fr 1.55fr 1.55fr;margin:24px 0 30px;border:1px solid var(--line);border-radius:12px}
+.step{padding:16px 12px;display:flex;align-items:center;gap:10px;font-weight:550;font-size:13px}
+.step+.step{border-left:1px solid var(--line)}
+.step:first-child{background:#f0f3fa;color:var(--navy);border-radius:11px 0 0 11px;box-shadow:inset 0 -3px var(--navy)}
+.step b{display:grid;place-items:center;background:#f2f3f5;width:27px;height:27px;border-radius:50%;font-weight:600}
+.step:first-child b{background:var(--navy);color:white}
+.step small{display:flex;gap:5px;align-items:center;margin-top:6px;font-weight:400;font-size:12px;color:var(--secondary)}
+.step svg{width:14px;height:14px}
+.workspace{display:grid;grid-template-columns:1fr 305px;gap:26px}
+.editor>p{margin:6px 0 23px}
+.tabs{gap:4px;border-bottom:1px solid var(--line);font-size:13px;color:var(--secondary)}
+.tabs span{padding:13px;gap:7px;font-weight:500}
+.tabs .current{color:var(--ink);border-bottom:2px solid;margin-bottom:-1px}
+.tabs svg,td svg,.secondary svg,.chat svg{width:16px;height:16px}
+.tabs .add{margin-left:auto;color:var(--ink);padding-right:4px}
+table{border:1px solid var(--line);border-spacing:0;width:100%;border-radius:11px;margin:20px 0 24px;overflow:hidden;font-size:13px;text-align:left}
+th{font-size:12px;background:#f8f9fa;height:40px;font-weight:550;color:var(--secondary)}
+td,th{padding:0 12px}
+td{height:48px;border-top:1px solid var(--line)}
+td:first-child,th:first-child{padding-left:18px}
+td:nth-child(2){width:24%}
+td:nth-child(n+3),th:nth-child(n+3){text-align:center;width:11%}
+td .row{gap:8px}
+td svg{color:#646b76}
+td:last-child svg{stroke-width:3.5;color:#414853}
+td .primary svg{color:#996809}
+td:nth-child(2) svg:last-child{margin-left:auto}
+input{accent-color:var(--navy);height:15px;width:15px;vertical-align:middle;pointer-events:none}
+tfoot td{font-weight:550}
+.secondary{font-weight:500;font-size:13px;border:1px solid var(--line);height:40px;padding:0 14px;border-radius:8px}
+.chat{border:1px solid #dfe1e6;border-radius:12px;display:flex;flex-direction:column;font-size:13px}
+.chat>div:first-child{padding:15px 17px;border-bottom:1px solid var(--line);gap:8px}
+.chat .spark{display:grid;place-items:center;background:#fff3d5;color:#624709;width:29px;height:29px;border-radius:8px}
+.chat p{margin:0 18px;color:#333943;line-height:1.65}
+.chat .question{padding:12px 14px;margin:22px 17px 20px 48px;border-radius:12px 12px 3px 12px;background:#f2f3f5;color:#111}
+.chat strong{font-weight:600}
+.chat .reply{margin-top:12px}
+.composer{margin:20px 14px 14px;border:1px solid #d9dce1;border-radius:10px;padding:13px;color:#606671}
+.send{margin:18px 0 0 auto;background:#eeeef0;border-radius:7px;width:29px;height:29px}
+button:enabled{cursor:pointer}
+button:enabled:hover{background:#f1f2f5}
+button:focus-visible{outline:3px solid var(--navy)}
+[hidden]{display:none}
+.workspace:has(.chat[hidden]){grid-template-columns:1fr}
+</style>
+<body>
+<aside>
+ <div class="brand"><span class="logo"><strong>data</strong>Config</span><button aria-label="Collapse sidebar" disabled><i data-icon="panel"></i></button></div>
+ <nav aria-label="Main">
+  <div><i data-icon="grid"></i>Dashboard</div>
+  <div aria-current="page" class="active"><i data-icon="layers"></i>Workbench</div>
+  <div><i data-icon="db"></i>Datasets</div>
+  <div><i data-icon="users"></i>Sites</div>
+ </nav>
+ <div class="spacer"></div>
+ <div class="help row"><i data-icon="help"></i>Help</div>
+ <div class="credits"><div class="credit">Beta credits <span>100% left</span></div><div class="bar"></div></div>
+</aside>
+<div>
+<header>
+ <div class="row"><i data-icon="user"></i><span>Personal</span><b class="slash">/</b><span>Workbench</span><b class="slash">/</b>Configurations</div>
+ <div class="spacer"></div>
+ <button id="profile" popovertarget="account" aria-label="Alex M. account menu">Alex M.<i data-icon="chevron"></i></button>
+ <div id="account" popover role="group" aria-label="Account destinations">
+  <div>Account</div>
+  <div>Usage</div>
+  <div>Billing</div>
+ </div>
+</header>
+<main>
+ <div class="row"><h1>Retail Orders</h1><span class="tag">v1</span><span class="tag">Draft</span><div class="spacer"></div><span class="row saved"><i data-icon="saved"></i>Saved</span><button class="secondary" id="open" hidden><i data-icon="spark"></i>Ask dave</button></div>
+ <div class="steps" aria-label="Configuration steps"></div>
+ <div class="workspace">
+  <section class="editor">
+   <h2>Structure</h2>
+   <p>Define the tables, fields, and keys in your dataset.</p>
+   <div class="row tabs">
+    <span class="row current"><i data-icon="table"></i>Customers</span>
+    <span class="row"><i data-icon="table"></i>Orders</span>
+    <span class="row"><i data-icon="table"></i>Items</span>
+    <span class="row add"><i data-icon="plus"></i>Add table</span>
+   </div>
+   <table aria-label="Customers fields">
+    <thead><tr><th>Field name</th><th>Data type</th><th>Required</th><th>Unique</th><th>Key</th><th aria-label="Actions"></th></tr></thead>
+    <tbody></tbody>
+    <tfoot><tr><td colspan="6"><div class="row"><i data-icon="plus"></i>Add field</div></td></tr></tfoot>
+   </table>
+   <div class="row"><button disabled class="secondary">Save and exit</button><div class="spacer"></div><button disabled class="action">Next: Relationships <i data-icon="arrow"></i></button></div>
+  </section>
+  <section class="chat" aria-label="dave AI assistant">
+   <div class="row"><span class="spark"><i data-icon="spark"></i></span><h3>dave</h3><span class="tag">AI assistant</span><div class="spacer"></div><button id="close" aria-label="Collapse dave"><i data-icon="panel"></i></button></div>
+   <p class="question">Why use customer_id as the primary key?</p>
+   <p>Each customer needs an ID that’s unique and never blank. That’s why <strong>Required</strong> and <strong>Unique</strong> are checked for <strong>customer_id</strong>.</p>
+   <p class="reply">In Relationships, you can use this ID to link each order to the customer who placed it.</p>
+   <div class="spacer"></div>
+   <div class="composer">Ask dave about this table…<button class="send" aria-label="Send" disabled><i data-icon="up"></i></button></div>
+  </section>
+ </div>
+</main></div>
+<script>
+const steps=['Structure','Relationships','Data Rules','Distributions & Behavior','Generation Preferences'];
+document.querySelector('.steps').innerHTML=steps.map((label,i)=>
+ '<div class="step" '+(i?'':'aria-current="step"')+'><b>'+(i+1)+'</b><div>'+label+'<small><i data-icon="'+(i?'empty':'half')+'"></i>'+(i?'Not started':'In progress')+'</small></div></div>').join('');
+const fields=[
+ ['customer_id','Integer',true,true],['first_name','Text',true,false],
+ ['last_name','Text',true,false],['email','Text',true,true],
+ ['phone','Text',false,false],['created_at','Timestamp',true,false]
+];
+function check(label,value){
+ return '<td><input aria-readonly="true" type="checkbox" aria-label="'+label+'" tabindex="-1" onclick="return false" '+(value?'checked':'')+'></td>';
+}
+document.querySelector('tbody').innerHTML=fields.map(([name,type,required,unique],i)=>
+ '<tr><td>'+name+'</td><td><div class="row"><i data-icon="'+({Text:'type',Integer:'hash',Timestamp:'clock'}[type])+'"></i>'+type+'<i data-icon="chevron"></i></div></td>'+
+ check(name+' required',required)+check(name+' unique',unique)+
+ '<td>'+(i?'—':'<span class="primary" role="img" aria-label="Primary key"><i data-icon="key"></i></span>')+'</td><td><i data-icon="more"></i></td></tr>').join('');
+const openPanel=document.querySelector('#open'), closePanel=document.querySelector('#close');
+function setPanel(show){
+ document.querySelector('.chat').hidden=!show;
+ openPanel.hidden=show;
+ (show?closePanel:openPanel).focus();
+}
+openPanel.onclick=()=>setPanel(true);
+closePanel.onclick=()=>setPanel(false);
+const paths={
+ empty:'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0',half:'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M12 2V22M9 4V20M6 6V18',
+ saved:'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M7 12l3 3 7-7',
+ clock:'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M12 6V12L16 14',
+ up:'M12 20V4M6 10L12 4L18 10',more:'M4 12h1M12 12h1M20 12h1',
+ panel:'M3 4H21V20H3Z M9 4V20',grid:'M3 3H10V10H3Z M14 3H21V10H14Z M3 14H10V21H3Z M14 14H21V21H14Z',
+ layers:'M2 7L12 2L22 7L12 12Z M2 12L12 17L22 12 M2 17L12 22L22 17',
+ db:'M3 6a9 3.5 0 1 0 18 0a9 3.5 0 1 0-18 0V18a9 3.5 0 0 0 18 0V6 M3 12a9 3.5 0 0 0 18 0',
+ user:'M8 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M4 21V19Q4 15 9 15H15Q20 15 20 19V21',
+ users:'M5 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M2 21V19Q2 15 7 15H11Q16 15 16 19V21 M16 3Q22 7 16 11M19 15Q22 16 22 21',
+ help:'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0 M9 9C9 5 16 5 15 10Q15 11 12 13V14 M12 17h.1',
+ plus:'M4 12H20M12 4V20',
+ chevron:'M6 9L12 15L18 9',
+ arrow:'M4 12H20M14 6L20 12L14 18',table:'M3 4H21V20H3Z M3 10H21 M3 15H21 M10 10V20',
+ key:'M13 7a5 5 0 1 0 10 0a5 5 0 1 0-10 0 M14 10L3 21H8V18H11V15',
+ link:'M10 13Q13 16 17 12L21 8A4 4 0 0 0 15 2L12 5M14 11Q11 8 7 12L3 16A4 4 0 0 0 9 22L12 19',
+ hash:'M10 3L6 21M18 3L14 21M4 9H21M3 15H20',type:'M5 7V4H19V7M12 4V20M9 20H15',
+ layout:'M3 4H21V20H3ZM3 10H21M10 10V20',upload:'M4 15V20H20V15M12 15V3M7 8L12 3L17 8',
+ spark:'M10 4Q11 12 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 4ZM19 2V8M16 5H22'
+};
+for(const icon of document.querySelectorAll('i')){
+ icon.outerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[icon.dataset.icon]+'"/></svg>';
+}
+</script>
+</body></html>
