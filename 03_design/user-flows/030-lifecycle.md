@@ -1,6 +1,6 @@
 # Session 030 Part C · Lifecycle and cross-flow reconciliation
 
-**Items 10–11 · Phases 3.18–3.19 · A–B approved under P-265–267, C–D pending CEO review.** Remove obsolete work, keep the correct result, manage storage and close an account with explicit scope.
+**Items 10–11 · Phases 3.18–3.19 · A through C.1 approved under P-265–268, C.2–C.3 and D pending CEO review.** Remove obsolete work, keep the correct result, manage storage and close an account with explicit scope.
 
 [Flow inventory](inventory.md) UF-03–04, UF-34–40 · [Part C decisions](030-dataset-management.md) · [Generation decisions](030-generation.md)
 
@@ -34,7 +34,23 @@ For organization members, preserve organization-owned resources and apply Site O
 
 ## C · Manage limits, inactivity and contribution
 
-- **Storage/credits.** Keep the approved sidebar credit indicator and Usage. Near storage limit, show verified warning and Manage datasets. At capacity block new work that would exceed the limit; downloads, deletion and existing access remain. Retry only after verified capacity. Never silently delete, infer capacity from ZIP size or equate missing balance with zero. Thresholds, reservation and accounting remain open. Preserve beta warning rules and production free allowance of up to 5,000 output rows.
+### C.1 · Storage limits
+
+**P-268 · CEO approved as proposed (UF-38).** Usage shows storage used, available space, total allowance, percentage consumed and **Manage Datasets**. Use the credit indicator’s visual style with separate storage labels and thresholds. Keep the sidebar credit indicator, beta warning rules and production free allowance of up to 5,000 output rows unchanged.
+
+| Verified storage used | Status |
+|---|---|
+| Below 80% | Standard · Normal operation |
+| 80% to below 90% | Amber · Approaching storage limit |
+| 90% to below 100% | Red · Storage nearly full |
+| 100% | Red · Storage limit reached |
+
+Block any generation or upload that would exceed available space, even before storage is full. Keep configurations, history, datasets, downloads and deletion accessible. Never silently delete or overwrite data. Offer **Manage Datasets** and **Cancel** with the message “You don't have enough available storage to complete this action. Delete existing datasets to free up space.”
+
+Recheck capacity before retry. Never infer capacity from ZIP size or treat an unknown balance as zero. Allowances, reservation, accounting, billing and expansion pricing remain open pending the cost model.
+
+### C.2–C.3 · Pending CEO review
+
 - **Inactivity.** Free-account meaningful login or active feature use resets inactivity. Day-60 warning email explains day-90 retention expiry and offers sign-in. Propose a matching authorized Usage notice with verified date and remaining time. Automated activity/email do not reset the clock. Exact inactivity deletion scope, recovery and exceptions remain open under [Product §6](../../01_product/requirements.md#6-free-tier-retention).
 - **Library.** Explain Synthetic Replacement ON as single opt-in for local replacement, approved transformed sample evaluation and possible generalized contribution. OFF sends schema only and stops future contribution. Preserve privacy gate, additional scrutiny where flagged, human all-or-nothing publication decision, rejected contribution discard and no routine publication notification. No automatic withdrawal of approved knowledge. See [014](../../00_architecting_sessions/014-historical-data-and-privacy-preserving-profiling.md) and P-056–061.
 
@@ -42,7 +58,7 @@ For organization members, preserve organization-owned resources and apply Site O
 
 Confirm remaining organization form proposals from [3.13](030-dataset-management.md#313--organization-registration-and-membership). Reuse verified registration methods and basic identity fields. Make discovery opt-in by Owner or exact organization code. For immediate self-service creation require a recognizable name, optional description, distinct ID and initial Owner assignment. No company affiliation check, purchase or routine CISO preapproval. Preserve membership-only access, P-247–255 and [Session 029](../../02_research/sessions/029-organization-purchasing.md).
 
-P-265–267 cover UF-34, UF-36 and UF-37, bringing approved or delegated coverage to 36 of 41 main paths. Five remain proposed (UF-03–04 and UF-38–40). UF-35 was approved previously. Approval would complete main-path mapping only.
+P-265–268 cover UF-34 and UF-36–38, bringing approved or delegated coverage to 37 of 41 main paths. Four remain proposed (UF-03–04 and UF-39–40). UF-35 was approved previously. Approval would complete main-path mapping only.
 
 **Cross-flow checks.** Test each deletion scope, expired links, denied actions, ownership handoff, inactivity warning, privacy gate failure, interrupted submission and verified counters. Check keyboard navigation, 320 px layouts, focus return, explicit approvals and no private data after revocation. Build a requirement → flow → screen → pattern → test crosswalk. Wireframes, design system, prototype validation, feasibility and unresolved policy still precede Stage 04 readiness. No implementation or observed product outcomes.
 
