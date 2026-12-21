@@ -29,7 +29,11 @@ Work in small passes. Once the first path has been reviewed, its wireframes can 
 | [27–32 · Collaboration](user-flows/inventory.md#4-collaboration-organization-and-permissions) | Site selector, permissions, invitation, snapshot, ownership and departure | Distinguish Copy from Replicate. Test removal, two different successors and an invalid old link. |
 | [33–41 · Lifecycle](user-flows/inventory.md#5-data-lifecycle-allowance-and-support) | Versions, confirmations, usage, inactivity email, consent and contextual help | Restore an archive, predict each deletion scope, handle a limit and find support without exposing sensitive inputs. |
 
-## User flow coverage after P-240
+## Current user flow coverage
+
+**41 of 41 main paths as of P-272.** The [3.19 C review](user-flows/030-reconciliation.md) maps each journey to its screen, interaction pattern and proposed test. Prior counts below record progress at each decision point. Exception handling and prototype validation remain open.
+
+### Historical estimate after P-240
 
 **Planning estimate for Session 030 Part C.** All 41 [inventory](user-flows/inventory.md) entries have an outline. Count a main path once where [Part A](user-flows/030-design-initialization.md), [Part B](user-flows/030-personal-dashboard.md) or [Part C](user-flows/030-dataset-management.md) records detailed Design decisions for the central customer action. Product policy and a proposed walkthrough alone do not qualify. This measures breadth, not hours, acceptance or prototype readiness.
 
@@ -58,9 +62,9 @@ UF-31 now covers departure, transfer and Site succession. This brings main-path 
 
 [Items 6–7](user-flows/030-workbench.md) add UF-07–19 and UF-33, bringing approved or delegated main paths to **26 of 41**. The 15 remaining include UF-03–04, UF-20–26, UF-34 and UF-36–40. [Items 8–9](user-flows/030-generation.md) address the seven generation paths. This count measures design coverage only.
 
-### Update after P-263
+### Updates from P-263 through P-272
 
-UF-20–26 bring coverage to 33 of 41. P-265 adds UF-34 and UF-36 for 35 of 41. P-267 adds UF-37 for 36 of 41. P-268 adds UF-38 for 37 of 41. P-269 adds UF-39 for 38 of 41. P-270 adds UF-40 for 39 of 41. UF-03 and UF-04 remain. Main-path approval is separate from prototype validation.
+UF-20–26 bring coverage to 33 of 41. P-265 adds UF-34 and UF-36 for 35 of 41. P-267 adds UF-37 for 36 of 41. P-268 adds UF-38 for 37 of 41. P-269 adds UF-39 for 38 of 41. P-270 adds UF-40 for 39 of 41. P-271–272 complete UF-03 and UF-04. All 41 main paths have approved or delegated direction. Main-path approval is separate from prototype validation.
 
 ## Part C review order
 
@@ -70,10 +74,10 @@ CEO direction after P-243. These numbers identify work items in the remaining se
 |---|---|---|
 | 1–2 | Customer feedback and security or privacy reporting | Approved in [3.10.4](user-flows/030-dataset-management.md#3104--feedback-and-security-or-privacy-reporting), separate destinations |
 | 3–4 | Profile and account controls, notifications and preferences | [3.11–3.12](user-flows/030-dataset-management.md#311--profile-and-account-controls) decided by CoS under delegation. Log decisions and rationale at 03-R2 closeout. |
-| 5 | Organization registration and membership | [3.13](user-flows/030-dataset-management.md#313--organization-registration-and-membership) approved through P-255 for switching, departure, transfer and billing visibility. CEO advanced to 6–7. |
+| 5 | Organization registration and membership | [3.13](user-flows/030-dataset-management.md#313--organization-registration-and-membership) approved under P-247–255 and P-271–272. |
 | 6–7 | Workbench and configuration management plus the five configuration steps | [A–D approved](user-flows/030-workbench.md) under P-256–259 |
 | 8–9 | Generation, validation and interruption plus results, Generation History and repeat generation | [Approved under P-260–263](user-flows/030-generation.md). |
-| 10–11 | Remaining deletion, retention and account lifecycle workflows plus cross-flow reconciliation | [Combined report](user-flows/030-lifecycle.md) A through C.3 approved under P-265–270, D in CEO review |
+| 10–11 | Remaining deletion, retention and account lifecycle workflows plus cross-flow reconciliation | [Combined report](user-flows/030-lifecycle.md) approved through P-272. See [3.19 C checks and open questions](user-flows/030-reconciliation.md). |
 
 ## Screen sequence and test coverage
 

@@ -127,6 +127,10 @@ The organization permanently owns its Sites and all Site contents, including con
 
 Organization Owners and Administrators automatically have read access to every Site in their organization without explicit Site membership. This rule grants no additional edit, delete or spending privileges. Only the current Organization Owner can view billing under P-255. There is no separate Billing Admin role.
 
+### Organization registration and discovery
+
+[P-271](../03_design/user-flows/030-dataset-management.md#313--organization-registration-and-membership) requires first name, last name and verified email with Google, Microsoft or email/password. Email registration uses a 24-hour verification link, resend and recognition in the original tab. Never merge accounts by email. After verification offer **Find your organization** and **Create an organization**. Name search is off unless enabled by the Owner. Exact organization codes locate a group without granting access. Show only the display name and short ID. On no match, suggest checking spelling or asking for the code.
+
 ### Organization invitations and admission
 
 [P-249–251](../03_design/user-flows/030-dataset-management.md#313--organization-registration-and-membership) approve two ways to join an organization.
@@ -156,6 +160,8 @@ These rules apply only to organization Sites. Individual Sites retain the Sessio
 [P-247](../03_design/user-flows/030-dataset-management.md#313--organization-registration-and-membership) allows a team, project or other group to form its own organization. Multiple independent teams can share an employer. The creator is responsible for naming the group clearly and overseeing invited and admitted users. Do not require proof of employment, corporate representation or matching company domains from creators or participants. Email verification confirms address control only. A shared domain confers no access.
 
 ### Creating an organization
+
+[P-272](../03_design/user-flows/030-dataset-management.md#313--organization-registration-and-membership) requires a recognizable nonblank name and allows an optional description. Show membership responsibilities. Recheck eligibility, prevent duplicate creation and reconcile uncertain outcomes before retrying. Assign a distinct organization ID automatically, make the creator initial Owner and open the confirmed workspace. No purchase, automatic invitations or spending grant.
 
 [P-248](../03_design/user-flows/030-dataset-management.md#313--organization-registration-and-membership) supersedes P-183. An unaffiliated organization account, including one that left its last organization, can select **Create an organization** and create it immediately. No application or routine CISO approval is required. CISO handles suspicious activity and reported abuse as needed. Joining an existing organization remains a separate process.
 

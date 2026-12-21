@@ -968,6 +968,12 @@
             },
             {
               "type": "file",
+              "name": "030-reconciliation.md",
+              "path": "03_design/user-flows/030-reconciliation.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/user-flows/030-reconciliation.md"
+            },
+            {
+              "type": "file",
               "name": "030-workbench.md",
               "path": "03_design/user-flows/030-workbench.md",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/user-flows/030-workbench.md"
@@ -2307,7 +2313,7 @@
     },
     {
       "kind": "informs",
-      "tooltip": "Part C records P-232 through P-255, including current Owner billing visibility.",
+      "tooltip": "P-232–255 and P-271–272 cover membership, registration and related Part C decisions.",
       "from": "03_design/user-flows/030-dataset-management.md",
       "to": "_shared/decision-log.md"
     },
@@ -2367,9 +2373,21 @@
     },
     {
       "kind": "informs",
-      "tooltip": "Final eight main paths proposed.",
+      "tooltip": "P-265–272 complete the main paths for lifecycle and organization registration.",
       "from": "03_design/user-flows/030-lifecycle.md",
       "to": "03_design/user-flows/inventory.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Phase 3.19 C links all 41 journeys to screens, interaction patterns and acceptance checks.",
+      "from": "03_design/user-flows/030-reconciliation.md",
+      "to": "03_design/user-flows/inventory.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Lifecycle and registration approvals P-265–272.",
+      "from": "03_design/user-flows/030-lifecycle.md",
+      "to": "_shared/decision-log.md"
     }
   ]
 }

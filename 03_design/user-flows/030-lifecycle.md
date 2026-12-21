@@ -1,6 +1,6 @@
 # Session 030 Part C · Lifecycle and cross-flow reconciliation
 
-**Items 10–11 · Phases 3.18–3.19 · A through C.3 approved under P-265–270, D pending CEO review.** Remove obsolete work, keep the correct result, manage storage and close an account with explicit scope.
+**Items 10–11 · Phases 3.18–3.19 · CEO approved P-265–272. Cross-flow checks remain design work.** Remove obsolete work, keep the correct result, manage storage and close an account with explicit scope.
 
 [Flow inventory](inventory.md) UF-03–04, UF-34–40 · [Part C decisions](030-dataset-management.md) · [Generation decisions](030-generation.md)
 
@@ -73,12 +73,14 @@ With ON selected, let customers select sensitive fields and rows, replace values
 
 **Contribution rules.** Explain Synthetic Replacement ON as single opt-in for local replacement, approved transformed sample evaluation and possible generalized contribution. OFF sends schema only and stops future contribution. Preserve privacy gate, additional scrutiny where flagged, human all-or-nothing publication decision, rejected contribution discard and no routine publication notification. No automatic withdrawal of approved knowledge. See [014](../../00_architecting_sessions/014-historical-data-and-privacy-preserving-profiling.md) and P-056–061.
 
-## 3.19 · D · Finish main-path mapping
+## 3.19 · Final organization registration and cross-flow reconciliation
 
-Confirm remaining organization form proposals from [3.13](030-dataset-management.md#313--organization-registration-and-membership). Reuse verified registration methods and basic identity fields. Make discovery opt-in by Owner or exact organization code. For immediate self-service creation require a recognizable name, optional description, distinct ID and initial Owner assignment. No company affiliation check, purchase or routine CISO preapproval. Preserve membership-only access, P-247–255 and [Session 029](../../02_research/sessions/029-organization-purchasing.md).
+**A · P-271 · CEO approved as proposed (UF-03).** Use [verified organization registration](030-dataset-management.md#313--organization-registration-and-membership). Name discovery is off unless the Owner enables it. An exact organization code also locates a group. Show only display name and short ID. Require admission under P-249–251.
 
-P-265–270 cover UF-34 and UF-36–40, bringing approved or delegated coverage to 39 of 41 main paths. UF-03 and UF-04 remain proposed. UF-35 was approved previously. Approval would complete main-path mapping only.
+**B · P-272 · CEO approved as proposed (UF-04).** Show the unaffiliated creator a required name, optional description and membership responsibilities. Automatically assign a distinct ID and the initial Owner role. Open the confirmed workspace immediately. No affiliation check, purchase, routine CISO approval, automatic invitations or spending grant.
+
+**C · [Cross-flow reconciliation](030-reconciliation.md).** All 41 main paths have approved or delegated direction. The review connects flows and identifies exceptions requiring decisions or tests. This does not authorize implementation.
 
 **Cross-flow checks.** Test each deletion scope, expired links, denied actions, ownership handoff, inactivity warning, privacy gate failure, interrupted submission and verified counters. Check keyboard navigation, 320 px layouts, focus return, explicit approvals and no private data after revocation. Build a requirement → flow → screen → pattern → test crosswalk. Wireframes, design system, prototype validation, feasibility and unresolved policy still precede Stage 04 readiness. No implementation or observed product outcomes.
 
-**Session evidence.** COO authored this proposal under P-264. CoS checked it against the inventory and prior reviews. No new independent testing or specialist review for this final group. Session remains open for 03-R2.
+**Session evidence.** COO authored this proposal under P-264. CoS checked it against the inventory and prior reviews. The initial proposal had no new specialist testing. See the separate 3.19 C report for subsequent desk review. Session remains open for 03-R2.
