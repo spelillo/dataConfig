@@ -1140,6 +1140,18 @@
               "name": "WF-030.png",
               "path": "03_design/wireframes/WF-030.png",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-030.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-031.html",
+              "path": "03_design/wireframes/WF-031.html",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-031.html"
+            },
+            {
+              "type": "file",
+              "name": "WF-031.md",
+              "path": "03_design/wireframes/WF-031.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-031.md"
             }
           ]
         },
@@ -2706,6 +2718,24 @@
       "tooltip": "Traceability only. Design validation remains open.",
       "from": "03_design/wireframes/031-desktop-wireframes.md",
       "to": "04_development_planning/CONTEXT.md"
+    },
+    {
+      "kind": "informs",
+      "from": "03_design/wireframes/WF-030.md",
+      "to": "03_design/wireframes/WF-031.md",
+      "tooltip": "CEO accepted the completion layout; proposed after-click retrieval state preserves the same dataset."
+    },
+    {
+      "kind": "informs",
+      "from": "03_design/user-flows/030-generation.md",
+      "to": "03_design/wireframes/WF-031.md",
+      "tooltip": "P-262–263 govern authenticated package delivery and repeat retrieval."
+    },
+    {
+      "kind": "informs",
+      "from": "03_design/wireframes/WF-031.md",
+      "to": "03_design/wireframes/WF-031.html",
+      "tooltip": "Illustrative browser-handoff and recovery states; no actual ZIP or generation."
     }
   ]
 }
