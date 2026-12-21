@@ -60,7 +60,7 @@ UF-31 now covers departure, transfer and Site succession. This brings main-path 
 
 ### Update after P-263
 
-UF-20–26 bring coverage to 33 of 41. P-265 adds UF-34 and UF-36 for 35 of 41. P-267 adds UF-37 for 36 of 41. P-268 adds UF-38 for 37 of 41. The remaining four are UF-03–04 and UF-39–40. Main-path approval is separate from prototype validation.
+UF-20–26 bring coverage to 33 of 41. P-265 adds UF-34 and UF-36 for 35 of 41. P-267 adds UF-37 for 36 of 41. P-268 adds UF-38 for 37 of 41. P-269 adds UF-39 for 38 of 41. The remaining three are UF-03–04 and UF-40. Main-path approval is separate from prototype validation.
 
 ## Part C review order
 
@@ -73,7 +73,7 @@ CEO direction after P-243. These numbers identify work items in the remaining se
 | 5 | Organization registration and membership | [3.13](user-flows/030-dataset-management.md#313--organization-registration-and-membership) approved through P-255 for switching, departure, transfer and billing visibility. CEO advanced to 6–7. |
 | 6–7 | Workbench and configuration management plus the five configuration steps | [A–D approved](user-flows/030-workbench.md) under P-256–259 |
 | 8–9 | Generation, validation and interruption plus results, Generation History and repeat generation | [Approved under P-260–263](user-flows/030-generation.md). |
-| 10–11 | Remaining deletion, retention and account lifecycle workflows plus cross-flow reconciliation | [Combined report](user-flows/030-lifecycle.md) A through C.1 approved under P-265–268, C.2–C.3 and D in CEO review |
+| 10–11 | Remaining deletion, retention and account lifecycle workflows plus cross-flow reconciliation | [Combined report](user-flows/030-lifecycle.md) A through C.2 approved under P-265–269, C.3 and D in CEO review |
 
 ## Screen sequence and test coverage
 

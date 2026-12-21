@@ -1,6 +1,6 @@
 # Session 030 Part C · Lifecycle and cross-flow reconciliation
 
-**Items 10–11 · Phases 3.18–3.19 · A through C.1 approved under P-265–268, C.2–C.3 and D pending CEO review.** Remove obsolete work, keep the correct result, manage storage and close an account with explicit scope.
+**Items 10–11 · Phases 3.18–3.19 · A through C.2 approved under P-265–269, C.3 and D pending CEO review.** Remove obsolete work, keep the correct result, manage storage and close an account with explicit scope.
 
 [Flow inventory](inventory.md) UF-03–04, UF-34–40 · [Part C decisions](030-dataset-management.md) · [Generation decisions](030-generation.md)
 
@@ -49,16 +49,29 @@ Block any generation or upload that would exceed available space, even before st
 
 Recheck capacity before retry. Never infer capacity from ZIP size or treat an unknown balance as zero. Allowances, reservation, accounting, billing and expansion pricing remain open pending the cost model.
 
-### C.2–C.3 · Pending CEO review
+### C.2 · Free account inactivity and data retention
 
-- **Inactivity.** Free-account meaningful login or active feature use resets inactivity. Day-60 warning email explains day-90 retention expiry and offers sign-in. Propose a matching authorized Usage notice with verified date and remaining time. Automated activity/email do not reset the clock. Exact inactivity deletion scope, recovery and exceptions remain open under [Product §6](../../01_product/requirements.md#6-free-tier-retention).
+**P-269 · CEO approved the seven-day reminder, full account deletion and no grace period (UF-39).** Extend [P-136 and Product §6](../../01_product/requirements.md#6-free-tier-retention). Paid accounts remain separate.
+
+| Inactivity | Customer experience |
+|---|---|
+| Day 60 | Send the required 30-day warning. State that the entire free account and its private data will be permanently deleted, give the deletion date and offer sign-in. |
+| Day 83 | Send the required seven-day reminder with the same deadline and sign-in action. |
+| Day 90 | If still eligible and inactive, permanently delete the free account and its private data. No grace period, restoration or retained login. Returning customers must register again. |
+
+Recheck eligibility and last meaningful activity before each notice and deletion. Meaningful sign-in or active use resets the clock and cancels the old deadline. Email delivery and automated work do not. Check a day-82 return suppresses the reminder and a day-89 return prevents deletion.
+
+Apply the account closure scope above. Before implementation, resolve exceptions for ownership requiring a handoff from an absent user, legal and incident retention, and verify backup handling against the day-90 deadline. The voluntary closure purge window grants no extra recovery time. The proposed Usage notice and reset confirmation were not part of this decision.
+
+### C.3 · Library contributions and Synthetic Replacement (proposed)
+
 - **Library.** Explain Synthetic Replacement ON as single opt-in for local replacement, approved transformed sample evaluation and possible generalized contribution. OFF sends schema only and stops future contribution. Preserve privacy gate, additional scrutiny where flagged, human all-or-nothing publication decision, rejected contribution discard and no routine publication notification. No automatic withdrawal of approved knowledge. See [014](../../00_architecting_sessions/014-historical-data-and-privacy-preserving-profiling.md) and P-056–061.
 
 ## 3.19 · D · Finish main-path mapping
 
 Confirm remaining organization form proposals from [3.13](030-dataset-management.md#313--organization-registration-and-membership). Reuse verified registration methods and basic identity fields. Make discovery opt-in by Owner or exact organization code. For immediate self-service creation require a recognizable name, optional description, distinct ID and initial Owner assignment. No company affiliation check, purchase or routine CISO preapproval. Preserve membership-only access, P-247–255 and [Session 029](../../02_research/sessions/029-organization-purchasing.md).
 
-P-265–268 cover UF-34 and UF-36–38, bringing approved or delegated coverage to 37 of 41 main paths. Four remain proposed (UF-03–04 and UF-39–40). UF-35 was approved previously. Approval would complete main-path mapping only.
+P-265–269 cover UF-34 and UF-36–39, bringing approved or delegated coverage to 38 of 41 main paths. Three remain proposed (UF-03–04 and UF-40). UF-35 was approved previously. Approval would complete main-path mapping only.
 
 **Cross-flow checks.** Test each deletion scope, expired links, denied actions, ownership handoff, inactivity warning, privacy gate failure, interrupted submission and verified counters. Check keyboard navigation, 320 px layouts, focus return, explicit approvals and no private data after revocation. Build a requirement → flow → screen → pattern → test crosswalk. Wireframes, design system, prototype validation, feasibility and unresolved policy still precede Stage 04 readiness. No implementation or observed product outcomes.
 

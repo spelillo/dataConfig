@@ -147,6 +147,6 @@ An exploratory usage-only proposal mentioned a card on file, a welcome usage amo
 - Initial release is open free beta; anyone may register.
 - Beta accounts roll into production free accounts.
 - The initial release is website Workbench and downloadable output; API is future.
-- Free accounts have a 90-day inactivity retention window, with a warning email at day 60; meaningful activity resets inactivity. Paid-account retention is separate.
+- Under P-269, email warnings on days 60 and 83 precede permanent free-account deletion on day 90 without a grace period. Meaningful activity resets inactivity. Paid-account retention is separate.
 
 See [Session 019](./sessions/019-requirements-and-roadmap.md) for complete requirements and rationale.

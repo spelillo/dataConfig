@@ -84,11 +84,11 @@ This document is the living summary of approved product requirements. Detailed r
 - Production promotion must preserve accounts, configurations, datasets, and history.
 
 ## 6. Free-tier retention
-- Retain free-account data for 90 days after inactivity.
-- Email a 30-day deletion warning at day 60.
+- [P-269](../03_design/user-flows/030-lifecycle.md#c2--free-account-inactivity-and-data-retention) extends P-136. Permanently delete the entire free account and its private data on day 90 of continued inactivity, with no grace period or recovery.
+- Email a 30-day warning on day 60 and a seven-day reminder on day 83. Include the account deletion date and sign-in action.
 - Meaningful login and active feature use reset inactivity; automated system activity and email do not.
 - Paid-account retention remains governed separately by existing policy.
-- Exact deletion scope and legal exceptions require later policy/technical definition.
+- Resolve exceptional ownership transfers, legal and incident retention and backup handling before implementing affected cases.
 
 ## 7. Commercial model
 - Preserve the Session 018 free tier, including its 5,000-row output allowance; renewal mechanics remain unresolved.

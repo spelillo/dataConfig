@@ -235,7 +235,7 @@ Keep the restricted form available to signed-in, restricted and signed-out visit
 |---|---|
 | Support replies and status changes | In-app alerts on for signed-in requests. Allow muting the bell category. My support requests retains its own unread state. No incident, feedback or signed-out case details. |
 | Generation outcomes and authorized Site changes | In-app alerts on, independently mutable. Include completion, failure and confirmed access changes only when visible to this recipient. Do not duplicate progress ticks. Keep required questions, errors and storage blocks visible at the task. |
-| Verification, security and retention | Existing required messages are independent of preferences. Preserve the free-account day-60 email warning about day 90. No optional email subscriptions enabled or introduced here. |
+| Verification, security and retention | Existing required messages are independent of preferences. Under P-269 send free-account warnings on days 60 and 83 before permanent account deletion on day 90. No optional email subscriptions enabled or introduced here. |
 | Exclusions | Preserve manual Site invitation links, quiet beta credit indicators and no routine Library contribution updates. Never display beta dollar values. |
 
 **Notification preferences** uses labelled switches and explicit Save or Cancel. On failure, retain changes for retry and keep the last verified settings active. Use neutral summaries such as “Support replied.” Recheck access before opening a destination. Remove revoked details and stale links, announce unavailability and return to an authorized view. Keep account updates separate from the active workspace. Never interrupt generation to open a destination. Leave cross-workspace destinations until the run ends.
