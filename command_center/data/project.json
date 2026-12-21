@@ -1023,6 +1023,12 @@
             },
             {
               "type": "file",
+              "name": "032-individual-wireframe-plan.md",
+              "path": "03_design/wireframes/032-individual-wireframe-plan.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/032-individual-wireframe-plan.md"
+            },
+            {
+              "type": "file",
               "name": "WF-005-menu.png",
               "path": "03_design/wireframes/WF-005-menu.png",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-005-menu.png"
@@ -2880,6 +2886,24 @@
       "from": "03_design/wireframes/WF-034.md",
       "to": "03_design/wireframes/WF-034-retrieved.png",
       "tooltip": "Repeat download handoff for the same dataset."
+    },
+    {
+      "kind": "informs",
+      "from": "03_design/user-flows/inventory.md",
+      "to": "03_design/wireframes/032-individual-wireframe-plan.md",
+      "tooltip": "Map all 41 user flows to desktop evidence and remaining work."
+    },
+    {
+      "kind": "informs",
+      "from": "03_design/wireframes/031-desktop-wireframes.md",
+      "to": "03_design/wireframes/032-individual-wireframe-plan.md",
+      "tooltip": "First desktop walkthrough and original design decisions."
+    },
+    {
+      "kind": "informs",
+      "from": "03_design/wireframes/WF-034.md",
+      "to": "03_design/wireframes/032-individual-wireframe-plan.md",
+      "tooltip": "History and repeat retrieval finish the current walkthrough."
     }
   ]
 }

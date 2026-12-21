@@ -438,3 +438,10 @@ Add decisions here when sufficiently established. Keep detailed rationale, alter
 | P-277 | Use one header name menu with Account, Usage and Billing. Remove duplicate profile and bell. Number the dashboard choices. Notification placement remains open. | CEO direction, updates P-198/205 placement | [WF-005](../03_design/wireframes/WF-005.md) |
 | P-278 | Separate manual and AI field dialogs with gray and navy actions. Remove the yellow dave icon. | CEO direction | [WF-011](../03_design/wireframes/WF-011.md) |
 | P-279 | Include contextual AI help for run settings and streamline the passed preflight copy. Preserve P-259–260 authorization. | CEO direction, control design delegated | [WF-021](../03_design/wireframes/WF-021.md) |
+
+## Session 032 · Individual and organization design sequence
+
+| ID | Decision | Status | Source |
+|---|---|---|---|
+| P-280 | Represent unfinished configurations with Draft and Resume. Keep the saved step and distinguish running generation. No separate draft dashboard wireframe. | CEO delegated the presentation to CoS and declined another dashboard variant | [WF-032](../03_design/wireframes/WF-032.md) |
+| P-281 | Inventory individual gaps and draft the next three individual desktop wireframes. Finish individual wireframes, then organization wireframes, then consolidate both paths into one static prototype. | CEO direction on order and scope. The individual grouping is proposed. | [Session 032](../03_design/wireframes/032-individual-wireframe-plan.md) |

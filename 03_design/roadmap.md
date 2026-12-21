@@ -6,6 +6,16 @@
 
 This is a proposed order of Design work. [Product scope](../01_product/requirements.md) and the [release roadmap](../01_product/roadmap.md) govern what ships. [Research 029](../02_research/sessions/029-organization-purchasing.md#next-session-handoff) supports starting now, while buyer authority, switching effort, support costs and performance remain unmeasured. The COO owns the experience across all four areas. CoS coordinates review and records decisions.
 
+## Current sequence · Session 032
+
+[P-281](../_shared/decision-log.md#session-032--individual-and-organization-design-sequence) sets the order for the remaining desktop work.
+
+1. Complete individual wireframes, including individually owned Sites. The [draft coverage checklist](wireframes/032-individual-wireframe-plan.md) groups the remaining work under WF-035–037.
+2. Complete organization wireframes. Reuse shared patterns and review organization-specific access, ownership, billing and membership changes separately.
+3. Build one [static prototype](prototypes/CONTEXT.md) with both account paths. Use linked controls and fictional data. Existing links between wireframes are for review. Prototype consolidation waits for both sets.
+
+Keep the [design system](design-systems/design_system.md) current alongside the wireframes. The order below describes dependencies and later validation.
+
 ## Deliverables in dependency order
 
 | Order and area | Input → deliverable | Evidence needed to move on |
