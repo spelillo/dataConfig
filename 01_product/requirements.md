@@ -60,6 +60,7 @@ This document is the living summary of approved product requirements. Detailed r
 
 - Show one row per configuration with version-specific actions, searchable lifecycle states and reversible archive. Template, import and scratch starts create independent Drafts.
 - Use five freely navigable steps, four text states, recoverable autosave and reviewed dave changes. Enable preview explicitly in Step 4 and refresh relevant changes automatically in Steps 4–5.
+- [P-270](../03_design/user-flows/030-lifecycle.md#c3--library-contributions-and-synthetic-replacement) sets the approved toggle wording and Privacy Policy link. Synthetic Replacement defaults to OFF. Turning it on is the single opt-in for evaluation and potential generalized Library contribution. Sample approval and the local privacy check remain mandatory. Turning it off stops future contributions without retracting previously approved knowledge.
 - Default imports to schema only. Require local Synthetic Replacement, explicit sample approval and the privacy gate before transmitting rows. Approve a versioned profile separately.
 - Use a five-part review with field-level return paths and reviewed AI edits. Block approval on critical issues or material unresolved questions. Approve the saved version as immutable Ready separately from any run.
 
