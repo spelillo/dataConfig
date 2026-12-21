@@ -87,6 +87,9 @@ td:last-child,th:last-child{text-align:right}
 .outline{border:1px solid #d9dadd;border-radius:8px;justify-content:center;min-height:42px;padding:0 13px;white-space:nowrap;font-size:13px;font-weight:550;background:white;display:inline-flex;align-items:center;gap:8px}
 .outline svg{width:16px}
 .download{display:inline-flex;align-items:center;justify-content:center;background:#111;color:white;gap:8px;padding:0 15px;min-height:42px;border-radius:8px;font-size:13px;font-weight:550;white-space:nowrap}
+.dataset-link{display:block;color:var(--navy);border-radius:4px}
+.dataset-link strong{text-decoration:underline;text-underline-offset:3px}
+.dataset-link:hover strong{color:#3659ae}
 .download:hover{background:#333}
 .download svg{width:17px}
 dialog{max-width:420px;width:calc(100% - 40px);border:1px solid var(--line);border-radius:14px;padding:26px}
@@ -151,7 +154,7 @@ body.collapsed{grid-template-columns:74px 1fr}
   <div class="panel"><table aria-labelledby="datasets-title">
     <colgroup><col style="width:32%"><col style="width:11%"><col style="width:15%"><col style="width:23%"><col style="width:19%"></colgroup>
     <thead><tr><th scope="col">Source configuration</th><th scope="col">Version</th><th scope="col">Rows</th><th scope="col">Completed</th><th scope="col">Action</th></tr></thead>
-    <tbody><tr><td><div class="row"><span class="icon"><i data-icon="db"></i></span><div><strong>Retail Orders</strong><p>DS-1048 · CSV</p></div></div></td><td>v1</td><td>100,000</td><td>Dec 21, 2026<p>10:04 AM</p></td><td><a class="download" href="WF-031.html?start=ready" aria-label="Download ZIP for Retail Orders v1 dataset DS-1048"><i data-icon="download"></i>Download ZIP</a></td></tr></tbody>
+    <tbody><tr><td><div class="row"><span class="icon"><i data-icon="db"></i></span><div><a class="dataset-link" href="WF-033.html" aria-label="View dataset details for Retail Orders v1, DS-1048"><strong>Retail Orders</strong><p>DS-1048 · CSV</p></a></div></div></td><td>v1</td><td>100,000</td><td>Dec 21, 2026<p>10:04 AM</p></td><td><a class="download" href="WF-031.html?start=ready" aria-label="Download ZIP for Retail Orders v1 dataset DS-1048"><i data-icon="download"></i>Download ZIP</a></td></tr></tbody>
   </table></div>
  </section>
 </main></div>

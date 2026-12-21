@@ -1170,6 +1170,24 @@
               "name": "WF-032.png",
               "path": "03_design/wireframes/WF-032.png",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-032.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-033.html",
+              "path": "03_design/wireframes/WF-033.html",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-033.html"
+            },
+            {
+              "type": "file",
+              "name": "WF-033.md",
+              "path": "03_design/wireframes/WF-033.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-033.md"
+            },
+            {
+              "type": "file",
+              "name": "WF-033.png",
+              "path": "03_design/wireframes/WF-033.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-033.png"
             }
           ]
         },
@@ -2777,6 +2795,36 @@
       "kind": "informs",
       "from": "03_design/wireframes/WF-032.md",
       "to": "03_design/wireframes/WF-032.png",
+      "tooltip": "Desktop preview at 1440 × 900."
+    },
+    {
+      "kind": "informs",
+      "from": "03_design/wireframes/WF-032.md",
+      "to": "03_design/wireframes/WF-033.md",
+      "tooltip": "Open DS-1048 from Recent Datasets."
+    },
+    {
+      "kind": "informs",
+      "from": "03_design/user-flows/030-personal-dashboard.md",
+      "to": "03_design/wireframes/WF-033.md",
+      "tooltip": "P-226–231 define details and read-only previews."
+    },
+    {
+      "kind": "informs",
+      "from": "03_design/user-flows/030-dataset-management.md",
+      "to": "03_design/wireframes/WF-033.md",
+      "tooltip": "P-232–234 define individual deletion and confirmation."
+    },
+    {
+      "kind": "informs",
+      "from": "03_design/wireframes/WF-033.md",
+      "to": "03_design/wireframes/WF-033.html",
+      "tooltip": "Inspect the saved Retail Orders v1 dataset."
+    },
+    {
+      "kind": "informs",
+      "from": "03_design/wireframes/WF-033.md",
+      "to": "03_design/wireframes/WF-033.png",
       "tooltip": "Desktop preview at 1440 × 900."
     }
   ]
