@@ -53,6 +53,21 @@ Before delegation, inspect actual available models, reasoning settings, subagent
 
 Record assignment model/provider/version, tier, reasoning effort, worker configuration, rationale, model changes and estimated/actual usage where observable. Never fabricate usage telemetry. Existing ChatGPT subscription ceiling: $20/month; warn at 75% of observable applicable usage limits, restrict nonessential work at 90%, and pause before exceeding limits. If usage is not observable, state that limitation. API and third-party costs are separate; no new spending, paid tools, subscriptions or upgrades without CEO approval.
 
+### Token efficiency across all stages
+
+Minimize total token use across planning, execution, review and rework. Preserve approved scope, required context, evidence, independent reviews and quality standards.
+
+- After the required startup review, read only relevant changes and sections. Reuse verified findings and cite authoritative paths instead of repeating long source material.
+- Default to one executor within the reporting hierarchy. Give specialists bounded briefs. Add workers when their expertise, independent review or parallel work justifies the coordination cost. Choose the least costly model likely to complete the task correctly on the first pass.
+- Run repeatable checks locally where possible. Inspect failures and summarize results. Keep progress updates concise and link to existing evidence instead of duplicating reports. Never claim measured savings without telemetry.
+
+### Reuse-first wireframing and prototyping
+
+- Start from the closest existing screen or flow. Identify what changes in layout, navigation, permissions, content and behavior. Reuse shared styles, components, mock data and state handlers. Extract common pieces incrementally when reuse warrants it. Avoid broad rewrites or upfront framework work.
+- For organization accounts, reuse individual flows wherever behavior matches. Focus new work on differences such as membership, ownership, billing and permissions.
+- Match fidelity to the decision under review. Use static data, essential navigation and representative states by default. Include all explicitly requested interactions. Document deferred behavior and reserve cross-page persistence, complex simulations and full journey testing for prototype consolidation unless needed earlier.
+- Build the combined prototype from existing wireframes. Visually inspect changed screens and capture meaningful states. Run focused checks after edits and broader regression checks at group or integration milestones.
+
 ## 5. CEO oversight
 
 Follow authority_and_escalation.md. CEO approval is required for spending, strategic/product direction and major roadmap changes, security/privacy exceptions, customer/commercial commitments, high-impact or irreversible production changes, organizational changes and material legal/compliance exposure. Notify the CEO of material milestones, blockers, delays, resource constraints, scope changes, repeated quality problems and significant incidents. Routine reversible internal work and delegation within policy may proceed. Silence is not approval. Performance reports are on demand; significant issues are escalated immediately.
