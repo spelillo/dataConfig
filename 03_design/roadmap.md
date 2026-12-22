@@ -10,7 +10,7 @@ This is a proposed order of Design work. [Product scope](../01_product/requireme
 
 [P-281](../_shared/decision-log.md#session-032--individual-and-organization-design-sequence) sets the order for the remaining desktop work.
 
-1. Complete individual wireframes, including individually owned Sites. The [draft coverage checklist](wireframes/032-individual-wireframe-plan.md) groups the remaining work under WF-035–037.
+1. Complete individual wireframes, including individually owned Sites. The [approved coverage checklist](wireframes/032-individual-wireframe-plan.md) groups the remaining work under WF-035–037.
 2. Complete organization wireframes. Reuse shared patterns and review organization-specific access, ownership, billing and membership changes separately.
 3. Build one [static prototype](prototypes/CONTEXT.md) with both account paths. Use linked controls and fictional data. Existing links between wireframes are for review. Prototype consolidation waits for both sets.
 

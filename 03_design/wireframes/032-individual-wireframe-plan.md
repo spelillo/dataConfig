@@ -1,10 +1,12 @@
 # Session 032 · Remaining individual desktop wireframes
 
-**COO executive proposal · Stage 03 · CEO discussion draft**
+**COO plan · Stage 03 · Sequence approved under P-282**
+
+[WF-035 is ready for review](WF-035.md). The audit below records the baseline before that work. WF-036 and WF-037 remain planned.
 
 **38 of 41 journeys include individual customers.** Across nine desktop wireframes, 12 individual journeys have no screen, 13 have only an entry point, and 12 have partial coverage. The main path for receiving a finished result is shown, with exceptions still to draw. The CEO liked WF-034, which completes the current history and repeat-download walkthrough.
 
-[P-281](../../_shared/decision-log.md#session-032--individual-and-organization-design-sequence) sets the order. Finish the individual wireframes, finish the organization wireframes, then build one shared static prototype. The grouping below is a draft. Three single screenshots would leave tasks uncovered. Each ID groups a primary view with separate supporting views, dialogs and outcomes.
+[P-281](../../_shared/decision-log.md#session-032--individual-and-organization-design-sequence) sets the order. Finish the individual wireframes, finish the organization wireframes, then build one shared static prototype. The CEO accepted the grouping and requested WF-035. Three single screenshots would leave tasks uncovered. Each ID groups a primary view with separate supporting views, dialogs and outcomes.
 
 ### Review checklist
 
@@ -16,7 +18,7 @@ Count each journey once under the first ID in its audit row. Other IDs in that r
 
 UF-03, UF-04 and UF-31 belong entirely to the organization pass. That pass also needs organization-specific variants of shared journeys, including workspace switching, membership, permissions, billing visibility and Site succession.
 
-## Proposed remaining wireframes
+## Individual wireframe scope
 
 | ID | Scope | Supporting states and outputs |
 |---|---|---|

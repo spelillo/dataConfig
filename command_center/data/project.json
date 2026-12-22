@@ -1218,6 +1218,228 @@
               "name": "WF-034.png",
               "path": "03_design/wireframes/WF-034.png",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-034.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-035-behavior.png",
+              "path": "03_design/wireframes/WF-035-behavior.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-035-behavior.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-035-calibrate.png",
+              "path": "03_design/wireframes/WF-035-calibrate.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-035-calibrate.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-035-cancelled.png",
+              "path": "03_design/wireframes/WF-035-cancelled.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-035-cancelled.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-035-check-failed.png",
+              "path": "03_design/wireframes/WF-035-check-failed.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-035-check-failed.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-035-choose.png",
+              "path": "03_design/wireframes/WF-035-choose.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-035-choose.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-035-clarify.png",
+              "path": "03_design/wireframes/WF-035-clarify.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-035-clarify.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-035-editor.js",
+              "path": "03_design/wireframes/WF-035-editor.js",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-035-editor.js"
+            },
+            {
+              "type": "file",
+              "name": "WF-035-gate-fail.png",
+              "path": "03_design/wireframes/WF-035-gate-fail.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-035-gate-fail.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-035-gate-flag.png",
+              "path": "03_design/wireframes/WF-035-gate-flag.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-035-gate-flag.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-035-gate-pass.png",
+              "path": "03_design/wireframes/WF-035-gate-pass.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-035-gate-pass.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-035-import.png",
+              "path": "03_design/wireframes/WF-035-import.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-035-import.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-035-mixed.png",
+              "path": "03_design/wireframes/WF-035-mixed.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-035-mixed.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-035-packaging-failed.png",
+              "path": "03_design/wireframes/WF-035-packaging-failed.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-035-packaging-failed.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-035-preferences.png",
+              "path": "03_design/wireframes/WF-035-preferences.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-035-preferences.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-035-preflight.png",
+              "path": "03_design/wireframes/WF-035-preflight.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-035-preflight.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-035-profile.png",
+              "path": "03_design/wireframes/WF-035-profile.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-035-profile.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-035-progress.png",
+              "path": "03_design/wireframes/WF-035-progress.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-035-progress.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-035-relationships.png",
+              "path": "03_design/wireframes/WF-035-relationships.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-035-relationships.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-035-results.png",
+              "path": "03_design/wireframes/WF-035-results.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-035-results.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-035-review.png",
+              "path": "03_design/wireframes/WF-035-review.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-035-review.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-035-revised.png",
+              "path": "03_design/wireframes/WF-035-revised.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-035-revised.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-035-rules.png",
+              "path": "03_design/wireframes/WF-035-rules.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-035-rules.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-035-run.js",
+              "path": "03_design/wireframes/WF-035-run.js",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-035-run.js"
+            },
+            {
+              "type": "file",
+              "name": "WF-035-sample.png",
+              "path": "03_design/wireframes/WF-035-sample.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-035-sample.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-035-scratch.png",
+              "path": "03_design/wireframes/WF-035-scratch.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-035-scratch.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-035-settings.png",
+              "path": "03_design/wireframes/WF-035-settings.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-035-settings.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-035-start.js",
+              "path": "03_design/wireframes/WF-035-start.js",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-035-start.js"
+            },
+            {
+              "type": "file",
+              "name": "WF-035-states.png",
+              "path": "03_design/wireframes/WF-035-states.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-035-states.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-035-structure.png",
+              "path": "03_design/wireframes/WF-035-structure.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-035-structure.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-035-template.png",
+              "path": "03_design/wireframes/WF-035-template.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-035-template.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-035-unknown.png",
+              "path": "03_design/wireframes/WF-035-unknown.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-035-unknown.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-035-versions.png",
+              "path": "03_design/wireframes/WF-035-versions.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-035-versions.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-035.css",
+              "path": "03_design/wireframes/WF-035.css",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-035.css"
+            },
+            {
+              "type": "file",
+              "name": "WF-035.html",
+              "path": "03_design/wireframes/WF-035.html",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-035.html"
+            },
+            {
+              "type": "file",
+              "name": "WF-035.js",
+              "path": "03_design/wireframes/WF-035.js",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-035.js"
+            },
+            {
+              "type": "file",
+              "name": "WF-035.md",
+              "path": "03_design/wireframes/WF-035.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-035.md"
+            },
+            {
+              "type": "file",
+              "name": "WF-035.png",
+              "path": "03_design/wireframes/WF-035.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-035.png"
             }
           ]
         },
@@ -2904,6 +3126,30 @@
       "from": "03_design/wireframes/WF-034.md",
       "to": "03_design/wireframes/032-individual-wireframe-plan.md",
       "tooltip": "History and repeat retrieval finish the current walkthrough."
+    },
+    {
+      "kind": "informs",
+      "from": "03_design/wireframes/032-individual-wireframe-plan.md",
+      "to": "03_design/wireframes/WF-035.md",
+      "tooltip": "22 individual Workbench journeys and supporting states."
+    },
+    {
+      "kind": "informs",
+      "from": "03_design/wireframes/WF-034.md",
+      "to": "03_design/wireframes/WF-035.md",
+      "tooltip": "Return to the immutable configuration or review a new request."
+    },
+    {
+      "kind": "informs",
+      "from": "03_design/wireframes/WF-035.md",
+      "to": "03_design/wireframes/WF-035.html",
+      "tooltip": "Desktop Workbench and 68 linked review states."
+    },
+    {
+      "kind": "informs",
+      "from": "03_design/wireframes/WF-035.md",
+      "to": "03_design/wireframes/WF-035.png",
+      "tooltip": "Configurations landing page."
     }
   ]
 }

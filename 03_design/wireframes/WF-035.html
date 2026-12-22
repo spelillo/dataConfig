@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>WF-035 · Workbench — dataConfig</title>
+  <link rel="icon" href="data:," />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Cal+Sans&amp;family=Inter:wght@400..700&amp;display=swap"
+  />
+  <link rel="stylesheet" href="WF-035.css" />
+  <body>
+    <button class="skip" onclick="app.focus()">Skip to main content</button>
+    <aside id="rail">
+      <div class="brand">
+        <span class="logo"><strong>data</strong>Config</span
+        ><button id="collapse" aria-label="Collapse sidebar" aria-expanded="true">
+          <i data-icon="panel"></i>
+        </button>
+      </div>
+      <nav aria-label="Main">
+        <a href="WF-032.html" aria-label="Dashboard"
+          ><i data-icon="grid"></i><span class="nav-label">Dashboard</span></a
+        >
+        <button class="active" aria-current="page" onclick="go('list')" aria-label="Workbench">
+          <i data-icon="layers"></i><span class="nav-label">Workbench</span>
+        </button>
+        <button data-destination="datasets" aria-label="Datasets">
+          <i data-icon="db"></i><span class="nav-label">Datasets</span>
+        </button>
+        <button data-destination="sites" aria-label="Sites">
+          <i data-icon="users"></i><span class="nav-label">Sites</span>
+        </button>
+      </nav>
+      <div class="spacer"></div>
+      <button class="help row" data-destination="help" aria-label="Help">
+        <i data-icon="help"></i><span class="nav-label">Help</span>
+      </button>
+      <button class="credits" popovertarget="credit-summary" aria-label="Beta credits, 100 percent left">
+        <span class="credit">Beta credits <span>100% left</span></span
+        ><span class="compact">100%</span><span class="bar" style="display: block"><span></span></span>
+      </button>
+      <section id="credit-summary" popover aria-label="Beta credits summary">
+        <h2>Beta credits</h2>
+        <p>100% remaining</p>
+        <button class="outline" data-destination="usage">View usage</button>
+      </section>
+    </aside>
+    <div>
+      <header id="topbar">
+        <div class="row">
+          <i data-icon="user"></i><span>Personal</span><b class="slash">/</b>Workbench<b class="slash">/</b
+          ><span id="crumb">Configurations</span>
+        </div>
+        <div class="spacer"></div>
+
+        <button id="profile" popovertarget="account" aria-label="Alex M. account menu">
+          Alex M.<i data-icon="chevron"></i>
+        </button>
+        <div id="account" popover role="group" aria-label="Account destinations">
+          <button data-destination="account">Account</button><button data-destination="usage">Usage</button
+          ><button data-destination="billing">Billing</button>
+        </div>
+      </header>
+      <main id="app" tabindex="-1"></main>
+    </div>
+    <dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+    <div id="feedback" role="status" hidden></div>
+    <script src="WF-035.js"></script>
+    <script src="WF-035-start.js"></script>
+    <script src="WF-035-editor.js"></script>
+    <script src="WF-035-run.js"></script>
+    <script>
+      renderRoute();
+    </script>
+  </body>
+</html>

@@ -340,6 +340,9 @@ const destinations = {
 const dialog=document.querySelector('#destination-dialog');
 let previousFocus;
 document.querySelectorAll('[data-destination]').forEach(button=>button.addEventListener('click',()=>{
+ const workbenchRoutes={workbench:'list',config:'original/view',review:'original/review',new:'start/choose'};
+ const route=workbenchRoutes[button.dataset.destination];
+ if(route)return location.assign('WF-035.html#'+route);
  previousFocus=button;
  const popover=button.closest('[popover]');
  if(popover){
