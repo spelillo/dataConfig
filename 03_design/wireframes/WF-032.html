@@ -198,6 +198,10 @@ const dialog=document.querySelector('dialog');
 let previousFocus;
 document.querySelectorAll('[data-destination]').forEach(button=>button.addEventListener('click',()=>{
  const workbenchRoutes={workbench:'list',config:'original/view',review:'original/review',new:'start/choose'};
+ if (['datasets','sites'].includes(button.dataset.destination)) {
+   location.href='WF-036.html#'+button.dataset.destination;
+   return;
+ }
  const route=workbenchRoutes[button.dataset.destination];
  if(route)return location.assign('WF-035.html#'+route);
  previousFocus=button;

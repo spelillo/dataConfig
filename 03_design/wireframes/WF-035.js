@@ -396,11 +396,13 @@ document.querySelectorAll('[data-destination]').forEach(
   (button) =>
     (button.onclick = () => {
       button.closest('[popover]')?.hidePopover();
+      if (['datasets', 'sites'].includes(button.dataset.destination)) {
+        location.href = 'WF-036.html#' + button.dataset.destination;
+        return;
+      }
       modal(
         button.textContent.trim(),
-        '<p>This destination is planned for ' +
-          (['datasets', 'sites'].includes(button.dataset.destination) ? 'WF-036' : 'WF-037') +
-          '. Your current work stays in this tab.</p>',
+        '<p>This destination is planned for WF-037. Your current work stays in this tab.</p>',
       );
     }),
 );
@@ -612,6 +614,7 @@ function configMenu() {
   modal(
     c.name,
     `<div class="stack"><button onclick="go('versions')">${icon('layers')} Versions and change log</button>
+ ${c.id === 'CFG-1048' && c.name === 'Retail Orders' ? '<a class="outline" href="WF-036.html#copy/CFG-1048">Copy to Site</a>' : ''}
  <button onclick="archiveConfig()">${icon('archive')}${c.archived ? 'Restore' : 'Archive'} configuration</button>
  <button class="error" onclick="deleteConfig()">${icon('trash')}Delete configuration</button></div>`,
   );

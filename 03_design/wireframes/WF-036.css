@@ -1,0 +1,68 @@
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+.site-links {
+  padding: 10px 0;
+  margin: 8px 0;
+  border-block: 1px solid var(--line);
+}
+#crumb strong {
+  max-width: 32ch;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+#crumb small {
+  font-size: 13px;
+  background: #eff1f6;
+  border-radius: 6px;
+  padding: 4px 10px;
+  color: var(--navy);
+}
+#rail nav a {
+  font-size: 14px;
+  gap: 10px;
+  padding-inline: 10px;
+}
+#rail nav a.active {
+  background: #eaeaec;
+}
+.notice036 {
+  padding: 14px;
+  background: #fff3df;
+  color: #6a3300;
+  border-radius: 8px;
+}
+#app:focus {
+  outline: none;
+}
+#app {
+  min-width: 0;
+}
+.invite-check {
+  max-width: 590px;
+  margin: 70px auto;
+}
+.site-links a.active {
+  box-shadow: inset 3px 0 var(--navy);
+}
+.sites036 :is(h1, h2, td, dd, p),
+.sites036 .site-identity,
+#sheet,
+#app h1 {
+  overflow-wrap: anywhere;
+}
+.sites036 .intro .actions {
+  flex-shrink: 0;
+}
+#crumb {
+  min-width: 0;
+}
+#crumb strong {
+  min-width: 0;
+}

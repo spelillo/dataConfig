@@ -2,7 +2,7 @@
 
 **COO plan · Stage 03 · Sequence approved under P-282**
 
-[WF-035 is ready for review](WF-035.md). The audit below records the baseline before that work. WF-036 and WF-037 remain planned.
+The CEO liked [WF-035](WF-035.md) and requested all supporting desktop states for [WF-036](WF-036.md). [WF-036 is ready for review](WF-036.html#states). WF-037 remains planned. The audit below preserves the original baseline.
 
 **38 of 41 journeys include individual customers.** Across nine desktop wireframes, 12 individual journeys have no screen, 13 have only an entry point, and 12 have partial coverage. The main path for receiving a finished result is shown, with exceptions still to draw. The CEO liked WF-034, which completes the current history and repeat-download walkthrough.
 
@@ -12,7 +12,7 @@
 
 Count each journey once under the first ID in its audit row. Other IDs in that row identify related states. Check a group off only after its views and recovery paths have been reviewed.
 
-- [ ] **WF-035 · 22 journeys** — UF-07–24, 26, 33–34 and 40. Start with the Configurations list. Follow Retail Orders v1 into an editable v2 draft. Apply the $100 minimum subtotal and compare $99.99, $100 and $100.01. Keep the original event and ZIP available.
+- [x] **WF-035 · 22 journeys** — UF-07–24, 26, 33–34 and 40. Start with the Configurations list. Follow Retail Orders v1 into an editable v2 draft. Apply the $100 minimum subtotal and compare $99.99, $100 and $100.01. Keep the original event and ZIP available.
 - [ ] **WF-036 · 8 journeys** — UF-25, 27–30, 32 and 35–36. Start with the personal Datasets list. Locate both results, then walk through sharing one version with an individually owned Site. Verify what remains private and what survives each deletion.
 - [ ] **WF-037 · 8 journeys** — UF-01–02, 05–06, 37–39 and 41. Start with account choice and registration. Check onboarding, returning access, limits, help, and closure from the customer’s perspective.
 
