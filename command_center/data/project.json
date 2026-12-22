@@ -1560,6 +1560,96 @@
               "name": "WF-036.png",
               "path": "03_design/wireframes/WF-036.png",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-036.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-036-ui.js",
+              "path": "03_design/wireframes/WF-036-ui.js",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-036-ui.js"
+            },
+            {
+              "type": "file",
+              "name": "WF-037-access.js",
+              "path": "03_design/wireframes/WF-037-access.js",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-037-access.js"
+            },
+            {
+              "type": "file",
+              "name": "WF-037-account.js",
+              "path": "03_design/wireframes/WF-037-account.js",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-037-account.js"
+            },
+            {
+              "type": "file",
+              "name": "WF-037-account.png",
+              "path": "03_design/wireframes/WF-037-account.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-037-account.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-037-closure.png",
+              "path": "03_design/wireframes/WF-037-closure.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-037-closure.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-037-dashboard.png",
+              "path": "03_design/wireframes/WF-037-dashboard.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-037-dashboard.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-037-help.js",
+              "path": "03_design/wireframes/WF-037-help.js",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-037-help.js"
+            },
+            {
+              "type": "file",
+              "name": "WF-037-help.png",
+              "path": "03_design/wireframes/WF-037-help.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-037-help.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-037-onboarding.png",
+              "path": "03_design/wireframes/WF-037-onboarding.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-037-onboarding.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-037-usage.png",
+              "path": "03_design/wireframes/WF-037-usage.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-037-usage.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-037.css",
+              "path": "03_design/wireframes/WF-037.css",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-037.css"
+            },
+            {
+              "type": "file",
+              "name": "WF-037.html",
+              "path": "03_design/wireframes/WF-037.html",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-037.html"
+            },
+            {
+              "type": "file",
+              "name": "WF-037.js",
+              "path": "03_design/wireframes/WF-037.js",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-037.js"
+            },
+            {
+              "type": "file",
+              "name": "WF-037.md",
+              "path": "03_design/wireframes/WF-037.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-037.md"
+            },
+            {
+              "type": "file",
+              "name": "WF-037.png",
+              "path": "03_design/wireframes/WF-037.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-037.png"
             }
           ]
         },
@@ -3294,6 +3384,30 @@
       "from": "03_design/wireframes/WF-036.md",
       "to": "03_design/wireframes/WF-036.png",
       "tooltip": "Personal datasets inventory."
+    },
+    {
+      "kind": "informs",
+      "from": "03_design/wireframes/032-individual-wireframe-plan.md",
+      "to": "03_design/wireframes/WF-037.md",
+      "tooltip": "Eight individual account journeys."
+    },
+    {
+      "kind": "informs",
+      "from": "03_design/wireframes/WF-036.md",
+      "to": "03_design/wireframes/WF-037.md",
+      "tooltip": "Usage, account settings and Help."
+    },
+    {
+      "kind": "informs",
+      "from": "03_design/wireframes/WF-037.md",
+      "to": "03_design/wireframes/WF-037.html",
+      "tooltip": "Individual account and 94 desktop examples."
+    },
+    {
+      "kind": "informs",
+      "from": "03_design/wireframes/WF-037.md",
+      "to": "03_design/wireframes/WF-037.png",
+      "tooltip": "Visitor entry."
     }
   ]
 }

@@ -8,7 +8,7 @@ Wireframes translate user flows and product requirements into screen-level struc
 
 [Session 031](031-desktop-wireframes.md) covers WF-005 through WF-030. The CEO accepted WF-030 and gave positive feedback through [WF-034](WF-034.md), including repeat retrieval. Specialist validation remains open.
 
-[Session 032 inventory and plan](032-individual-wireframe-plan.md) maps the individual work remaining across the 41 flows. Finish individual wireframes first, then organization wireframes, then one shared static prototype. The CEO liked [WF-035](WF-035.md). [WF-036](WF-036.md) covers Datasets and individually owned Sites and is ready for desktop review. WF-037 remains planned. Stage 04 remains pending.
+[Session 032 inventory and plan](032-individual-wireframe-plan.md) maps the individual work remaining across the 41 flows. Finish individual wireframes first, then organization wireframes, then one shared static prototype. The CEO liked [WF-035](WF-035.md). [WF-036](WF-036.md) now opens Sites from linked titles and names the active Site in the sidebar. [WF-037](WF-037.md) is the final individual desktop group and awaits review. Organization wireframes follow. Stage 04 remains pending.
 
 | Session 032 screen | View |
 |---|---|
@@ -18,3 +18,4 @@ Wireframes translate user flows and product requirements into screen-level struc
 | [WF-034](WF-034.md) | [Generation history and repeat retrieval](WF-034.html) |
 | [WF-035](WF-035.md) | [Workbench](WF-035.html) · [State index](WF-035.html#states) |
 | [WF-036](WF-036.md) | [Datasets and personal Sites](WF-036.html) · [State index](WF-036.html#states) |
+| [WF-037](WF-037.md) | [Individual account](WF-037.html) · [State index](WF-037.html#states) |

@@ -66,3 +66,22 @@ html {
 #crumb strong {
   min-width: 0;
 }
+
+.site-links h2 {
+  margin: 6px 10px 12px;
+  font:
+    650 15px/1.4 Inter,
+    Arial,
+    sans-serif;
+  color: var(--navy);
+  overflow-wrap: anywhere;
+}
+.sites036 a.site-title {
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+.sites036 a.site-title:hover {
+  text-decoration-thickness: 2px;
+}

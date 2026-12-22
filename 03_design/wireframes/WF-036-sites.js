@@ -82,18 +82,8 @@
         }
         results.innerHTML = !matching.length
           ? `<div class="panel">${all.length ? empty('No matching Sites', 'Try another name or change your access filter.', button('Clear filters', 'clear')) : empty('No Sites yet', 'Create a Site to collaborate, or use an invitation from a Site member.', button('Create Site', 'create', 'primary'))}</div>`
-          : `<p class="small muted">${matching.length} ${matching.length === 1 ? 'Site' : 'Sites'}</p><div class="panel list-panel"><table><thead><tr><th>Site name</th><th>Site Owner</th><th>Your access</th><th class="right">Action</th></tr></thead><tbody>${matching.map((s) => `<tr><td><div class="row"><span class="tile">${icon('users')}</span><div><strong class="config-name">${esc(s.name)}</strong><p>${esc(s.id)}${s.description ? ' · ' + esc(s.description) : ''}</p></div></div></td><td>${esc(ownerName(s))}</td><td>${badge(s.role)}</td><td class="right"><button data-site-id="${esc(s.id)}" aria-label="Open Site ${esc(s.name)}, ${esc(s.id)}">Open Site</button></td></tr>`).join('')}</tbody></table></div>`;
+          : `<p class="small muted">${matching.length} ${matching.length === 1 ? 'Site' : 'Sites'}</p><div class="panel list-panel"><table><thead><tr><th>Site name</th><th>Site Owner</th><th>Your access</th></tr></thead><tbody>${matching.map((s) => `<tr><td><div class="row"><span class="tile">${icon('users')}</span><div><a class="config-name site-title" data-site-id="${esc(s.id)}" href="#site/${esc(s.id)}/overview">${esc(s.name)}</a><p>${esc(s.id)}${s.description ? ' · ' + esc(s.description) : ''}</p></div></div></td><td>${esc(ownerName(s))}</td><td>${badge(s.role)}</td></tr>`).join('')}</tbody></table></div>`;
         actions({ create: createSite, clear: clear }, results);
-        results.querySelectorAll('[data-site-id]').forEach(
-          (b) =>
-            (b.onclick = () => {
-              if (state.sites.some((s) => s.id === b.dataset.siteId)) enterSite(b.dataset.siteId, 'overview');
-              else {
-                toast('This Site is no longer available to you.');
-                sitesList();
-              }
-            }),
-        );
       }
     }
     function clear() {

@@ -202,6 +202,7 @@ document.querySelectorAll('[data-destination]').forEach(button=>button.addEventL
    location.href='WF-036.html#'+button.dataset.destination;
    return;
  }
+ if (['help','account','usage','billing'].includes(button.dataset.destination)) return location.assign('WF-037.html#'+button.dataset.destination);
  const route=workbenchRoutes[button.dataset.destination];
  if(route)return location.assign('WF-035.html#'+route);
  previousFocus=button;

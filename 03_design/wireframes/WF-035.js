@@ -90,7 +90,27 @@ function original() {
 let book = original();
 if (example) {
   const c = book.configs[0];
-  if (example === 'mixed') {
+  if (['first-save','returning','inventory-draft'].includes(example)) {
+    const returning = example === 'returning';
+    if (!returning) {
+      if (example === 'inventory-draft') {
+        c.name = 'Inventory Management';
+        c.id = book.id = 'CFG-1047';
+        c.description = 'Products, warehouses and stock movements.';
+      }
+      c.versions = [];
+      c.results = [];
+      c.log = [];
+    } else {
+      c.versions.push({ ...fresh(c.name, 2), id: c.id, ready: true, draft: false, threshold: true });
+      c.results.push({id:'DS-1049',event:'GEN-1049',version:2,rows:100000},{id:'DS-1050',event:'GEN-1050',version:2,rows:50000});
+    }
+    const version = returning ? 3 : 1;
+    c.draft = { ...fresh(c.name, version), id: c.id, step: 3, threshold: returning };
+    if (example === 'inventory-draft') c.draft.initialTables = ['Products', 'Warehouses', 'StockMovements'];
+    c.log.push('Draft v' + version + ' saved');
+    book.workspace = JSON.parse(JSON.stringify(c.draft));
+  } else if (example === 'mixed') {
     c.draft = { ...fresh(c.name, 2), id: c.id, step: 3 };
     c.log.push('Draft v2 created from v1');
     for (const [name, id, initialTables, archived] of [
@@ -400,10 +420,7 @@ document.querySelectorAll('[data-destination]').forEach(
         location.href = 'WF-036.html#' + button.dataset.destination;
         return;
       }
-      modal(
-        button.textContent.trim(),
-        '<p>This destination is planned for WF-037. Your current work stays in this tab.</p>',
-      );
+      location.href = 'WF-037.html#' + button.dataset.destination;
     }),
 );
 Object.assign(window, {
