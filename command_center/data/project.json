@@ -1668,6 +1668,96 @@
               "name": "WF-037.png",
               "path": "03_design/wireframes/WF-037.png",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-037.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-038-access.js",
+              "path": "03_design/wireframes/WF-038-access.js",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-038-access.js"
+            },
+            {
+              "type": "file",
+              "name": "WF-038-create.png",
+              "path": "03_design/wireframes/WF-038-create.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-038-create.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-038-discovery.js",
+              "path": "03_design/wireframes/WF-038-discovery.js",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-038-discovery.js"
+            },
+            {
+              "type": "file",
+              "name": "WF-038-find.png",
+              "path": "03_design/wireframes/WF-038-find.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-038-find.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-038-home.png",
+              "path": "03_design/wireframes/WF-038-home.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-038-home.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-038-invite.png",
+              "path": "03_design/wireframes/WF-038-invite.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-038-invite.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-038-organizations.png",
+              "path": "03_design/wireframes/WF-038-organizations.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-038-organizations.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-038-pending.png",
+              "path": "03_design/wireframes/WF-038-pending.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-038-pending.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-038-register.png",
+              "path": "03_design/wireframes/WF-038-register.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-038-register.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-038-run.png",
+              "path": "03_design/wireframes/WF-038-run.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-038-run.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-038.css",
+              "path": "03_design/wireframes/WF-038.css",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-038.css"
+            },
+            {
+              "type": "file",
+              "name": "WF-038.html",
+              "path": "03_design/wireframes/WF-038.html",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-038.html"
+            },
+            {
+              "type": "file",
+              "name": "WF-038.js",
+              "path": "03_design/wireframes/WF-038.js",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-038.js"
+            },
+            {
+              "type": "file",
+              "name": "WF-038.md",
+              "path": "03_design/wireframes/WF-038.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-038.md"
+            },
+            {
+              "type": "file",
+              "name": "WF-038.png",
+              "path": "03_design/wireframes/WF-038.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-038.png"
             }
           ]
         },
@@ -3504,6 +3594,78 @@
       "tooltip": "Session 033 organization desktop planning.",
       "from": "03_design/wireframes/033-organization-desktop.md",
       "to": "03_design/wireframes/033-organization-wireframe-plan.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization access and home desktop walkthrough.",
+      "from": "03_design/wireframes/033-organization-wireframe-plan.md",
+      "to": "03_design/wireframes/WF-038.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization access and home desktop walkthrough.",
+      "from": "03_design/wireframes/WF-037.md",
+      "to": "03_design/wireframes/WF-038.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization access and home desktop walkthrough.",
+      "from": "03_design/wireframes/WF-038.md",
+      "to": "03_design/wireframes/WF-038-create.png"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization access and home desktop walkthrough.",
+      "from": "03_design/wireframes/WF-038.md",
+      "to": "03_design/wireframes/WF-038-find.png"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization access and home desktop walkthrough.",
+      "from": "03_design/wireframes/WF-038.md",
+      "to": "03_design/wireframes/WF-038-home.png"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization access and home desktop walkthrough.",
+      "from": "03_design/wireframes/WF-038.md",
+      "to": "03_design/wireframes/WF-038-invite.png"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization access and home desktop walkthrough.",
+      "from": "03_design/wireframes/WF-038.md",
+      "to": "03_design/wireframes/WF-038-organizations.png"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization access and home desktop walkthrough.",
+      "from": "03_design/wireframes/WF-038.md",
+      "to": "03_design/wireframes/WF-038-pending.png"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization access and home desktop walkthrough.",
+      "from": "03_design/wireframes/WF-038.md",
+      "to": "03_design/wireframes/WF-038-register.png"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization access and home desktop walkthrough.",
+      "from": "03_design/wireframes/WF-038.md",
+      "to": "03_design/wireframes/WF-038-run.png"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization access and home desktop walkthrough.",
+      "from": "03_design/wireframes/WF-038.md",
+      "to": "03_design/wireframes/WF-038.html"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization access and home desktop walkthrough.",
+      "from": "03_design/wireframes/WF-038.md",
+      "to": "03_design/wireframes/WF-038.png"
     }
   ]
 }

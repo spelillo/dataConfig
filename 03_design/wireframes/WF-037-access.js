@@ -119,12 +119,9 @@
       provider = 'Email and password';
       go('register');
     });
-    bind('a-organization', () =>
-      modal(
-        'Organization registration',
-        '<p>The organization registration journey follows the individual desktop wireframes. This screen illustrates account type selection before entry.</p><div class="actions"><button onclick="closeModal()">Return to account type</button></div>',
-      ),
-    );
+    bind('a-organization', () => {
+      location.href = 'WF-038.html#register';
+    });
     nav('a-login', 'login');
   }
   function registerPage() {

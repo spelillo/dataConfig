@@ -451,3 +451,9 @@ Add decisions here when sufficiently established. Keep detailed rationale, alter
 | P-285 | Add a Site invitation walkthrough and test credentials before closing individual design. | CEO requested a small update. Members now offers the existing invite flow to Owners and Editors. The local sign-in example supports an invitation return. | [Invitation](../03_design/wireframes/WF-036.md#invite-a-site-member) · [Demo sign-in](../03_design/wireframes/WF-037.md#demo-sign-in) |
 
 **Session 032 closed under 03-R2 on December 22, 2026.** The CEO gave positive feedback through WF-037. P-285 refinements passed local checks. [Individual desktop handoff](../03_design/wireframes/032-individual-desktop.md#next-session-handoff) continues P-281 with organization wireframes. No Stage 04 release.
+
+## Session 033 · Organization desktop wireframes
+
+| ID | Decision | Status | Source |
+|---|---|---|---|
+| P-286 | Use the four organization groups in the [desktop plan](../03_design/wireframes/033-organization-wireframe-plan.md). Build [WF-038](../03_design/wireframes/WF-038.md) for organization access and home with all supporting views and interaction states, reusing existing desktop wireframes. | CEO accepted the plan and requested WF-038. Screen review remains pending. | [Session 033](../03_design/wireframes/033-organization-desktop.md) |

@@ -22,4 +22,4 @@ Wireframes translate user flows and product requirements into screen-level struc
 
 ## Session 033 · Organization desktop planning
 
-[Open session](033-organization-desktop.md) · [Draft inventory and wireframe sequence](033-organization-wireframe-plan.md). Desktop only. Grouping awaits CEO review.
+[Open session](033-organization-desktop.md) · [Approved inventory and wireframe sequence](033-organization-wireframe-plan.md). [WF-038 access and home](WF-038.md) · [Desktop walkthrough](WF-038.html) · [States](WF-038.html#states). Screen review pending.

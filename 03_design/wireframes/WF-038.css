@@ -1,0 +1,44 @@
+#workspace038 { margin: 8px 12px 16px; }
+#workspace038 button { width: 100%; justify-content: space-between; text-align: left; min-height: 58px; }
+#workspace038 button > span { display: grid; gap: 2px; min-width: 0; }
+#workspace038 small { color: var(--muted); font-weight: 400; font-size: 11px; }
+.collapsed #workspace038 button > span, .collapsed #workspace038 button > svg:last-child { display: none; }
+#rail nav a { min-height: 42px; }
+#account button { width: 100%; justify-content: flex-start; }
+.account038 { padding: 12px; }
+.org038 { max-width: 1040px; margin: 12px auto; display: grid; gap: 20px; }
+.org038 .organization-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.org038 .org-card { display: grid; gap: 12px; align-content: start; }
+.org038 .org-card h2 { font-size: 19px; }
+.org038 .org-icon { border: 1px solid var(--line); color: var(--navy); background: #f3f5f8; border-radius: 9px; padding: 12px; width: 48px; height: 48px; display: grid; place-items: center; }
+.org038 .org-icon svg { width: 24px; height: 24px; }
+.org038 .org-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; color: var(--muted); font-size: 13px; }
+.org038 .org-badge { background: #eef2f7; color: #162456; border-radius: 5px; padding: 3px 7px; font-size: 12px; font-weight: 600; }
+.org038 .org-card button { justify-self: start; }
+.org038 .org-heading { margin-bottom: 2px; }
+.org038 .org-heading p { margin-top: 8px; color: var(--muted); }
+.org038 .org-empty { text-align: center; padding: 38px 26px; }
+.org038 .org-empty .org-icon { margin: 0 auto 14px; }
+.org038 .org-empty .actions { justify-content: center; }
+.org038 .org-context { display: grid; gap: 7px; }
+.org038 .org-context strong { font-size: 14px; }
+.org038 .org-scope { padding: 14px; background: #f5f6f9; color: #303846; border-radius: 8px; }
+.org038 .org-scope svg { color: var(--navy); }
+.org038 .list038 { display: grid; gap: 0; }
+.org038 .list038 > div { padding: 15px 0; border-top: 1px solid var(--line); }
+.org038 .list038 > div:first-child { border-top: 0; }
+.org038 .list038 button { min-width: 95px; }
+.org038 .org-list-text { display: grid; gap: 4px; }
+.org038 .org-list-text small { color: var(--muted); }
+.org038 .org-card .notice { margin-top: 4px; }
+#app h1 { overflow-wrap: anywhere; }
+#app form { min-width: 0; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
+.org-discovery dl {
+  display: grid;
+  grid-template-columns: 145px minmax(0, 1fr);
+  gap: 10px 18px;
+  margin: 0;
+}
+.org-discovery dl dt { color: var(--muted); }
+.org-discovery dl dd { margin: 0; font-weight: 500; }

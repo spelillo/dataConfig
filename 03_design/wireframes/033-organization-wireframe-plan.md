@@ -1,6 +1,8 @@
 # Session 033 · Organization desktop wireframe plan
 
-**COO proposal · Stage 03 / 03-R1 · For CEO review**
+**COO plan · Stage 03 / 03-R1 · Sequence approved under P-286**
+
+The CEO accepted the grouping and requested [WF-038](WF-038.md). The inventory below preserves the planning baseline.
 
 The individual desktop pass through WF-037 provides the starting screens. All 41 inventory journeys are accounted for below. Three journeys are exclusively organizational (UF-03, UF-04 and UF-31), one is explicitly individual onboarding (UF-05), and the other 37 have reusable shared experience with organization-specific context, permissions or lifecycle checks. I recommend four groups of desktop wireframes, starting with WF-038. Each group has one primary view with supporting task views and representative states. The IDs and grouping are proposed for this pass.
 
