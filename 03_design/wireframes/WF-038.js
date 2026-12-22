@@ -47,6 +47,19 @@ function setExample(kind) {
   if (state.initializedExample) return;
   state.initializedExample = true;
   state.signedIn = state.verified = true;
+  // Keep the active role when returning from the membership walkthrough.
+  const northstarRole = new Map([
+    ['northstar-owner', 'Owner'], ['northstar-admin', 'Administrator'], ['northstar-member', 'Member'],
+  ]).get(scenario);
+  if (northstarRole) {
+    const northstar = { ...examples038[1], role: northstarRole };
+    if (northstarRole !== 'Owner') {
+      northstar.sites = northstarRole === 'Administrator' ? [{ name: 'Retail QA', access: 'Read' }] : [];
+    }
+    state.memberships = [northstar, { ...examples038[0] }];
+    state.active = northstar.id;
+    return;
+  }
   const chosen = kind === 'owner' ? 1 : kind === 'admin' ? 2 : 0;
   state.memberships = kind === 'multi' || kind === 'run' || kind === 'revoked-switch'
     ? examples038.map((org) => ({ ...org }))
@@ -257,16 +270,19 @@ function runProgress() {
 }
 function supporting(page) {
   const org = activeOrg();
+  const reviewRole = { Owner: 'owner', Administrator: 'admin', Member: 'member' }[org?.role];
   const information = {
     help: ['Help and support', 'Get help with account access, an invitation or an organization.', 'The account access and restricted reporting destinations use the existing Help journey.'],
     account: ['Account', state.name + ' · ' + state.email, 'Manage your account separately from organization membership.'],
     usage: ['Usage', org?.name || 'Organization account', 'Organization Usage and authorized limits will be developed in WF-041.'],
     billing: ['Billing', org?.name || '', 'Only the current Organization Owner can view billing. Commercial terms remain open.'],
     sites: ['Sites', org?.name || '', 'Organization Site creation, access and collaboration are the next shared-work wireframes.'],
-    members: ['Organization', org ? org.name + ' · ' + org.role : '', 'Organization member management will be developed in WF-039.'],
+    members: ['Organization', org ? org.name + ' · ' + org.role : '', 'Explore membership and permissions in the Northstar Outfitters example. This opens a separate desktop walkthrough.'],
   }[page] || ['Organization','', ''];
   app.innerHTML = '<section class="org038">' + heading(information[0], information[1]) +
     '<section class="panel stack"><h2>' + esc(information[0]) + '</h2><p>' + esc(information[2]) + '</p>' +
+    (page === 'members' && reviewRole ? '<div class="actions"><a class="primary" href="WF-039.html?role=' +
+      reviewRole + '#members">View members as ' + esc(org.role) + '</a></div>' : '') +
     (page === 'account' ? '<div class="actions"><button id="signout038">Sign out</button></div>' : '') +
     (page === 'help' ? '<div class="actions"><a class="outline" href="WF-037.html#help">Open existing Help example</a></div>' : '') +
     '<div class="actions"><button data-destination="' + (org ? 'home' : state.signedIn ? 'restricted' : 'welcome') + '">Return</button></div></section></section>';

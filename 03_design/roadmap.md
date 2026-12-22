@@ -124,4 +124,4 @@ These are proposed tests, not observed outcomes. Also try skipping intended use 
 
 ## Session 033 · Organization desktop wireframes
 
-[P-286](../_shared/decision-log.md#session-033--organization-desktop-wireframes) sets the [desktop sequence](wireframes/033-organization-wireframe-plan.md). Start with [WF-038 access and home](wireframes/WF-038.md), then membership and authority, Sites and shared work, and account lifecycle and billing visibility. Keep the combined static prototype after the organization pass.
+[P-286](../_shared/decision-log.md#session-033--organization-desktop-wireframes) sets the [desktop sequence](wireframes/033-organization-wireframe-plan.md). Start with [WF-038 access and home](wireframes/WF-038.md), then [WF-039 membership and authority](wireframes/WF-039.md), Sites and shared work, and account lifecycle and billing visibility. Keep the combined static prototype after the organization pass.

@@ -457,3 +457,4 @@ Add decisions here when sufficiently established. Keep detailed rationale, alter
 | ID | Decision | Status | Source |
 |---|---|---|---|
 | P-286 | Use the four organization groups in the [desktop plan](../03_design/wireframes/033-organization-wireframe-plan.md). Build [WF-038](../03_design/wireframes/WF-038.md) for organization access and home with all supporting views and interaction states, reusing existing desktop wireframes. | CEO accepted the plan and requested WF-038. Screen review remains pending. | [Session 033](../03_design/wireframes/033-organization-desktop.md) |
+| P-287 | Build [WF-039](../03_design/wireframes/WF-039.md) for organization membership and authority, reusing existing desktop views and including supporting interactions. | CEO liked WF-038 and requested WF-039. WF-039 awaits review. | [Session 033](../03_design/wireframes/033-organization-desktop.md) |

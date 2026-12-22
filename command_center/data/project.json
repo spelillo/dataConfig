@@ -1758,6 +1758,90 @@
               "name": "WF-038.png",
               "path": "03_design/wireframes/WF-038.png",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-038.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-039-audit.png",
+              "path": "03_design/wireframes/WF-039-audit.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-039-audit.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-039-invite.png",
+              "path": "03_design/wireframes/WF-039-invite.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-039-invite.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-039-leave.png",
+              "path": "03_design/wireframes/WF-039-leave.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-039-leave.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-039-lifecycle.js",
+              "path": "03_design/wireframes/WF-039-lifecycle.js",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-039-lifecycle.js"
+            },
+            {
+              "type": "file",
+              "name": "WF-039-members.js",
+              "path": "03_design/wireframes/WF-039-members.js",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-039-members.js"
+            },
+            {
+              "type": "file",
+              "name": "WF-039-remove.png",
+              "path": "03_design/wireframes/WF-039-remove.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-039-remove.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-039-requests.png",
+              "path": "03_design/wireframes/WF-039-requests.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-039-requests.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-039-settings.png",
+              "path": "03_design/wireframes/WF-039-settings.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-039-settings.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-039-transfer.png",
+              "path": "03_design/wireframes/WF-039-transfer.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-039-transfer.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-039.css",
+              "path": "03_design/wireframes/WF-039.css",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-039.css"
+            },
+            {
+              "type": "file",
+              "name": "WF-039.html",
+              "path": "03_design/wireframes/WF-039.html",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-039.html"
+            },
+            {
+              "type": "file",
+              "name": "WF-039.js",
+              "path": "03_design/wireframes/WF-039.js",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-039.js"
+            },
+            {
+              "type": "file",
+              "name": "WF-039.md",
+              "path": "03_design/wireframes/WF-039.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-039.md"
+            },
+            {
+              "type": "file",
+              "name": "WF-039.png",
+              "path": "03_design/wireframes/WF-039.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-039.png"
             }
           ]
         },
@@ -3666,6 +3750,72 @@
       "tooltip": "Organization access and home desktop walkthrough.",
       "from": "03_design/wireframes/WF-038.md",
       "to": "03_design/wireframes/WF-038.png"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization membership and authority desktop walkthrough.",
+      "from": "03_design/wireframes/033-organization-wireframe-plan.md",
+      "to": "03_design/wireframes/WF-039.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization membership and authority desktop walkthrough.",
+      "from": "03_design/wireframes/WF-038.md",
+      "to": "03_design/wireframes/WF-039.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization membership and authority desktop walkthrough.",
+      "from": "03_design/wireframes/WF-039.md",
+      "to": "03_design/wireframes/WF-039-audit.png"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization membership and authority desktop walkthrough.",
+      "from": "03_design/wireframes/WF-039.md",
+      "to": "03_design/wireframes/WF-039-invite.png"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization membership and authority desktop walkthrough.",
+      "from": "03_design/wireframes/WF-039.md",
+      "to": "03_design/wireframes/WF-039-leave.png"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization membership and authority desktop walkthrough.",
+      "from": "03_design/wireframes/WF-039.md",
+      "to": "03_design/wireframes/WF-039-remove.png"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization membership and authority desktop walkthrough.",
+      "from": "03_design/wireframes/WF-039.md",
+      "to": "03_design/wireframes/WF-039-requests.png"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization membership and authority desktop walkthrough.",
+      "from": "03_design/wireframes/WF-039.md",
+      "to": "03_design/wireframes/WF-039-settings.png"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization membership and authority desktop walkthrough.",
+      "from": "03_design/wireframes/WF-039.md",
+      "to": "03_design/wireframes/WF-039-transfer.png"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization membership and authority desktop walkthrough.",
+      "from": "03_design/wireframes/WF-039.md",
+      "to": "03_design/wireframes/WF-039.html"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization membership and authority desktop walkthrough.",
+      "from": "03_design/wireframes/WF-039.md",
+      "to": "03_design/wireframes/WF-039.png"
     }
   ]
 }

@@ -127,4 +127,4 @@ The session archive explains **why**. Current-state documents define **what is c
 
 ## Session 033 · Organization desktop planning
 
-[Open session](03_design/wireframes/033-organization-desktop.md) · [Approved inventory and wireframe sequence](03_design/wireframes/033-organization-wireframe-plan.md). [WF-038 access and home](03_design/wireframes/WF-038.md) · [Desktop walkthrough](03_design/wireframes/WF-038.html) · [States](03_design/wireframes/WF-038.html#states). Screen review pending.
+[Open session](03_design/wireframes/033-organization-desktop.md) · [Approved inventory and wireframe sequence](03_design/wireframes/033-organization-wireframe-plan.md). [WF-038 access and home](03_design/wireframes/WF-038.md) · [Desktop walkthrough](03_design/wireframes/WF-038.html) · [States](03_design/wireframes/WF-038.html#states). The CEO liked WF-038 and requested [WF-039 membership and authority](03_design/wireframes/WF-039.md) · [Desktop walkthrough](03_design/wireframes/WF-039.html) · [States](03_design/wireframes/WF-039.html#states). WF-039 awaits review.

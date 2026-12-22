@@ -1,0 +1,29 @@
+.org039 { max-width: 1080px; margin: 12px auto; display: grid; gap: 19px; }
+.org039 > header { display: grid; gap: 6px; }
+.org039 .muted { color: var(--muted); }
+.org039 .subnav { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid var(--line); }
+.org039 .subnav a { padding: 11px 14px; border-bottom: 2px solid transparent; color: #555b65; }
+.org039 .subnav a.active { border-bottom-color: #162456; color: #162456; }
+.org039 .badge, .org039 .role-badge { display: inline-block; font-size: 12px; font-weight: 600; color: #26395c; background: #eef2f7; border: 1px solid #e1e7ef; border-radius: 5px; padding: 4px 8px; line-height: 1.25; }
+.org039 .avatar { width: 38px; height: 38px; border-radius: 50%; background: #ecf0f6; color: #26395c; display: grid; place-items: center; flex: none; font-weight: 600; }
+.org039 dl { display: grid; grid-template-columns: minmax(130px, 1fr) minmax(0, 2fr); gap: 10px 20px; margin: 0; }
+.org039 dt { color: var(--muted); }
+.org039 dd { margin: 0; min-width: 0; font-weight: 500; overflow-wrap: anywhere; }
+.org039 .narrow { max-width: 760px; width: 100%; justify-self: start; }
+.org039 table { width: 100%; }
+.org039 td { vertical-align: middle; }
+.org039 .status-dot { background: #26395c; width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 5px; }
+.org039 .status-list { display: grid; gap: 10px; }
+.org039 .status-list > div { padding: 12px 14px; border: 1px solid var(--line); border-radius: 9px; }
+.org039 .setting-row { display: flex; align-items: flex-start; gap: 16px; justify-content: space-between; }
+.org039 .setting-row p { max-width: 65ch; margin-top: 6px; color: var(--muted); }
+.org039 .setting-row input[type=checkbox] { width: 20px; height: 20px; margin-right: 4px; accent-color: #162456; }
+.org039 .code-row { display: flex; align-items: center; gap: 10px; }
+.org039 .code-row input { max-width: 300px; }
+.org039 .danger-region { border-color: #e7c6c6; }
+.org039 .review-controls { border-style: dashed; background: #fafbfc; }
+.org039 .org-action-row { align-items: center; justify-content: flex-start; flex-wrap: wrap; }
+.org039 a:focus-visible, .org039 button:focus-visible { outline-offset: 3px; }
+.org039 .table-scroll { overflow-x: auto; }
+#membership-nav { margin-bottom: 20px; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }

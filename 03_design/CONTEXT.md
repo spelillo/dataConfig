@@ -18,4 +18,4 @@ Start with the [Design roadmap](roadmap.md), [customer journey inventory](user-f
 
 ## Session 033 · Organization desktop planning
 
-[Open session](wireframes/033-organization-desktop.md) · [Approved inventory and wireframe sequence](wireframes/033-organization-wireframe-plan.md). [WF-038 access and home](wireframes/WF-038.md) · [Desktop walkthrough](wireframes/WF-038.html) · [States](wireframes/WF-038.html#states). Screen review pending.
+[Open session](wireframes/033-organization-desktop.md) · [Approved inventory and wireframe sequence](wireframes/033-organization-wireframe-plan.md). [WF-038 access and home](wireframes/WF-038.md) · [Desktop walkthrough](wireframes/WF-038.html) · [States](wireframes/WF-038.html#states). The CEO liked WF-038 and requested [WF-039 membership and authority](wireframes/WF-039.md) · [Desktop walkthrough](wireframes/WF-039.html) · [States](wireframes/WF-039.html#states). WF-039 awaits review.
