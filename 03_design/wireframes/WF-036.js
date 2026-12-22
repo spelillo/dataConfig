@@ -518,6 +518,10 @@ function verifyInvitation() {
     '<section class="panel stack invite-check"><h1>Continue to your invitation</h1><p>Use an individual account with the invited email address. Your invitation will stay open while you verify your email.</p><div class="actions"><button>Register</button><button class="primary">Sign in</button></div></section>';
   for (const b of app.querySelectorAll('button'))
     b.onclick = () => {
+      if (b.classList.contains('primary')) {
+        location.href = 'WF-037.html?scenario=site-invite#login';
+        return;
+      }
       app.innerHTML =
         '<section class="panel stack invite-check"><h1>Verify your email</h1><p>Continue as Alex Morgan with the verified address alex@example.com. You can review the Site and access level before joining.</p><div class="actions"><button onclick="verifyInvitation()">Back</button><button class="primary" id="verified">Continue with verified account</button></div></section>';
       document.querySelector('#verified').onclick = () => {

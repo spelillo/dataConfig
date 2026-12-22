@@ -236,14 +236,27 @@
     nav('a-help', 'help');
   }
   function login() {
+    const demoEmail = 'alex@example.com', demoPassword = 'Demo123!';
     const failure = scenario() === 'login-error' && !consumed.has('login-error');
     mount(
       'Sign in to dataConfig',
       'Access your saved configurations, datasets and Sites.',
-      `<section class="panel stack">${providerButtons('Sign in')}<div class="a-or">or use email</div><label>Email (required)<input id="a-login-email" type="email" required autocomplete="email" value=""></label>${passwordField('a-login-password')}<p id="a-login-error" class="error" role="alert" ${failure ? '' : 'hidden'}>${failure ? 'Your email or password could not be verified. Try again or reset your password.' : ''}</p>${btn('a-sign-in', 'Sign in', 'primary')}<button id="a-forgot" class="link">Forgot your password?</button></section><p class="a-foot" style="margin-top:15px">New to dataConfig? <button id="a-start" class="link">Get Started</button></p>`,
+      `<section class="panel stack">${providerButtons('Sign in')}<div class="a-or">or use email</div><div class="notice between"><div>Demo only<br><strong>${demoEmail}</strong> · <code>${demoPassword}</code></div><button id="fill-demo">Fill demo</button></div><label>Email (required)<input id="a-login-email" type="email" required autocomplete="email" value=""></label>${passwordField('a-login-password')}<p id="a-login-error" class="error" role="alert" ${failure ? '' : 'hidden'}>${failure ? 'Your email or password could not be verified. Try again or reset your password.' : ''}</p>${btn('a-sign-in', 'Sign in', 'primary')}<button id="a-forgot" class="link">Forgot your password?</button></section><p class="a-foot" style="margin-top:15px">New to dataConfig? <button id="a-start" class="link">Get Started</button></p>`,
     );
     bindPassword('a-login-password');
+    bind('fill-demo', () => {
+      app.querySelector('#a-login-email').value = demoEmail;
+      app.querySelector('#a-login-password').value = demoPassword;
+      app.querySelector('#a-sign-in').focus();
+    });
+    app.querySelector('#a-login-password').onkeydown = e => {
+      if (e.key === 'Enter') app.querySelector('#a-sign-in').click();
+    };
     function signedIn(method, email) {
+      if (scenario() === 'site-invite') {
+        location.href = 'WF-036.html?scenario=invite-valid#invite/demo';
+        return;
+      }
       state.provider = method;
       state.email = email;
       state.signedIn = true;
@@ -259,7 +272,7 @@
         (!validEmail(email.value.trim()) ? email : pass).focus();
         return;
       }
-      if (failure) {
+      if ((failure && !consumed.has('login-error')) || email.value.trim().toLowerCase() !== demoEmail || pass.value !== demoPassword) {
         consumed.add('login-error');
         error(
           'a-login-error',
@@ -269,7 +282,7 @@
         return;
       }
       pass.value = '';
-      signedIn('Email and password', email.value.trim());
+      signedIn('Email and password', demoEmail);
     });
     bind('a-google', () => signedIn('Google', 'alex@example.com'));
     bind('a-microsoft', () => signedIn('Microsoft', 'alex@example.com'));

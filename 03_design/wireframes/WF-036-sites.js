@@ -250,8 +250,9 @@
         const link = new URL('https://dataconfig.example/invite/' + token);
         modal(
           'Invitation link created',
-          `<div class="stack"><p>Share this link with ${esc(email)}. It grants ${role} access to ${esc(s.name)} and expires ${new Date(invite.expiry).toLocaleDateString()}.</p><label>Invitation link<input id="site-link" readonly value="${esc(link.href)}"></label><div id="copy-feedback" role="status"></div><div class="actions"><button id="site-done">Done</button><button class="primary" id="site-copy">Copy link</button></div></div>`,
+          `<div class="stack"><p>Share this link with ${esc(email)}. It grants ${role} access to ${esc(s.name)} and expires ${new Date(invite.expiry).toLocaleDateString()}.</p><label>Invitation link<input id="site-link" readonly value="${esc(link.href)}"></label><div id="copy-feedback" role="status"></div><div class="actions"><button id="site-done">Done</button><button id="site-preview">Preview as recipient</button><button class="primary" id="site-copy">Copy link</button></div></div>`,
         );
+        document.querySelector('#site-preview').onclick = () => previewRecipient(s, invite);
         document.querySelector('#site-done').onclick = () => {
           closeModal();
           refresh();
@@ -270,6 +271,27 @@
       },
     );
     cancel();
+  }
+  function previewRecipient(s, invite) {
+    const dialog = modal('Join ' + s.name + '?',
+      `<div class="stack"><p class="notice">Recipient preview · Signed in as ${esc(invite.email)}</p>
+      <p>${esc(invite.inviter)} invited you to ${esc(s.name)} with <strong>${invite.role}</strong> access.</p>
+      <p>This example adds the recipient to the local member list and returns you to your own account.</p>
+      <div class="actions"><button onclick="closeModal();refresh()">Cancel</button><button class="primary" id="site-join">Join Site</button></div></div>`);
+    dialog.querySelector('#site-join').onclick = () => {
+      if (site() !== s || !canEdit() || !s.invites.includes(invite) || Date.parse(invite.expiry) <= Date.now()) {
+        closeModal();
+        refresh();
+        return toast('Invitation unavailable. Request a new link.');
+      }
+      s.invites = s.invites.filter(item => item !== invite);
+      const name = invite.email.split('@')[0].split(/[._-]/).map(part => part.charAt(0).toUpperCase() + part.slice(1)).join(' ');
+      s.members.push({ name, email: invite.email, role: invite.role, joined: new Date().toISOString() });
+      save();
+      closeModal();
+      go('members');
+      toast(name + ' joined ' + s.name + '.');
+    };
   }
   function directory() {
     const s = site();
@@ -290,8 +312,9 @@
     }
     const entries = s.members || [];
     wrap(
-      `${head('Members', `Collaborators in ${esc(s.name)} and their current access.`)}<div class="notice">${owner ? 'As Site Owner, you can change or revoke existing permissions and manage pending invitations.' : 'Only the Site Owner can change or revoke existing access.'}</div><h2 class="section-title">Current collaborators (${entries.length})</h2><div class="panel list-panel"><table><thead><tr><th>Name</th><th>Site access</th>${owner ? '<th>Joined</th><th class="right">Actions</th>' : ''}</tr></thead><tbody>${entries.map((m, i) => `<tr><td><strong>${esc(m.name)}</strong>${m.email === 'alex@example.com' ? '<small> · You</small>' : ''}</td><td>${badge(m.role)}</td>${owner ? `<td>${m.joined ? new Date(m.joined).toLocaleDateString() : 'Dec 14, 2026'}</td><td class="right">${m.role === 'Owner' ? '—' : `<div class="actions"><button data-change="${i}">Change access</button><button data-remove="${i}">Remove</button></div>`}</td>` : ''}</tr>`).join('')}</tbody></table></div>${owner ? `<h2 class="section-title">Pending invitations (${s.invites.length})</h2>${s.invites.length ? `<div class="panel list-panel"><table><thead><tr><th>Recipient</th><th>Offered access</th><th>Inviter</th><th>Expires</th><th></th></tr></thead><tbody>${s.invites.map((i, n) => `<tr><td>${esc(i.email)}</td><td>${badge(i.role)}</td><td>${esc(i.inviter)}</td><td>${new Date(i.expiry).toLocaleDateString()}</td><td><button data-revoke="${n}">Revoke invitation</button></td></tr>`).join('')}</tbody></table></div>` : `<div class="panel"><p>No pending invitations.</p></div>`}` : ''}`,
+      `${head('Members', `Collaborators in ${esc(s.name)} and their current access.`, canEdit() ? button('Invite members', 'invite', 'primary') : '')}<div class="notice">${owner ? 'As Site Owner, you can change or revoke existing permissions and manage pending invitations.' : 'Only the Site Owner can change or revoke existing access.'}</div><h2 class="section-title">Current collaborators (${entries.length})</h2><div class="panel list-panel"><table><thead><tr><th>Name</th><th>Site access</th>${owner ? '<th>Joined</th><th class="right">Actions</th>' : ''}</tr></thead><tbody>${entries.map((m, i) => `<tr><td><strong>${esc(m.name)}</strong>${m.email === 'alex@example.com' ? '<small> · You</small>' : ''}</td><td>${badge(m.role)}</td>${owner ? `<td>${m.joined ? new Date(m.joined).toLocaleDateString() : 'Dec 14, 2026'}</td><td class="right">${m.role === 'Owner' ? '—' : `<div class="actions"><button data-change="${i}">Change access</button><button data-remove="${i}">Remove</button></div>`}</td>` : ''}</tr>`).join('')}</tbody></table></div>${owner ? `<h2 class="section-title">Pending invitations (${s.invites.length})</h2>${s.invites.length ? `<div class="panel list-panel"><table><thead><tr><th>Recipient</th><th>Offered access</th><th>Inviter</th><th>Expires</th><th></th></tr></thead><tbody>${s.invites.map((i, n) => `<tr><td>${esc(i.email)}</td><td>${badge(i.role)}</td><td>${esc(i.inviter)}</td><td>${new Date(i.expiry).toLocaleDateString()}</td><td><button data-revoke="${n}">Revoke invitation</button></td></tr>`).join('')}</tbody></table></div>` : `<div class="panel"><p>No pending invitations.</p></div>`}` : ''}`,
     );
+    actions({ invite: inviteMember });
     app.querySelectorAll('[data-change]').forEach(
       (b) =>
         (b.onclick = () => {
