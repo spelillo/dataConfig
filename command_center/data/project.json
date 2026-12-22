@@ -1023,6 +1023,12 @@
             },
             {
               "type": "file",
+              "name": "032-individual-desktop.md",
+              "path": "03_design/wireframes/032-individual-desktop.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/032-individual-desktop.md"
+            },
+            {
+              "type": "file",
               "name": "032-individual-wireframe-plan.md",
               "path": "03_design/wireframes/032-individual-wireframe-plan.md",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/032-individual-wireframe-plan.md"
@@ -3408,6 +3414,72 @@
       "from": "03_design/wireframes/WF-037.md",
       "to": "03_design/wireframes/WF-037.png",
       "tooltip": "Visitor entry."
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 032 individual desktop design evidence and handoff.",
+      "from": "01_product/requirements.md",
+      "to": "03_design/wireframes/032-individual-desktop.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 032 individual desktop design evidence and handoff.",
+      "from": "02_research/customer-discovery/028-validation.md",
+      "to": "03_design/wireframes/032-individual-desktop.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 032 individual desktop design evidence and handoff.",
+      "from": "02_research/sessions/029-organization-purchasing.md",
+      "to": "03_design/wireframes/032-individual-desktop.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 032 individual desktop design evidence and handoff.",
+      "from": "03_design/wireframes/032-individual-wireframe-plan.md",
+      "to": "03_design/wireframes/032-individual-desktop.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 032 individual desktop design evidence and handoff.",
+      "from": "03_design/wireframes/WF-031.md",
+      "to": "03_design/wireframes/032-individual-desktop.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 032 individual desktop design evidence and handoff.",
+      "from": "03_design/wireframes/WF-032.md",
+      "to": "03_design/wireframes/032-individual-desktop.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 032 individual desktop design evidence and handoff.",
+      "from": "03_design/wireframes/WF-033.md",
+      "to": "03_design/wireframes/032-individual-desktop.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 032 individual desktop design evidence and handoff.",
+      "from": "03_design/wireframes/WF-034.md",
+      "to": "03_design/wireframes/032-individual-desktop.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 032 individual desktop design evidence and handoff.",
+      "from": "03_design/wireframes/WF-035.md",
+      "to": "03_design/wireframes/032-individual-desktop.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 032 individual desktop design evidence and handoff.",
+      "from": "03_design/wireframes/WF-036.md",
+      "to": "03_design/wireframes/032-individual-desktop.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 032 individual desktop design evidence and handoff.",
+      "from": "03_design/wireframes/WF-037.md",
+      "to": "03_design/wireframes/032-individual-desktop.md"
     }
   ]
 }

@@ -10,8 +10,8 @@ This is a proposed order of Design work. [Product scope](../01_product/requireme
 
 [P-281](../_shared/decision-log.md#session-032--individual-and-organization-design-sequence) sets the order for the remaining desktop work.
 
-1. Complete individual wireframes, including individually owned Sites. The [approved coverage checklist](wireframes/032-individual-wireframe-plan.md) groups the remaining work under WF-035–037.
-2. Complete organization wireframes. Reuse shared patterns and review organization-specific access, ownership, billing and membership changes separately.
+1. [Individual desktop pass complete](wireframes/032-individual-desktop.md), including individually owned Sites. The [approved coverage checklist](wireframes/032-individual-wireframe-plan.md) groups the final individual work under WF-035–037.
+2. [Session 033](wireframes/032-individual-desktop.md#next-session-handoff) starts organization wireframes. Reuse shared patterns and review organization-specific access, ownership, billing and membership changes separately.
 3. Build one [static prototype](prototypes/CONTEXT.md) with both account paths. Use linked controls and fictional data. Existing links between wireframes are for review. Prototype consolidation waits for both sets.
 
 Keep the [design system](design-systems/design_system.md) current alongside the wireframes. The order below describes dependencies and later validation.
@@ -120,4 +120,4 @@ These are proposed tests, not observed outcomes. Also try skipping intended use 
 
 ## Session 031 · Desktop wireframes
 
-[031 record and screen index](wireframes/031-desktop-wireframes.md) closed under 03-R2. P-276–279 cover WF-005, WF-011 and WF-021. The CEO advanced through WF-027. WF-030 awaits feedback and fresh specialist review. [Session 032 handoff](wireframes/031-desktop-wireframes.md#next-session-handoff) proposes delivery and return. Stage 04 remains pending.
+[031 record and screen index](wireframes/031-desktop-wireframes.md) closed under 03-R2. P-276–279 cover WF-005, WF-011 and WF-021. The CEO advanced through WF-027. The CEO subsequently accepted WF-030. Fresh specialist review remains pending. [Session 032 handoff](wireframes/031-desktop-wireframes.md#next-session-handoff) proposes delivery and return. Stage 04 remains pending.
