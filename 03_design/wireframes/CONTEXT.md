@@ -19,3 +19,7 @@ Wireframes translate user flows and product requirements into screen-level struc
 | [WF-035](WF-035.md) | [Workbench](WF-035.html) · [State index](WF-035.html#states) |
 | [WF-036](WF-036.md) | [Datasets and personal Sites](WF-036.html) · [State index](WF-036.html#states) |
 | [WF-037](WF-037.md) | [Individual account](WF-037.html) · [State index](WF-037.html#states) |
+
+## Session 033 · Organization desktop planning
+
+[Open session](033-organization-desktop.md) · [Draft inventory and wireframe sequence](033-organization-wireframe-plan.md). Desktop only. Grouping awaits CEO review.

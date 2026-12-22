@@ -15,3 +15,7 @@ Start with the [Design roadmap](roadmap.md), [customer journey inventory](user-f
 [Session 031](wireframes/031-desktop-wireframes.md) covers WF-005 through WF-030. The CEO accepted WF-030 and gave positive feedback through [WF-034](wireframes/WF-034.md), including repeat retrieval. Specialist validation remains open.
 
 [Session 032 inventory and plan](wireframes/032-individual-wireframe-plan.md) maps the individual work remaining across the 41 flows. Finish individual wireframes first, then organization wireframes, then one shared static prototype. The CEO liked [WF-035](wireframes/WF-035.md). [WF-036](wireframes/WF-036.md) now opens Sites from linked titles and names the active Site in the sidebar. [WF-037](wireframes/WF-037.md) completes the individual desktop pass. [Session 032 closed under 03-R2](wireframes/032-individual-desktop.md). [Session 033 handoff](wireframes/032-individual-desktop.md#next-session-handoff) starts organization wireframes. Specialist validation and Stage 04 remain pending.
+
+## Session 033 · Organization desktop planning
+
+[Open session](wireframes/033-organization-desktop.md) · [Draft inventory and wireframe sequence](wireframes/033-organization-wireframe-plan.md). Desktop only. Grouping awaits CEO review.

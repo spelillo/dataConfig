@@ -1035,6 +1035,18 @@
             },
             {
               "type": "file",
+              "name": "033-organization-desktop.md",
+              "path": "03_design/wireframes/033-organization-desktop.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/033-organization-desktop.md"
+            },
+            {
+              "type": "file",
+              "name": "033-organization-wireframe-plan.md",
+              "path": "03_design/wireframes/033-organization-wireframe-plan.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/033-organization-wireframe-plan.md"
+            },
+            {
+              "type": "file",
               "name": "WF-005-menu.png",
               "path": "03_design/wireframes/WF-005-menu.png",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-005-menu.png"
@@ -3480,6 +3492,18 @@
       "tooltip": "Session 032 individual desktop design evidence and handoff.",
       "from": "03_design/wireframes/WF-037.md",
       "to": "03_design/wireframes/032-individual-desktop.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 033 organization desktop planning.",
+      "from": "03_design/wireframes/032-individual-desktop.md",
+      "to": "03_design/wireframes/033-organization-desktop.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Session 033 organization desktop planning.",
+      "from": "03_design/wireframes/033-organization-desktop.md",
+      "to": "03_design/wireframes/033-organization-wireframe-plan.md"
     }
   ]
 }
