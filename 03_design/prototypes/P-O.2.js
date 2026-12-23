@@ -493,3 +493,6 @@ register(
       );
   },
 );
+
+function closeModal(){ if (sheet && sheet.open) sheet.close(); }
+window.closeModal = closeModal;

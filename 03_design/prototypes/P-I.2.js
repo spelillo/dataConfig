@@ -505,3 +505,6 @@ register(
       '<section class="stack narrow037"><h1>Generation in progress</h1><section class="panel stack"><h2>Retail Orders · v2</h2><p>Generating rows. Opening Help keeps this run active.</p><div class="row"><button onclick="go(\'help\')">Get help</button><a href="WF-035.html?example=run#run/progress" class="primary">View generation progress</a></div></section></section>';
   },
 );
+
+function closeModal(){ if (sheet && sheet.open) sheet.close(); }
+window.closeModal = closeModal;
