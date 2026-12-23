@@ -19,3 +19,7 @@ Start with the [Design roadmap](roadmap.md), [customer journey inventory](user-f
 ## Session 033 · Organization desktop planning
 
 [Open session](wireframes/033-organization-desktop.md) · [Approved inventory and wireframe sequence](wireframes/033-organization-wireframe-plan.md). [WF-038 access and home](wireframes/WF-038.md) · [Desktop walkthrough](wireframes/WF-038.html) · [States](wireframes/WF-038.html#states). The CEO liked WF-038 and requested [WF-039 membership and authority](wireframes/WF-039.md) · [Desktop walkthrough](wireframes/WF-039.html) · [States](wireframes/WF-039.html#states). P-288 combines both remaining groups in [WF-040, the final desktop wireframe](wireframes/WF-040.md) · [Walkthrough](wireframes/WF-040.html) · [States](wireframes/WF-040.html#states). Screen review pending.
+
+## Session 035 · Closed — A.1 validation pending
+
+[Session record](prototypes/035-a1-completion.md). V4 individual and organization prototypes contain provisional A.1 source remediation. **Required next session: render and test both V4 prototypes, complete evidence-backed scorecards and obtain CEO acceptance before A.2.** Session closure is not A.1 acceptance; Stage 04 remains pending.
