@@ -1,0 +1,1263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>P-I.4 · Individual account — dataConfig</title>
+  <link rel="icon" href="data:," />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Cal+Sans&amp;family=Inter:wght@400..700&amp;display=swap"
+  />
+  <link rel="stylesheet" href="../wireframes/WF-035.css">
+  <link rel="stylesheet" href="P-I.2.css">
+<style>#account .group{display:grid;gap:4px;padding:8px 0}#account .group+.group{border-top:1px solid #dce1e8}#account .group>span{font-size:12px;font-weight:600;color:#555b65;padding:4px 10px}</style>
+</head>
+  <body>
+    <button class="skip" onclick="app.focus()">Skip to main content</button>
+    <aside id="rail">
+      <div class="brand">
+        <span class="logo"><strong>data</strong>Config</span
+        ><button id="collapse" aria-label="Collapse sidebar" aria-expanded="true">
+          <i data-icon="panel"></i>
+        </button>
+      </div>
+      <nav aria-label="Main"></nav>
+      <div class="spacer"></div>
+      <button class="help row" data-destination="help" aria-label="Help">
+        <i data-icon="help"></i><span class="nav-label">Help</span>
+      </button>
+      <button class="credits" popovertarget="credit-summary" aria-label="Beta credits, 100 percent left">
+        <span class="credit">Beta credits <span>100% left</span></span
+        ><span class="compact">100%</span><span class="bar" style="display: block"><span></span></span>
+      </button>
+      <section id="credit-summary" popover aria-label="Beta credits summary">
+        <h2>Beta credits</h2>
+        <p>100% remaining</p>
+        <button class="outline" data-destination="usage">View usage</button>
+      </section>
+    </aside>
+    <div>
+      <header id="topbar">
+        <a href="#welcome" class="logo guest"><strong>data</strong>Config</a>
+        <div class="row" id="crumb"></div>
+        <div class="spacer"></div>
+
+        <button class="guest" onclick="go('help')">Help</button
+        ><button id="profile" popovertarget="account" aria-label="Alex M. account menu">
+          Alex M.<i data-icon="chevron"></i>
+        </button>
+        <div id="account" popover role="group" aria-label="Account destinations">
+          <div class="group"><span>Personal</span><button data-destination="account">Account</button><button data-destination="usage">Usage</button><button data-destination="billing">Billing</button></div>
+          <div class="group"><span>Support</span><button data-destination="help">Help</button></div>
+        </div>
+      </header>
+      <main id="app" tabindex="-1"></main>
+    </div>
+    <dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+    <div id="feedback" role="status" hidden></div>
+                        <script>
+const paths = {
+  panel: 'M3 4H21V20H3Z M9 4V20',
+  grid: 'M3 3H10V10H3Z M14 3H21V10H14Z M3 14H10V21H3Z M14 14H21V21H14Z',
+  layers: 'M2 7L12 2L22 7L12 12Z M2 12L12 17L22 12 M2 17L12 22L22 17',
+  db: 'M3 6a9 3.5 0 1 0 18 0a9 3.5 0 1 0-18 0V18a9 3.5 0 0 0 18 0V6 M3 12a9 3.5 0 0 0 18 0',
+  user: 'M8 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M4 21V19Q4 15 9 15H15Q20 15 20 19V21',
+  users:
+    'M5 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M2 21V19Q2 15 7 15H11Q16 15 16 19V21 M16 3Q22 7 16 11M19 15Q22 16 22 21',
+  help: 'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0 M9 9C9 5 16 5 15 10Q15 11 12 13V14 M12 17h.1',
+  plus: 'M4 12H20M12 4V20',
+  chevron: 'M6 9L12 15L18 9',
+  arrow: 'M4 12H20M14 6L20 12L14 18',
+  table: 'M3 4H21V20H3Z M3 10H21 M3 15H21 M10 10V20',
+  key: 'M13 7a5 5 0 1 0 10 0a5 5 0 1 0-10 0 M14 10L3 21H8V18H11V15',
+  link: 'M10 13Q13 16 17 12L21 8A4 4 0 0 0 15 2L12 5M14 11Q11 8 7 12L3 16A4 4 0 0 0 9 22L12 19',
+  hash: 'M10 3L6 21M18 3L14 21M4 9H21M3 15H20',
+  type: 'M5 7V4H19V7M12 4V20M9 20H15',
+  layout: 'M3 4H21V20H3ZM3 10H21M10 10V20',
+  upload: 'M4 15V20H20V15M12 15V3M7 8L12 3L17 8',
+  spark: 'M10 4Q11 12 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 4ZM19 2V8M16 5H22',
+};
+
+paths.file = 'M5 2H14L19 7V22H5ZM14 2V7H19M9 12H15M9 16H15';
+paths.check = 'M4 12L9 17L20 6';
+paths.download = 'M12 3V15M7 10L12 15L17 10M4 16V21H20V16';
+paths.back = 'M20 12H4M10 6L4 12L10 18';
+paths.eye = 'M2 12Q12 -1 22 12Q12 25 2 12ZM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6';
+paths.more = 'M5 12h.1M12 12h.1M19 12h.1';
+paths.history = 'M3 12a9 9 0 1 1 2 6M3 5V12H10M12 6v6l4 2';
+paths.close = 'M6 6l12 12M6 18L18 6';
+paths.search = 'M10 3a7 7 0 1 0 0 14a7 7 0 1 0 0-14M15 15l6 6';
+Object.assign(paths, {
+  edit: 'M15 5l4 4M4 16L17 3l4 4L8 20l-5 1z',
+  trash: 'M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
+  archive: 'M3 4h18v5H3zM5 9v11h14V9M10 13h4',
+  clock: 'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M12 6v6l4 2',
+  info: 'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M12 11v6M12 7v.1',
+  save: 'M4 4h13l3 3v13H4zM8 4v6h8V4M8 20v-6h8v6',
+  settings: 'M3 6h6m4 0h8M3 12h12m4 0h2M3 18h2m4 0h12M9 4v4m6 2v4M5 16v4',
+});
+function icon(name) {
+  return (
+    '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + (paths[name] || paths.layers) + '"/></svg>'
+  );
+}
+document.querySelectorAll('i[data-icon]').forEach((i) => (i.outerHTML = icon(i.dataset.icon)));
+function toast(message) {
+  const bar = document.getElementById('feedback');
+  bar.textContent = message;
+  bar.hidden = false;
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => (bar.hidden = true), 3700);
+}
+function closeModal() {
+  if (sheet.open) sheet.close();
+}
+function modal(title, html) {
+  closeModal();
+  sheet.innerHTML =
+    '<div class="between" style="margin-bottom:18px"><h2 id="sheet-title">' +
+    esc(title) +
+    '</h2><button id="sheet-close" aria-label="Close" onclick="closeModal()">' +
+    icon('close') +
+    '</button></div>' +
+    html;
+  sheet.showModal();
+  return sheet;
+}
+document.getElementById('collapse').onclick = (e) => {
+  const compact = document.body.classList.toggle('collapsed');
+  e.currentTarget.setAttribute('aria-expanded', !compact);
+  e.currentTarget.setAttribute('aria-label', compact ? 'Expand sidebar' : 'Collapse sidebar');
+};
+
+</script>
+    <script>
+const app = document.getElementById('app');
+const sheet = document.getElementById('sheet');
+function esc(v){ return String(v).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+const groups = [],
+  routes = new Map(),
+  scenario = new URLSearchParams(location.search).get('scenario') || '';
+const state = {
+  scenario,
+  name: 'Alex Morgan',
+  email: 'alex@example.com',
+  signedIn: !scenario.startsWith('guest-'),
+  returnPage: 'dashboard',
+};
+Object.assign(window, { app, state, esc, sheet });
+function register(title, items, render) {
+  groups.push({ title, items });
+  for (const [label, page] of items) if (!routes.has(page)) routes.set(page, { label, render, title });
+}
+const visitors = new Set([
+  'welcome',
+  'login',
+  'register',
+  'account-type',
+  'verify',
+  'reset',
+  'reset-verify',
+  'reset-password',
+  'retention-closed',
+  'closed',
+  'retention-warning',
+  'retention-reminder',
+  'expired',
+]);
+function go(page) {
+  if (page === 'help' && state.page && !state.page.startsWith('help')) state.helpReturn = state.returnPage = state.page;
+  if (page === 'account' && ['dashboard', 'usage', 'billing', 'onboarding'].includes(state.page))
+    state.returnPage = state.page;
+  if (location.hash === '#' + page) refresh();
+  else location.hash = page;
+}
+function refresh() {
+  closeModal();
+  document.querySelectorAll(':popover-open').forEach((e) => e.hidePopover());
+  let page = location.hash.slice(1) || 'welcome';
+  if (page !== 'states' && !routes.has(page)) page = 'welcome';
+  if (['closed', 'expired', 'login'].includes(page)) window.clearHelpSession?.();
+  if (state.closed && state.page === 'verify' && state.verified && page === 'onboarding')
+    state.closed = false;
+  if (state.page === 'logout' && !state.signedIn) state.loggedOut = true;
+  if (state.loggedOut && state.signedIn && ['login', 'verify'].includes(state.page)) state.loggedOut = false;
+  if (
+    (state.closed || state.loggedOut) &&
+    !visitors.has(page) &&
+    page !== 'states' &&
+    !page.startsWith('help')
+  ) {
+    page = state.closed ? 'closed' : 'login';
+    history.replaceState(null, '', '#' + page);
+  }
+  if (page === 'onboarding' && state.firstTime === undefined) state.firstTime = true;
+  const item = routes.get(page);
+  if (page.startsWith('help') && state.page && !state.page.startsWith('help') && routes.has(state.page)) state.helpReturn = state.page;
+  state.page = page;
+  if (visitors.has(page)) state.signedIn = false;
+  else if (page.startsWith('help') && (state.loggedOut || state.closed)) state.signedIn = false;
+  else if (!page.startsWith('help')) state.signedIn = true;
+  const guest = !state.signedIn || page === 'states';
+  document.body.classList.toggle('visitor', guest);
+  const title =
+    {
+      dashboard: 'Dashboard',
+      account: 'Account',
+      usage: 'Usage',
+      billing: 'Billing',
+      help: 'Help',
+      profile: 'Profile and settings',
+      onboarding: 'Getting started',
+      states: 'Review states',
+    }[page] || item?.label;
+  document.title = title + ' · P-I.4 · dataConfig';
+  document.querySelector('#crumb').innerHTML =
+    icon('user') + '<span>Personal</span><b class="slash">/</b>' + esc(title);
+  document.querySelector('#rail nav').innerHTML = [
+    ['Dashboard', 'grid', '#dashboard'],
+    ['Workbench', 'layers', '../wireframes/WF-035.html'],
+    ['Datasets', 'db', '../wireframes/WF-036.html'],
+    ['Sites', 'users', '../wireframes/WF-036.html#sites'],
+  ]
+    .map(
+      ([name, img, path]) =>
+        '<a href="' +
+        path +
+        '" aria-label="' +
+        name +
+        '" ' +
+        (page === name.toLowerCase() ? 'class="active" aria-current="page"' : '') +
+        '>' +
+        icon(img) +
+        '<span class="nav-label">' +
+        name +
+        '</span></a>',
+    )
+    .join('');
+  const prof = document.querySelector('#profile');
+  prof.innerHTML =
+    esc(state.name.split(' ')[0] + ' ' + (state.name.split(' ')[1]?.[0] || '') + '.') + icon('chevron');
+  prof.setAttribute('aria-label', state.name + ' account menu');
+  document.querySelector('#rail .help').classList.toggle('active', page.startsWith('help'));
+  document.querySelector('#topbar .guest:is(button)').hidden = page.startsWith('help');
+  document.getElementById('create037')?.remove();
+  updateMeter();
+  app.replaceChildren();
+  if (page === 'states') {
+    const total = groups.reduce((n, g) => n + g.items.length, 0);
+    app.innerHTML =
+      '<section class="stack"><h1>Individual account</h1><p>WF-037 · ' +
+      total +
+      ' desktop examples. Each opens with independent sample data.</p><div class="state-groups">' +
+      groups
+        .map(
+          ({ title, items }, i) =>
+            '<section class="panel"><h2>' +
+            esc(title) +
+            '</h2>' +
+            items
+              .map(
+                ([label, path, sc], j) =>
+                  '<a href="?scenario=' +
+                  encodeURIComponent(sc || 'base') +
+                  '&amp;view=' +
+                  i +
+                  '-' +
+                  j +
+                  '#' +
+                  path +
+                  '">' +
+                  esc(label) +
+                  '</a>',
+              )
+              .join('') +
+            '</section>',
+        )
+        .join('') +
+      '</div></section>';
+  } else item.render(page);
+  if (page === 'help' && state.signedIn && state.helpReturn && routes.has(state.helpReturn) && !state.helpReturn.startsWith('help') && !visitors.has(state.helpReturn)) {
+    const target = state.helpReturn;
+    const back = document.createElement('button');
+    back.className = 'outline'; back.textContent = 'Return to ' + (routes.get(target)?.label || 'previous task');
+    back.onclick = () => go(target); app.prepend(back);
+  }
+  if (page.startsWith('help') && state.runActive) {
+    app.insertAdjacentHTML(
+      'afterbegin',
+      '<aside class="notice between run037"><strong>Retail Orders · Generation in progress</strong><div class="row"><a href="#active-run">Return to progress</a><button id="stop037">Cancel generation</button></div></aside>',
+    );
+    document.querySelector('#stop037').onclick = () => {
+      modal(
+        'Cancel generation?',
+        '<p>This run cannot resume. No partial dataset will be delivered.</p><div class="actions"><button onclick="closeModal()">Keep running</button><button class="danger" id="confirm037">Cancel generation</button></div>',
+      );
+      document.querySelector('#confirm037').onclick = () => {
+        state.runActive = false;
+        state.runStopped = true;
+        state.helpReturn = 'dashboard';
+        closeModal();
+        document.querySelector('.run037').remove();
+        toast('Generation cancelled. Your support draft is still here.');
+      };
+    };
+  }
+}
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-destination]');
+  if (btn) go(btn.dataset.destination);
+});
+window.addEventListener('hashchange', () => {
+  refresh();
+  if (!sheet.open && !app.contains(document.activeElement)) app.focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+});
+function balance() {
+  const sc = state.retried ? '' : scenario;
+  const pct =
+    { 'credits-low': 20, 'credits-last': 0.5, 'credits-empty': 0 }[sc] ?? (state.firstTime ? 100 : 72);
+  const free = sc === 'free',
+    unknown = sc === 'usage-error' || sc === 'usage-loading';
+  const left = unknown ? 'Unavailable' : free ? '5,000 rows' : pct === 0.5 ? '&lt;1%' : pct + '%';
+  return {
+    pct,
+    free,
+    unknown,
+    left,
+    title: free ? 'Free allowance' : 'Beta credits',
+    status: unknown
+      ? ''
+      : free
+        ? 'Up to 5,000 output rows'
+        : pct === 0
+          ? 'All beta credits used'
+          : pct <= 20
+            ? 'Low credits'
+            : '',
+    tone: unknown || free ? '' : pct === 0 ? 'stop' : pct <= 20 ? 'low' : '',
+  };
+}
+function updateMeter() {
+  const { pct, free, unknown, left, title, status, tone } = balance(),
+    b = document.querySelector('.credits');
+  b.className = 'credits ' + tone;
+  b.style.setProperty('--level', unknown ? 0 : free ? 100 : pct);
+  b.innerHTML =
+    '<span class="credit">' +
+    title +
+    ' <span>' +
+    left +
+    '</span></span><span class="compact">' +
+    (unknown ? '?' : free ? 'Free' : left) +
+    '</span>' +
+    (unknown || free ? '' : '<span class="bar"></span>') +
+    '<span class="nav-label">' +
+    status +
+    '</span>';
+  b.setAttribute(
+    'aria-label',
+    title + ' · ' + left.replace('&lt;', 'less than ') + (unknown || free ? '' : ' remaining') + ' ' + status,
+  );
+  document.querySelector('#credit-summary').innerHTML =
+    '<h2>' +
+    title +
+    '</h2><p>' +
+    (unknown
+      ? 'Beta credits unavailable'
+      : free
+        ? status
+        : left + ' remaining · ' + (pct === 0.5 ? '&gt;99' : 100 - pct) + '% used') +
+    '</p><button data-destination="usage">View usage</button>';
+}
+register(
+  'Usage and billing',
+  [
+    ['Usage', 'usage'],
+    ['Billing', 'billing'],
+    ['Loading', 'usage', 'usage-loading'],
+    ['Unavailable and retry', 'usage', 'usage-error'],
+    ['20% remaining', 'usage', 'credits-low'],
+    ['Below 1%', 'usage', 'credits-last'],
+    ['No credits left', 'usage', 'credits-empty'],
+    ['Request exceeds credits', 'usage', 'shortfall'],
+    ['Free allowance', 'usage', 'free'],
+  ],
+  usage,
+);
+register(
+  'Storage',
+  [
+    ['80% used', 'usage', 'storage-80'],
+    ['90% used', 'usage', 'storage-90'],
+    ['Full storage', 'usage', 'storage-100'],
+    ['Generation exceeds space', 'usage', 'storage-generate'],
+    ['Upload exceeds space', 'usage', 'storage-upload'],
+  ],
+  usage,
+);
+function usage(page) {
+  const { pct, free, unknown, left, title, status, tone } = balance();
+  const used =
+    state.firstTime || ['first-save', 'empty-after', 'first', 'save-failed'].includes(scenario)
+      ? 0
+      : ({
+          'storage-80': 80,
+          'storage-90': 90,
+          'storage-100': 100,
+          'storage-generate': 94,
+          'storage-upload': 94,
+        }[scenario] ?? 28.2);
+  const manage = '<a class="outline" href="../wireframes/WF-036.html#datasets">Manage datasets</a>';
+  const back = '<a class="link" href="#dashboard">← Dashboard</a>';
+  if (page === 'billing') {
+    app.innerHTML =
+      '<section class="stack narrow037">' +
+      back +
+      '<h1>Billing</h1><section class="panel stack"><h2>Individual · ' +
+      (free ? 'Free' : 'Beta') +
+      '</h2><p>No paid subscription or automatic charges. ' +
+      (free
+        ? 'Your free allowance covers up to 5,000 output rows.'
+        : 'Beta credits expire when the beta ends. You’ll move to the free allowance without automatic enrollment in a paid plan.') +
+      '</p><a class="outline" href="#usage">View usage</a></section><a href="#help">Get help with billing</a></section>';
+    return;
+  }
+  app.innerHTML =
+    '<section class="stack summary037">' +
+    back +
+    '<h1>Usage</h1><p>Your personal account excludes activity in shared Sites.</p><div id="capacity"></div></section>';
+  const box = app.querySelector('#capacity');
+  if (unknown) {
+    const wait = scenario === 'usage-loading';
+    box.innerHTML = wait
+      ? '<p class="panel" role="status">Checking credits and storage…</p>'
+      : '<div class="panel stack"><h2>Beta credits unavailable</h2><p role="alert">We couldn’t confirm your balance or storage. Your saved work is still available.</p><div class="row"><button onclick="state.retried=true;refresh()">Retry</button>' +
+        manage +
+        '</div></div>';
+    if (wait)
+      setTimeout(() => {
+        if (box.isConnected) {
+          state.retried = true;
+          refresh();
+        }
+      }, 1300);
+    return;
+  }
+  const storageTone = used >= 90 ? 'stop' : used >= 80 ? 'low' : '';
+  const history =
+    state.firstTime || ['first', 'save-failed'].includes(scenario)
+      ? [0, 0, 0]
+      : scenario === 'first-save'
+        ? [1, 0, 0]
+        : [scenario === 'recent' ? 9 : 6, 8, '475,000'];
+  box.innerHTML = `<div class="capacity-grid">
+ <section class="panel stack ${tone}"><div class="row">${icon('spark')}<h2>${title}</h2></div>
+ <h3>${free ? 'Up to 5,000 output rows' : left + ' remaining'}</h3>
+ ${free ? '' : `<progress aria-label="Beta credits remaining" value="${pct}" max="100"></progress><div class="between"><strong>${status}</strong><span>${pct === 0.5 ? '&gt;99' : 100 - pct}% used</span></div>`}
+ <p>${free ? 'Beta credits have expired. You’re on the free allowance with no paid enrollment.' : pct === 0 ? 'You’ve used all your beta credits. You can still edit configurations and download saved datasets.' : 'Beta credits cover generation. We check each request before you approve it. Downloads use no credits.'}</p>
+ <div><a class="outline" href="#billing">View billing</a></div></section>
+ <section class="panel stack ${storageTone}"><div class="row">${icon('db')}<h2>Current storage</h2></div><h3>${used} MB of 100 MB</h3><progress aria-label="Storage used" value="${used}" max="100"></progress><div class="between"><strong>${used}% used</strong><span>${+(100 - used).toFixed(1)} MB available</span></div>
+ <p>${used === 100 ? 'Storage limit reached. Open Manage datasets, download any files you need to keep, then delete unneeded datasets. Return to Usage to check capacity before generating again.' : used >= 90 ? 'Storage nearly full. Use Manage datasets to review and remove unneeded files before your next large request.' : used >= 80 ? 'Approaching storage limit. Review saved datasets to free up space.' : 'Storage includes retained personal data. Download size can differ from storage used.'}</p><div>${manage}</div></section></div>
+ <section class="panel stack"><h2>Lifetime activity</h2><dl class="metrics037">${['Configurations created', 'Datasets generated', 'Rows generated'].map((label, i) => '<div><dt>' + label + '</dt><dd>' + history[i] + '</dd></div>').join('')}</dl><p>Includes deleted work. Versions, previews and repeat downloads don’t increase these totals.</p></section>`;
+  if (!state.checked && ['storage-generate', 'storage-upload', 'shortfall'].includes(scenario)) {
+    state.checked = true;
+    const short = scenario === 'shortfall';
+    modal(
+      short ? 'More credits needed' : scenario === 'storage-upload' ? 'Upload paused' : 'Generation paused',
+      '<div class="stack"><p role="alert">' +
+        (short
+          ? 'This request exceeds your remaining beta credits. Reduce the row count and check again. Your configuration is saved.'
+          : 'You don’t have enough available storage to complete this action. Delete existing datasets to free up space.') +
+        '</p><div class="actions"><button onclick="closeModal()">Cancel</button>' +
+        (short ? '<a class="primary" href="../wireframes/WF-035.html#original/review">Adjust request</a>' : manage) +
+        '</div></div>',
+    );
+  }
+}
+register(
+  'Personal dashboard',
+  [
+    ['Dashboard', 'dashboard'],
+    ['First visit', 'dashboard', 'first'],
+    ['First autosave', 'dashboard', 'first-save'],
+    ['Save failed', 'dashboard', 'save-failed'],
+    ['Recent work and versions', 'dashboard', 'recent'],
+    ['Run needs clarification', 'dashboard', 'clarify'],
+    ['Stopped generation', 'dashboard', 'stopped'],
+    ['Empty after deletion', 'dashboard', 'empty-after'],
+    ['Loading inventory', 'dashboard', 'inventory-loading'],
+    ['Inventory unavailable', 'dashboard', 'inventory-error'],
+  ],
+  dashboard,
+);
+function dashboard() {
+  const create = '../wireframes/WF-035.html#start/choose',
+    resume = '../wireframes/WF-035.html?example=' + (scenario === 'first-save' ? 'first-save' : 'returning') + '#editor/3';
+
+  const s = state.inventoryReady ? '' : scenario;
+  document
+    .querySelector('#profile')
+    .insertAdjacentHTML(
+      'beforebegin',
+      '<a id="create037" class="primary" href="' + create + '">' + icon('plus') + 'New Configuration</a>',
+    );
+  app.innerHTML = '<section class="stack summary037"></section>';
+  const box = app.firstChild;
+  if (['inventory-error', 'inventory-loading'].includes(s)) {
+    box.innerHTML =
+      '<h1>Personal dashboard</h1>' +
+      (s === 'inventory-error'
+        ? '<div class="panel stack"><p role="alert">We couldn’t load your personal work. Try again to check your saved items.</p><div class="row"><button class="primary" onclick="state.inventoryReady=true;refresh()">Retry</button><button onclick="go(\'help\')">Get help</button></div></div>'
+        : '<p role="status" class="panel">Loading personal inventory…</p>');
+    if (s === 'inventory-loading')
+      setTimeout(() => {
+        if (box.isConnected) {
+          state.inventoryReady = true;
+          refresh();
+        }
+      }, 1100);
+    return;
+  }
+  const first = state.firstTime || s === 'first' || s === 'save-failed',
+    deleted = s === 'empty-after';
+  const name = esc(state.name.split(' ')[0]);
+  if (first || deleted) {
+    box.innerHTML = `<div class="panel stack welcome037"><h1>${deleted ? 'Your workspace is empty' : 'Welcome, ' + name}</h1><p>${deleted ? 'You have no saved configurations or datasets. You can still review retained generation history.' : 'Create reusable tables, relationships and rules for your first dataset.'}</p>
+ ${s === 'save-failed' ? '<p class="notice error" role="alert">Your first draft hasn’t been saved. Return to the editor to retry.</p><a href="../wireframes/WF-035.html?example=save-failed#editor/3">Return to editor</a>' : ''}
+ <div class="row"><a class="primary" href="${create}">Create ${deleted ? 'a' : 'your first'} configuration ${icon('arrow')}</a>${deleted ? '<a href="../wireframes/WF-034.html">Generation History</a>' : '<a href="#onboarding">Personalize suggestions</a>'}</div></div>`;
+    return;
+  }
+  const only = s === 'first-save',
+    many = s === 'recent';
+  const metrics = only
+    ? [1, 0, 0, '0 MB']
+    : many
+      ? [7, 4, '275,000', '28.2 MB']
+      : [2, 4, '275,000', '28.2 MB'];
+  const task =
+    s === 'clarify'
+      ? [
+          'Generation needs your input',
+          'Retail Orders · Waiting for an answer',
+          'Answer question',
+          '../wireframes/WF-035.html?example=run#run/clarify',
+        ]
+      : s === 'stopped'
+        ? [
+            'Generation stopped',
+            'Retail Orders · No partial output was saved',
+            'View details',
+            '../wireframes/WF-036.html#history/GEN-1045',
+          ]
+        : [
+            'Continue Working',
+            many
+              ? 'Inventory Management · Draft v1 · Step 3 of 5'
+              : 'Retail Orders · Draft v' + (only ? 1 : 3) + ' · Step 3 of 5',
+            'Resume',
+            many ? '../wireframes/WF-035.html?example=inventory-draft#editor/3' : resume,
+          ];
+  const configs = many
+    ? [
+        'Retail Orders',
+        'Member Directory',
+        'Order Fulfillment',
+        'Product Returns',
+        'Store Locations',
+        'Promotion Codes',
+      ]
+    : ['Store Locations'];
+  const data = [
+    [1050, 'Retail Orders', 2, '50,000', 'Dec 21, 4:30 PM'],
+    [1049, 'Retail Orders', 2, '100,000', 'Dec 21, 2:15 PM'],
+    [1048, 'Retail Orders', 1, '100,000', 'Dec 21, 10:04 AM'],
+    [1047, 'Product Catalog', 1, '25,000', 'Dec 18, 9:15 AM'],
+  ];
+  function recent(title, path, headers, body) {
+    return `<section class="stack"><div class="between"><h2>Recent ${title}</h2><a class="row" href="${path}">View all ${title.toLowerCase()} ${icon('arrow')}</a></div><div class="panel list-panel"><table aria-label="Recent ${title}"><thead><tr>${headers.map((h) => '<th>' + h + '</th>').join('')}</tr></thead><tbody>${body}</tbody></table></div></section>`;
+  }
+  box.classList.add('inventory');
+  box.innerHTML = `<h1>Welcome back, ${name}</h1><dl class="metrics037">${['Configurations', 'Datasets', 'Rows stored', 'Storage used'].map((k, i) => '<div class="panel"><dt>' + k + ' ' + icon(['layers', 'db', 'table', 'file'][i]) + '</dt><dd>' + metrics[i] + '</dd></div>').join('')}</dl>
+ <h2>${task[0]}</h2><div class="panel between"><div><strong>${task[1]}</strong><p>${task[2] === 'Resume' ? 'Last edited 10 minutes ago' : 'Review this generation before continuing.'}</p></div><a class="primary" href="${task[3]}">${task[2]} ${icon('arrow')}</a></div>`;
+  if (only) return;
+  box.innerHTML += recent(
+    'Configurations',
+    '../wireframes/WF-035.html?example=mixed#list',
+    ['Configuration', 'Version', 'Status', 'Last activity', 'Action'],
+    configs
+      .slice(0, 5)
+      .map(
+        (c, i) =>
+          `<tr><td><strong>${c}</strong></td><td>${many && !i ? 'v3 · v2' : 'v1'}</td><td>${many && !i ? '<span class="badge">Draft</span> · ' : ''}<span class="success">Ready</span></td><td>${i + 1} hour${i ? 's' : ''} ago</td><td class="row">${many && !i ? '<a href="' + resume + '">Resume v3</a><a class="outline" href="../wireframes/WF-035.html?example=run#run/review">Review &amp; Generate v2</a>' : '<button data-review="' + i + '">Review &amp; Generate</button>'}</td></tr>`,
+      )
+      .join(''),
+  );
+  box.innerHTML += recent(
+    'Datasets',
+    '../wireframes/WF-036.html#datasets',
+    ['Source configuration', 'Version', 'Rows', 'Completed', 'Action'],
+    data
+      .map(
+        ([id, c, v, n, date]) =>
+          `<tr><td><a href="../wireframes/WF-036.html#details/DS-${id}">${c} · DS-${id}</a></td><td>v${v}</td><td>${n}</td><td>${date}</td><td><button data-download="${id}" aria-label="Download ZIP for DS-${id}">Download ZIP</button></td></tr>`,
+      )
+      .join(''),
+  );
+  for (const b of box.querySelectorAll('[data-review]'))
+    b.onclick = () =>
+      modal(
+        configs[b.dataset.review] + ' · v1',
+        '<div class="stack"><p>Ready for review · Personal · CSV · 10,000 rows</p><p>Check your settings and available capacity before approving generation.</p><button onclick="closeModal()">Return to dashboard</button></div>',
+      );
+  for (const b of box.querySelectorAll('[data-download]'))
+    b.onclick = () => {
+      const id = b.dataset.download;
+      modal('Checking download', '<p role="status">Verifying access and file integrity…</p>');
+      const request = sheet.firstChild;
+      setTimeout(() => {
+        if (sheet.open && sheet.firstChild === request)
+          modal(
+            'Download ready',
+            '<div class="stack"><p>DS-' +
+              id +
+              ' · Original ZIP verified. This simulated retrieval uses no generation credits.</p><button onclick="closeModal()">Done</button></div>',
+          );
+      }, 350);
+    };
+}
+
+register(
+  'Session and return',
+  [
+    ['Session expired', 'expired'],
+    ['Help during generation', 'active-run'],
+  ],
+  (page) => {
+    if (page === 'expired') {
+      state.loggedOut = true;
+      app.innerHTML =
+        '<section class="panel narrow037 stack"><h1>Sign in again</h1><p>Your session expired. Sign in to check the latest status of your saved work.</p><div class="row"><a href="#login" class="primary">Sign in</a><button onclick="go(\'help\')">Get help</button></div></section>';
+      return;
+    }
+    if (state.runStopped) {
+      go('dashboard');
+      return;
+    }
+    state.runActive = true;
+    app.innerHTML =
+      '<section class="stack narrow037"><h1>Generation in progress</h1><section class="panel stack"><h2>Retail Orders · v2</h2><p>Generating rows. Opening Help keeps this run active.</p><div class="row"><button onclick="go(\'help\')">Get help</button><a href="../wireframes/WF-035.html?example=run#run/progress" class="primary">View generation progress</a></div></section></section>';
+  },
+);
+
+function closeModal(){ if (sheet && sheet.open) sheet.close(); }
+window.closeModal = closeModal;
+
+</script>
+    <script>
+(() => {
+  'use strict';
+  const style = document.createElement('style');
+  style.textContent = `
+    .a037{max-width:950px;margin:35px auto;display:grid;gap:20px}
+    .a037 .a-head{text-align:center;max-width:650px;margin:auto auto 10px}
+    .a037 .a-head p{margin-top:9px;line-height:1.65}
+    .a037 .a-narrow{max-width:465px;margin:auto;width:100%}
+    .a037 .a-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+    .a037 .a-welcome{padding:44px 35px;background:#f8f9fb;border:1px solid #e0e3e9;border-radius:16px;text-align:left;display:grid;gap:17px}
+    .a037 .a-welcome h1{font-size:44px;max-width:560px}
+    .a037 .a-welcome p{font-size:16px;line-height:1.7;max-width:610px}
+    .a037 .a-products{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .a037 .a-product{min-height:155px;display:grid;gap:12px;align-content:start}
+    .a037 .a-product svg{width:26px;height:26px;color:#162456}
+    .a037 .a-choice{display:grid;text-align:left;gap:14px;min-height:190px}
+    .a037 .a-choice svg{width:30px;height:30px;color:#162456}
+    .a037 .a-provider{display:flex;justify-content:center;width:100%;height:44px;gap:10px}
+    .a037 .a-provider span{font-weight:700;font-size:17px}
+    .a037 .a-or{display:flex;align-items:center;gap:13px;color:#555b65;font-size:12px}
+    .a037 .a-or:before,.a037 .a-or:after{content:'';height:1px;background:#e5e7eb;flex:1}
+    .a037 .a-field{display:grid;gap:7px}
+    .a037 .a-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .a037 .a-pass{display:flex;gap:8px;align-items:center}
+    .a037 .a-pass input{flex:1;min-width:0}
+    .a037 .a-rules{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px;color:#555b65}
+    .a037 .a-rules span{display:flex;gap:6px;align-items:center}
+    .a037 .a-rules svg{width:14px;height:14px}
+    .a037 .a-rules .valid{color:#27643c}
+    .a037 .a-callout{padding:16px;border-radius:9px;background:#f4f6fa;line-height:1.6;font-size:13px}
+    .a037 .a-foot{text-align:center;font-size:13px;color:#555b65}
+    .a037 .a-foot button{display:inline-flex}
+    .a037 .a-illustration{padding:21px;background:#eceff6;color:#162456;display:grid;place-items:center;border-radius:12px;min-height:145px}
+    .a037 .a-illustration svg{width:58px;height:58px}
+    .industry037{display:grid;gap:14px}
+    .industry037 .ind-row{display:grid;gap:7px}
+    .industry037 .ind-line{display:flex;gap:9px;align-items:center}
+    .industry037 .ind-pick{position:relative;flex:1;min-width:0}
+    .industry037 .ind-trigger{display:flex;width:100%;justify-content:space-between;text-align:left;min-height:44px}
+    .industry037 .ind-pop{position:absolute;top:calc(100% + 5px);left:0;right:0;z-index:20;background:white;border:1px solid #dfe1e5;border-radius:9px;padding:9px;box-shadow:0 8px 26px #16245616}
+    .industry037 .ind-list{max-height:190px;overflow:auto;display:grid;gap:2px;margin-top:7px}
+    .industry037 .ind-list button{justify-content:space-between;text-align:left;padding:8px;border-color:transparent;font-size:13px}
+    .industry037 .ind-list button:hover,.industry037 .ind-list button:focus-visible{background:#f0f2f7}
+    .industry037 .ind-list small{color:#555b65}
+    .industry037 .ind-remove{min-width:44px;min-height:44px}
+    .industry037 .ind-custom{margin-left:0}
+    .industry037 textarea{min-height:92px;resize:vertical}
+    .industry037 .ind-error{font-size:13px;color:#9b2525}
+  `;
+  document.head.append(style);
+  const scenario = () => state.scenario || '';
+  const consumed = new Set();
+  const btn = (id, label, cls = 'outline', disabled = false) =>
+    `<button id="${id}" class="${cls}" ${disabled ? 'disabled' : ''}>${label}</button>`;
+  function bind(id, fn) {
+    app.querySelector('#' + id)?.addEventListener('click', fn);
+  }
+  function mount(title, description, body, wide = false) {
+    app.innerHTML = `<section class="a037"><div class="a-head"><h1>${title}</h1><p class="muted">${description}</p></div><div class="${wide ? '' : 'a-narrow'}">${body}</div></section>`;
+  }
+  const nav = (id, page) => bind(id, () => go(page));
+  function providerButtons(label) {
+    return `<button class="a-provider" id="a-google"><span style="color:#315aa8">G</span> ${label} with Google</button><button class="a-provider" id="a-microsoft"><span style="color:#355b96">▦</span> ${label} with Microsoft</button>`;
+  }
+  let provider = 'Email and password';
+  let pending = { first: 'Alex', last: 'Morgan', email: 'alex@example.com' };
+  let verificationToken = 0;
+  function error(id, text) {
+    const n = app.querySelector('#' + id);
+    n.textContent = text;
+    n.hidden = !text;
+  }
+  const validEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+  const rules = [
+    ['At least 8 characters', (v) => v.length >= 8],
+    ['Uppercase letter', (v) => /[A-Z]/.test(v)],
+    ['Lowercase letter', (v) => /[a-z]/.test(v)],
+    ['Number', (v) => /[0-9]/.test(v)],
+    ['Symbol', (v) => /[^a-zA-Z0-9\s]/.test(v)],
+  ];
+  function passwordField(id, requirements = false) {
+    return `<label class="a-field" for="${id}">Password (required)</label><div class="a-pass"><input type="password" id="${id}" autocomplete="${requirements ? 'new-password' : 'current-password'}" required><button type="button" id="${id}-show" aria-label="Show password">Show</button></div>${requirements ? `<p class="small">Beta password requirements</p><div id="${id}-rules" class="a-rules">${rules.map(([label]) => `<span>${icon('check')}${label}</span>`).join('')}</div>` : ''}`;
+  }
+  function bindPassword(id, requirements = false) {
+    const input = app.querySelector('#' + id),
+      toggle = app.querySelector('#' + id + '-show');
+    toggle.onclick = () => {
+      const visible = input.type === 'password';
+      input.type = visible ? 'text' : 'password';
+      toggle.textContent = visible ? 'Hide' : 'Show';
+      toggle.setAttribute('aria-label', visible ? 'Hide password' : 'Show password');
+      input.focus();
+    };
+    if (requirements)
+      input.addEventListener('input', () => {
+        app.querySelector('#' + id + '-rules').innerHTML = rules
+          .map(
+            ([label, fn]) =>
+              `<span class="${fn(input.value) ? 'valid' : ''}">${fn(input.value) ? icon('check') : '○'} ${label}${fn(input.value) ? ' · met' : ''}</span>`,
+          )
+          .join('');
+      });
+  }
+  function welcome() {
+    state.signedIn = false;
+    app.innerHTML = `<section class="a037"><div class="a-welcome"><h1>Build realistic synthetic datasets for your work.</h1><p>Define reusable configurations, generate data for testing and analysis, and retrieve saved results whenever you need them.</p><div class="row">${btn('a-start', 'Get Started ' + icon('arrow'), 'primary')}${btn('a-login', 'Sign in')}</div></div><div class="a-products"><article class="panel a-product">${icon('layers')}<h2>Configure</h2><p>Choose tables, relationships and business rules.</p></article><article class="panel a-product">${icon('settings')}<h2>Generate</h2><p>Review your exact version and approve a generation request.</p></article><article class="panel a-product">${icon('db')}<h2>Reuse</h2><p>Download retained datasets or create a new version.</p></article></div><p class="a-foot"><button id="a-help" class="link">Help and support</button> · Open beta uses credits for generation.</p></section>`;
+    nav('a-start', 'account-type');
+    nav('a-login', 'login');
+    nav('a-help', 'help');
+  }
+  function accountType() {
+    mount(
+      'Choose your account type',
+      'Get started with the workspace that fits your work.',
+      `<div class="a-grid"><button class="panel a-choice" id="a-individual">${icon('user')}<h2>Individual</h2><p class="muted">A private personal workspace and optional shared Sites. No organization membership required.</p><span>Choose Individual ${icon('arrow')}</span></button><button class="panel a-choice" id="a-organization">${icon('users')}<h2>Organization</h2><p class="muted">Join or create an organization and collaborate in its Sites.</p><span>Choose Organization ${icon('arrow')}</span></button></div><p class="a-foot" style="margin-top:18px">Already have an account? <button id="a-login" class="link">Sign in</button></p>`,
+      true,
+    );
+    bind('a-individual', () => {
+      provider = 'Email and password';
+      go('register');
+    });
+    bind('a-organization', () => {
+      location.href = '../wireframes/WF-038.html#register';
+    });
+    nav('a-login', 'login');
+  }
+  function registerPage() {
+    if (scenario() === 'provider-missing' && provider === 'Email and password') provider = 'Microsoft';
+    const external = provider !== 'Email and password';
+    mount(
+      'Create your individual account',
+      'Start with Beta credits and a private Personal workspace.',
+      `<section class="panel stack">${external ? `<div class="notice">Continue with ${esc(provider)}. Review the available identity details. Your password is managed by the provider.</div>` : `${providerButtons('Continue')}<div class="a-or">or use email</div>`}
+    <div class="a-pair"><label>First name (required)<input id="a-first" required autocomplete="given-name" value="${esc(external && scenario() !== 'provider-missing' ? pending.first : '')}"></label><label>Last name (required)<input id="a-last" required autocomplete="family-name" value="${esc(external && scenario() !== 'provider-missing' ? pending.last : '')}"></label></div><label>Email (required)<input id="a-email" type="email" required autocomplete="email" value="${esc(external && scenario() !== 'provider-missing' ? pending.email : '')}"></label>${external ? '' : passwordField('a-password', true)}
+    <p id="a-register-error" class="error" role="alert" hidden></p>${btn('a-register', 'Create account', 'primary')}<button id="a-type" class="link">Change account type</button></section><p class="a-foot" style="margin-top:14px">Already registered? <button id="a-login" class="link">Sign in</button></p>`,
+    );
+    if (!external) bindPassword('a-password', true);
+    for (const [id, which] of [
+      ['a-google', 'Google'],
+      ['a-microsoft', 'Microsoft'],
+    ])
+      bind(id, () => {
+        provider = which;
+        registerPage();
+      });
+    bind('a-register', () => {
+      const first = app.querySelector('#a-first').value.trim(),
+        last = app.querySelector('#a-last').value.trim(),
+        email = app.querySelector('#a-email').value.trim();
+      const input = app.querySelector('#a-password');
+      if (!first || !last || !validEmail(email)) {
+        error('a-register-error', 'Enter your first name, last name and a valid email.');
+        (!first
+          ? app.querySelector('#a-first')
+          : !last
+            ? app.querySelector('#a-last')
+            : app.querySelector('#a-email')
+        ).focus();
+        return;
+      }
+      if (input && !rules.every(([, fn]) => fn(input.value))) {
+        error('a-register-error', 'Your password must meet all five beta requirements.');
+        input.focus();
+        return;
+      }
+      if (scenario() === 'register-error' && !consumed.has('register-error')) {
+        consumed.add('register-error');
+        error(
+          'a-register-error',
+          'Account creation could not be confirmed. Your identity fields remain available. Retry the registration.',
+        );
+        if (input) input.value = '';
+        return;
+      }
+      pending = { first, last, email };
+      if (input) input.value = '';
+      state.name = first + ' ' + last;
+      state.email = email;
+      state.provider = provider;
+      state.firstTime = true;
+      state.signedIn = false;
+      go('verify');
+    });
+    nav('a-type', 'account-type');
+    nav('a-login', 'login');
+  }
+  function verify() {
+    const expired = scenario() === 'verify-expired' && !consumed.has('verify-expired');
+    mount(
+      'Verify your email',
+      `Check the address below for your verification link.`,
+      `<section class="panel stack"><div class="a-illustration">${icon('file')}</div><h2>Check your inbox</h2><p>A verification link for <strong>${esc(pending.email || state.email)}</strong> expires after 24 hours. This page recognizes verification automatically.</p><p id="a-verify-status" class="notice ${expired ? 'error' : ''}" role="status">${expired ? 'This link has expired. Request a fresh verification link.' : 'Waiting for email verification…'}</p><div class="actions">${btn('a-change-email', 'Change email')}${btn('a-resend', 'Resend link')}</div><div class="a-callout"><strong>Verification wireframe</strong><p>Use the illustrative link action to simulate successful verification in this tab.</p>${btn('a-verified', 'Open example verification link', 'primary', expired)}</div></section><p class="a-foot" style="margin-top:14px"><button class="link" id="a-help">Need help?</button></p>`,
+    );
+    bind('a-resend', () => {
+      consumed.add('verify-expired');
+      verificationToken++;
+      toast('Fresh verification link requested (simulation).');
+      verify();
+    });
+    bind('a-change-email', () => {
+      const d = modal(
+        'Change verification email',
+        `<label>Email address<input id="a-new-email" type="email" value="${esc(pending.email || state.email)}"></label><p id="a-email-error" role="alert" class="error"></p><div class="actions"><button onclick="closeModal()">Cancel</button><button class="primary" id="a-save-email">Send new link</button></div>`,
+      );
+      d.querySelector('#a-save-email').onclick = () => {
+        const email = d.querySelector('#a-new-email').value.trim();
+        if (!validEmail(email)) {
+          d.querySelector('#a-email-error').textContent = 'Enter a valid email.';
+          return;
+        }
+        pending.email = email;
+        state.email = email;
+        verificationToken++;
+        consumed.add('verify-expired');
+        closeModal();
+        verify();
+        toast('The earlier link is superseded.');
+      };
+    });
+    bind('a-verified', () => {
+      const token = ++verificationToken;
+      const status = app.querySelector('#a-verify-status');
+      status.textContent = 'Email verified. Opening your workspace…';
+      app.querySelector('#a-verified').disabled = true;
+      setTimeout(() => {
+        if (token !== verificationToken || !document.contains(status)) return;
+        state.signedIn = true;
+        state.firstTime = true;
+        state.verified = true;
+        go('onboarding');
+      }, 350);
+    });
+    nav('a-help', 'help');
+  }
+  function login() {
+    const demoEmail = 'alex@example.com', demoPassword = 'Demo123!';
+    const failure = scenario() === 'login-error' && !consumed.has('login-error');
+    mount(
+      'Sign in to dataConfig',
+      'Access your saved configurations, datasets and Sites.',
+      `<section class="panel stack">${providerButtons('Sign in')}<div class="a-or">or use email</div><div class="notice between"><div>Demo only<br><strong>${demoEmail}</strong> · <code>${demoPassword}</code></div><button id="fill-demo">Fill demo</button></div><label>Email (required)<input id="a-login-email" type="email" required autocomplete="email" value=""></label>${passwordField('a-login-password')}<p id="a-login-error" class="error" role="alert" ${failure ? '' : 'hidden'}>${failure ? 'Your email or password could not be verified. Try again or reset your password.' : ''}</p>${btn('a-sign-in', 'Sign in', 'primary')}<button id="a-forgot" class="link">Forgot your password?</button></section><p class="a-foot" style="margin-top:15px">New to dataConfig? <button id="a-start" class="link">Get Started</button></p>`,
+    );
+    bindPassword('a-login-password');
+    bind('fill-demo', () => {
+      app.querySelector('#a-login-email').value = demoEmail;
+      app.querySelector('#a-login-password').value = demoPassword;
+      app.querySelector('#a-sign-in').focus();
+    });
+    app.querySelector('#a-login-password').onkeydown = e => {
+      if (e.key === 'Enter') app.querySelector('#a-sign-in').click();
+    };
+    function signedIn(method, email) {
+      if (scenario() === 'site-invite') {
+        location.href = '../wireframes/WF-036.html?scenario=invite-valid#invite/demo';
+        return;
+      }
+      state.provider = method;
+      state.email = email;
+      state.signedIn = true;
+      state.verified = true;
+      if (state.firstTime === undefined) state.firstTime = false;
+      go('dashboard');
+    }
+    bind('a-sign-in', () => {
+      const email = app.querySelector('#a-login-email'),
+        pass = app.querySelector('#a-login-password');
+      if (!validEmail(email.value.trim()) || !pass.value) {
+        error('a-login-error', 'Enter a valid email and password.');
+        (!validEmail(email.value.trim()) ? email : pass).focus();
+        return;
+      }
+      if ((failure && !consumed.has('login-error')) || email.value.trim().toLowerCase() !== demoEmail || pass.value !== demoPassword) {
+        consumed.add('login-error');
+        error(
+          'a-login-error',
+          'Your email or password could not be verified. Try again or reset your password.',
+        );
+        pass.value = '';
+        return;
+      }
+      pass.value = '';
+      signedIn('Email and password', demoEmail);
+    });
+    bind('a-google', () => signedIn('Google', 'alex@example.com'));
+    bind('a-microsoft', () => signedIn('Microsoft', 'alex@example.com'));
+    nav('a-forgot', 'reset');
+    nav('a-start', 'account-type');
+  }
+  function reset() {
+    mount(
+      'Reset your password',
+      'Enter your login email. Instructions are shown without confirming whether an account exists.',
+      `<section class="panel stack"><label>Email address (required)<input id="a-reset-email" type="email" autocomplete="email" required></label><p id="a-reset-error" class="error" role="alert" hidden></p>${btn('a-reset-send', 'Send verification link', 'primary')}<p class="small muted">Google and Microsoft passwords are managed by your sign-in provider.</p><button id="a-login" class="link">Back to sign in</button></section>`,
+    );
+    bind('a-reset-send', () => {
+      const email = app.querySelector('#a-reset-email').value.trim();
+      if (!validEmail(email)) {
+        error('a-reset-error', 'Enter a valid email address.');
+        return;
+      }
+      pending.email = email;
+      go('reset-verify');
+    });
+    nav('a-login', 'login');
+  }
+  function resetVerify() {
+    const expired = scenario() === 'reset-expired' && !consumed.has('reset-expired');
+    mount(
+      'Check your inbox',
+      'If the address can receive a reset link, follow the instructions there.',
+      `<section class="panel stack"><h2>Password reset</h2><p>For security, the same message appears for every submitted email.</p><div class="notice ${expired ? 'error' : ''}" role="status">${expired ? 'The illustrative link is expired. Request a new one.' : 'Waiting for the reset link.'}</div>${btn('a-reset-open', 'Open example reset link', 'primary', expired)}${btn('a-reset-resend', 'Request a fresh link')}<button id="a-login" class="link">Back to sign in</button></section>`,
+    );
+    nav('a-reset-open', 'reset-password');
+    bind('a-reset-resend', () => {
+      consumed.add('reset-expired');
+      resetVerify();
+      toast('Fresh reset link requested (simulation).');
+    });
+    nav('a-login', 'login');
+  }
+  function resetPassword() {
+    mount(
+      'Choose a new password',
+      'The beta password requirements apply to dataConfig-managed passwords.',
+      `<section class="panel stack">${passwordField('a-new-password', true)}<p id="a-reset-error" role="alert" class="error" hidden></p>${btn('a-reset-done', 'Reset password', 'primary')}</section>`,
+    );
+    bindPassword('a-new-password', true);
+    bind('a-reset-done', () => {
+      const p = app.querySelector('#a-new-password');
+      if (!rules.every(([, fn]) => fn(p.value))) {
+        error('a-reset-error', 'Meet all five beta password requirements.');
+        p.focus();
+        return;
+      }
+      p.value = '';
+      toast('Password reset demonstrated. Sign in again.');
+      go('login');
+    });
+  }
+  const industries = [
+    'Healthcare',
+    'Finance and Banking',
+    'Insurance',
+    'Retail and E-commerce',
+    'Manufacturing',
+    'Government',
+    'Accounting',
+    'Pharmaceutical',
+    'Utilities',
+    'Construction',
+    'Real Estate',
+    'Energy and Natural Resources',
+    'Transportation and Logistics',
+    'Telecommunications',
+    'Education',
+    'Automotive',
+    'Hospitality and Tourism',
+    'Legal Services',
+    'Information Technology',
+    'Aerospace and Defense',
+    'Food and Agriculture',
+    'Media and Entertainment',
+    'Human Resources and Workforce',
+    'Environmental Services',
+    'Nonprofit and Charitable Organizations',
+  ].sort();
+  const aliases = {
+    'Retail and E-commerce': 'online store shop shopping retail orders',
+    'Finance and Banking': 'personal finance investment budget banking',
+    Healthcare: 'hospital clinic medical health',
+    'Information Technology': 'software technology IT programming',
+    'Hospitality and Tourism': 'hotel travel tourism',
+    'Food and Agriculture': 'farm farming food',
+    'Transportation and Logistics': 'delivery shipping truck',
+  };
+  window.mountIndustryFields = function (container, initial = {}) {
+    let values = (initial.industries || []).map((name) =>
+      industries.includes(name) ? { selected: name, custom: '' } : { selected: 'Custom', custom: name },
+    );
+    if (!values.length) values = [{ selected: '', custom: '' }];
+    let description = initial.description || '',
+      open = -1,
+      removed = null;
+    const names = () =>
+      values.map((x) => (x.selected === 'Custom' ? x.custom.trim() : x.selected)).filter(Boolean);
+    function show() {
+      container.innerHTML = `<div class="industry037"><h2>Which industries do you work in?</h2><p class="muted small">All selections are equally weighted. Choose as many as apply, or leave them blank.</p>${values.map((v, i) => `<div class="ind-row"><label>Industry ${i + 1}</label><div class="ind-line"><div class="ind-pick"><button class="ind-trigger" data-ind-toggle="${i}" aria-expanded="${open === i}">${esc(v.selected || 'Choose or search an industry')}${icon('chevron')}</button><div class="ind-pop" data-ind-pop="${i}" ${open === i ? '' : 'hidden'}><input type="search" data-ind-search="${i}" aria-label="Search industry ${i + 1}" placeholder="Search industries"><div class="ind-list" data-ind-list="${i}"></div></div></div><button class="ind-remove" data-ind-remove="${i}" aria-label="Remove industry ${i + 1}">${icon('close')}</button></div>${v.selected === 'Custom' ? `<label class="ind-custom">Custom industry name<input data-ind-custom="${i}" value="${esc(v.custom)}" placeholder="Enter your industry"></label>` : ''}<p class="ind-error" data-ind-error="${i}" role="alert" hidden></p></div>`).join('')}<div class="row"><button class="outline" id="ind-add">${icon('plus')} Add another industry</button>${removed ? '<button class="link" id="ind-undo">Undo removal</button>' : ''}</div><label>What does your business do, or what are you building? (optional)<textarea id="ind-description" rows="3">${esc(description)}</textarea></label><p id="ind-guidance" class="muted small"></p><p class="small muted">Avoid personal data and confidential details.</p></div>`;
+      const field = container.querySelector('#ind-description');
+      field.oninput = () => (description = field.value);
+      const guidance = container.querySelector('#ind-guidance');
+      const selected = names();
+      guidance.textContent =
+        selected.length === 1
+          ? 'Example: describe the projects and data you use in ' + selected[0] + '.'
+          : selected.length > 1
+            ? 'Describe how your selected industries overlap or support separate projects.'
+            : 'Example: describe your project and the kind of data you need.';
+      container.querySelectorAll('[data-ind-toggle]').forEach(
+        (b) =>
+          (b.onclick = () => {
+            open = open === Number(b.dataset.indToggle) ? -1 : Number(b.dataset.indToggle);
+            show();
+            if (open >= 0) container.querySelector('[data-ind-search="' + open + '"]').focus();
+          }),
+      );
+      container.querySelectorAll('[data-ind-custom]').forEach(
+        (input) =>
+          (input.oninput = () => {
+            values[Number(input.dataset.indCustom)].custom = input.value;
+          }),
+      );
+      container.querySelectorAll('[data-ind-remove]').forEach(
+        (b) =>
+          (b.onclick = () => {
+            const index = Number(b.dataset.indRemove);
+            removed = { index, entry: values[index] };
+            values.splice(index, 1);
+            if (!values.length) values.push({ selected: '', custom: '' });
+            open = -1;
+            show();
+            container.querySelector('[data-ind-toggle="' + Math.min(index, values.length - 1) + '"]').focus();
+          }),
+      );
+      container.querySelector('#ind-undo')?.addEventListener('click', () => {
+        const r = removed;
+        if (values.length === 1 && !values[0].selected) values = [];
+        values.splice(r.index, 0, r.entry);
+        removed = null;
+        show();
+        container.querySelector('[data-ind-toggle="' + r.index + '"]').focus();
+      });
+      container.querySelector('#ind-add').onclick = () => {
+        values.push({ selected: '', custom: '' });
+        open = values.length - 1;
+        show();
+        container.querySelector('[data-ind-search="' + open + '"]').focus();
+        toast('Industry field added.');
+      };
+      if (open >= 0) {
+        const search = container.querySelector('[data-ind-search="' + open + '"]'),
+          list = container.querySelector('[data-ind-list="' + open + '"]');
+        function options() {
+          const q = search.value.trim().toLowerCase(),
+            items = industries.filter((n) => (n + ' ' + (aliases[n] || '')).toLowerCase().includes(q));
+          list.innerHTML =
+            items
+              .map(
+                (n) =>
+                  `<button data-ind-select="${esc(n)}">${esc(n)}${values.some((v, i) => i !== open && v.selected === n) ? '<small>Already selected</small>' : ''}</button>`,
+              )
+              .join('') +
+            `<button data-ind-select="Custom"><strong>Custom</strong><small>My industry isn't listed</small></button>`;
+          list.querySelectorAll('button').forEach(
+            (b) =>
+              (b.onclick = () => {
+                const index = open,
+                  name = b.dataset.indSelect;
+                values[index] = { selected: name, custom: name === 'Custom' ? search.value.trim() : '' };
+                open = -1;
+                show();
+                const target = container.querySelector(
+                  name === 'Custom'
+                    ? '[data-ind-custom="' + index + '"]'
+                    : '[data-ind-toggle="' + index + '"]',
+                );
+                target.focus();
+              }),
+          );
+        }
+        search.oninput = options;
+        search.onkeydown = (e) => {
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            list.querySelector('button')?.focus();
+          }
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            const i = open;
+            open = -1;
+            show();
+            container.querySelector('[data-ind-toggle="' + i + '"]').focus();
+          }
+        };
+        options();
+      }
+    }
+    show();
+    return {
+      value: () => ({ industries: names(), description }),
+      validate: () => {
+        const seen = new Set();
+        let first = null;
+        values.forEach((v, i) => {
+          const name = (v.selected === 'Custom' ? v.custom : v.selected).trim(),
+            key = name.toLowerCase();
+          let msg = '';
+          if (v.selected === 'Custom' && !name) msg = 'Enter a custom industry name.';
+          else if (name && seen.has(key)) msg = 'This industry is already selected.';
+          if (name) seen.add(key);
+          const node = container.querySelector('[data-ind-error="' + i + '"]');
+          node.hidden = !msg;
+          node.textContent = msg;
+          if (msg && first === null) first = i;
+        });
+        if (first !== null) {
+          container
+            .querySelector('[data-ind-custom="' + first + '"],[data-ind-toggle="' + first + '"]')
+            .focus();
+          return false;
+        }
+        return true;
+      },
+    };
+  };
+  function onboarding() {
+    mount(
+      'Welcome, ' + esc((state.name || 'Alex').split(' ')[0]),
+      'Tell us about your work to get more relevant template and Library suggestions. You can skip this setup.',
+      `<section class="panel stack" style="max-width:760px;margin:auto"><div id="a-industries"></div><div class="actions">${btn('a-skip', 'Skip for now')}${btn('a-continue', 'Continue', 'primary')}</div><button id="a-onboard-help" class="link">Help with this step</button></section>`,
+      true,
+    );
+    const industryUI = mountIndustryFields(
+      app.querySelector('#a-industries'),
+      state.industryProfile ||
+        (scenario() === 'onboarding-custom'
+          ? {
+              industries: ['Retail and E-commerce', 'Digital preservation'],
+              description: 'I test an online store and a small archival project.',
+            }
+          : {}),
+    );
+    bind('a-continue', () => {
+      if (!industryUI.validate()) return;
+      state.industryProfile = industryUI.value();
+      state.firstTime = true;
+      go('dashboard');
+    });
+    bind('a-skip', () => {
+      state.firstTime = true;
+      go('dashboard');
+    });
+    bind('a-onboard-help', () => {
+      state.helpReturn = 'onboarding';
+      state.industryProfile = industryUI.value();
+      go('help');
+    });
+  }
+  function renderAccess(page) {
+    switch (page) {
+      case 'account-type':
+        return accountType();
+      case 'register':
+        return registerPage();
+      case 'verify':
+        return verify();
+      case 'login':
+        return login();
+      case 'reset':
+        return reset();
+      case 'reset-verify':
+        return resetVerify();
+      case 'reset-password':
+        return resetPassword();
+      case 'onboarding':
+        return onboarding();
+      default:
+        return welcome();
+    }
+  }
+  window.renderAccess = renderAccess;
+  register(
+    'Access and registration',
+    [
+      ['Welcome', 'welcome'],
+      ['Choose account type', 'account-type'],
+      ['Email registration', 'register'],
+      ['Provider missing identity fields', 'register', 'provider-missing'],
+      ['Registration recovery', 'register', 'register-error'],
+      ['Email verification', 'verify'],
+      ['Expired verification link', 'verify', 'verify-expired'],
+      ['Sign in', 'login'],
+      ['Sign-in failure', 'login', 'login-error'],
+      ['Password recovery', 'reset'],
+      ['Reset link', 'reset-verify'],
+      ['Expired reset link', 'reset-verify', 'reset-expired'],
+      ['Choose a new password', 'reset-password'],
+    ],
+    renderAccess,
+  );
+  register(
+    'Individual onboarding',
+    [
+      ['Optional industry context', 'onboarding'],
+      ['Custom and multiple industries', 'onboarding', 'onboarding-custom'],
+    ],
+    renderAccess,
+  );
+})();
+
+</script>
+    <script src="../wireframes/WF-037-account.js"></script>
+    <script src="../wireframes/WF-037-help.js"></script>
+    <script>refresh();</script>
+  </body>
+</html>
