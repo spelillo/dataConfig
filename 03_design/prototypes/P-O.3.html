@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>WF-040 · Organization Sites and account — dataConfig</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cal+Sans&amp;family=Inter:wght@400..700&amp;display=swap">
+  <link rel="stylesheet" href="P-O.2.css">
+  <link rel="stylesheet" href="P-O.2.css">
+  <link rel="stylesheet" href="P-O.2.css">
+  <link rel="stylesheet" href="P-O.2.css">
+  <link rel="stylesheet" href="P-O.2.css">
+</head>
+<body>
+  <button class="skip" onclick="app.focus()">Skip to main content</button>
+  <aside id="rail">
+    <div class="brand">
+      <a class="logo" href="#home"><strong>data</strong>Config</a>
+      <button id="collapse" aria-label="Collapse sidebar" aria-expanded="true"><i data-icon="panel"></i></button>
+    </div>
+    <div id="workspace038"></div>
+    <nav aria-label="Main navigation"></nav>
+    <div class="spacer"></div>
+    <button class="help row" data-destination="help" aria-label="Help"><i data-icon="help"></i><span class="nav-label">Help</span></button>
+  </aside>
+  <div>
+    <header id="topbar">
+      <a href="WF-038.html" class="logo guest"><strong>data</strong>Config</a>
+      <div class="row" id="crumb"></div>
+      <div class="spacer"></div>
+      <button class="guest" data-destination="help">Help</button>
+      <button id="profile" popovertarget="account" aria-label="Alex Morgan account menu">Alex M.<i data-icon="chevron"></i></button>
+      <div id="account" popover role="group" aria-label="Account destinations">
+        <div class="group"><span>Personal</span><button data-destination="account">Account</button><button data-destination="usage">Usage</button></div>
+        <div class="group"><span>Organization</span><button data-destination="billing">Billing</button><button data-destination="help">Help</button></div>
+      </div>
+    </header>
+    <main id="app" tabindex="-1"></main>
+  </div>
+  <dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+  <div id="feedback" role="status" hidden></div>
+  <script src="WF-036-ui.js"></script>
+  <script src="WF-040.js"></script>
+  <script src="WF-040-sites.js"></script>
+  <script src="WF-040-workbench.js"></script>
+  <script src="WF-040-account.js"></script>
+  <script>refresh();</script>
+<script src="WF-back.js"></script>
+</body>
+</html>
