@@ -1842,6 +1842,132 @@
               "name": "WF-039.png",
               "path": "03_design/wireframes/WF-039.png",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-039.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-040-account.css",
+              "path": "03_design/wireframes/WF-040-account.css",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-040-account.css"
+            },
+            {
+              "type": "file",
+              "name": "WF-040-account.js",
+              "path": "03_design/wireframes/WF-040-account.js",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-040-account.js"
+            },
+            {
+              "type": "file",
+              "name": "WF-040-account.png",
+              "path": "03_design/wireframes/WF-040-account.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-040-account.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-040-billing.png",
+              "path": "03_design/wireframes/WF-040-billing.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-040-billing.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-040-closure.png",
+              "path": "03_design/wireframes/WF-040-closure.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-040-closure.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-040-copy.png",
+              "path": "03_design/wireframes/WF-040-copy.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-040-copy.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-040-help.png",
+              "path": "03_design/wireframes/WF-040-help.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-040-help.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-040-members.png",
+              "path": "03_design/wireframes/WF-040-members.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-040-members.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-040-overview.png",
+              "path": "03_design/wireframes/WF-040-overview.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-040-overview.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-040-read.png",
+              "path": "03_design/wireframes/WF-040-read.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-040-read.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-040-results.png",
+              "path": "03_design/wireframes/WF-040-results.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-040-results.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-040-rules.png",
+              "path": "03_design/wireframes/WF-040-rules.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-040-rules.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-040-sites.js",
+              "path": "03_design/wireframes/WF-040-sites.js",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-040-sites.js"
+            },
+            {
+              "type": "file",
+              "name": "WF-040-usage.png",
+              "path": "03_design/wireframes/WF-040-usage.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-040-usage.png"
+            },
+            {
+              "type": "file",
+              "name": "WF-040-workbench.css",
+              "path": "03_design/wireframes/WF-040-workbench.css",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-040-workbench.css"
+            },
+            {
+              "type": "file",
+              "name": "WF-040-workbench.js",
+              "path": "03_design/wireframes/WF-040-workbench.js",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-040-workbench.js"
+            },
+            {
+              "type": "file",
+              "name": "WF-040.css",
+              "path": "03_design/wireframes/WF-040.css",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-040.css"
+            },
+            {
+              "type": "file",
+              "name": "WF-040.html",
+              "path": "03_design/wireframes/WF-040.html",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-040.html"
+            },
+            {
+              "type": "file",
+              "name": "WF-040.js",
+              "path": "03_design/wireframes/WF-040.js",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-040.js"
+            },
+            {
+              "type": "file",
+              "name": "WF-040.md",
+              "path": "03_design/wireframes/WF-040.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-040.md"
+            },
+            {
+              "type": "file",
+              "name": "WF-040.png",
+              "path": "03_design/wireframes/WF-040.png",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/wireframes/WF-040.png"
             }
           ]
         },
@@ -3816,6 +3942,102 @@
       "tooltip": "Organization membership and authority desktop walkthrough.",
       "from": "03_design/wireframes/WF-039.md",
       "to": "03_design/wireframes/WF-039.png"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization Sites, shared work and account desktop walkthrough.",
+      "from": "03_design/wireframes/033-organization-wireframe-plan.md",
+      "to": "03_design/wireframes/WF-040.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization Sites, shared work and account desktop walkthrough.",
+      "from": "03_design/wireframes/WF-038.md",
+      "to": "03_design/wireframes/WF-040.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization Sites, shared work and account desktop walkthrough.",
+      "from": "03_design/wireframes/WF-039.md",
+      "to": "03_design/wireframes/WF-040.md"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization Sites, shared work and account desktop walkthrough.",
+      "from": "03_design/wireframes/WF-040.md",
+      "to": "03_design/wireframes/WF-040-account.png"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization Sites, shared work and account desktop walkthrough.",
+      "from": "03_design/wireframes/WF-040.md",
+      "to": "03_design/wireframes/WF-040-billing.png"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization Sites, shared work and account desktop walkthrough.",
+      "from": "03_design/wireframes/WF-040.md",
+      "to": "03_design/wireframes/WF-040-closure.png"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization Sites, shared work and account desktop walkthrough.",
+      "from": "03_design/wireframes/WF-040.md",
+      "to": "03_design/wireframes/WF-040-copy.png"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization Sites, shared work and account desktop walkthrough.",
+      "from": "03_design/wireframes/WF-040.md",
+      "to": "03_design/wireframes/WF-040-help.png"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization Sites, shared work and account desktop walkthrough.",
+      "from": "03_design/wireframes/WF-040.md",
+      "to": "03_design/wireframes/WF-040-members.png"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization Sites, shared work and account desktop walkthrough.",
+      "from": "03_design/wireframes/WF-040.md",
+      "to": "03_design/wireframes/WF-040-overview.png"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization Sites, shared work and account desktop walkthrough.",
+      "from": "03_design/wireframes/WF-040.md",
+      "to": "03_design/wireframes/WF-040-read.png"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization Sites, shared work and account desktop walkthrough.",
+      "from": "03_design/wireframes/WF-040.md",
+      "to": "03_design/wireframes/WF-040-results.png"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization Sites, shared work and account desktop walkthrough.",
+      "from": "03_design/wireframes/WF-040.md",
+      "to": "03_design/wireframes/WF-040-rules.png"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization Sites, shared work and account desktop walkthrough.",
+      "from": "03_design/wireframes/WF-040.md",
+      "to": "03_design/wireframes/WF-040-usage.png"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization Sites, shared work and account desktop walkthrough.",
+      "from": "03_design/wireframes/WF-040.md",
+      "to": "03_design/wireframes/WF-040.html"
+    },
+    {
+      "kind": "informs",
+      "tooltip": "Organization Sites, shared work and account desktop walkthrough.",
+      "from": "03_design/wireframes/WF-040.md",
+      "to": "03_design/wireframes/WF-040.png"
     }
   ]
 }

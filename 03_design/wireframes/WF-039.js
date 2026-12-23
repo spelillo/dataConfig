@@ -43,7 +43,13 @@ function heading(title, description) {
   return '<header class="org-heading"><h1>' + esc(title) + '</h1>' +
     (description ? '<p class="muted">' + esc(description) + '</p>' : '') + '</header>';
 }
+// Each document starts an independent Northstar example for this role.
+function workspaceExample(role, page) {
+  const fixture = { Owner: 'owner&scenario=base', Administrator: 'admin&scenario=read', Member: 'member&scenario=member-empty' }[role];
+  return 'WF-040.html?role=' + fixture + '#' + page;
+}
 function orgHomeUrl(route = 'home') {
+  if (route === 'sites') return workspaceExample(state.role, route);
   const role = state.role === 'Owner' ? 'northstar-owner' : state.role === 'Administrator' ? 'northstar-admin' : 'northstar-member';
   return 'WF-038.html?scenario=' + role + '#' + route;
 }
@@ -189,10 +195,13 @@ function related(page) {
   const title = blocked ? 'Billing unavailable' : titles[page];
   app.innerHTML = '<section class="org039">' + heading(title, state.departed || page === 'account' ? 'Organization account' : state.org.name + ' · ' + state.org.id) +
     '<section class="panel stack"><h2>' + esc(title) + '</h2><p>' + (blocked ? 'Billing is available only to the current Organization Owner.' :
-    page === 'billing' ? 'You have current Owner billing visibility. Commercial details are covered in WF-041.' :
+    page === 'billing' ? 'You have current Owner billing visibility. Review the illustrative billing summary.' :
     page === 'help' ? 'Help and account support continue in the existing Help experience.' :
-    'Account, Usage and lifecycle details continue in WF-041.') +
-    '</p><div class="actions"><button data-destination="' + (state.departed ? 'departure' : 'members') + '">Return</button></div></section></section>';
+    'Review your account and authorized usage in the desktop walkthrough.') +
+    '</p><div class="actions">' +
+    (!blocked && !state.departed ? '<a class="primary" href="' + workspaceExample(state.role, page) +
+      '">Open ' + esc(title) + ' example</a>' : '') +
+    '<button data-destination="' + (state.departed ? 'departure' : 'members') + '">Return</button></div></section></section>';
 }
 register('Organization settings', [
   ['Owner settings · discovery off','settings','settings-off'], ['Owner settings · discovery on','settings','settings-on'],

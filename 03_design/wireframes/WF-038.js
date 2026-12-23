@@ -109,6 +109,9 @@ function refresh() {
   document.querySelectorAll(':popover-open').forEach((el) => el.hidePopover());
   let page = location.hash.slice(1) || 'welcome';
   if (page !== 'states' && !routes.has(page)) page = 'welcome';
+  if (!state.page && ['account', 'help'].includes(page) && /^northstar-(owner|admin|member)$/.test(scenario)) {
+    setExample('northstar');
+  }
   if (!state.page && scenario === 'account-verified' && page === 'account') {
     state.signedIn = state.verified = true;
   }
@@ -164,6 +167,10 @@ function refresh() {
 document.addEventListener('click', (e) => {
   const button = e.target.closest('[data-destination]');
   if (button) {
+    if (button.dataset.example && activeOrg()?.id === 'ORG-N5M8' && !state.runActive) {
+      location.href = workspaceExample(activeOrg().role, button.dataset.example);
+      return;
+    }
     if (button.dataset.destination === 'find' && state.page === 'organizations') state.findReturn = 'organizations';
     go(button.dataset.destination);
   }
@@ -209,10 +216,10 @@ function orgHome() {
     '<span class="org-badge">' + esc(org.role) + '</span></div></div></div><button data-destination="organizations">My organizations ' + icon('chevron') +
     '</button></div>' + (org.description ? '<p>' + esc(org.description) + '</p>' : '') + '</div>' +
     (state.runActive ? '<div class="notice between"><strong>' + esc(state.runSite || 'Retail QA') + ' · Generation in progress</strong><button data-destination="run-progress">Return to run</button></div>' : '') +
-    '<section class="panel stack"><div class="between"><h2>Sites</h2><button class="primary" data-destination="sites">' + icon('plus') +
+    '<section class="panel stack"><div class="between"><h2>Sites</h2><button class="primary" data-destination="sites" data-example="site-create">' + icon('plus') +
     ' Create Site</button></div>' + (sites.length ? '<div class="list038">' + sites.map((site) =>
     '<div class="between"><div class="row">' + icon('layers') + '<div class="org-list-text"><strong>' + esc(site.name) +
-    '</strong><small>' + esc(site.access) + ' access · ' + esc(org.name) + '</small></div></div><button data-destination="sites">Open Site</button></div>').join('') +
+    '</strong><small>' + esc(site.access) + ' access · ' + esc(org.name) + '</small></div></div><button data-destination="sites" data-example="overview">Open Site</button></div>').join('') +
     '</div>' : '<div class="org-empty"><span class="org-icon">' + icon('layers') + '</span><h2>No Sites yet</h2><p class="muted">Create a Site or join a Site shared with you in this organization.</p></div>') +
     '</section><div class="organization-grid"><section class="panel org-card"><span class="org-icon">' + icon('users') +
     '</span><h2>Organization</h2><p>View your organization and membership.</p><button data-destination="members">View organization ' + icon('arrow') +
@@ -268,19 +275,27 @@ function runProgress() {
     '<div class="notice"><strong>Generation in progress</strong><p>Finish the run or cancel it before switching to another organization.</p></div>' +
     '<div class="actions"><button data-destination="home">Return to organization home</button><button data-destination="switch-run">Review switch or cancellation</button></div></section></section>';
 }
+// Each document starts an independent Northstar example for this role.
+function workspaceExample(role, page) {
+  const fixture = { Owner: 'owner&scenario=base', Administrator: 'admin&scenario=read', Member: 'member&scenario=member-empty' }[role];
+  return 'WF-040.html?role=' + fixture + '#' + page;
+}
 function supporting(page) {
   const org = activeOrg();
   const reviewRole = { Owner: 'owner', Administrator: 'admin', Member: 'member' }[org?.role];
   const information = {
     help: ['Help and support', 'Get help with account access, an invitation or an organization.', 'The account access and restricted reporting destinations use the existing Help journey.'],
     account: ['Account', state.name + ' · ' + state.email, 'Manage your account separately from organization membership.'],
-    usage: ['Usage', org?.name || 'Organization account', 'Organization Usage and authorized limits will be developed in WF-041.'],
+    usage: ['Usage', org?.name || 'Organization account', 'Review usage and limits for an authorized workspace.'],
     billing: ['Billing', org?.name || '', 'Only the current Organization Owner can view billing. Commercial terms remain open.'],
-    sites: ['Sites', org?.name || '', 'Organization Site creation, access and collaboration are the next shared-work wireframes.'],
+    sites: ['Sites', org?.name || '', 'Explore Site access, creation and shared work in the Northstar Outfitters example.'],
     members: ['Organization', org ? org.name + ' · ' + org.role : '', 'Explore membership and permissions in the Northstar Outfitters example. This opens a separate desktop walkthrough.'],
   }[page] || ['Organization','', ''];
   app.innerHTML = '<section class="org038">' + heading(information[0], information[1]) +
     '<section class="panel stack"><h2>' + esc(information[0]) + '</h2><p>' + esc(information[2]) + '</p>' +
+    (reviewRole && ['account','help','usage','billing','sites'].includes(page) ?
+      '<div class="actions"><a class="primary" href="' + workspaceExample(org.role, page) +
+      '">Open Northstar ' + esc(information[0]) + ' example</a></div>' : '') +
     (page === 'members' && reviewRole ? '<div class="actions"><a class="primary" href="WF-039.html?role=' +
       reviewRole + '#members">View members as ' + esc(org.role) + '</a></div>' : '') +
     (page === 'account' ? '<div class="actions"><button id="signout038">Sign out</button></div>' : '') +
