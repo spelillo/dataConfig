@@ -1,3 +1,6 @@
+const app = document.getElementById('app');
+const sheet = document.getElementById('sheet');
+function esc(v){ return String(v).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 const groups = [],
   routes = new Map(),
   scenario = new URLSearchParams(location.search).get('scenario') || '';
