@@ -1,0 +1,160 @@
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+[hidden],
+body:not(.visitor) .guest,
+.visitor :is(#rail, #profile, #crumb) {
+  display: none !important;
+}
+body.visitor {
+  display: block;
+}
+#topbar .logo {
+  color: var(--ink);
+  text-decoration: none;
+}
+#topbar .guest:is(button) {
+  border: none;
+}
+#rail .help.active {
+  background: #eaeaec;
+  color: #111;
+}
+#rail nav a {
+  font-size: 14px;
+}
+#topbar #create037 {
+  margin-right: 16px;
+}
+#app {
+  overflow-wrap: anywhere;
+}
+#app > section {
+  min-width: 0;
+}
+.summary037,
+.narrow037 {
+  margin: auto;
+  max-width: 1060px;
+  gap: 21px;
+}
+.narrow037 {
+  max-width: 720px;
+}
+.summary037 > a,
+.narrow037 > a {
+  justify-self: start;
+}
+.metrics037,
+.capacity-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 16px;
+}
+.metrics037 dt {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.metrics037 dd,
+.capacity-grid h3 {
+  font:
+    400 30px/1.3 'Cal Sans',
+    Inter,
+    sans-serif;
+  margin: 8px 0 0;
+}
+.capacity-grid {
+  margin-bottom: 20px;
+}
+.capacity-grid .panel {
+  grid-template-rows: auto auto auto auto 1fr auto;
+}
+.capacity-grid .panel > :last-child {
+  grid-row: 6;
+}
+.capacity-grid progress {
+  height: 9px;
+  width: 100%;
+  border: 0;
+  appearance: none;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.capacity-grid progress::-webkit-progress-bar {
+  background: #edeff3;
+}
+.capacity-grid progress::-webkit-progress-value {
+  background: var(--level-color, var(--navy));
+}
+.low {
+  --level-color: #a65c00;
+}
+.stop {
+  --level-color: #b02626;
+}
+.capacity-grid strong,
+.credits .nav-label {
+  color: var(--level-color, var(--navy));
+}
+.credits .bar {
+  display: block;
+  background: linear-gradient(to right, var(--level-color, var(--navy)) calc(1% * var(--level)), #e3e6eb 0);
+  margin-bottom: 5px;
+}
+.collapsed #rail .credits .compact {
+  border: 0;
+  background:
+    radial-gradient(white 58%, transparent 59%),
+    conic-gradient(var(--level-color, var(--navy)) calc(1% * var(--level)), #e3e6eb 0);
+}
+.welcome037 {
+  margin: 40px auto;
+  width: 680px;
+  padding: 40px;
+}
+.summary037 table td.row {
+  display: table-cell;
+}
+.summary037 table td a + a {
+  margin-left: 12px;
+}
+.help037 form,
+.help037 .panel,
+.help037 {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+.help037 .intro {
+  margin-bottom: 0;
+}
+.help037 textarea {
+  resize: vertical;
+}
+.help037 .panel p {
+  max-width: 74ch;
+}
+.help037 #help-error:empty {
+  display: none;
+}
+.credits .credit {
+  gap: 3px;
+}
+.credits .nav-label:empty {
+  display: none;
+}
+
+.run037 {
+  max-width: 1080px;
+  margin: 0 auto 20px;
+}
+.help037 .actions {
+  justify-content: flex-start;
+}

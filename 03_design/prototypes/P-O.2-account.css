@@ -1,0 +1,110 @@
+.acct040,
+.help040 {
+  max-width: 1080px;
+  margin-inline: auto;
+  display: grid;
+  gap: 18px;
+}
+.acct040-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.acct040 .stack,
+.help040 .panel,
+.help040 form,
+.acct040 form {
+  display: grid;
+  gap: 16px;
+}
+.acct040 .panel,
+.help040 .panel {
+  padding: 24px;
+}
+.acct040 dl,
+.help040 dl {
+  display: grid;
+  grid-template-columns: minmax(110px, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.acct040 dd,
+.help040 dd {
+  margin: 0;
+  white-space: pre-wrap;
+  font-weight: 500;
+}
+.acct040 label,
+.help040 label {
+  display: grid;
+  gap: 7px;
+}
+.acct040 input:not([type='checkbox']),
+.help040 input:not([type='checkbox']),
+.acct040 select,
+.help040 select,
+.help040 textarea {
+  width: 100%;
+  font: inherit;
+  padding: 11px;
+  border: 1px solid #b7c4d1;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+}
+.acct040 .acct040-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.acct040 .acct040-check input {
+  width: auto;
+}
+.acct040 button,
+.help040 button {
+  min-height: 40px;
+}
+.acct040 .actions,
+.help040 .actions {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.acct040-message,
+.help040 .thread {
+  border-bottom: 1px solid #c7d1db;
+  padding: 12px 0;
+}
+.acct040-message.unread {
+  border: 1px solid #d9e0ef;
+  background: #f2f5fa;
+  padding: 14px;
+  border-radius: 8px;
+}
+.acct040-value {
+  font-size: 32px;
+  line-height: 1.1;
+}
+.acct040 progress {
+  width: 100%;
+  height: 12px;
+  accent-color: #253e74;
+}
+.help040 .help-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+.help040 .help-grid button {
+  text-align: left;
+}
+.help040 #help-error:empty,
+.acct040 [role='alert']:empty {
+  display: none;
+}
+@media (max-width: 800px) {
+  .acct040-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,99 @@
+.wb040 {
+  max-width: 1120px;
+  margin: 12px auto;
+  display: grid;
+  gap: 18px;
+}
+.wb040 .wb-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(235px, 300px);
+  gap: 16px;
+  align-items: start;
+}
+.wb040 .wb-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.wb040 .wb-steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 9px;
+}
+.wb040 .wb-steps a {
+  color: #26395c;
+  display: grid;
+  gap: 5px;
+  border: 1px solid var(--line, #dce1e7);
+  border-radius: 8px;
+  padding: 12px;
+  min-height: 72px;
+  cursor: pointer;
+}
+.wb040 .wb-steps a[aria-current] {
+  border: 2px solid #162456;
+  background: #edf1f9;
+}
+.wb040 .wb-steps a:hover {
+  background: #f4f6f9;
+}
+.wb040 .wb-tabs,
+.wb040 .wb-filter {
+  display: flex;
+  gap: 10px;
+  align-items: end;
+  flex-wrap: wrap;
+}
+.wb040 .wb-tabs button[aria-pressed='true'] {
+  background: #eef2f7;
+  border-color: #9eabc6;
+}
+.wb040 label.wb-check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.wb040 .wb-check input {
+  width: 19px;
+  height: 19px;
+  flex: none;
+  accent-color: #162456;
+}
+.wb040 table {
+  width: 100%;
+}
+.wb040 th,
+.wb040 td {
+  text-align: left;
+  vertical-align: middle;
+}
+.wb040 .wb-actions {
+  display: grid;
+  gap: 8px;
+}
+.wb040 .wb-progress {
+  height: 12px;
+  border-radius: 6px;
+  background: #e7eaf0;
+  overflow: hidden;
+}
+.wb040 .wb-progress span {
+  background: #26395c;
+  height: 100%;
+  display: block;
+}
+.wb040 textarea {
+  min-height: 85px;
+}
+.wb040 #wb-error:not(:empty) {
+  color: #a31b29;
+}
+@media (max-width: 930px) {
+  .wb040 .wb-grid,
+  .wb040 .wb-cards {
+    grid-template-columns: 1fr;
+  }
+  .wb040 .wb-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
