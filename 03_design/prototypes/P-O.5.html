@@ -1,0 +1,3012 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>P-O.5 · Organization Sites and account — dataConfig</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cal+Sans&amp;family=Inter:wght@400..700&amp;display=swap">
+  <link rel="stylesheet" href="../wireframes/WF-035.css">
+  <link rel="stylesheet" href="../wireframes/WF-038.css">
+  <link rel="stylesheet" href="P-O.2.css">
+  <link rel="stylesheet" href="P-O.1-workbench.css">
+  <link rel="stylesheet" href="P-O.1-account.css">
+<style>#account .group{display:grid;gap:4px;padding:8px 0}#account .group+.group{border-top:1px solid #dce1e8}#account .group>span{font-size:12px;font-weight:600;color:#555b65;padding:4px 10px}</style>
+
+<style>
+/* A.2: visible keyboard focus, explicit location and durable feedback. */
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #315bb5!important;outline-offset:3px}
+#crumb [aria-current="page"]{font-weight:600}
+#account [aria-current="page"]{font-weight:700;text-decoration:underline}
+#rail .help[aria-current="page"]{font-weight:700}
+#ux-state-search{max-width:420px;width:100%}
+#ux-state-search-label{display:grid;gap:6px;margin:12px 0}
+</style>
+</head>
+<body>
+  <button class="skip" onclick="app.focus()">Skip to main content</button>
+  <aside id="rail">
+    <div class="brand">
+      <a class="logo" href="#home"><strong>data</strong>Config</a>
+      <button id="collapse" aria-label="Collapse sidebar" aria-expanded="true"><i data-icon="panel"></i></button>
+    </div>
+    <div id="workspace038"></div>
+    <nav aria-label="Main navigation"></nav>
+    <div class="spacer"></div>
+    <button class="help row" data-destination="help" aria-label="Help"><i data-icon="help"></i><span class="nav-label">Help</span></button>
+  </aside>
+  <div>
+    <header id="topbar">
+      <a href="../wireframes/WF-038.html" class="logo guest"><strong>data</strong>Config</a>
+      <div class="row" id="crumb"></div>
+      <div class="spacer"></div>
+      <button class="guest" data-destination="help">Help</button>
+      <button id="profile" popovertarget="account" aria-label="Alex Morgan account menu">Alex M.<i data-icon="chevron"></i></button>
+      <div id="account" popover role="group" aria-label="Account destinations">
+        <div class="group"><span>Personal</span><button data-destination="account">Account</button><button data-destination="usage">Usage</button></div>
+        <div class="group"><span>Organization</span><button data-destination="billing">Billing</button><button data-destination="help">Help</button></div>
+      </div>
+    </header>
+    <main id="app" tabindex="-1"></main>
+  </div>
+  <dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+  <div id="feedback" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+            <script>
+const paths = {
+  panel: 'M3 4H21V20H3Z M9 4V20',
+  grid: 'M3 3H10V10H3Z M14 3H21V10H14Z M3 14H10V21H3Z M14 14H21V21H14Z',
+  layers: 'M2 7L12 2L22 7L12 12Z M2 12L12 17L22 12 M2 17L12 22L22 17',
+  db: 'M3 6a9 3.5 0 1 0 18 0a9 3.5 0 1 0-18 0V18a9 3.5 0 0 0 18 0V6 M3 12a9 3.5 0 0 0 18 0',
+  user: 'M8 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M4 21V19Q4 15 9 15H15Q20 15 20 19V21',
+  users:
+    'M5 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M2 21V19Q2 15 7 15H11Q16 15 16 19V21 M16 3Q22 7 16 11M19 15Q22 16 22 21',
+  help: 'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0 M9 9C9 5 16 5 15 10Q15 11 12 13V14 M12 17h.1',
+  plus: 'M4 12H20M12 4V20',
+  chevron: 'M6 9L12 15L18 9',
+  arrow: 'M4 12H20M14 6L20 12L14 18',
+  table: 'M3 4H21V20H3Z M3 10H21 M3 15H21 M10 10V20',
+  key: 'M13 7a5 5 0 1 0 10 0a5 5 0 1 0-10 0 M14 10L3 21H8V18H11V15',
+  link: 'M10 13Q13 16 17 12L21 8A4 4 0 0 0 15 2L12 5M14 11Q11 8 7 12L3 16A4 4 0 0 0 9 22L12 19',
+  hash: 'M10 3L6 21M18 3L14 21M4 9H21M3 15H20',
+  type: 'M5 7V4H19V7M12 4V20M9 20H15',
+  layout: 'M3 4H21V20H3ZM3 10H21M10 10V20',
+  upload: 'M4 15V20H20V15M12 15V3M7 8L12 3L17 8',
+  spark: 'M10 4Q11 12 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 4ZM19 2V8M16 5H22',
+};
+
+paths.file = 'M5 2H14L19 7V22H5ZM14 2V7H19M9 12H15M9 16H15';
+paths.check = 'M4 12L9 17L20 6';
+paths.download = 'M12 3V15M7 10L12 15L17 10M4 16V21H20V16';
+paths.back = 'M20 12H4M10 6L4 12L10 18';
+paths.eye = 'M2 12Q12 -1 22 12Q12 25 2 12ZM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6';
+paths.more = 'M5 12h.1M12 12h.1M19 12h.1';
+paths.history = 'M3 12a9 9 0 1 1 2 6M3 5V12H10M12 6v6l4 2';
+paths.close = 'M6 6l12 12M6 18L18 6';
+paths.search = 'M10 3a7 7 0 1 0 0 14a7 7 0 1 0 0-14M15 15l6 6';
+Object.assign(paths, {
+  edit: 'M15 5l4 4M4 16L17 3l4 4L8 20l-5 1z',
+  trash: 'M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
+  archive: 'M3 4h18v5H3zM5 9v11h14V9M10 13h4',
+  clock: 'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M12 6v6l4 2',
+  info: 'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M12 11v6M12 7v.1',
+  save: 'M4 4h13l3 3v13H4zM8 4v6h8V4M8 20v-6h8v6',
+  settings: 'M3 6h6m4 0h8M3 12h12m4 0h2M3 18h2m4 0h12M9 4v4m6 2v4M5 16v4',
+});
+function icon(name) {
+  return (
+    '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + (paths[name] || paths.layers) + '"/></svg>'
+  );
+}
+document.querySelectorAll('i[data-icon]').forEach((i) => (i.outerHTML = icon(i.dataset.icon)));
+function toast(message) {
+  const bar = document.getElementById('feedback');
+  bar.textContent = message;
+  bar.hidden = false;
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => (bar.hidden = true), 8000);
+}
+function closeModal() {
+  if (sheet.open) sheet.close();
+}
+function modal(title, html) {
+  closeModal();
+  sheet.innerHTML =
+    '<div class="between" style="margin-bottom:18px"><h2 id="sheet-title">' +
+    esc(title) +
+    '</h2><button id="sheet-close" aria-label="Close" onclick="closeModal()">' +
+    icon('close') +
+    '</button></div>' +
+    html;
+  sheet.showModal();
+  return sheet;
+}
+document.getElementById('collapse').onclick = (e) => {
+  const compact = document.body.classList.toggle('collapsed');
+  e.currentTarget.setAttribute('aria-expanded', !compact);
+  e.currentTarget.setAttribute('aria-label', compact ? 'Expand sidebar' : 'Collapse sidebar');
+};
+
+</script>
+    <script>
+const app = document.getElementById('app');
+const sheet = document.getElementById('sheet');
+function esc(v){ return String(v).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+const groups = [],
+  routes = new Map(),
+  params = new URLSearchParams(location.search);
+const scenario = params.get('scenario') || 'base';
+const org = 'Northstar Outfitters';
+const orgId = 'ORG-N5M8';
+const roles = { owner: 'Owner', admin: 'Administrator', administrator: 'Administrator', member: 'Member' };
+const initialRole =
+  scenario === 'revoked-billing'
+    ? 'Member'
+    : roles[params.get('role')?.toLowerCase()] ||
+      (['member-empty', 'edit', 'restricted', 'closure-ready', 'closure-run', 'closure-unknown'].includes(
+        scenario,
+      )
+        ? 'Member'
+        : scenario === 'read'
+          ? 'Administrator'
+          : 'Owner');
+const roster = [
+  { name: 'Alex Morgan', email: 'alex@example.com', joined: 'Dec 3, 2026' },
+  { name: 'Marina Patel', email: 'marina@example.com', joined: 'Dec 4, 2026' },
+  { name: 'Jordan Lee', email: 'jordan@example.com', joined: 'Dec 8, 2026' },
+  { name: 'Sam Chen', email: 'sam@example.com', joined: 'Dec 12, 2026' },
+];
+function siteFixture(id, name, owner, access, description, automatic = false) {
+  return {
+    id,
+    name,
+    owner,
+    creator: owner,
+    access,
+    automatic,
+    description,
+    downloadAllowed: access !== 'Read',
+    members: [
+      { ...roster.find((person) => person.name === owner), role: 'Owner' },
+      ...(access && !automatic && owner !== 'Alex Morgan' ? [{ ...roster[0], role: access }] : []),
+      ...(owner !== 'Jordan Lee' ? [{ ...roster[2], role: 'Edit' }] : []),
+    ],
+    invitations: [],
+    empty: false,
+  };
+}
+const fixtureRead =
+  ['read', 'automatic-read', 'download-denied'].includes(scenario) || initialRole === 'Administrator';
+const fixtureEdit = scenario === 'edit' || scenario.startsWith('edit-');
+const mainAccess = ['member-empty', 'invite-valid'].includes(scenario)
+  ? null
+  : fixtureEdit
+    ? 'Edit'
+    : fixtureRead
+      ? 'Read'
+      : initialRole === 'Owner'
+        ? 'Owner'
+        : 'Edit';
+const sites = [
+  siteFixture(
+    'ST-004821',
+    'Retail QA',
+    mainAccess === 'Owner' ? 'Alex Morgan' : 'Marina Patel',
+    mainAccess,
+    'Validate checkout totals, discounts and order data before release.',
+    fixtureRead || scenario === 'automatic-read',
+  ),
+  siteFixture(
+    'ST-004822',
+    'Seasonal QA',
+    'Jordan Lee',
+    initialRole === 'Owner' || fixtureEdit ? 'Edit' : initialRole === 'Administrator' ? 'Read' : null,
+    'Test promotional campaigns and seasonal sales.',
+    initialRole === 'Administrator',
+  ),
+  siteFixture(
+    'ST-004823',
+    'Inventory Testing',
+    'Marina Patel',
+    initialRole === 'Member' ? null : 'Read',
+    'Review stock movement and product catalog scenarios.',
+    initialRole !== 'Member',
+  ),
+];
+const state = {
+  scenario,
+  role: initialRole,
+  signedIn: !scenario.startsWith('guest'),
+  verified: !scenario.startsWith('guest'),
+  org: { name: org, id: orgId },
+  user: { name: 'Alex Morgan', email: 'alex@example.com' },
+  activeOrg: scenario === 'restricted' || scenario.startsWith('guest') ? null : orgId,
+  memberships:
+    scenario === 'restricted' || scenario.startsWith('guest')
+      ? []
+      : [
+          { name: org, id: orgId, role: initialRole },
+          { name: 'Deloitte — XYZ Team', id: 'ORG-X7K2', role: 'Member' },
+        ],
+  sites,
+  activeSite:
+    params.get('site') ||
+    (scenario === 'snapshot-direct' || scenario.startsWith('replicate-') ? 'ST-004822' : 'ST-004821'),
+  siteAccess: mainAccess,
+  runActive: ['active-run', 'site-delete-active', 'closure-run', 'logout-active'].includes(scenario),
+  runStatus: 'Running',
+  runSite: 'ST-004821',
+  accountNotifications: [],
+  preview: null,
+  requestedDestination: null,
+};
+if (scenario === 'lost') {
+  sites[0].access = null;
+  sites[0].downloadAllowed = false;
+}
+if (scenario === 'site-empty') sites[0].empty = true;
+if (scenario === 'member-empty')
+  sites.forEach((site) => {
+    site.access = null;
+    site.automatic = false;
+  });
+if (scenario === 'download-denied') sites[0].downloadAllowed = false;
+if (scenario === 'same-name') sites[1].name = sites[0].name;
+if (scenario === 'no-destination')
+  sites.slice(1).forEach((site) => {
+    site.access = 'Read';
+    site.automatic = true;
+  });
+function currentSite() {
+  return state.signedIn && state.activeOrg === orgId
+    ? state.sites.find((site) => site.id === state.activeSite && site.access && !site.deleted) || null
+    : null;
+}
+function canEdit() {
+  return ['Edit', 'Owner'].includes(currentSite()?.access);
+}
+function canDownload() {
+  return !!currentSite()?.downloadAllowed;
+}
+function siteOwner() {
+  return currentSite()?.access === 'Owner';
+}
+function lost() {
+  const site = currentSite();
+  if (site) {
+    site.access = null;
+    site.downloadAllowed = false;
+  }
+  state.siteAccess = null;
+  state.preview = null;
+  closeModal();
+  sheet.replaceChildren();
+  app.replaceChildren();
+  go('access-lost');
+}
+function register(title, items, render) {
+  groups.push({ title, items });
+  for (const [label, route] of items) if (!routes.has(route)) routes.set(route, { label, render });
+}
+const accountRoutes =
+  /^(account(?:-.*)?|usage|billing|help(?:-.*)?|notifications(?:-.*)?|closure(?:-.*)?|signed-out|states|home|sites|site-create|organizations|switch-run|access-lost|site-invite(?:-.*)?)$/;
+function isScoped(route) {
+  return !accountRoutes.test(route);
+}
+function go(route) {
+  if (route === 'run-progress' && state.runActive && state.runSite)
+    route = 'site/' + state.runSite + '/run-progress';
+  if (isScoped(route) && !route.startsWith('site/') && state.activeSite)
+    route = 'site/' + state.activeSite + '/' + route;
+  if (location.hash === '#' + route) refresh();
+  else location.hash = route;
+}
+function enterSite(id, route = 'overview') {
+  go('site/' + id + '/' + route);
+}
+const heading = (title, description = '') =>
+  '<header class="org-heading"><h1>' +
+  esc(title) +
+  '</h1>' +
+  (description ? '<p class="muted">' + esc(description) + '</p>' : '') +
+  '</header>';
+const badge040 = (value) => '<span class="badge">' + esc(value) + '</span>';
+function view040(title, description, content) {
+  app.innerHTML = '<section class="workspace040">' + heading(title, description) + content + '</section>';
+}
+function renderStates040() {
+  const count = groups.reduce((total, group) => total + group.items.length, 0);
+  view040(
+    'Organization Sites and account',
+    'WF-040 · ' + count + ' desktop review fixtures. Each link starts an independent walkthrough.',
+    '<div class="state-groups">' +
+      groups
+        .map(
+          ({ title, items }) =>
+            '<section class="panel"><h2>' +
+            esc(title) +
+            '</h2>' +
+            items
+              .map(
+                ([label, route, fixture, role]) =>
+                  '<a href="P-O.5.html?scenario=' +
+                  encodeURIComponent(fixture || 'base') +
+                  (role ? '&amp;role=' + encodeURIComponent(role) : '') +
+                  '#' +
+                  esc(route) +
+                  '">' +
+                  esc(label) +
+                  '</a>',
+              )
+              .join('') +
+            '</section>',
+        )
+        .join('') +
+      '</div>',
+  );
+}
+function shell040(page) {
+  const guest = page === 'states' || !state.signedIn;
+  const site = currentSite();
+  document.body.classList.toggle('visitor', guest);
+  const scoped = isScoped(page) && !!site;
+  const title =
+    {
+      sites: 'Sites',
+      'closure-review': 'Account closure',
+      'site-invite': 'Site invitation',
+      'site-delete': 'Delete Site',
+      'site-create': 'Create Site',
+      'run-review': 'Run settings',
+      copy: 'Copy to Site',
+      configs: 'Workbench',
+      overview: 'Overview',
+      'site-members': 'Members',
+      'site-settings': 'Site settings',
+      'run-progress': 'Generation progress',
+      'dataset-details': 'Dataset Details',
+      history: 'Generation History',
+    }[page] ||
+    routes.get(page)?.label ||
+    'Review states';
+  document.title = title + ' · P-O.5 · dataConfig';
+  const nav = (label, route, image, active) =>
+    '<a href="#' +
+    (isScoped(route) && site ? 'site/' + site.id + '/' : '') +
+    route +
+    '"' +
+    (active ? ' class="active" aria-current="page"' : '') +
+    '>' +
+    icon(image) +
+    '<span class="nav-label">' +
+    esc(label) +
+    '</span></a>';
+  const workspace = document.getElementById('workspace038');
+  workspace.innerHTML = state.activeOrg
+    ? '<button data-destination="organizations" aria-label="My organizations">' +
+      icon('users') +
+      '<span><strong>' +
+      org +
+      '</strong><small>' +
+      orgId +
+      ' · ' +
+      esc(state.role) +
+      '</small></span>' +
+      icon('chevron') +
+      '</button>'
+    : '';
+  const activeWorkbench =
+    /^(configs|configuration|create-config|template|schema-import|scratch|calibration|sample-review|profile|editor-|review|run-|results|history|versions|copy|replicate)/.test(
+      page,
+    );
+  document.querySelector('#rail nav').innerHTML = state.activeOrg
+    ? nav(scoped ? 'All Sites' : 'Sites', 'sites', 'layers', page === 'sites') +
+      (scoped
+        ? '<div class="site-nav"><h2 class="nav-label">' +
+          esc(site.name) +
+          '</h2>' +
+          nav('Overview', 'overview', 'grid', page === 'overview') +
+          nav('Workbench', 'configs', 'layers', activeWorkbench) +
+          nav('Datasets', 'datasets', 'db', page === 'datasets' || page === 'dataset-details') +
+          (!site.automatic ? nav('Members', 'site-members', 'users', page === 'site-members') : '') +
+          (siteOwner() ? nav('Settings', 'site-settings', 'settings', page === 'site-settings') : '') +
+          '</div>'
+        : '') +
+      nav('Organization home', 'home', 'grid', page === 'home') +
+      '<a href="../wireframes/WF-039.html?role=' +
+      encodeURIComponent(state.role.toLowerCase()) +
+      (state.runActive ? '&amp;scenario=leave-run' : '') +
+      '#members">' +
+      icon('users') +
+      '<span class="nav-label">Organization</span></a>' +
+      nav('My organizations', 'organizations', 'layout', page === 'organizations')
+    : '<a href="../wireframes/WF-038.html?scenario=restricted-empty#restricted">' +
+      icon('users') +
+      '<span class="nav-label">Find or create organization</span></a>';
+  document.getElementById('crumb').innerHTML =
+    icon('users') +
+    '<span>' +
+    esc(state.activeOrg ? org : 'Organization account') +
+    '</span>' +
+    (scoped
+      ? '<b class="slash">/</b><strong>' +
+        esc(site.name) +
+        '</strong><small>Shared Site · ' +
+        esc(site.access) +
+        (site.automatic ? ' (automatic)' : '') +
+        '</small>'
+      : '') +
+    '<b class="slash">/</b><span>' +
+    esc(title) +
+    '</span>';
+  document.getElementById('profile').innerHTML =
+    esc(state.user.name.split(' ')[0] + ' ' + (state.user.name.split(' ')[1]?.[0] || '') + '.') +
+    icon('chevron');
+  document.getElementById('profile').setAttribute('aria-label', state.user.name + ' account menu');
+  document.getElementById('account').innerHTML =
+    '<div class="group"><span>Personal</span><button data-destination="account">Account</button></div>' +
+    (state.activeOrg ? '<div class="group"><span>Organization</span><button data-destination="usage">Usage</button>' + (state.role === 'Owner' ? '<button data-destination="billing">Billing</button>' : '') + '</div>' : '') +
+    '<div class="group"><span>Support</span><button data-destination="help">Help</button></div>';
+}
+function refresh() {
+  closeModal();
+  sheet.replaceChildren();
+  document.querySelectorAll(':popover-open').forEach((p) => p.hidePopover());
+  let raw = location.hash.slice(1) || 'sites';
+  if (raw.startsWith('site/')) {
+    const [, id, ...parts] = raw.split('/');
+    if (state.activeSite !== id) state.preview = null;
+    state.activeSite = id;
+    raw = parts.join('/') || 'overview';
+  }
+  let page = raw;
+  if (!routes.has(page) && page !== 'states') page = 'sites';
+  const guestAllowed = /^(states|signed-out|help(?:-.*)?|site-invite(?:-.*)?)$/;
+  if (!state.signedIn && !guestAllowed.test(page)) page = 'signed-out';
+  if (!state.activeOrg && page === 'home') page = 'sites';
+  if (!state.activeOrg && isScoped(page)) page = 'access-lost';
+  if (isScoped(page) && !currentSite()) page = 'access-lost';
+  if (
+    (page === 'site-members' && currentSite()?.automatic) ||
+    (['site-settings', 'site-delete'].includes(page) && !siteOwner())
+  )
+    page = 'overview';
+  if (page !== raw)
+    history.replaceState(
+      null,
+      '',
+      '#' + (isScoped(page) && currentSite() ? 'site/' + state.activeSite + '/' : '') + page,
+    );
+  state.siteAccess = currentSite()?.access || null;
+  state.page = page;
+  app.replaceChildren();
+  if (page === 'states') renderStates040();
+  else routes.get(page)?.render(page);
+  shell040(state.page);
+}
+document.addEventListener('click', (event) => {
+  const target = event.target.closest('[data-destination]');
+  if (!target) return;
+  event.preventDefault();
+  const popover = target.closest('[popover]');
+  if (popover) popover.hidePopover();
+  go(target.dataset.destination);
+});
+window.addEventListener('hashchange', () => {
+  refresh();
+  if (!sheet.open && !app.contains(document.activeElement)) app.focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+});
+function organizations040() {
+  view040(
+    'My organizations',
+    'Work in one organization at a time.',
+    '<section class="panel stack">' +
+      state.memberships
+        .map(
+          (item) =>
+            '<div class="between"><div class="row"><span class="site-tile">' +
+            icon('users') +
+            '</span><div><strong>' +
+            esc(item.name) +
+            '</strong><p class="muted">' +
+            esc(item.id) +
+            ' · ' +
+            esc(item.role) +
+            '</p></div></div>' +
+            (item.id === state.activeOrg
+              ? badge040('Active')
+              : '<button data-switch-org="' + esc(item.id) + '">Switch</button>') +
+            '</div>',
+        )
+        .join('') +
+      '</section>',
+  );
+  app.querySelectorAll('[data-switch-org]').forEach(
+    (button) =>
+      (button.onclick = () => {
+        state.requestedDestination = button.dataset.switchOrg;
+        if (state.runActive) go('switch-run');
+        else completeSwitch040();
+      }),
+  );
+}
+function completeSwitch040() {
+  state.preview = null;
+  state.activeSite = null;
+  state.siteAccess = null;
+  state.activeOrg = null;
+  // The selected destination uses the already reviewed WF-038 workspace fixture.
+  location.href = '../wireframes/WF-038.html?scenario=home-member#home';
+}
+function switchRun040() {
+  view040(
+    'Generation in progress',
+    'Resolve the active run before voluntarily switching organizations.',
+    '<section class="panel stack"><div class="notice"><strong>' +
+      esc(currentSite()?.name || 'Retail QA') +
+      ' · Generation in progress</strong><p>Finish or explicitly confirm cancellation before you switch. Your saved configuration stays in its original Site.</p></div>' +
+      '<div class="actions"><button data-destination="run-progress">Return to run</button><button id="switch-stop" class="danger">Cancel generation</button></div></section>' +
+      '<section class="panel review-controls stack"><h2>Review fixture</h2><p>Simulate confirmed completion, then reopen the organization chooser.</p><button id="switch-complete">Simulate completed run</button></section>',
+  );
+  document.querySelector('#switch-complete').onclick = () => {
+    state.runActive = false;
+    state.runStatus = 'Completed';
+    window.wb040Terminate?.('Completed');
+    toast('Run completed. You can now switch.');
+    go('organizations');
+  };
+  document.querySelector('#switch-stop').onclick = () => {
+    const dialog = modal(
+      'Cancel generation?',
+      '<p>Confirm stopping the active run. Its saved configuration remains in its original Site. No partial data will be delivered.</p><div class="actions"><button id="keep-run">Keep running</button><button class="danger" id="confirm-stop">Confirm cancellation</button></div>',
+    );
+    dialog.querySelector('#keep-run').onclick = closeModal;
+    dialog.querySelector('#keep-run').focus();
+    dialog.querySelector('#confirm-stop').onclick = (e) => {
+      e.currentTarget.disabled = true;
+      e.currentTarget.textContent = 'Confirming…';
+      setTimeout(() => {
+        state.runActive = false;
+        state.runStatus = 'Cancelled';
+        window.wb040Terminate?.('Cancelled');
+        closeModal();
+        toast('Generation cancelled. You can now switch.');
+        go('organizations');
+      }, 300);
+    };
+  };
+}
+register(
+  'Organization navigation and access',
+  [
+    ['Organization home', 'home'],
+    ['My organizations', 'organizations'],
+    ['Active run switch guard', 'switch-run', 'active-run'],
+    ['Lost Site access', 'access-lost', 'lost'],
+  ],
+  (page) => {
+    if (page === 'home') {
+      view040(
+        org,
+        'Organization home',
+        '<section class="panel stack"><div class="between"><div class="row"><span class="site-tile">' +
+          icon('users') +
+          '</span><div><h2>' +
+          org +
+          '</h2><p>' +
+          orgId +
+          ' · ' +
+          esc(state.role) +
+          '</p></div></div><button data-destination="organizations">My organizations</button></div>' +
+          '<p>Shared synthetic data workflows for the Northstar team.</p></section><div class="site-grid"><button class="site-stat panel" data-destination="sites">' +
+          icon('layers') +
+          '<strong>' +
+          state.sites.filter((s) => s.access && !s.deleted).length +
+          '</strong><span>All Sites ' +
+          icon('arrow') +
+          '</span></button>' +
+          '<a class="site-stat panel" href="../wireframes/WF-039.html?role=' +
+          encodeURIComponent(state.role.toLowerCase()) +
+          (state.runActive ? '&amp;scenario=leave-run' : '') +
+          '#members">' +
+          icon('users') +
+          '<strong>Organization</strong><span>View organization membership ' +
+          icon('arrow') +
+          '</span></a></div>',
+      );
+    } else if (page === 'organizations') organizations040();
+    else if (page === 'switch-run') switchRun040();
+    else if (page === 'access-lost')
+      view040(
+        'Site unavailable',
+        'Your current access has changed.',
+        '<section class="panel site-empty"><span class="site-tile">' +
+          icon('info') +
+          '</span><h2>Access is no longer available</h2><p>Return to Sites to open an authorized workspace. Protected previews, downloads and actions are cleared.</p><button class="primary" data-destination="sites">Return to Sites</button></section>',
+      );
+  },
+);
+
+function closeModal(){ if (sheet && sheet.open) sheet.close(); }
+window.closeModal = closeModal;
+
+</script>
+    <script>
+(function () {
+  const filters = { query: '', access: 'All access' };
+  const handled = new Set();
+  let serial = 4824;
+  const byId = (id) => document.getElementById(id);
+  const button = (text, route, cls = '') =>
+    '<button class="' + cls + '" data-destination="' + route + '">' + text + '</button>';
+  const eligibleSites = () => state.sites.filter((site) => site.access && !site.deleted);
+  const scopeText = (site) => org + ' · ' + site.name + ' · ' + site.id;
+  const fieldError = (form, message, control) => {
+    const box = form.querySelector('[role=alert]');
+    box.textContent = message;
+    box.hidden = false;
+    if (control) {
+      control.setAttribute('aria-invalid', 'true');
+      if (box.id) control.setAttribute('aria-describedby', [...new Set((control.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean).concat(box.id))].join(' '));
+      control.focus();
+    }
+  };
+  function bind(id, fn) {
+    byId(id).onclick = fn;
+  }
+  function form040(title, body, action, submit, cancel = closeModal) {
+    const dialog = modal(
+      title,
+      '<form class="stack" id="site-form040" novalidate>' +
+        body +
+        '<p class="inline-error" role="alert" id="site-error040" hidden></p><div class="actions"><button id="cancel040" type="button">Cancel</button><button class="primary" type="submit">' +
+        action +
+        '</button></div></form>',
+    );
+    const form = dialog.querySelector('form');
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      submit(form);
+    };
+    byId('cancel040').onclick = cancel;
+    return form;
+  }
+  function showList() {
+    if (!state.activeOrg)
+      return view040(
+        'Find or create an organization',
+        'Join an organization to access its Sites.',
+        '<section class="panel site-empty"><h2>No active organization</h2><a class="primary" href="../wireframes/WF-038.html?scenario=restricted-empty#restricted">Find or create organization</a></section>',
+      );
+    app.innerHTML =
+      '<section class="workspace040"><header class="between"><div><h1>Sites</h1><p class="muted">Shared workspaces in ' +
+      org +
+      '</p></div><button class="primary" id="create-site">' +
+      icon('plus') +
+      ' Create Site</button></header>' +
+      '<div class="filters040"><label for="site-query">Search Sites<input id="site-query" type="search" placeholder="Search by Site name or ID" value="' +
+      esc(filters.query) +
+      '"></label>' +
+      '<label for="site-access">Your access<select id="site-access">' +
+      ['All access', 'Owner', 'Edit', 'Read']
+        .map((value) => '<option' + (filters.access === value ? ' selected' : '') + '>' + value + '</option>')
+        .join('') +
+      '</select></label><button id="clear-filters">Clear filters</button></div><div id="site-results" aria-live="polite"></div></section>';
+    const results = () => {
+      const container = byId('site-results');
+      const all = eligibleSites();
+      if (scenario === 'sites-error' && !handled.has('sites-error')) {
+        container.innerHTML =
+          '<section class="panel site-empty"><h2>Sites unavailable</h2><p role="alert">We could not load this list.</p><button id="retry-sites">Retry</button></section>';
+        bind('retry-sites', () => {
+          handled.add('sites-error');
+          results();
+        });
+        return;
+      }
+      const rows = all.filter(
+        (s) =>
+          (filters.access === 'All access' || s.access === filters.access) &&
+          (s.name + ' ' + s.id).toLowerCase().includes(filters.query.toLowerCase()),
+      );
+      container.innerHTML = rows.length
+        ? '<p class="muted small">' +
+          rows.length +
+          ' ' +
+          (rows.length === 1 ? 'Site' : 'Sites') +
+          '</p><section class="panel table-wrapper"><table><thead><tr><th>Site name</th><th>Owning organization</th><th>Site Owner</th><th>Your access</th></tr></thead><tbody>' +
+          rows
+            .map(
+              (site) =>
+                '<tr><td><div class="row"><span class="site-tile">' +
+                icon('layers') +
+                '</span><div><a class="site-name" href="#site/' +
+                site.id +
+                '/overview" aria-label="' +
+                esc(site.name + ' · ' + site.id) +
+                '">' +
+                esc(site.name) +
+                '</a><p class="muted">' +
+                esc(site.id) +
+                ' · ' +
+                esc(site.description) +
+                '</p></div></div></td><td>' +
+                org +
+                '</td><td>' +
+                esc(site.owner === 'Alex Morgan' ? 'You' : site.owner) +
+                '</td><td>' +
+                badge040(site.access) +
+                (site.automatic ? '<p class="small muted">Automatic administrative Read</p>' : '') +
+                '</td></tr>',
+            )
+            .join('') +
+          '</tbody></table></section>'
+        : '<section class="panel site-empty"><span class="site-tile">' +
+          icon('layers') +
+          '</span><h2>' +
+          (all.length ? 'No matching Sites' : 'No Sites yet') +
+          '</h2><p>' +
+          (all.length
+            ? 'Try another name or change your access filter.'
+            : 'Create a Site or use an invitation from a current Site member.') +
+          '</p>' +
+          (all.length
+            ? '<button id="empty-clear">Clear filters</button>'
+            : '<button class="primary" id="empty-create">Create Site</button>') +
+          '</section>';
+      byId('empty-clear')?.addEventListener('click', clear);
+      byId('empty-create')?.addEventListener('click', createSite);
+    };
+    function clear() {
+      filters.query = '';
+      filters.access = 'All access';
+      showList();
+      byId('site-query').focus();
+    }
+    bind('clear-filters', clear);
+    bind('create-site', createSite);
+    byId('site-query').oninput = (e) => {
+      filters.query = e.target.value;
+      results();
+    };
+    byId('site-access').onchange = (e) => {
+      filters.access = e.target.value;
+      results();
+    };
+    if (scenario === 'sites-loading' && !handled.has('sites-loading')) {
+      byId('site-results').innerHTML =
+        '<section class="panel" role="status"><p>Loading Sites…</p><progress aria-label="Loading Sites"></progress></section>';
+      setTimeout(() => {
+        handled.add('sites-loading');
+        if (state.page === 'sites') results();
+      }, 700);
+    } else results();
+  }
+  function createSite() {
+    if (!state.activeOrg) return go('sites');
+    const form = form040(
+      'Create Site',
+      '<div class="notice"><strong>' +
+        org +
+        '</strong><p>' +
+        org +
+        ' owns this Site and its contents. You will manage it as Site Owner. The Organization Owner and Administrators have automatic Read access.</p></div>' +
+        '<label>Site name (required)<input name="name" required placeholder="e.g. Retail QA" aria-describedby="site-error040"></label>' +
+        '<label>Description (optional)<textarea name="description" rows="3" placeholder="What is this Site for?"></textarea></label>',
+      'Create Site',
+      (form) => {
+        const name = form.elements.name.value.trim();
+        if (!name) return fieldError(form, 'Enter a Site name.', form.elements.name);
+        if (!state.activeOrg || scenario === 'site-create-access') {
+          closeModal();
+          toast('Organization access is no longer available.');
+          state.activeOrg = null;
+          return go('sites');
+        }
+        if (scenario === 'site-create-error' && !handled.has(scenario)) {
+          handled.add(scenario);
+          return fieldError(form, 'Create failed. Your details are retained. Try again.');
+        }
+        if (scenario === 'site-create-unknown' && !handled.has(scenario)) {
+          handled.add(scenario);
+          fieldError(form, 'The outcome is uncertain. Check the original request before creating again.');
+          const submit = form.querySelector('[type=submit]');
+          submit.disabled = true;
+          form.elements.name.readOnly = true;
+          form.elements.description.readOnly = true;
+          const check = document.createElement('button');
+          check.type = 'button';
+          check.textContent = 'Check status';
+          submit.before(check);
+          check.focus();
+          check.onclick = () => {
+            check.remove();
+            submit.disabled = false;
+            form.elements.name.readOnly = false;
+            form.elements.description.readOnly = false;
+            fieldError(
+              form,
+              'Status confirmed. The original request did not create a Site. You may try again.',
+            );
+          };
+          return;
+        }
+        const id = 'ST-' + String(serial++).padStart(6, '0');
+        const next = siteFixture(id, name, 'Alex Morgan', 'Owner', form.elements.description.value.trim());
+        next.empty = true;
+        next.members = [{ ...roster[0], role: 'Owner' }];
+        state.sites.push(next);
+        closeModal();
+        enterSite(id);
+        toast(name + ' created.');
+      },
+    );
+    form.elements.name.focus();
+  }
+  function overview() {
+    const s = currentSite();
+    if (!s) return lost();
+    if (scenario === 'overview-loading' && !handled.has(scenario)) {
+      view040(
+        s.name,
+        scopeText(s),
+        '<section class="panel" role="status"><p>Loading Site overview…</p><progress aria-label="Loading"></progress></section>',
+      );
+      return setTimeout(() => {
+        handled.add(scenario);
+        if (state.page === 'overview') overview();
+      }, 650);
+    }
+    if (scenario === 'overview-error' && !handled.has(scenario)) {
+      view040(
+        s.name,
+        scopeText(s),
+        '<section class="panel site-empty"><h2>Site unavailable</h2><p role="alert">We could not load the overview.</p><button id="retry-overview">Retry</button></section>',
+      );
+      return bind('retry-overview', () => {
+        handled.add(scenario);
+        overview();
+      });
+    }
+    const store = window.wb040Store?.(s.id);
+    const numberConfig = store
+      ? Number(!store.deletedConfig) + (store.snapshots?.length || 0) + (store.replicas?.length || 0)
+      : s.empty
+        ? 0
+        : 1;
+    const numberData = store?.rows?.length ?? (s.empty ? 0 : 1);
+    view040(
+      s.name,
+      'Shared Site · ' + org,
+      '<section class="panel site-context"><div><div class="state-scope">' +
+        badge040(s.access) +
+        (s.automatic ? '<span class="muted">Automatic administrative Read</span>' : '') +
+        '</div><h2 style="margin-top:12px">Site overview</h2><p class="muted">' +
+        esc(s.description || 'No description provided.') +
+        '</p></div><dl><dt>Owning organization</dt><dd>' +
+        org +
+        '</dd><dt>Site Owner (manages this Site)</dt><dd>' +
+        esc(s.owner) +
+        '</dd><dt>Your organization role</dt><dd>' + esc(state.role) + '</dd><dt>Created by</dt><dd>' +
+        esc(s.creator) +
+        '</dd><dt>Site ID</dt><dd>' +
+        esc(s.id) +
+        '</dd></dl></section>' +
+        (s.access === 'Read'
+          ? '<div class="notice">Read access applies to this Site only. You can view shared inventory; editing and Site management are unavailable. Download availability follows your current permissions.' +
+            (s.automatic ? ' Automatic administrative Read comes from your organization role, not Site membership; it does not grant editing or Site management.' : '') +
+            '</div>'
+          : '') +
+        (state.runActive && state.runSite === s.id
+          ? '<div class="notice between"><strong>Generation in progress</strong>' +
+            button('Return to run', 'run-progress') +
+            '</div>'
+          : '') +
+        '<div class="site-grid"><button class="panel site-stat" data-destination="configs">' +
+        icon('layers') +
+        '<strong>' +
+        numberConfig +
+        '</strong><span>Configurations ' +
+        icon('arrow') +
+        '</span></button><button class="panel site-stat" data-destination="datasets">' +
+        icon('db') +
+        '<strong>' +
+        numberData +
+        '</strong><span>Datasets ' +
+        icon('arrow') +
+        '</span></button></div>' +
+        (canEdit()
+          ? '<section class="panel between"><div><h2>Shared work</h2><p class="muted">Create a configuration or invite a current member of ' +
+            org +
+            '.</p></div><div class="actions">' +
+            button('Invite members', 'invite', 'outline') +
+            button('Create configuration', 'create-config', 'primary') +
+            '</div></section>'
+          : '') +
+        '<section class="panel review-controls between"><div><h2>Access review</h2><p class="muted">Simulate a permission change for this desktop fixture.</p></div><div class="actions">' +
+        (canEdit() ? '<button id="downgrade">Simulate Read</button>' : '') +
+        '<button id="revoke">Simulate access loss</button></div></section>',
+    );
+    byId('downgrade')?.addEventListener('click', () => {
+      s.access = 'Read';
+      s.automatic = state.role !== 'Member';
+      s.downloadAllowed = false;
+      state.siteAccess = 'Read';
+      state.preview = null;
+      toast('Your access changed to Read.');
+      refresh();
+    });
+    bind('revoke', lost);
+  }
+  function directory() {
+    const s = currentSite();
+    if (!s || s.automatic) return go('overview');
+    const pending = s.invitations.filter((i) => !i.revoked);
+    view040(
+      'Members',
+      scopeText(s),
+      '<section class="panel stack"><div class="between"><h2>Site collaborators</h2>' +
+        badge040(s.access) +
+        '</div><p class="muted">Current Site members. Organization membership and automatic Read are separate.</p>' +
+        '<div class="table-wrapper"><table><thead><tr><th>Name</th><th>Site access</th>' +
+        (siteOwner() ? '<th>Joined</th><th>Manage</th>' : '') +
+        '</tr></thead><tbody>' +
+        s.members
+          .map(
+            (member, index) =>
+              '<tr><td><div class="row"><span class="avatar040">' +
+              esc(
+                member.name
+                  .split(' ')
+                  .map((word) => word[0])
+                  .join(''),
+              ) +
+              '</span><div><strong>' +
+              esc(member.name) +
+              '</strong>' +
+              (member.name === 'Alex Morgan' ? ' <small>(You)</small>' : '') +
+              '</div></div></td><td>' +
+              badge040(member.role) +
+              '</td>' +
+              (siteOwner()
+                ? '<td>' +
+                  esc(member.joined) +
+                  '</td><td>' +
+                  (member.role === 'Owner'
+                    ? '—'
+                    : '<button data-manage="' +
+                      index +
+                      '">Change access</button> <button data-remove="' +
+                      index +
+                      '">Remove</button>') +
+                  '</td>'
+                : '') +
+              '</tr>',
+          )
+          .join('') +
+        '</tbody></table></div></section>' +
+        (siteOwner()
+          ? '<section class="panel stack"><h2>Pending invitations</h2>' +
+            (pending.length
+              ? pending
+                  .map(
+                    (i, index) =>
+                      '<div class="between"><div><strong>' +
+                      esc(i.email) +
+                      '</strong><p class="muted">' +
+                      esc(i.role) +
+                      ' · ' +
+                      esc(i.inviter) +
+                      ' · Expires ' +
+                      esc(i.expiry) +
+                      '</p></div><button data-revoke="' +
+                      esc(i.id) +
+                      '">Revoke invitation</button></div>',
+                  )
+                  .join('')
+              : '<p class="muted">No pending invitations.</p>') +
+            '</section>'
+          : '') +
+        (canEdit() ? '<div class="actions">' + button('Invite members', 'invite', 'primary') + '</div>' : ''),
+    );
+    app
+      .querySelectorAll('[data-manage]')
+      .forEach((b) => (b.onclick = () => manageMember(s, Number(b.dataset.manage), false)));
+    app
+      .querySelectorAll('[data-remove]')
+      .forEach((b) => (b.onclick = () => manageMember(s, Number(b.dataset.remove), true)));
+    app.querySelectorAll('[data-revoke]').forEach(
+      (b) =>
+        (b.onclick = () => {
+          const invite = s.invitations.find((i) => i.id === b.dataset.revoke);
+          const d = modal(
+            'Revoke Site invitation?',
+            '<p>Revoke the pending link for ' +
+              esc(invite.email) +
+              ' in ' +
+              esc(s.name) +
+              '.</p><div class="actions"><button id="no-revoke">Cancel</button><button class="danger" id="yes-revoke">Revoke link</button></div>',
+          );
+          d.querySelector('#no-revoke').onclick = closeModal;
+          d.querySelector('#no-revoke').focus();
+          d.querySelector('#yes-revoke').onclick = () => {
+            if (!siteOwner()) return lost();
+            invite.revoked = true;
+            closeModal();
+            directory();
+            toast('Invitation revoked.');
+          };
+        }),
+    );
+  }
+  function manageMember(s, index, remove) {
+    const member = s.members[index];
+    if (!siteOwner() || !member || member.role === 'Owner') return;
+    const form = form040(
+      remove ? 'Remove Site member?' : 'Change Site access',
+      '<p>' +
+        esc(member.name) +
+        ' · ' +
+        esc(s.name) +
+        ' · ' +
+        org +
+        '</p>' +
+        (remove
+          ? '<div class="notice">This removes current Site access immediately and invalidates pending invitations for this person.</div>'
+          : '<label>Site access<select name="role"><option' +
+            (member.role === 'Read' ? ' selected' : '') +
+            '>Read</option><option' +
+            (member.role === 'Edit' ? ' selected' : '') +
+            '>Edit</option></select></label>'),
+      remove ? 'Remove member' : 'Save access',
+      (form) => {
+        if (!siteOwner() || currentSite()?.id !== s.id) return lost();
+        if (remove) {
+          s.members.splice(index, 1);
+          s.invitations
+            .filter((i) => i.email === member.email)
+            .forEach((i) => {
+              i.revoked = true;
+            });
+        } else member.role = form.elements.role.value;
+        closeModal();
+        directory();
+        toast(remove ? 'Site member removed.' : 'Site access updated.');
+      },
+    );
+    if (remove) {
+      form.querySelector('[type=submit]').className = 'danger';
+      byId('cancel040').focus();
+    }
+  }
+  function invite() {
+    const s = currentSite();
+    if (!canEdit()) return go('overview');
+    view040(
+      'Invite members',
+      scopeText(s),
+      '<section class="panel narrow stack"><p>Invite a current member of ' +
+        org +
+        '. Site invitations are recipient-specific, copy-only links. They grant only the offered Site access.</p>' +
+        '<form class="stack" id="invite-form040" novalidate><label>Recipient email (required)<input name="email" type="email" required placeholder="name@example.com" aria-describedby="invite-error040"></label>' +
+        '<label>Site access<select name="role"><option>Read</option><option>Edit</option></select></label><p class="notice">Edit includes inviting members and deleting configurations and associated datasets.</p><p class="inline-error" role="alert" id="invite-error040" hidden></p>' +
+        '<div class="actions">' +
+        button('Cancel', 'overview') +
+        '<button class="primary" type="submit">Create link</button></div></form></section>',
+    );
+    const form = byId('invite-form040');
+    form.querySelector('[data-destination]').type = 'button';
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      const email = form.elements.email.value.trim();
+      if (!form.elements.email.checkValidity())
+        return fieldError(form, 'Enter a valid email address.', form.elements.email);
+      if (!canEdit() || currentSite()?.id !== s.id) return lost();
+      const role = form.elements.role.value;
+      if (
+        !roster.some((person) => person.email.toLowerCase() === email.toLowerCase()) ||
+        s.members.some((member) => member.email?.toLowerCase() === email.toLowerCase())
+      )
+        return fieldError(
+          form,
+          'This invitation cannot be created. Confirm that the recipient is an eligible current organization member or ask the Site Owner to review access.',
+        );
+      const existing = s.invitations.find((i) => i.email.toLowerCase() === email.toLowerCase() && !i.revoked);
+      if (existing && !siteOwner())
+        return fieldError(form, 'An invitation may already be pending. Ask the Site Owner to review access.');
+      if (existing) existing.revoked = true;
+      const invitation = {
+        id: 'IN-' + (s.invitations.length + 1),
+        email,
+        role,
+        inviter: 'Alex Morgan',
+        expiry: 'Jan 12, 2027',
+        revoked: false,
+      };
+      s.invitations.push(invitation);
+      showLink(s, invitation);
+    };
+  }
+  function showLink(s, i) {
+    view040(
+      'Site invitation link',
+      scopeText(s),
+      '<section class="panel stack narrow"><dl><dt>Recipient</dt><dd>' +
+        esc(i.email) +
+        '</dd><dt>Site access</dt><dd>' +
+        esc(i.role) +
+        '</dd><dt>Expires</dt><dd>' +
+        esc(i.expiry) +
+        ' · 21 days</dd></dl><p>Share this single-use link directly. No email is sent by dataConfig. Acceptance requires a matching verified email and current organization membership.</p>' +
+        '<label>Invitation link<input readonly id="invitation-link" value="https://dataconfig.example/site-invite/' +
+        esc(i.id) +
+        '"></label><div class="actions">' +
+        button('Done', 'overview') +
+        '<button class="primary" id="copy-invite">Copy link</button></div></section>',
+    );
+    bind('copy-invite', async () => {
+      if (!canEdit() || i.revoked) return lost();
+      try {
+        if (scenario === 'invite-copy-failed') throw new Error();
+        await navigator.clipboard.writeText(byId('invitation-link').value);
+        toast('Invitation link copied.');
+      } catch {
+        byId('invitation-link').focus();
+        byId('invitation-link').select();
+        toast('Select and copy the invitation link.');
+      }
+    });
+  }
+  function invitationLanding() {
+    const unavailable = [
+      'invite-wrong',
+      'invite-expired',
+      'invite-revoked',
+      'invite-used',
+      'invite-inviter-revoked',
+      'invite-not-member',
+      'invite-deleted',
+      'invite-changed',
+    ];
+    if (!state.signedIn || scenario === 'invite-signin') {
+      return view040(
+        'Continue to your Site invitation',
+        'Sign in with your matching verified organization account.',
+        '<section class="panel narrow stack"><p>The link remains available while you verify your identity.</p><a class="primary" href="../wireframes/WF-038.html#login">Sign in or register</a></section>',
+      );
+    }
+    if (unavailable.includes(scenario) || !state.activeOrg)
+      return view040(
+        'Site invitation unavailable',
+        'A valid link and current organization membership are required.',
+        '<section class="panel narrow stack"><p role="alert">' +
+          (scenario === 'invite-wrong'
+            ? 'Use the correct organization account.'
+            : 'This invitation cannot be accepted. Ask the Site Owner for a new link if appropriate.') +
+          '</p>' +
+          '<div class="actions">' +
+          button('Return to Sites', 'sites') +
+          (scenario === 'invite-wrong'
+            ? '<a class="outline" href="../wireframes/WF-038.html#login">Switch account</a>'
+            : '') +
+          '</div></section>',
+      );
+    const s = state.sites[0];
+    if (scenario === 'invite-existing' || (s.access && !s.automatic))
+      return view040(
+        'You already have access',
+        scopeText(s),
+        '<section class="panel narrow stack"><p>Your current Site access remains ' +
+          esc(s.access) +
+          '. Ask the Site Owner to change your access.</p><button class="primary" data-destination="overview">Open Site</button></section>',
+      );
+    view040(
+      'Join Site',
+      'Verified account · Alex Morgan',
+      '<section class="panel narrow stack"><dl><dt>Site</dt><dd>' +
+        esc(s.name) +
+        '</dd><dt>Owning organization</dt><dd>' +
+        org +
+        '</dd><dt>Invited by</dt><dd>Marina Patel</dd><dt>Offered access</dt><dd>Read</dd></dl><p>Join this Site with your existing organization account.</p><div class="actions">' +
+        button('Cancel', 'sites') +
+        '<button class="primary" id="join-site">Join Site</button></div></section>',
+    );
+    bind('join-site', () => {
+      if (!state.activeOrg || s.deleted) return go('site-invite');
+      if (s.access && !s.automatic) return enterSite(s.id);
+      s.access = 'Read';
+      s.automatic = false;
+      s.downloadAllowed = false;
+      if (!s.members.some((m) => m.name === 'Alex Morgan')) s.members.push({ ...roster[0], role: 'Read' });
+      enterSite(s.id);
+      toast('Joined ' + s.name + '.');
+    });
+  }
+  function settings() {
+    const s = currentSite();
+    if (!siteOwner()) return go('overview');
+    view040(
+      'Site settings',
+      scopeText(s),
+      '<section class="panel stack narrow"><h2>Site details</h2><dl><dt>Owning organization</dt><dd>' +
+        org +
+        '</dd><dt>Site Owner</dt><dd>' +
+        esc(s.owner) +
+        '</dd><dt>Site ID</dt><dd>' +
+        esc(s.id) +
+        '</dd></dl>' +
+        '<form class="stack" id="settings-form040" novalidate><label>Site name (required)<input name="name" required value="' +
+        esc(s.name) +
+        '"></label><label>Description (optional)<textarea name="description" rows="3">' +
+        esc(s.description) +
+        '</textarea></label>' +
+        '<p role="alert" class="inline-error" hidden></p><div class="actions"><button type="button" id="restore-details">Cancel</button><button class="primary" type="submit">Save changes</button></div></form></section>' +
+        '<section class="panel danger-region between"><div><h2>Delete Site</h2><p class="muted">Permanently remove this Site and its contents for everyone.</p></div><button class="danger" id="delete-site">Delete Site</button></section>',
+    );
+    const form = byId('settings-form040');
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      if (!siteOwner()) return lost();
+      const name = form.elements.name.value.trim();
+      if (!name) return fieldError(form, 'Enter a Site name.', form.elements.name);
+      if (scenario === 'site-settings-error' && !handled.has(scenario)) {
+        handled.add(scenario);
+        return fieldError(form, 'Unable to save. Your changes are retained.');
+      }
+      s.name = name;
+      s.description = form.elements.description.value.trim();
+      settings();
+      shell040('site-settings');
+      toast('Site details saved.');
+    };
+    bind('restore-details', settings);
+    bind('delete-site', deleteSite);
+  }
+  function deleteSite() {
+    const s = currentSite();
+    if (!siteOwner()) return go('overview');
+    if (state.runActive && state.runSite === s.id) {
+      const d = modal(
+        'Generation in progress',
+        '<p>Finish or confirm cancellation of this Site’s active run before deleting. Start a fresh deletion review afterward.</p><div class="actions"><button id="dismiss-delete">Cancel</button><button class="primary" data-destination="run-progress">Return to run</button></div>',
+      );
+      d.querySelector('#dismiss-delete').onclick = closeModal;
+      d.querySelector('#dismiss-delete').focus();
+      return;
+    }
+    const form = form040(
+      'Permanently delete Site?',
+      '<div class="notice error"><strong>' +
+        esc(scopeText(s)) +
+        '</strong><p>All configurations, generation sessions, history, datasets and retained ZIPs in this Site will be permanently removed for everyone. Independent copies elsewhere remain independent. Access ends immediately. Applicable backups and replicas purge within 30 calendar days.</p></div>' +
+        '<label>Type DELETE<input name="confirm" autocomplete="off" required></label>',
+      'Permanently delete Site',
+      (form) => {
+        if (!siteOwner() || currentSite()?.id !== s.id) return lost();
+        if (state.runActive && state.runSite === s.id) {
+          closeModal();
+          return deleteSite();
+        }
+        if (form.elements.confirm.value !== 'DELETE')
+          return fieldError(form, 'Type DELETE to confirm.', form.elements.confirm);
+        if (scenario === 'site-delete-error' && !handled.has(scenario)) {
+          handled.add(scenario);
+          return fieldError(form, 'Deletion failed. Review and retry.');
+        }
+        if (scenario === 'site-delete-unknown' && !handled.has(scenario)) {
+          handled.add(scenario);
+          fieldError(form, 'Deletion status unknown. Check the original request before retrying.');
+          const submit = form.querySelector('[type=submit]');
+          submit.disabled = true;
+          const check = document.createElement('button');
+          check.type = 'button';
+          check.textContent = 'Check status';
+          submit.before(check);
+          check.focus();
+          check.onclick = () => {
+            check.remove();
+            submit.disabled = false;
+            fieldError(form, 'Confirmed that the Site remains available. Review before confirming again.');
+          };
+          return;
+        }
+        s.deleted = true;
+        s.access = null;
+        s.invitations.forEach((i) => {
+          i.revoked = true;
+        });
+        state.preview = null;
+        closeModal();
+        go('sites');
+        toast('Site deleted. Access and links revoked.');
+      },
+    );
+    form.querySelector('[type=submit]').className = 'danger';
+    byId('cancel040').focus();
+  }
+  function copy() {
+    const s = currentSite();
+    if (!s) return lost();
+    const source = window.wb040Store(s.id);
+    const destinations = eligibleSites().filter(
+      (item) => item.id !== s.id && ['Edit', 'Owner'].includes(item.access),
+    );
+    const versions = Array.from({ length: source.deletedConfig ? 0 : source.ready }, (_, index) => index + 1);
+    view040(
+      'Copy to Site',
+      'Saved configuration version · ' + scopeText(s),
+      '<section class="panel stack narrow"><div class="notice">Copy a reviewed, saved snapshot within ' +
+        org +
+        '. Destination members can view the included material subject to their permissions.</div>' +
+        '<form class="stack" id="copy-form040"><label>Configuration version<select name="version" required><option value="">Choose a saved version</option>' +
+        versions
+          .map(
+            (version) =>
+              '<option value="' + version + '">' + esc(source.name) + ' · v' + version + ' · Ready</option>',
+          )
+          .join('') +
+        '</select></label>' +
+        '<label>Destination Site<select name="destination" required><option value="">Choose an eligible Site</option>' +
+        destinations
+          .map(
+            (item) =>
+              '<option value="' +
+              item.id +
+              '">' +
+              esc(item.name + ' · ' + item.id + ' · ' + item.access) +
+              '</option>',
+          )
+          .join('') +
+        '</select></label>' +
+        (!destinations.length
+          ? '<p class="notice">No eligible destination Sites in this organization.</p>'
+          : '') +
+        (!versions.length ? '<p class="notice">No saved version available to copy.</p>' : '') +
+        '<div class="actions">' +
+        button('Back', 'configuration') +
+        '<button class="primary" type="submit"' +
+        (!destinations.length || !versions.length || !canEdit() ? ' disabled' : '') +
+        '>Review copy</button></div></form></section>',
+    );
+    const form = byId('copy-form040');
+    form.querySelector('[data-destination]').type = 'button';
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      const target = destinations.find((item) => item.id === form.elements.destination.value);
+      if (!target) return;
+      const version = Number(form.elements.version.value);
+      const rows = source.rows.filter((row) => row.version === version);
+      const events = rows.filter((row) => !source.removedEvents.includes(row.event));
+      const items = rows.length
+        ? '<ul>' +
+          rows
+            .map(
+              (row) =>
+                '<li>' +
+                esc(row.id) +
+                ' · ' +
+                esc(row.formats) +
+                (source.removedEvents.includes(row.event) ? ' · history removed' : ' · ' + esc(row.event)) +
+                '</li>',
+            )
+            .join('') +
+          '</ul>'
+        : '<p>No retained results for this version.</p>';
+      const d = modal(
+        'Review copy to Site',
+        '<div class="stack"><dl class="copy-meta"><dt>Source</dt><dd>' +
+          esc(s.name) +
+          ' · ' +
+          esc(source.name) +
+          ' v' +
+          version +
+          '</dd><dt>Destination</dt><dd>' +
+          esc(target.name) +
+          ' · ' +
+          esc(target.id) +
+          ' · ' +
+          org +
+          '</dd><dt>Included</dt><dd>1 saved version, ' +
+          rows.length +
+          ' retained dataset(s) and ' +
+          events.length +
+          ' retained history entry(s)</dd></dl>' +
+          items +
+          '<p>Copied history and datasets remain immutable independent snapshots. Copying creates no generation event.</p><p>Verified destination storage and current authorization will be checked before copying.</p><p id="copy-error" role="alert" class="inline-error" hidden></p><div class="actions"><button id="copy-cancel">Cancel</button><button class="primary" id="copy-confirm">Copy to Site</button></div></div>',
+      );
+      d.querySelector('#copy-cancel').onclick = closeModal;
+      d.querySelector('#copy-cancel').focus();
+      d.querySelector('#copy-confirm').onclick = () => {
+        if (
+          !canEdit() ||
+          currentSite()?.id !== s.id ||
+          !target.access ||
+          target.access === 'Read' ||
+          scenario === 'copy-denied'
+        ) {
+          closeModal();
+          return toast('Copy authorization changed. Choose a current eligible destination.');
+        }
+        if (
+          ['copy-capacity', 'copy-missing', 'copy-changed', 'copy-unknown'].includes(scenario) &&
+          !handled.has(scenario)
+        ) {
+          handled.add(scenario);
+          const error = d.querySelector('#copy-error');
+          error.hidden = false;
+          error.textContent = {
+            'copy-capacity': 'Destination capacity exceeded. Choose another eligible Site or manage storage.',
+            'copy-missing': 'An included file is unavailable. Review the current source.',
+            'copy-changed': 'The source changed. Refresh the copy review before confirming.',
+            'copy-unknown': 'The outcome is uncertain. Check the original copy request before retrying.',
+          }[scenario];
+          const confirm = d.querySelector('#copy-confirm');
+          confirm.disabled = true;
+          const check = document.createElement('button');
+          check.textContent = scenario === 'copy-unknown' ? 'Check status' : 'Return to review';
+          confirm.before(check);
+          check.onclick = () => {
+            closeModal();
+            copy();
+            if (scenario === 'copy-unknown')
+              toast('Confirmed: no snapshot was created. Review before retrying.');
+          };
+          return;
+        }
+        if (!window.wb040Copy(s.id, target.id, version)) {
+          closeModal();
+          toast('This saved version is no longer available. Refresh the review.');
+          return copy();
+        }
+        target.snapshot = {
+          sourceSite: s.name,
+          version,
+          creator: 'Alex Morgan',
+          name: source.name,
+          datasets: rows.length,
+          events: events.length,
+        };
+        target.empty = false;
+        closeModal();
+        enterSite(target.id, 'snapshot');
+        toast('Independent snapshot copied to ' + target.name + '.');
+      };
+    };
+  }
+  function ensureSnapshot(s) {
+    if (s.snapshot) return s.snapshot;
+    if (s.id !== 'ST-004821' && window.wb040Copy('ST-004821', s.id, 1)) {
+      s.snapshot = {
+        sourceSite: 'Retail QA',
+        version: 1,
+        creator: 'Alex Morgan',
+        name: 'Retail Orders',
+        datasets: 1,
+        events: 1,
+      };
+      return s.snapshot;
+    }
+    return null;
+  }
+  function snapshot() {
+    const s = currentSite();
+    if (!s) return lost();
+    const snap = ensureSnapshot(s);
+    if (!snap) return go('configs');
+    view040(
+      snap.name + ' · imported snapshot',
+      scopeText(s),
+      '<section class="panel stack"><div class="state-scope">' +
+        badge040('Imported · Read-only') +
+        badge040('Ready v' + snap.version) +
+        '</div><dl><dt>Source Site</dt><dd>' +
+        esc(snap.sourceSite) +
+        '</dd><dt>Copied by</dt><dd>' +
+        esc(snap.creator) +
+        '</dd><dt>Organization</dt><dd>' +
+        org +
+        '</dd><dt>Included</dt><dd>One saved version, ' +
+        esc(snap.datasets) +
+        ' dataset(s), ' +
+        esc(snap.events) +
+        ' history entry(s)</dd></dl>' +
+        '<p>Snapshot contents and attributed lineage are independently retained. No private source link or new generation event.</p><div class="actions">' +
+        button('View datasets', 'datasets') +
+        button('View history', 'history') +
+        (canEdit() ? button('Replicate', 'replicate', 'primary') : '') +
+        '</div></section>',
+    );
+  }
+  function replicate() {
+    const s = currentSite();
+    if (!canEdit()) return go('snapshot');
+    const snap = ensureSnapshot(s);
+    if (!snap) return go('configs');
+    const version = snap.version;
+    view040(
+      'Replicate configuration',
+      scopeText(s),
+      '<section class="panel narrow stack"><div class="notice"><strong>Retail Orders · imported v' +
+        esc(version) +
+        '</strong><p>Create a separate Draft in this Site. It starts without inherited approval, datasets or generation history.</p></div>' +
+        '<form class="stack" id="replicate-form"><label>New configuration name (required)<input name="name" required value="Retail Orders — QA"></label><p role="alert" class="inline-error" hidden></p><div class="actions">' +
+        button('Cancel', 'snapshot') +
+        '<button class="primary" type="submit">Create Draft</button></div></form></section>',
+    );
+    const form = byId('replicate-form');
+    form.querySelector('[data-destination]').type = 'button';
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      const name = form.elements.name.value.trim();
+      if (!name) return fieldError(form, 'Enter a configuration name.', form.elements.name);
+      if (!canEdit() || scenario === 'replicate-denied') return lost();
+      if (scenario === 'replicate-failed' && !handled.has(scenario)) {
+        handled.add(scenario);
+        return fieldError(form, 'Could not create the Draft. Your input is retained.');
+      }
+      s.replicatedDraft = name;
+      window.wb040Replicate?.(s.id, name, version);
+      go('configs');
+      toast('Independent Draft created.');
+    };
+  }
+  register(
+    'Find and create organization Sites',
+    [
+      ['Sites · Owner', 'sites'],
+      ['Administrator automatic Read', 'sites', 'read', 'admin'],
+      ['Member · no Sites', 'sites', 'member-empty', 'member'],
+      ['Duplicate names', 'sites', 'same-name'],
+      ['Loading Sites', 'sites', 'sites-loading'],
+      ['List error and retry', 'sites', 'sites-error'],
+      ['Create a Site', 'site-create'],
+      ['Site creation error', 'site-create', 'site-create-error'],
+      ['Uncertain creation', 'site-create', 'site-create-unknown'],
+      ['Membership changed before submission', 'site-create', 'site-create-access'],
+    ],
+    (page) => {
+      showList();
+      if (page === 'site-create') createSite();
+    },
+  );
+  register(
+    'Site overview and collaboration',
+    [
+      ['Retail QA · Owner', 'overview'],
+      ['Explicit Editor · Retail QA', 'overview', 'edit', 'member'],
+      ['Administrator automatic Read', 'overview', 'read', 'admin'],
+      ['Owner automatic Read', 'overview', 'automatic-read', 'owner'],
+      ['Empty Site', 'overview', 'site-empty'],
+      ['Loading overview', 'overview', 'overview-loading'],
+      ['Overview error and retry', 'overview', 'overview-error'],
+      ['Site member directory and management', 'site-members', 'site-pending'],
+      ['Editor directory', 'site-members', 'edit', 'member'],
+      ['Automatic Read directory restricted', 'site-members', 'read', 'admin'],
+      ['Invite members · Owner', 'invite'],
+      ['Invite members · Editor', 'invite', 'edit', 'member'],
+      ['Copy link fallback', 'invite', 'invite-copy-failed'],
+    ],
+    (page) => {
+      if (page === 'overview') overview();
+      else if (page === 'site-members') {
+        if (scenario === 'site-pending' && !currentSite().invitations.length)
+          currentSite().invitations.push({
+            id: 'IN-1',
+            email: 'sam@example.com',
+            role: 'Read',
+            inviter: 'Alex Morgan',
+            expiry: 'Jan 12, 2027',
+          });
+        directory();
+      } else invite();
+    },
+  );
+  register(
+    'Recipient Site invitation',
+    [
+      ['Review & join as current organization member', 'site-invite', 'invite-valid', 'member'],
+      ['Existing Site member', 'site-invite', 'invite-existing'],
+      ['Sign in / verification required', 'site-invite', 'invite-signin'],
+      ['Wrong account', 'site-invite', 'invite-wrong'],
+      ['Missing organization membership', 'site-invite', 'invite-not-member'],
+      ['Expired link', 'site-invite', 'invite-expired'],
+      ['Revoked link', 'site-invite', 'invite-revoked'],
+      ['Used link', 'site-invite', 'invite-used'],
+      ['Inviter no longer authorized', 'site-invite', 'invite-inviter-revoked'],
+      ['Changed access', 'site-invite', 'invite-changed'],
+      ['Deleted Site', 'site-invite', 'invite-deleted'],
+    ],
+    invitationLanding,
+  );
+  register(
+    'Site settings and deletion',
+    [
+      ['Site settings', 'site-settings'],
+      ['Settings error', 'site-settings', 'site-settings-error'],
+      ['Review Site deletion', 'site-delete', 'site-delete'],
+      ['Active generation blocks deletion', 'site-delete', 'site-delete-active'],
+      ['Deletion failed', 'site-delete', 'site-delete-error'],
+      ['Uncertain deletion', 'site-delete', 'site-delete-unknown'],
+      ['Administrator settings denied', 'site-settings', 'read', 'admin'],
+    ],
+    (page) => {
+      settings();
+      if (page === 'site-delete' && siteOwner()) deleteSite();
+    },
+  );
+  register(
+    'Copy and replicate shared resources',
+    [
+      ['Choose saved version and eligible destination', 'copy'],
+      ['No eligible destination', 'copy', 'no-destination'],
+      ['Capacity exceeded', 'copy', 'copy-capacity'],
+      ['Included file missing', 'copy', 'copy-missing'],
+      ['Changed selection', 'copy', 'copy-changed'],
+      ['Uncertain copy', 'copy', 'copy-unknown'],
+      ['Permission changed', 'copy', 'copy-denied'],
+      ['Independent imported snapshot', 'snapshot', 'snapshot-direct'],
+      ['Replicate Draft', 'replicate', 'replicate-direct'],
+      ['Replication failed', 'replicate', 'replicate-failed'],
+      ['Replication access changed', 'replicate', 'replicate-denied'],
+    ],
+    (page) => ({ copy, snapshot, replicate })[page](),
+  );
+})();
+
+</script>
+    <script src="P-O.1-workbench.js"></script>
+    <script>
+(() => {
+  const b = (label, route, cls = '') =>
+    '<button type="button" class="' + cls + '" data-destination="' + route + '">' + label + '</button>';
+  const btn = (id, label, cls = '') => '<button id="' + id + '" class="' + cls + '">' + label + '</button>';
+  const panel = (body) => '<section class="panel stack">' + body + '</section>';
+  const act = (...items) => '<div class="actions">' + items.join('') + '</div>';
+  const notice = (message) => '<div class="notice" role="status">' + message + '</div>';
+  const bind = (id, fn) => app.querySelector('#' + id)?.addEventListener('click', fn);
+  const accountName = () => state.accountName || state.user?.name || 'Alex Morgan';
+  const email = () => state.user?.email || 'alex@example.com';
+  const member = () => state.signedIn && !!state.activeOrg && state.memberships?.length !== 0;
+  const owner = () => member() && state.role === 'Owner' && scenario !== 'revoked-billing';
+  const organization = () =>
+    state.memberships.find((m) => m.id === state.activeOrg)?.name || 'Northstar Outfitters';
+  const runActive = () =>
+    !!state.runActive || (['closure-run', 'logout-active'].includes(scenario) && !state.accountRunStopped);
+  const prefList = [
+    ['support', 'Support replies and status changes'],
+    ['generation', 'Authorized generation outcomes'],
+    ['sites', 'Authorized Site updates'],
+  ];
+  const preferences = () => (state.accountPreferences ||= { support: true, generation: true, sites: true });
+  let verified = false,
+    notificationFilter = 'All',
+    checked = false;
+  function frame(title, description, body, back = 'account') {
+    app.innerHTML =
+      '<section class="workspace040 acct040">' +
+      (back ? '<p><a href="#' + back + '">← Back</a></p>' : '') +
+      heading(title, description) +
+      body +
+      '</section>';
+  }
+  function account() {
+    frame(
+      'Account',
+      'Manage your organization account and private preferences.',
+      '<div class="acct040-grid">' +
+        '<div class="stack">' +
+        panel(
+          '<div class="between"><h2>Your profile</h2>' +
+            b('Edit profile', 'account-profile') +
+            '</div><dl><dt>Name</dt><dd>' +
+            esc(accountName()) +
+            '</dd><dt>Email</dt><dd>' +
+            esc(email()) +
+            '</dd><dt>Verification</dt><dd><span class="badge">Verified</span></dd><dt>Account type</dt><dd>Organization</dd><dt>Sign-in method</dt><dd>Email and password</dd></dl>',
+        ) +
+        panel(
+          '<h2>Account security</h2><div class="between"><div><h3>Password</h3><p>Request a reset link at your verified email.</p></div>' +
+            btn('reset-pass', 'Reset password') +
+            '</div><div class="between"><div><h3>Notification preferences</h3><p>Manage optional updates and account messages.</p></div>' +
+            b('Preferences', 'notifications-preferences') +
+            '</div><div class="between"><div><h3>Session</h3><p>Sign out of this account.</p></div>' +
+            b('Sign out', 'account-logout') +
+            '</div>',
+        ) +
+        '</div><div class="stack">' +
+        panel(
+          '<h2>Memberships and access</h2>' +
+            (member()
+              ? '<p><strong>' +
+                esc(organization()) +
+                '</strong> · ' +
+                esc(state.role) +
+                ' (current)</p><p class="muted">Memberships and Site permissions determine the work you can access.</p>' +
+                act(b('My organizations', 'organizations'))
+              : notice('You are not currently a member of an organization.')),
+        ) +
+        panel(
+          '<h2>Usage and billing</h2>' +
+            (member() ? b('View authorized usage', 'usage') : '<p>No organization usage available.</p>') +
+            (owner() ? b('View organization billing', 'billing') : '') +
+            b('Account notifications', 'notifications'),
+        ) +
+        panel(
+          '<h2>Close account</h2><p>Permanently close your organization account after required checks.</p>' +
+            b('Close account', 'closure', 'danger'),
+        ) +
+        '</div></div>',
+      member() ? 'home' : '',
+    );
+    bind('reset-pass', () => toast('Reset link requested for the verified account email. Demo only.'));
+  }
+  function profile() {
+    const [first, ...last] = accountName().split(' ');
+    frame(
+      'Edit profile',
+      'Update your personal identity.',
+      panel(
+        '<form id="profile-form" class="stack"><label>First name (required)<input required name="first" autocomplete="given-name" value="' +
+          esc(first) +
+          '"></label><label>Last name (required)<input required name="last" autocomplete="family-name" value="' +
+          esc(last.join(' ')) +
+          '"></label><label>Email (read-only)<input readonly value="' +
+          esc(email()) +
+          '"></label><p class="muted">Your email, account type and verification are managed separately.</p><p id="profile-error" role="alert"></p>' +
+          act(b('Cancel', 'account'), '<button class="primary" type="submit">Save changes</button>') +
+          '</form>',
+      ),
+    );
+    app.querySelector('#profile-form').onsubmit = (e) => {
+      e.preventDefault();
+      const values = new FormData(e.target);
+      const first = values.get('first').trim(),
+        last = values.get('last').trim();
+      if (!first || !last) {
+        app.querySelector('#profile-error').textContent = 'Enter both names.';
+        return;
+      }
+      state.accountName = first + ' ' + last;
+      if (state.user) state.user.name = state.accountName;
+      toast('Profile saved.');
+      go('account');
+    };
+    const discard = (event) => {
+      const form = app.querySelector('#profile-form');
+      if (form.elements.first.value === first && form.elements.last.value === last.join(' ')) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const d = modal(
+        'Discard unsaved changes?',
+        '<p>Your saved profile will stay as it was.</p>' +
+          act(btn('profile-keep', 'Keep editing'), btn('profile-discard', 'Discard changes', 'danger')),
+      );
+      d.querySelector('#profile-keep').onclick = closeModal;
+      d.querySelector('#profile-discard').onclick = () => {
+        closeModal();
+        go('account');
+      };
+      d.querySelector('#profile-keep').focus();
+    };
+    app.querySelector('[data-destination=account]').addEventListener('click', discard);
+    app.querySelector('a[href="#account"]').addEventListener('click', discard);
+  }
+  function notificationPreferences() {
+    frame(
+      'Notification preferences',
+      'Choose optional in-app updates.',
+      panel(
+        prefList
+          .map(
+            ([key, label]) =>
+              '<label class="acct040-check"><input type="checkbox" data-pref="' +
+              key +
+              '"' +
+              (preferences()[key] ? ' checked' : '') +
+              '>' +
+              label +
+              '</label>',
+          )
+          .join('') +
+          notice(
+            'Verification, security, required retention messages and blocking task messages remain available.',
+          ) +
+          act(b('Cancel', 'account'), btn('save-prefs', 'Save preferences', 'primary')),
+      ),
+    );
+    bind('save-prefs', () => {
+      app.querySelectorAll('[data-pref]').forEach((i) => (preferences()[i.dataset.pref] = i.checked));
+      toast('Preferences saved.');
+      go('account');
+    });
+  }
+  const messages = [
+    {
+      id: 'security',
+      title: 'Account security update',
+      category: 'required',
+      time: 'Dec 22, 2026 at 9:18 AM',
+      destination: 'account',
+    },
+    {
+      id: 'support',
+      title: 'Customer Success replied',
+      category: 'support',
+      time: 'Dec 21, 2026 at 3:15 PM',
+      destination: 'help-requests',
+    },
+    {
+      id: 'generation',
+      title: 'Generation completed',
+      category: 'generation',
+      time: 'Dec 21, 2026 at 10:04 AM',
+      destination: 'sites',
+      scoped: true,
+    },
+  ];
+  function notifications() {
+    state.accountRead ||= {};
+    const visibleForScope = (n) =>
+      !n.scoped ||
+      (member() &&
+        organization() === 'Northstar Outfitters' &&
+        scenario !== 'notifications-revoked' &&
+        !!currentSite()?.access);
+    const all = messages.filter((n) => visibleForScope(n) && preferences()[n.category] !== false);
+    const list = all.filter((n) => notificationFilter === 'All' || !state.accountRead[n.id]);
+    frame(
+      'Notifications',
+      all.filter((n) => !state.accountRead[n.id]).length + ' unread · private account updates',
+      panel(
+        '<div class="between"><label>Show<select id="notification-filter"><option>All</option><option' +
+          (notificationFilter === 'Unread' ? ' selected' : '') +
+          '>Unread</option></select></label>' +
+          btn('mark-all', 'Mark all read') +
+          '</div>' +
+          (list.length
+            ? list
+                .map(
+                  (n) =>
+                    '<article class="acct040-message' +
+                    (!state.accountRead[n.id] ? ' unread' : '') +
+                    '"><div class="between"><div><strong>' +
+                    n.title +
+                    '</strong><p class="muted">' +
+                    n.time +
+                    ' · ' +
+                    (state.accountRead[n.id] ? 'Read' : 'Unread') +
+                    '</p></div><button data-open="' +
+                    n.id +
+                    '">Open</button></div><button data-read="' +
+                    n.id +
+                    '">' +
+                    (state.accountRead[n.id] ? 'Mark unread' : 'Mark read') +
+                    '</button></article>',
+                )
+                .join('')
+            : notice('You’re all caught up.')) +
+          b('Notification preferences', 'notifications-preferences'),
+      ),
+    );
+    app.querySelector('#notification-filter').onchange = (e) => {
+      notificationFilter = e.target.value;
+      notifications();
+    };
+    bind('mark-all', () => {
+      all.forEach((n) => (state.accountRead[n.id] = true));
+      notifications();
+    });
+    app.querySelectorAll('[data-read]').forEach(
+      (i) =>
+        (i.onclick = () => {
+          state.accountRead[i.dataset.read] = !state.accountRead[i.dataset.read];
+          notifications();
+        }),
+    );
+    app.querySelectorAll('[data-open]').forEach(
+      (i) =>
+        (i.onclick = () => {
+          const n = list.find((n) => n.id === i.dataset.open);
+          if (!visibleForScope(n)) {
+            toast('This update is no longer available.');
+            return notifications();
+          }
+          state.accountRead[n.id] = true;
+          go(n.destination);
+        }),
+    );
+  }
+  function usage() {
+    if (!member())
+      return frame(
+        'Usage unavailable',
+        'Current organization access is required.',
+        panel(b('Account', 'account')),
+      );
+    const level = { 'storage-80': 80, 'storage-90': 90, 'storage-100': 100 }[scenario] || 64;
+    frame(
+      'Usage',
+      organization() + ' · Authorized illustrative usage',
+      '<div class="acct040-grid">' +
+        panel(
+          '<h2>Storage</h2><div class="between"><strong class="acct040-value">' +
+            level +
+            '%</strong><span>of available allocation</span></div><progress max="100" value="' +
+            level +
+            '" aria-label="Storage used"></progress>' +
+            (level >= 80
+              ? notice(
+                  level === 100
+                    ? 'Storage full. New work requiring additional storage is blocked. Existing authorized datasets remain accessible.'
+                    : 'Storage is ' + level + '% full. Manage authorized datasets to free space.',
+                )
+              : '<p>Storage capacity is available.</p>') +
+            act(b('Manage Datasets', currentSite()?.access ? 'datasets' : 'sites')),
+        ) +
+        panel(
+          '<h2>Beta credits</h2><p>Credits represent nonmonetary generation capacity where eligible.</p><p class="muted">Availability is checked for the current request and authorization.</p><h2>Lifetime activity</h2><p>Authorized activity metrics remain distinct from retained storage.</p>',
+        ) +
+        '</div>' +
+        panel(
+          '<h2>Usage context</h2><p>Illustrative allocation states. Organization metering, entitlement, limits and commercial rates remain subject to approval.</p>' +
+            (owner() ? b('View billing', 'billing') : ''),
+        ),
+    );
+  }
+  function billing() {
+    if (!owner())
+      return frame(
+        'Billing unavailable',
+        'Only the current organization Owner can access this destination.',
+        panel(
+          notice('Your billing access is no longer available or you are not the current Owner.') +
+            b('Return to account', 'account'),
+        ),
+      );
+    frame(
+      'Billing',
+      organization() + ' · Current Owner',
+      panel(
+        '<h2>Organization billing</h2><dl><dt>Account</dt><dd>' +
+          esc(organization()) +
+          '</dd><dt>Eligibility</dt><dd>Current Owner</dd><dt>Billing plan and invoice details</dt><dd>Pending commercial definition</dd></dl>' +
+          notice(
+            'This is an illustrative Owner-only destination. Pricing, metering, payment and spending policies remain unresolved.',
+          ) +
+          act(b('View usage', 'usage'), b('Account', 'account')),
+      ),
+    );
+  }
+  function stopRun(next) {
+    const d = modal(
+      'Stop this generation?',
+      '<p>Stopping ends the current generation. A new generation would require a separately approved request.</p>' +
+        act(btn('keep-run', 'Keep running'), btn('cancel-run', 'Stop run', 'danger')),
+    );
+    d.querySelector('#keep-run').onclick = closeModal;
+    d.querySelector('#cancel-run').onclick = () => {
+      state.runActive = false;
+      state.runStatus = 'Cancelled';
+      state.accountRunStopped = true;
+      closeModal();
+      toast('Run cancellation confirmed.');
+      next();
+    };
+    d.querySelector('#keep-run').focus();
+  }
+  function doSignOut() {
+    state.signedIn = false;
+    state.preview = null;
+    state.accountRead = {};
+    verified = false;
+    window.clearHelpSession?.();
+    go('signed-out');
+    toast('Signed out.');
+  }
+  function logout() {
+    frame(
+      'Sign out',
+      'Review your current session.',
+      panel(
+        '<h2>' +
+          (runActive() ? 'A generation is still running' : 'Sign out of this session?') +
+          '</h2><p>' +
+          (runActive()
+            ? 'Finish the current generation or explicitly stop it before signing out.'
+            : 'Your saved and authorized work remains available after sign-in.') +
+          '</p>' +
+          act(
+            b(runActive() ? 'Return to run' : 'Cancel', runActive() ? 'run-progress' : 'account'),
+            btn('signout', runActive() ? 'Stop run and sign out' : 'Sign out', 'primary'),
+          ),
+      ),
+    );
+    bind('signout', () => (runActive() ? stopRun(doSignOut) : doSignOut()));
+  }
+  function requiresTransfer() {
+    return (
+      !state.accountClosed &&
+      !!((state.role === 'Owner' && member()) || state.memberships?.some((m) => m.role === 'Owner'))
+    );
+  }
+  function closure() {
+    frame(
+      'Close account',
+      'Verify your identity before account closure.',
+      panel(
+        '<h2>Verify identity</h2><p>Complete the illustrative reauthentication step.</p><form id="closure-form" class="stack"><label>Password (required)<input type="password" required autocomplete="current-password" name="password"></label>' +
+          act(
+            '<button type="button" data-destination="account">Cancel</button>',
+            '<button type="submit" class="primary">Verify identity</button>',
+          ) +
+          '</form>',
+      ),
+    );
+    app.querySelector('#closure-form').onsubmit = (e) => {
+      e.preventDefault();
+      e.target.reset();
+      verified = true;
+      go('closure-review');
+    };
+  }
+  function closureReview() {
+    if (!verified && !['closure-owner', 'closure-ready', 'closure-run', 'closure-unknown'].includes(scenario))
+      return closure();
+    if (runActive()) {
+      frame(
+        'Active generation',
+        'Finish or confirm cancellation before continuing account closure.',
+        panel(act(b('Return to run', 'run-progress'), btn('closure-stop', 'Stop run', 'danger'))),
+      );
+      return bind('closure-stop', () => stopRun(closureReview));
+    }
+    if (requiresTransfer()) {
+      return frame(
+        'Ownership transfer required',
+        'Resolve all Organization Owner responsibilities before account closure.',
+        panel(
+          '<h2>Current ownership</h2><p>' +
+            esc(organization()) +
+            ' · Owner</p><p>Each organization requires an accepted transfer to a current Member or Administrator. Review and complete ownership transfer before returning.</p>' +
+            act(b('Cancel', 'account'), '<a href="../wireframes/WF-039.html#transfer">Review ownership transfer</a>'),
+        ),
+      );
+    }
+    frame(
+      'Review account closure',
+      'Permanently close your organization account.',
+      panel(
+        '<h2>What will be deleted</h2><ul><li>Your account and private account profile</li><li>Personal account settings and applicable private account data</li><li>Your account access credentials</li></ul><p>Access ends immediately after confirmation. Applicable private data, backups and replicas are purged within 30 calendar days.</p><h2>What the organization keeps</h2><p>Organization Sites, configurations, datasets and contribution history remain. Each Site you manage passes to its longest-serving remaining Site member, or to the Organization Owner if no Site members remain.</p><label>Type DELETE to confirm<input id="closure-word" autocomplete="off"></label><p id="closure-error" role="alert"></p>' +
+          act(
+            b('Cancel', 'account'),
+            '<button id="closure-final" class="danger" disabled>Permanently close account</button>',
+          ),
+      ),
+    );
+    const word = app.querySelector('#closure-word'),
+      final = app.querySelector('#closure-final');
+    word.oninput = () => (final.disabled = word.value !== 'DELETE');
+    app.querySelector('[data-destination=account]').focus();
+    final.onclick = () => {
+      if (word.value !== 'DELETE' || runActive() || requiresTransfer()) return;
+      if (scenario === 'closure-unknown' && !checked) {
+        final.disabled = true;
+        word.disabled = true;
+        app.querySelector('#closure-error').textContent =
+          'Closure outcome could not be confirmed. Check the original attempt.';
+        final.insertAdjacentHTML('afterend', btn('closure-check', 'Check status', 'primary'));
+        return bind('closure-check', () => {
+          checked = true;
+          closureReview();
+          toast('Closure was not accepted. Confirm again to proceed.');
+        });
+      }
+      const d = modal(
+        'Confirm permanent closure',
+        '<p>Confirm closure of your account and the listed private data.</p>' +
+          act(btn('closure-cancel', 'Cancel'), btn('closure-accept', 'Close account', 'danger')),
+      );
+      d.querySelector('#closure-cancel').onclick = closeModal;
+      d.querySelector('#closure-accept').onclick = () => {
+        if (runActive() || requiresTransfer()) {
+          closeModal();
+          return closureReview();
+        }
+        state.accountClosed = true;
+        state.signedIn = false;
+        state.preview = null;
+        state.accountRead = {};
+        state.accountPreferences = {};
+        state.accountName = '';
+        state.accountNotifications = [];
+        state.activeOrg = null;
+        state.memberships = [];
+        verified = false;
+        window.clearHelpSession?.();
+        closeModal();
+        go('signed-out');
+      };
+      d.querySelector('#closure-cancel').focus();
+    };
+  }
+  function signedOut() {
+    frame(
+      state.accountClosed ? 'Account closure confirmed' : 'Signed out',
+      state.accountClosed ? 'Your account access has ended.' : 'Your session has ended.',
+      panel(
+        '<p>' +
+          (state.accountClosed
+            ? 'Applicable private data is scheduled for deletion within 30 calendar days.'
+            : 'Sign in to return to authorized work.') +
+          '</p>' +
+          act(
+            '<a href="../wireframes/WF-038.html#login">Sign in</a>',
+            b('Help', 'help'),
+            b('Report a security or privacy issue', 'help-report'),
+          ),
+      ),
+      null,
+    );
+  }
+  function retention() {
+    frame(
+      'Account inactivity and retention',
+      'Organization account exception remains under review.',
+      panel(
+        '<h2>Free-account retention</h2><p>For eligible inactive free accounts the required warning is sent on day 60, a reminder on day 83 and permanent deletion occurs on day 90.</p>' +
+          notice(
+            'Organization ownership and retention eligibility require resolution before this policy can apply to an organization account.',
+          ),
+      ),
+    );
+  }
+  function render(page) {
+    if (!state.signedIn && page !== 'signed-out') return signedOut();
+    const handlers = {
+      account,
+      'account-profile': profile,
+      'notifications-preferences': notificationPreferences,
+      notifications,
+      usage,
+      billing,
+      'account-logout': logout,
+      closure,
+      'closure-review': closureReview,
+      'signed-out': signedOut,
+      'account-retention': retention,
+    };
+    return (handlers[page] || account)();
+  }
+  register(
+    'Account and session',
+    [
+      ['Account', 'account'],
+      ['Edit profile', 'account-profile'],
+      ['Notification preferences', 'notifications-preferences'],
+      ['Notifications', 'notifications'],
+      ['Access loss on notification', 'notifications', 'notifications-revoked'],
+      ['Sign out', 'account-logout'],
+      ['Active run sign-out', 'account-logout', 'logout-active'],
+      ['Signed out', 'signed-out', 'guest'],
+    ],
+    render,
+  );
+  register(
+    'Usage, billing and closure',
+    [
+      ['Usage', 'usage'],
+      ['Storage at 80%', 'usage', 'storage-80'],
+      ['Storage at 90%', 'usage', 'storage-90'],
+      ['Full storage', 'usage', 'storage-100'],
+      ['Organization billing', 'billing'],
+      ['Revoked billing link', 'billing', 'revoked-billing'],
+      ['Verify identity', 'closure'],
+      ['Active generation before closure', 'closure-review', 'closure-run', 'member'],
+      ['Transfer prerequisite', 'closure-review', 'closure-owner'],
+      ['Closure review', 'closure-review', 'closure-ready', 'member'],
+      ['Uncertain closure', 'closure-review', 'closure-unknown', 'member'],
+      ['Retention eligibility', 'account-retention'],
+    ],
+    render,
+  );
+})();
+
+(function () {
+  const topics = ['Getting started', 'Workbench', 'Datasets', 'Sites', 'Usage'];
+  const categories = [
+    'Account access',
+    'Workbench',
+    'Generation',
+    'Datasets and downloads',
+    'Sites and permissions',
+    'Usage',
+    'Other',
+  ];
+  const statuses = ['Received', 'In progress', 'Awaiting your reply', 'Resolved', 'Closed'];
+  const warning = 'Leave out passwords, access codes, private links, customer records and file contents.';
+  const signed = () => state.signedIn && !scenario.startsWith('guest');
+  const authorizedReference = () =>
+    signed() &&
+    !!state.activeOrg &&
+    state.memberships?.length !== 0 &&
+    !!currentSite()?.access &&
+    scenario !== 'reference-revoked';
+  const accountEmail = () => state.user?.email || 'alex@example.com';
+  let draft = {},
+    verified = false,
+    reply = '',
+    status = 'Awaiting your reply',
+    query = '',
+    filter = 'All statuses',
+    attempt = 'support',
+    accepted = false,
+    scoped = false,
+    fixed = false;
+  const btn = (label, action, primary = false) =>
+    '<button type="button" class="' +
+    (primary ? 'primary' : '') +
+    '" data-help="' +
+    action +
+    '">' +
+    label +
+    '</button>';
+  const field = (label, name, type = 'text', required = false, value = '') =>
+    '<label>' +
+    label +
+    (required ? ' (required)' : '') +
+    '<input name="' +
+    name +
+    '" type="' +
+    type +
+    '" ' +
+    (required ? 'required' : '') +
+    ' value="' +
+    esc(value) +
+    '"></label>';
+  const select = (label, name, items, value) =>
+    '<label>' +
+    label +
+    '<select name="' +
+    name +
+    '">' +
+    items
+      .map((item) => '<option ' + (item === value ? 'selected' : '') + '>' + esc(item) + '</option>')
+      .join('') +
+    '</select></label>';
+  const area = (label, name, value = '') =>
+    '<label>' +
+    label +
+    ' (required)<textarea name="' +
+    name +
+    '" required rows="5">' +
+    esc(value) +
+    '</textarea></label>';
+  const actions = (...items) => '<div class="actions">' + items.join('') + '</div>';
+  const notice = (message) => '<div class="notice" role="status">' + message + '</div>';
+  const contacts = () =>
+    '<div class="panel"><h2>Contact us</h2><p>Choose the appropriate destination.</p>' +
+    actions(
+      btn('Get support', 'support', true),
+      signed() ? btn('Give feedback', 'feedback') : '',
+      btn('Report a security or privacy issue', 'report'),
+      btn(signed() ? 'My support requests' : 'Find your request', signed() ? 'help-requests' : 'help-find'),
+    ) +
+    '</div>';
+  const form = (body, label) =>
+    '<form id="help-form">' +
+    body +
+    '<p id="help-error" role="alert"></p>' +
+    actions(btn('Cancel', 'cancel'), '<button class="primary" type="submit">' + label + '</button>') +
+    '</form>';
+  const wrap = (title, desc, body) => {
+    app.innerHTML =
+      '<section class="workspace040 help040"><header class="intro"><h1 tabindex="-1">' +
+      title +
+      '</h1><p>' +
+      desc +
+      '</p></header>' +
+      body +
+      '</section>';
+  };
+  const panel = (body) => '<div class="panel">' + body + '</div>';
+  const navigate = (page) => go(page);
+  const destination = (kind) =>
+    kind === 'report'
+      ? 'Restricted CISO intake'
+      : kind === 'feedback'
+        ? 'Product feedback · COO'
+        : 'Customer Success';
+  const reset = () => {
+    draft = {};
+    reply = '';
+    accepted = false;
+  };
+  const choose = (key) => {
+    const next = () => {
+      reset();
+      if (key === 'cancelled') return safeReturn();
+      if (key === 'feedback' && !signed()) {
+        toast('Sign in to give feedback.');
+        return navigate('help');
+      }
+      navigate(key === 'support' && !signed() && !verified ? 'help-recovery' : 'help-' + key);
+    };
+    if (app.querySelector('textarea')?.value || draft.description) {
+      modal(
+        'Discard this draft?',
+        '<p>Your entered text will be cleared.</p>' +
+          actions(btn('Keep editing', 'discard-no'), btn('Discard draft', 'discard-yes', true)),
+      );
+      document.querySelector('[data-help="discard-no"]').onclick = closeModal;
+      document.querySelector('[data-help="discard-yes"]').onclick = () => {
+        closeModal();
+        next();
+      };
+    } else next();
+  };
+  const safeReturn = () => {
+    const target = state.helpReturn;
+    const allowed = signed()
+      ? ['home', 'sites', 'usage', 'billing', 'account', 'account-profile', 'switch-run']
+      : ['signed-out'];
+    navigate(allowed.includes(target) ? target : signed() ? 'home' : 'help');
+  };
+  function renderHelp(page) {
+    const activeScenario = scenario || '';
+    if (page === 'help-detail' && activeScenario === 'thread-denied') {
+      wrap(
+        'Request unavailable',
+        'Check the request reference or use the original verified account.',
+        contacts(),
+      );
+      return;
+    }
+    if (!signed() && page === 'help-requests') return navigate('help-find');
+    if (!signed() && page === 'help-recovery-verify' && !draft.email) draft.email = 'alex@example.com';
+    if (!signed() && page === 'help-review' && attempt === 'feedback') return navigate('help');
+    if (!signed() && page === 'help-review' && attempt === 'support' && (!verified || scoped))
+      return navigate('help-recovery');
+    if (!signed() && page === 'help-support' && scoped) return navigate('help-recovery');
+    if (!signed() && page === 'help-recovery') verified = false;
+    if (!state.seedStatus && ['resolved', 'closed'].includes(activeScenario)) {
+      status = activeScenario === 'resolved' ? 'Resolved' : 'Closed';
+      state.seedStatus = true;
+    }
+    const expired = activeScenario === 'guest-verify-expired' && !state.resent;
+    if (activeScenario === 'reference-revoked' && !state.referenceRemoved)
+      draft.reference = 'Dataset DS-1048';
+    if (['review-example', 'reference-revoked', 'send-failed'].includes(activeScenario) && !draft.description)
+      draft = {
+        category: 'Datasets and downloads',
+        subject: 'ZIP verification failed twice',
+        description: 'Retry verification showed the same error. I expected the ZIP to download.',
+        reference: draft.reference || 'None',
+      };
+    if (['reply-example', 'reply-unknown', 'reply-failed', 'reply-update'].includes(activeScenario) && !reply)
+      reply = 'Yes, verification failed twice.';
+    if (expired) verified = false;
+    let submit;
+    switch (page) {
+      case 'help':
+      case 'help-search': {
+        if (activeScenario === 'search-empty' && !query) query = 'unmatched query';
+        const results = topics.filter(
+          (t) =>
+            t.toLowerCase().includes(query.toLowerCase()) ||
+            (t === 'Datasets' && /zip|download|verification/i.test(query)),
+        );
+        const failure = activeScenario === 'search-error' && !fixed;
+        const content =
+          page === 'help-search'
+            ? failure
+              ? notice('Help could not be loaded.') + btn('Retry', 'retry')
+              : results.length
+                ? notice(results.length + ' matching topics') +
+                  '<div class="help-grid">' +
+                  results.map((t) => btn(t, 'topic-' + t)).join('') +
+                  '</div>'
+                : notice('No matching help. Try a shorter search or browse topics below.')
+            : '';
+        wrap(
+          'Help',
+          'Find guidance or contact the appropriate team.',
+          panel(
+            '<form id="help-form">' +
+              field('Search help', 'query', 'search', false, query) +
+              '<div>' +
+              btn('Search', 'search', true) +
+              '</div></form>' +
+              content +
+              '<h2>Browse help topics</h2><div class="help-grid">' +
+              topics.map((t) => btn(t, 'topic-' + t)).join('') +
+              '</div>',
+          ) + contacts(),
+        );
+        submit = (f) => {
+          query = f.elements.query.value;
+          navigate('help-search');
+        };
+        break;
+      }
+      case 'help-topic': {
+        const guidance = {
+          'Getting started': [
+            'Create your first configuration',
+            'Choose New Configuration, then start from a template, import a schema or describe your tables. Choose a Site where you have Edit or Owner access.',
+          ],
+          Workbench: [
+            'Resume a draft',
+            'Open Workbench and select Resume on your draft. Review the saved step and approve a version before generating data.',
+          ],
+          Datasets: [
+            'Download verification',
+            'If ZIP verification fails, retry from the original dataset. If Site access changed, ask the Site Owner to check your permissions.',
+          ],
+          Sites: [
+            'Open a shared Site',
+            'Choose Sites and follow the Site name. Check your access in the header. Only the Site Owner can change existing member access.',
+          ],
+          Usage: [
+            'Check available capacity',
+            'Open Usage from your account menu. Credits cover new generation. Downloading a saved ZIP does not use credits.',
+          ],
+        };
+        const topic = topics.includes(query) ? query : 'Datasets';
+        const [heading, text] = guidance[topic];
+        wrap(
+          topic,
+          'Guidance for the selected topic.',
+          panel(
+            '<h2>' +
+              heading +
+              '</h2><p>' +
+              text +
+              '</p>' +
+              actions(btn('Return to task', 'return'), btn('Back to Help', 'help')),
+          ) + contacts(),
+        );
+        break;
+      }
+      case 'help-recovery':
+      case 'help-find':
+        wrap(
+          page === 'help-find' ? 'Find your request' : 'Account access help',
+          'Verify a reachable reply address to proceed. Identification is limited to the selected support task.',
+          panel(
+            form(
+              (page === 'help-find' ? field('Request reference', 'reference', 'text', true) : '') +
+                field('Reply email', 'email', 'email', true, draft.email || '') +
+                notice('A single-use expiring link checks contactability.'),
+              'Send verification link',
+            ),
+          ) + contacts(),
+        );
+        submit = (f) => {
+          draft = { email: f.elements.email.value };
+          attempt = 'support';
+          verified = false;
+          state.supportRef = f.elements.reference?.value.trim();
+          scoped = page === 'help-find';
+          navigate('help-recovery-verify');
+        };
+        break;
+      case 'help-recovery-verify':
+        wrap(
+          'Check your email',
+          'If the details match, check your email for a verification link.',
+          panel(
+            notice(
+              expired
+                ? 'Your verification link expired. Resend or change address.'
+                : 'Open the single-use link to verify your reply address.',
+            ) +
+              actions(
+                btn('Resend', 'resend'),
+                btn('Change address', scoped ? 'help-find' : 'help-recovery'),
+                expired ? '' : btn('Preview verified link', 'verify', true),
+              ),
+          ) + contacts(),
+        );
+        break;
+      case 'help-support':
+      case 'help-feedback':
+      case 'help-report': {
+        const kind = page.slice(5);
+        if (attempt !== kind) draft = {};
+        attempt = kind;
+        if (kind === 'support' && !signed() && !verified) {
+          navigate('help-recovery');
+          return;
+        }
+        if (kind === 'feedback' && !signed()) {
+          navigate('help');
+          return;
+        }
+        let fields =
+          kind === 'support'
+            ? '<label>Verified reply email<input readonly value="' +
+              esc(signed() ? accountEmail() : draft.email || '') +
+              '"></label>' +
+              select(
+                'Category (required)',
+                'category',
+                signed() ? categories : ['Account access'],
+                draft.category || (signed() ? 'Datasets and downloads' : 'Account access'),
+              ) +
+              field('Subject', 'subject', 'text', true, draft.subject || '') +
+              area('Description', 'description', draft.description) +
+              '<p>Describe what happened, what you expected and what you tried.</p>'
+            : kind === 'feedback'
+              ? select('Category (required)', 'category', ['Idea', 'Usability', 'Other'], draft.category) +
+                field('Subject (optional)', 'subject', 'text', false, draft.subject || '') +
+                area('Message', 'description', draft.description) +
+                '<label><span><input type="checkbox" name="consent" style="width:auto" ' +
+                (draft.consent ? 'checked' : '') +
+                '> Customer Success may contact me about this feedback</span></label><p>The product team reviews suggestions. A response or roadmap change is not guaranteed.</p>'
+              : select(
+                  'Issue type (required)',
+                  'category',
+                  ['Unexpected access or exposure', 'Possible vulnerability', 'Privacy concern', 'Other'],
+                  draft.category,
+                ) +
+                area('Short description', 'description', draft.description) +
+                field('Feature name (optional)', 'feature', 'text', false, draft.feature || '') +
+                field('Approximate occurrence time (optional)', 'time', 'text', false, draft.time || '') +
+                field('Reply email (optional)', 'email', 'email', false, draft.email || '') +
+                '<p>If you omit contact details, you can check receipt only during this session.</p>';
+        if (kind === 'support' && authorizedReference())
+          fields +=
+            select(
+              'Related item (optional)',
+              'reference',
+              ['None', 'Dataset DS-1042', 'Run RN-1024'],
+              draft.reference,
+            ) + '<p>A reference provides no additional workspace access.</p>';
+        wrap(
+          kind === 'support'
+            ? '1 of 2 · Describe the issue'
+            : kind === 'feedback'
+              ? 'Give feedback'
+              : 'Report a security or privacy issue',
+          destination(kind),
+          panel(
+            notice(
+              kind === 'report'
+                ? 'Describe what you noticed without copying anyone’s records, passwords, links or file contents.'
+                : warning,
+            ) + form(fields, kind === 'support' ? 'Review request' : 'Review ' + kind),
+          ) + contacts(),
+        );
+        submit = (f) => {
+          const values = Object.fromEntries(new FormData(f));
+          if (!values.description?.trim() || (kind === 'support' && !values.subject?.trim())) {
+            document.querySelector('#help-error').textContent = 'Complete the required fields.';
+            f.querySelector('[name="description"]').focus();
+            return;
+          }
+          draft = { ...draft, ...values, consent: !!values.consent };
+          navigate('help-review');
+        };
+        break;
+      }
+      case 'help-review':
+        wrap(
+          '2 of 2 · Review and send',
+          'Review the complete content before submitting.',
+          panel(
+            '<dl><dt>Recipient</dt><dd>' +
+              destination(attempt) +
+              '</dd><dt>Reply address</dt><dd>' +
+              esc(
+                attempt === 'support'
+                  ? signed()
+                    ? accountEmail()
+                    : draft.email || ''
+                  : attempt === 'feedback'
+                    ? draft.consent
+                      ? accountEmail()
+                      : 'Not included'
+                    : draft.email || 'Not provided',
+              ) +
+              '</dd>' +
+              Object.entries(draft)
+                .filter(([k, v]) => v && !['email', 'consent'].includes(k))
+                .map(
+                  ([k, v]) =>
+                    '<dt>' + esc(k.charAt(0).toUpperCase() + k.slice(1)) + '</dt><dd>' + esc(v) + '</dd>',
+                )
+                .join('') +
+              '</dl>' +
+              actions(
+                btn('Edit', 'help-' + attempt),
+                btn('Cancel', 'cancel'),
+                btn('Send ' + (attempt === 'support' ? 'request' : attempt), 'send', true),
+              ),
+          ),
+        );
+        break;
+      case 'help-receipt':
+        if (activeScenario === 'received') accepted = true;
+        wrap(
+          accepted
+            ? attempt === 'support'
+              ? 'Support request received'
+              : attempt === 'feedback'
+                ? 'Feedback received'
+                : 'Security or privacy report received'
+            : 'We couldn’t confirm receipt',
+          accepted
+            ? 'Your submission was accepted by ' + destination(attempt) + '.'
+            : 'Check the original attempt before trying again.',
+          panel(
+            accepted
+              ? '<p><strong>' +
+                  (attempt === 'support' ? 'SR-K7M4Q' : attempt === 'feedback' ? 'FB-K7M4Q' : 'SP-K7M4Q') +
+                  '</strong></p><p>Dec 19, 2026 at 7:24 PM EST</p>' +
+                  actions(
+                    btn('Copy reference', 'copy'),
+                    ...(attempt === 'support' && signed() ? [btn('View request', 'help-detail')] : []),
+                    btn('Return to task', 'return'),
+                    btn('Back to Help', 'help'),
+                  )
+              : actions(
+                  btn('Check ' + (attempt === 'support' ? 'status' : 'receipt'), 'check', true),
+                  btn('Back to Help', 'help'),
+                ),
+          ),
+        );
+        break;
+      case 'help-requests':
+        wrap(
+          'My support requests',
+          'Requests you filed while signed in.',
+          panel(
+            select('Status filter', 'filter', ['All statuses', ...statuses], filter) +
+              (filter === 'All statuses' || filter === status
+                ? '<div class="thread"><strong>SR-K7M4Q · ZIP verification failed twice</strong><p>Datasets and downloads · ' +
+                  status +
+                  ' · Dec 19, 2026 · Unread</p>' +
+                  btn('View request', 'help-detail', true) +
+                  '</div>'
+                : notice('No matching requests.') + btn('Clear filter', 'clear-filter')) +
+              btn('Get support', 'support'),
+          ),
+        );
+        app.querySelector('select').onchange = (e) => {
+          filter = e.target.value;
+          renderHelp(page);
+        };
+        break;
+      case 'help-detail':
+        if (!signed() && !(scoped && verified)) {
+          navigate('help-find');
+          return;
+        }
+        wrap(
+          'Support request SR-K7M4Q',
+          status + ' · Last update Dec 19, 2026',
+          panel(
+            '<div class="thread"><strong>You · Dec 19, 7:24 PM</strong><p>' +
+              esc(state.sentIssue || 'ZIP verification failed twice.') +
+              '</p></div>' +
+              (state.sentIssue
+                ? ''
+                : '<div class="thread"><strong>Customer Success · Dec 19, 7:42 PM</strong><p>Did verification fail again after you selected Retry verification?</p></div>') +
+              (status === 'Resolved'
+                ? notice(
+                    'Customer Success suggests requesting a fresh ZIP from Datasets. Did that resolve the issue?',
+                  )
+                : '') +
+              (state.sentReply
+                ? '<div class="thread"><strong>You</strong><p>' + esc(state.sentReply) + '</p></div>'
+                : '') +
+              actions(
+                status === 'Closed'
+                  ? btn('Start a new request', 'support')
+                  : btn(status === 'Resolved' ? 'Still need help' : 'Reply', 'help-reply', true),
+                ...(status === 'Resolved' ? [btn('Confirm resolution', 'resolve')] : []),
+                btn('Back', signed() ? 'help-requests' : 'help'),
+              ),
+          ),
+        );
+        break;
+      case 'help-reply':
+        if (!signed() && !(scoped && verified)) {
+          navigate('help-find');
+          return;
+        }
+        wrap(
+          'Reply to SR-K7M4Q',
+          'Customer Success',
+          panel(notice(warning) + form(area('Reply', 'reply', reply), 'Review reply')),
+        );
+        submit = (f) => {
+          reply = f.elements.reply.value;
+          navigate('help-reply-review');
+        };
+        break;
+      case 'help-reply-review':
+        if (!signed() && !(scoped && verified)) {
+          navigate('help-find');
+          return;
+        }
+        wrap(
+          'Review reply',
+          'Customer Success · SR-K7M4Q',
+          panel(
+            '<p>' +
+              esc(reply) +
+              '</p>' +
+              actions(
+                btn('Edit', 'help-reply'),
+                btn('Cancel', 'help-detail'),
+                btn('Send reply', 'reply-send', true),
+              ),
+          ),
+        );
+        break;
+      default:
+        navigate('help');
+        return;
+    }
+    const f = app.querySelector('#help-form');
+    if (f && submit)
+      f.onsubmit = (e) => {
+        e.preventDefault();
+        submit(f);
+      };
+    app.querySelectorAll('[data-help]').forEach(
+      (b) =>
+        (b.onclick = () => {
+          const key = b.dataset.help;
+          if (['support', 'feedback', 'report'].includes(key)) return choose(key);
+          if (key.startsWith('topic-')) {
+            query = key.slice(6);
+            return navigate('help-topic');
+          }
+          if (key === 'search') {
+            f.requestSubmit();
+            return;
+          }
+          if (key === 'retry') {
+            fixed = true;
+            return renderHelp(page);
+          }
+          if (key === 'cancel') {
+            return choose('cancelled');
+          }
+          if (key === 'resend') {
+            state.resent = true;
+            renderHelp(page);
+            toast('Verification link requested.');
+            return;
+          }
+          if (key === 'verify') {
+            if (scoped && state.supportRef !== 'SR-K7M4Q') {
+              toast('Request unavailable. Check the reference and reply address.');
+              return navigate('help-find');
+            }
+            verified = true;
+            return navigate(scoped ? 'help-detail' : 'help-support');
+          }
+          if (key === 'return') {
+            reset();
+            return safeReturn();
+          }
+          if (key === 'copy') {
+            if (!navigator.clipboard?.writeText) { toast('Select the reference to copy it manually.'); return; }
+            navigator.clipboard
+              .writeText(
+                attempt === 'support' ? 'SR-K7M4Q' : attempt === 'feedback' ? 'FB-K7M4Q' : 'SP-K7M4Q',
+              )
+              .then(
+                () => toast('Reference copied'),
+                () => toast('Select the reference to copy it manually.'),
+              );
+            return;
+          }
+          if (key === 'send') {
+            if (
+              attempt === 'support' &&
+              draft.reference &&
+              draft.reference !== 'None' &&
+              !authorizedReference()
+            ) {
+              state.referenceRemoved = true;
+              draft.reference = 'None';
+              renderHelp(page);
+              app
+                .querySelector('.panel')
+                .insertAdjacentHTML(
+                  'afterbegin',
+                  notice('Access changed. The related item was removed. Review the request again.'),
+                );
+              return;
+            }
+            if (activeScenario === 'send-failed' && !state.sendFailed) {
+              state.sendFailed = true;
+              toast('Request not sent. Review your text and try again.');
+              return;
+            }
+            b.disabled = true;
+            b.textContent = 'Sending…';
+            setTimeout(() => {
+              if (!b.isConnected) return;
+              if (attempt === 'support') {
+                state.sentIssue = draft.description;
+                status = 'Received';
+              }
+              accepted = scenario !== 'send-unknown';
+              navigate('help-receipt');
+            }, 350);
+            return;
+          }
+          if (key === 'check') {
+            if (!signed() && attempt === 'support') {
+              verified = false;
+              scoped = true;
+              navigate('help-find');
+              return;
+            }
+            accepted = true;
+            return renderHelp(page);
+          }
+          if (key === 'clear-filter') {
+            filter = 'All statuses';
+            return renderHelp(page);
+          }
+          if (key === 'resolve') {
+            status = 'Closed';
+            return renderHelp(page);
+          }
+          if (key === 'reply-send') {
+            if (!state.replyChecked) {
+              state.replyChecked = true;
+              if (activeScenario === 'reply-failed') {
+                toast('Reply not sent. Your message is saved here.');
+                return;
+              }
+              if (activeScenario === 'reply-update') {
+                app
+                  .querySelector('.panel')
+                  .insertAdjacentHTML(
+                    'afterbegin',
+                    notice(
+                      'New reply from Customer Success · Please confirm you used the latest ZIP link. Review your answer again.',
+                    ),
+                  );
+                return;
+              }
+              if (activeScenario === 'reply-unknown') {
+                b.textContent = 'Check status';
+                b.insertAdjacentHTML(
+                  'beforebegin',
+                  notice('Delivery is uncertain. Check this reply before retrying.'),
+                );
+                return;
+              }
+            }
+            state.sentReply = reply;
+            reply = '';
+            status = 'In progress';
+            return navigate('help-detail');
+          }
+          navigate(key);
+        }),
+    );
+  }
+  window.clearHelpSession = () => {
+    reset();
+    verified = false;
+    scoped = false;
+    query = '';
+    state.sentReply = state.sentIssue = state.supportRef = null;
+  };
+  window.renderHelp = renderHelp;
+  register(
+    'Help and support',
+    [
+      ['Help', 'help'],
+      ['Search results', 'help-search'],
+      ['No results', 'help-search', 'search-empty'],
+      ['Search unavailable', 'help-search', 'search-error'],
+      ['Help topic', 'help-topic'],
+      ['Signed-out Help', 'help', 'guest-help'],
+      ['Account access', 'help-recovery', 'guest-recovery'],
+      ['Verify reply address', 'help-recovery-verify', 'guest-verify'],
+      ['Expired verification', 'help-recovery-verify', 'guest-verify-expired'],
+      ['Describe issue', 'help-support'],
+      ['Review request', 'help-review', 'review-example'],
+      ['Request received', 'help-receipt', 'received'],
+      ['Unknown submission status', 'help-receipt', 'send-unknown'],
+      ['Request rejected', 'help-review', 'send-failed'],
+      ['Related item removed', 'help-review', 'reference-revoked'],
+      ['Request unavailable', 'help-detail', 'thread-denied'],
+      ['Reply failed', 'help-reply-review', 'reply-failed'],
+      ['Update during review', 'help-reply-review', 'reply-update'],
+      ['Check reply status', 'help-reply-review', 'reply-unknown'],
+      ['My support requests', 'help-requests'],
+      ['Find your request', 'help-find', 'guest-find'],
+      ['Request details', 'help-detail'],
+      ['Resolved request', 'help-detail', 'resolved'],
+      ['Closed request', 'help-detail', 'closed'],
+      ['Reply', 'help-reply'],
+      ['Review reply', 'help-reply-review', 'reply-example'],
+      ['Feedback', 'help-feedback'],
+      ['Security or privacy report', 'help-report'],
+      ['Signed-out security report', 'help-report', 'guest-report'],
+    ],
+    renderHelp,
+  );
+})();
+
+</script>
+    
+<script>
+/* A.2: shared orientation and accessible state navigation. No permission or routing changes. */
+(() => {
+  const main = document.getElementById('app');
+  const crumb = document.getElementById('crumb');
+  const help = document.querySelector('#rail .help');
+  crumb.setAttribute('role','navigation');
+  crumb.setAttribute('aria-label','Current location');
+  const update = () => {
+    const page = state.page;
+    const heading = main.querySelector('h1');
+    if (heading) {
+      if (!heading.id) heading.id = 'ux-page-heading';
+      main.setAttribute('aria-labelledby',heading.id);
+      const title = heading.textContent.trim();
+      if (title) document.title = title + ' · P-O.5 · dataConfig';
+    } else main.removeAttribute('aria-labelledby');
+    const last = crumb.lastElementChild;
+    if (last && !last.classList.contains('slash')) last.setAttribute('aria-current','page');
+    else if (crumb.lastChild && crumb.lastChild.nodeType === 3) {
+      const current = document.createElement('span');
+      current.textContent = crumb.lastChild.textContent;
+      current.setAttribute('aria-current','page');
+      crumb.lastChild.replaceWith(current);
+    }
+    if (help) {
+      if (page && page.startsWith('help')) help.setAttribute('aria-current','page');
+      else help.removeAttribute('aria-current');
+    }
+    document.querySelectorAll('#account [data-destination]').forEach(b => {
+      const dest = b.dataset.destination;
+      const active = dest === page || (dest === 'help' && page?.startsWith('help'));
+      if (active) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
+    });
+    if (page === 'states' && !main.querySelector('#ux-state-search')) {
+      const groups = main.querySelector('.state-groups');
+      if (groups) {
+        const label = document.createElement('label');
+        label.id = 'ux-state-search-label';
+        label.textContent = 'Find a prototype example';
+        const input = document.createElement('input');
+        input.id = 'ux-state-search'; input.type = 'search'; input.placeholder = 'Search example names';
+        label.append(input);
+        const status = document.createElement('p');
+        status.setAttribute('role','status');
+        groups.before(label,status);
+        const links = [...groups.querySelectorAll('a')];
+        const filter = () => {
+          const q = input.value.trim().toLowerCase();
+          let count = 0;
+          links.forEach(a => { const match = a.textContent.toLowerCase().includes(q); a.style.display = match ? '' : 'none'; if(match) count++; });
+          status.textContent = count ? count + ' matching examples' : 'No matching examples. Clear or change your search.';
+        };
+        input.addEventListener('input',filter); filter();
+      }
+    }
+  };
+  const original = refresh;
+  refresh = function() { original(); update(); };
+  document.addEventListener('input', e => {
+    const field = e.target;
+    if (field.matches('input,select,textarea') && field.getAttribute('aria-invalid') === 'true') field.removeAttribute('aria-invalid');
+  });
+})();
+</script>
+<script>refresh();</script>
+</body>
+</html>
