@@ -18,7 +18,20 @@ Complete. IR-O01 resolved at source level.
 - No partial dataset on cancellation
 - Separate runs unaffected (terminatedRun keyed to runNumber)
 
-## Outstanding V9 checks
+## Final IR-O01 correction (post-f1ce73e)
+- New runs reset terminatedRun/terminatedStatus in run-review start handler.
+- Termination idempotent per run; cross-status transitions blocked.
+- Validated statuses only.
+
+## Focused logic review results
+- Completed→Completed: idempotent, no duplicate dataset.
+- Completed→Cancelled: blocked, remains Completed.
+- Cancelled→Completed: blocked, remains Cancelled.
+- Cancelled→Cancelled: idempotent.
+- Repeated same run: no duplicate.
+- Invalid status: returns null, no state change.
+- Distinct runs: new runNumber resets termination state.
+
 - Browser/rendered verification deferred.
 
 ## Remaining independent review findings

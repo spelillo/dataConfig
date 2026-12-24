@@ -665,9 +665,11 @@
         if (blocked || !$('wb-run-approve').checked || state.runActive) return;
         if (s.checked) s.runNumber++;
         s.request = { version: s.ready, rows: s.count + 70000, threshold: s.thresholds[s.ready] };
-        s.phase = 'Queued';
-        s.checked = false;
-        s.runFormat = $('wb-run-format').value;
+         s.phase = 'Queued';
+         s.checked = false;
+         s.terminatedRun = null;
+         s.terminatedStatus = null;
+         s.runFormat = $('wb-run-format').value;
         s.seed = Number($('wb-run-seed').value);
         state.runActive = true;
         state.runSite = state.activeSite;
