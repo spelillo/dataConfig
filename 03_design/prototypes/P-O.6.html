@@ -131,6 +131,10 @@ document.getElementById('collapse').onclick = (e) => {
     <script>
 const app = document.getElementById('app');
 const sheet = document.getElementById('sheet');
+let profileDirty = false;
+let navigationBypass = false;
+let lastHash = location.hash;
+let discardPromptOpen = false;
 function esc(v){ return String(v).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 const groups = [],
   routes = new Map(),
@@ -293,7 +297,7 @@ const accountRoutes =
 function isScoped(route) {
   return !accountRoutes.test(route);
 }
-function go(route) {
+function goRaw(route) {
   if (
     route.startsWith('help') &&
     state.page &&
@@ -308,6 +312,41 @@ function go(route) {
     route = 'site/' + state.activeSite + '/' + route;
   if (location.hash === '#' + route) refresh();
   else location.hash = route;
+}
+function showDiscardModal(route) {
+  discardPromptOpen = true;
+  const d = modal(
+    'Discard unsaved changes?',
+    '<p>Your profile will stay as it was.</p><div class="actions"><button id="discard-keep">Keep editing</button><button id="discard-discard" class="danger">Discard changes</button></div>',
+  );
+  const keep = d.querySelector('#discard-keep');
+  const discard = d.querySelector('#discard-discard');
+  keep.onclick = () => {
+    closeModal();
+    discardPromptOpen = false;
+    lastHash = location.hash;
+    keep.focus();
+  };
+  discard.onclick = () => {
+    closeModal();
+    discardPromptOpen = false;
+    profileDirty = false;
+    lastHash = '#' + route;
+    goRaw(route);
+  };
+  keep.focus();
+}
+function go(route) {
+  if (navigationBypass) {
+    navigationBypass = false;
+    goRaw(route);
+    return;
+  }
+  if (profileDirty && route !== state.page && !discardPromptOpen) {
+    showDiscardModal(route);
+    return;
+  }
+  goRaw(route);
 }
 function enterSite(id, route = 'overview') {
   go('site/' + id + '/' + route);
@@ -509,10 +548,59 @@ document.addEventListener('click', (event) => {
   go(target.dataset.destination);
 });
 window.addEventListener('hashchange', () => {
+  if (profileDirty && !navigationBypass && location.hash !== lastHash) {
+    discardPromptOpen = true;
+    const d = modal(
+      'Discard unsaved changes?',
+      '<p>Your profile will stay as it was.</p><div class="actions"><button id="hash-keep">Keep editing</button><button id="hash-discard" class="danger">Discard changes</button></div>',
+    );
+    const keep = d.querySelector('#hash-keep');
+    const discard = d.querySelector('#hash-discard');
+    keep.onclick = () => {
+      closeModal();
+      discardPromptOpen = false;
+      history.replaceState(null, '', lastHash);
+      keep.focus();
+    };
+    discard.onclick = () => {
+      closeModal();
+      discardPromptOpen = false;
+      profileDirty = false;
+      navigationBypass = true;
+      lastHash = location.hash;
+      refresh();
+      if (!sheet.open && !app.contains(document.activeElement)) app.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    };
+    keep.focus();
+    return;
+  }
+  navigationBypass = false;
+  lastHash = location.hash;
   refresh();
   if (!sheet.open && !app.contains(document.activeElement)) app.focus({ preventScroll: true });
   window.scrollTo(0, 0);
 });
+window.addEventListener('beforeunload', (event) => {
+  if (profileDirty && !discardPromptOpen) {
+    event.preventDefault();
+    event.returnValue = '';
+  }
+});
+document.addEventListener(
+  'input',
+  (event) => {
+    if (event.target.closest?.('#profile-form')) profileDirty = true;
+  },
+  true,
+);
+document.addEventListener(
+  'change',
+  (event) => {
+    if (event.target.closest?.('#profile-form')) profileDirty = true;
+  },
+  true,
+);
 function organizations040() {
   view040(
     'My organizations',
@@ -1836,6 +1924,7 @@ window.closeModal = closeModal;
     bind('reset-pass', () => toast('Reset link requested for the verified account email. Demo only.'));
   }
   function profile() {
+    profileDirty = false;
     const [first, ...last] = accountName().split(' ');
     frame(
       'Edit profile',
@@ -1880,6 +1969,7 @@ window.closeModal = closeModal;
       }
       state.accountName = first + ' ' + last;
       if (state.user) state.user.name = state.accountName;
+      profileDirty = false;
       toast('Profile saved.');
       go('account');
     };  }
@@ -2087,11 +2177,12 @@ window.closeModal = closeModal;
     );
     d.querySelector('#keep-run').onclick = closeModal;
     d.querySelector('#cancel-run').onclick = () => {
+      const result = window.wb040Terminate?.('Cancelled');
       state.runActive = false;
-      state.runStatus = 'Cancelled';
+      state.runStatus = result === 'Completed' ? 'Completed' : 'Cancelled';
       state.accountRunStopped = true;
       closeModal();
-      toast('Run cancellation confirmed.');
+      toast(result === 'Completed' ? 'Run was already completed.' : 'Run cancellation confirmed.');
       next();
     };
     d.querySelector('#keep-run').focus();
@@ -3274,308 +3365,10 @@ window.closeModal = closeModal;
   document.addEventListener('input', clearOnEdit, true);
   document.addEventListener('change', clearOnEdit, true);
 
-  /* Keep profile edits from being discarded through shell navigation without confirmation. */
-  const profileFields = () => {
-    const form = main.querySelector('#profile-form');
-    if (!form) return null;
-    const saved = state.accountName || state.user?.name || 'Alex Morgan';
-    const [first, ...last] = saved.split(' ');
-    return {
-      form,
-      first,
-      last: last.join(' '),
-      dirty: form.elements.first.value !== first || form.elements.last.value !== last.join(' '),
-    };
-  };
-  document.addEventListener(
-    'click',
-    (e) => {
-      const info = profileFields();
-      if (!info || !info.dirty || e.target.closest('#sheet') || e.target.closest('.skip')) return;
-      const target = e.target.closest('[data-destination], a[href]');
-      if (!target) return;
-      if (target.hasAttribute('download') || target.getAttribute('target') === '_blank') return;
-      const destination = target.dataset?.destination || null;
-      const href = target.getAttribute('href') || '';
-      if (href === '#app') return;
-      const route = destination || (href.startsWith('#') && href.length > 1 ? href.slice(1) : null);
-      const external = !destination && href && !href.startsWith('#');
-      if (!route && !external) return;
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      const d = modal(
-        'Discard unsaved changes?',
-        '<p>Your saved profile will stay as it was.</p><div class="actions"><button id="profile-keep-global">Keep editing</button><button id="profile-discard-global" class="danger">Discard changes</button></div>',
-      );
-      d.querySelector('#profile-keep-global').onclick = closeModal;
-      d.querySelector('#profile-keep-global').focus();
-      d.querySelector('#profile-discard-global').onclick = () => {
-        closeModal();
-        if (external) location.href = href;
-        else go(route);
-      };
-    },
-    true,
-  );
 
-  const showFieldError = (field, message, id) => {
-    if (!field) return;
-    let error = document.getElementById(id);
-    if (!error) {
-      error = document.createElement('p');
-      error.id = id;
-      error.className = 'inline-error';
-      error.setAttribute('role', 'alert');
-      const label = field.closest('label');
-      if (label) label.insertAdjacentElement('afterend', error);
-      else field.insertAdjacentElement('afterend', error);
-    }
-    error.hidden = false;
-    error.textContent = message;
-    error.tabIndex = -1;
-    field.setAttribute('aria-invalid', 'true');
-    const ids = new Set((field.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean));
-    ids.add(id);
-    field.setAttribute('aria-describedby', [...ids].join(' '));
-    if (document.activeElement !== field) field.focus();
-  };
-
-  /* Loaded workbench module: validate before its toast-only handlers and preserve focus. */
-  document.addEventListener(
-    'click',
-    (e) => {
-      const replicaSave = e.target.closest('#wb-replica-save');
-      if (replicaSave) {
-        const input = document.getElementById('wb-replica-name');
-        if (input && !input.value.trim()) {
-          e.preventDefault();
-          e.stopImmediatePropagation();
-          showFieldError(input, 'Enter a configuration name.', 'wb-replica-error');
-        }
-        return;
-      }
-      const add = e.target.closest('#wb-add');
-      if (add) {
-        const input = document.getElementById('wb-field');
-        if (!input) return;
-        const value = input.value.trim();
-        const duplicate =
-          value &&
-          [...main.querySelectorAll('.wb040 tbody tr td:first-child')].some(
-            (cell) => cell.textContent.trim() === value,
-          );
-        if (!value || duplicate) {
-          e.preventDefault();
-          e.stopImmediatePropagation();
-          showFieldError(input, value ? 'Enter a unique field name.' : 'Enter a field name.', 'wb-field-error');
-        }
-      }
-    },
-    true,
-  );
-
-  /* Loaded workbench numeric fields: stop invalid values from silently reverting or going stale. */
-  const wbFieldRules = {
-    'wb-threshold': (value) => (value !== '' && Number(value) >= 0 ? '' : 'Enter a subtotal of 0 or more.'),
-    'wb-replica-threshold': (value) => (value !== '' && Number(value) >= 0 ? '' : 'Enter a subtotal of 0 or more.'),
-    'wb-count': (value) =>
-      value !== '' && Number.isInteger(Number(value)) && Number(value) >= 1
-        ? ''
-        : 'Enter a whole row count of 1 or more.',
-    'wb-seed': (value) => (value !== '' && Number.isFinite(Number(value)) ? '' : 'Enter a numeric seed.'),
-    'wb-run-seed': (value) => (value !== '' && Number.isFinite(Number(value)) ? '' : 'Enter a numeric seed.'),
-  };
-  const validateWbField = (event) => {
-    const field = event.target;
-    if (!field || !field.id || !wbFieldRules[field.id]) return;
-    const message = wbFieldRules[field.id](field.value.trim());
-    if (message) {
-      if (field.id !== 'wb-run-seed') event.stopImmediatePropagation();
-      showFieldError(field, message, field.id + '-error');
-    }
-  };
-  document.addEventListener('input', validateWbField, true);
-  document.addEventListener('change', validateWbField, true);
-
-  /* Block save/start actions while any governing field is invalid. */
-  document.addEventListener(
-    'click',
-    (e) => {
-      const trigger = e.target.closest('#wb-save, #wb-replica-save, #wb-start-run');
-      if (!trigger) return;
-      const ids =
-        trigger.id === 'wb-save'
-          ? ['wb-threshold', 'wb-count', 'wb-seed']
-          : trigger.id === 'wb-replica-save'
-            ? ['wb-replica-threshold']
-            : ['wb-run-seed'];
-      for (const id of ids) {
-        const field = document.getElementById(id);
-        if (!field || field.disabled || !wbFieldRules[id]) continue;
-        const message = wbFieldRules[id](field.value.trim());
-        if (message) {
-          e.preventDefault();
-          e.stopImmediatePropagation();
-          showFieldError(field, message, id + '-error');
-          return;
-        }
-      }
-    },
-    true,
-  );
-
-  /* Loaded workbench deletion: replace toast-only block with an explicit recovery dialog. */
-  document.addEventListener(
-    'click',
-    (e) => {
-      const deleteTrigger = e.target.closest('#wb-delete-config, #wb-delete-dataset, [id^="wb-del-"]');
-      if (!deleteTrigger || !state.runActive) return;
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      const d = modal(
-        'Generation in progress',
-        '<p>An active generation run blocks deletion. Finish the run or confirm cancellation before deleting. Your saved configuration and data remain available.</p><div class="actions"><button id="wb-del-keep">Keep working</button><button class="primary" id="wb-del-run">Return to run</button></div>',
-      );
-      d.querySelector('#wb-del-keep').onclick = closeModal;
-      d.querySelector('#wb-del-keep').focus();
-      d.querySelector('#wb-del-run').onclick = () => {
-        closeModal();
-        go('run-progress');
-      };
-    },
-    true,
-  );
-
-  document.addEventListener(
-    'click',
-    (e) => {
-      const tableTab = e.target.closest('[id^="wb-table-"]');
-      if (tableTab) {
-        const id = tableTab.id;
-        setTimeout(() => document.getElementById(id)?.focus({ preventScroll: true }), 0);
-        return;
-      }
-      if (e.target.closest('#wb-preview-rows')) {
-        setTimeout(() => {
-          const previewHeading = main.querySelector('#wb-preview-result h3');
-          if (previewHeading) {
-            previewHeading.tabIndex = -1;
-            previewHeading.focus({ preventScroll: true });
-          }
-        }, 0);
-        return;
-      }
-      if (e.target.closest('#wb-close-preview')) {
-        setTimeout(() => document.getElementById('wb-preview-rows')?.focus({ preventScroll: true }), 0);
-        return;
-      }
-      if (e.target.closest('#wb-add')) {
-        setTimeout(() => document.getElementById('wb-field')?.focus({ preventScroll: true }), 0);
-        return;
-      }
-      if (e.target.closest('#wb-archive, #wb-delete-confirm, #wb-next, [id^="wb-phase-"], #wb-stop')) {
-        setTimeout(() => {
-          const heading = main.querySelector('h1');
-          if (!heading) return;
-          if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
-          heading.focus({ preventScroll: true });
-        }, 0);
-      }
-    },
-    false,
-  );
-
-  const bindEnter = (inputId, targetId) => {
-    const input = document.getElementById(inputId);
-    if (!input || input.dataset.a3Enter) return;
-    input.dataset.a3Enter = '1';
-    input.addEventListener('keydown', (e) => {
-      if (e.key !== 'Enter') return;
-      const target = document.getElementById(targetId);
-      if (target && !target.disabled) {
-        e.preventDefault();
-        target.click();
-      }
-    });
-  };
-
-  const decorate = () => {
-    const wbError = document.getElementById('wb-error');
-    const wbName = document.getElementById('wb-name');
-    if (wbError && wbName && wbError.textContent.trim() && !wbError.dataset.a3Linked) {
-      wbError.dataset.a3Linked = '1';
-      wbError.hidden = false;
-      wbError.tabIndex = -1;
-      wbName.setAttribute('aria-invalid', 'true');
-      wbName.setAttribute(
-        'aria-describedby',
-        [...new Set((wbName.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean).concat('wb-error'))].join(' '),
-      );
-      wbName.focus({ preventScroll: true });
-    }
-    const deleteStatus = document.getElementById('wb-delete-status');
-    if (deleteStatus && deleteStatus.textContent.trim()) {
-      const statusText = deleteStatus.textContent.trim();
-      deleteStatus.setAttribute('role', 'alert');
-      if (deleteStatus.dataset.a3Message !== statusText) {
-        deleteStatus.dataset.a3Message = statusText;
-        const sheetEl = document.getElementById('sheet');
-        const confirm = document.getElementById('wb-delete-confirm');
-        const cancel = document.getElementById('wb-delete-cancel');
-        if (cancel) cancel.setAttribute('aria-describedby', 'wb-delete-status');
-        if (statusText.includes('Outcome unknown') && sheetEl?.querySelector('#wb-delete-check') === null) {
-          const check = document.createElement('button');
-          check.type = 'button';
-          check.id = 'wb-delete-check';
-          check.className = 'primary';
-          check.textContent = 'Check status';
-          check.setAttribute('aria-describedby', 'wb-delete-status');
-          confirm?.before(check);
-          check.onclick = () => {
-            deleteStatus.textContent = 'Confirmed that nothing was deleted. Review before confirming again.';
-            if (confirm) confirm.disabled = false;
-            check.remove();
-            confirm?.focus();
-          };
-          check.focus({ preventScroll: true });
-        } else if (statusText.includes('Active run blocks') && sheetEl?.querySelector('#wb-delete-run') === null) {
-          const back = document.createElement('button');
-          back.type = 'button';
-          back.id = 'wb-delete-run';
-          back.className = 'primary';
-          back.textContent = 'Return to run';
-          back.setAttribute('aria-describedby', 'wb-delete-status');
-          confirm?.before(back);
-          back.onclick = () => {
-            closeModal();
-            go('run-progress');
-          };
-          back.focus({ preventScroll: true });
-        }
-      }
-    }
-    const search = document.getElementById('wb-inventory-search');
-    if (search && !search.dataset.a3Bound) {
-      search.dataset.a3Bound = '1';
-      const message = document.createElement('p');
-      message.id = 'wb-inventory-no-results';
-      message.setAttribute('role', 'status');
-      message.hidden = true;
-      message.textContent = 'No matching items. Clear or change your search.';
-      const host = search.closest('.wb-filter') || search;
-      host.insertAdjacentElement('afterend', message);
-      search.addEventListener('input', () => {
-        const visible = [...main.querySelectorAll('.wb040 tbody tr')].some((row) => !row.hidden);
-        message.hidden = visible;
-      });
-    }
-    bindEnter('wb-name', 'wb-create');
-    bindEnter('wb-replica-name', 'wb-replica-save');
-    bindEnter('wb-field', 'wb-add');
-    bindEnter('wb-delete-word', 'wb-delete-confirm');
-  };
-  new MutationObserver(decorate).observe(document.body, { childList: true, subtree: true });
-  decorate();
+  /* Shared form recovery and profile navigation guard. The V6 Workbench behavior
+     (validation, save/start blocking, decoration, Enter and focus) lives in
+     P-O.6-workbench.js to avoid duplicate listeners against the loaded module. */
 })();
 </script>
 <script>refresh();</script>

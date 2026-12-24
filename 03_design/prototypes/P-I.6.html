@@ -1522,10 +1522,6 @@ window.closeModal = closeModal;
   };
   const original = refresh;
   refresh = function() { original(); update(); };
-  document.addEventListener('input', e => {
-    const field = e.target;
-    if (field.matches('input,select,textarea') && field.getAttribute('aria-invalid') === 'true') field.removeAttribute('aria-invalid');
-  });
 })();
 </script>
 <script>
@@ -1586,9 +1582,10 @@ window.closeModal = closeModal;
       clearVisibleError('help-error');
       return;
     }
-    if (field.id === 'acct-first' || field.id === 'acct-last')
-      clearVisibleError('acct-profile-error');
-    else if (field.id === 'acct-verify-password') clearVisibleError('acct-verify-error');
+    if (field.id === 'acct-first' || field.id === 'acct-last') {
+      const other = field.id === 'acct-first' ? app.querySelector('#acct-last') : app.querySelector('#acct-first');
+      if (field.value.trim() && other?.value.trim()) clearVisibleError('acct-profile-error');
+    } else if (field.id === 'acct-verify-password') clearVisibleError('acct-verify-error');
     else if (field.id === 'acct-delete-word') clearVisibleError('acct-close-error');
   });
   document.addEventListener('keydown', (e) => {
@@ -1608,18 +1605,20 @@ window.closeModal = closeModal;
       if (helpKey === 'clear-filter') app.querySelector('select[name="filter"]')?.focus();
       else app.querySelector('.help037 h1')?.focus();
     }
-    if (helpKey === 'copy' && !navigator.clipboard)
+    if (helpKey === 'copy' && !navigator.clipboard) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
       toast('Select the reference to copy it manually.');
+    }
     if (target.dataset?.readMsg) {
       const id = target.dataset.readMsg;
       const next = app.querySelector('[data-read-msg="' + id + '"]');
-      if (next) next.focus();
-      else app.querySelector('#acct-notification-filter')?.focus();
+      setTimeout(() => (next ? next.focus() : app.querySelector('#acct-notification-filter')?.focus()), 0);
     } else if (target.id === 'acct-mark-all' || target.id === 'acct-notify-retry') {
-      app.querySelector('#acct-notification-filter')?.focus();
+      setTimeout(() => app.querySelector('#acct-notification-filter')?.focus(), 0);
     } else if (target.dataset?.openMsg) {
       if (!app.querySelector('[data-open-msg="' + target.dataset.openMsg + '"]'))
-        app.querySelector('#acct-notification-filter')?.focus();
+        setTimeout(() => app.querySelector('#acct-notification-filter')?.focus(), 0);
     }
     if (target.id === 'acct-profile-save') {
       const err = app.querySelector('#acct-profile-error');

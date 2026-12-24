@@ -74,6 +74,8 @@
          checked: false,
          terminatedRun: null,
          terminatedStatus: null,
+         completedRun: null,
+         completedStatus: null,
       });
     return stores.get(key);
   };
@@ -663,12 +665,16 @@
       'wb-start-run',
       guard(() => {
         if (blocked || !$('wb-run-approve').checked || state.runActive) return;
-        if (s.checked) s.runNumber++;
+        // A new generation always needs a distinct identity. The first run of a
+        // fresh store keeps its initial number; every subsequent run increments.
+        if (s.request || s.completedRun || s.terminatedRun) s.runNumber++;
         s.request = { version: s.ready, rows: s.count + 70000, threshold: s.thresholds[s.ready] };
          s.phase = 'Queued';
          s.checked = false;
          s.terminatedRun = null;
          s.terminatedStatus = null;
+         s.completedRun = null;
+         s.completedStatus = null;
          s.runFormat = $('wb-run-format').value;
         s.seed = Number($('wb-run-seed').value);
         state.runActive = true;
@@ -788,16 +794,25 @@
             s.checked = true;
             state.runActive = false;
             state.runStatus = 'Complete';
-            s.selectedDataset = 'DS-' + s.runNumber;
-            s.rows.push({
-              id: s.selectedDataset,
-              event: 'GEN-' + s.runNumber,
-              version: s.request?.version ?? s.ready,
-              rows: s.request?.rows ?? s.count + 70000,
-              threshold: s.request ? s.request.threshold : s.thresholds[s.ready],
-              author: 'Alex Morgan',
-              formats: s.runFormat || 'CSV · SQL',
-            });
+            const datasetId = 'DS-' + s.runNumber;
+            if (!s.rows.some((r) => r.id === datasetId)) {
+              s.selectedDataset = datasetId;
+              s.rows.push({
+                id: datasetId,
+                event: 'GEN-' + s.runNumber,
+                version: s.request?.version ?? s.ready,
+                rows: s.request?.rows ?? s.count + 70000,
+                threshold: s.request ? s.request.threshold : s.thresholds[s.ready],
+                author: 'Alex Morgan',
+                formats: s.runFormat || 'CSV · SQL',
+              });
+            } else {
+              s.selectedDataset = datasetId;
+            }
+            s.completedRun = s.runNumber;
+            s.completedStatus = 'Completed';
+            s.terminatedRun = s.runNumber;
+            s.terminatedStatus = 'Completed';
             go('results');
             return;
           default:
@@ -809,12 +824,21 @@
   }
   function deletion(kind, identity, description, commit) {
     if (state.runActive) {
-      toast('An active run blocks deletion. Finish or cancel it first.');
+      const active = modal(
+        'Generation in progress',
+        '<p>An active generation run blocks deletion. Finish the run or confirm cancellation before deleting. Your saved configuration and data remain available.</p><div class="actions"><button id="wb-del-keep">Keep working</button><button class="primary" id="wb-del-run">Return to run</button></div>',
+      );
+      active.querySelector('#wb-del-keep').onclick = closeModal;
+      active.querySelector('#wb-del-keep').focus();
+      active.querySelector('#wb-del-run').onclick = () => {
+        closeModal();
+        go('run-progress');
+      };
       return;
     }
     modal(
       `Delete ${kind}?`,
-      `<p><strong>${esc(identity)}</strong></p><p>${esc(scope())}</p><p>${esc(description)}</p><p>Previous links will lose access. Applicable retained content is purged within 30 days.</p>${kind === 'configuration' ? '<label>Type DELETE to confirm<input id="wb-delete-word" autocomplete="off"></label>' : ''}<p id="wb-delete-status" role="status"></p><div class="actions">${action('wb-delete-cancel', 'Cancel')}${action('wb-delete-confirm', 'Delete', 'danger', kind !== 'configuration')}</div>`,
+      `<p><strong>${esc(identity)}</strong></p><p>${esc(scope())}</p><p>${esc(description)}</p><p>Previous links will lose access. Applicable retained content is purged within 30 days.</p>${kind === 'configuration' ? '<label>Type DELETE to confirm<input id="wb-delete-word" autocomplete="off"></label>' : ''}<p id="wb-delete-status" role="status"></p><div class="actions">${action('wb-delete-cancel', 'Cancel')}${action('wb-delete-confirm', 'Delete', 'danger', kind !== 'configuration')}</div>${scenario === 'delete-unknown' ? '<p class="small muted">Prototype behavior: this prototype has no deletion backend. The uncertain outcome is simulated; production requires server-side verification before any retry.</p>' : ''}`,
     );
     $('wb-delete-cancel').focus();
     on('wb-delete-cancel', closeModal);
@@ -824,12 +848,50 @@
       'wb-delete-confirm',
       guard(() => {
         if (state.runActive) {
-          $('wb-delete-status').textContent = 'Active run blocks deletion.';
+          const active = modal(
+            'Generation in progress',
+            '<p>An active generation run blocks deletion. Finish the run or confirm cancellation before deleting.</p><div class="actions"><button id="wb-del-keep">Keep working</button><button class="primary" id="wb-del-run">Return to run</button></div>',
+          );
+          active.querySelector('#wb-del-keep').onclick = closeModal;
+          active.querySelector('#wb-del-keep').focus();
+          active.querySelector('#wb-del-run').onclick = () => {
+            closeModal();
+            go('run-progress');
+          };
           return;
         }
         if (scenario === 'delete-unknown') {
-          $('wb-delete-status').textContent = 'Outcome unknown. Check original request before a retry.';
+          const status = $('wb-delete-status');
+          status.textContent = 'Outcome unknown. Check original request before a retry.';
           $('wb-delete-confirm').disabled = true;
+          const check = document.createElement('button');
+          check.type = 'button';
+          check.id = 'wb-delete-check';
+          check.className = 'primary';
+          check.textContent = 'Check status';
+          check.setAttribute('aria-describedby', 'wb-delete-status');
+          $('wb-delete-confirm').after(check);
+          const retry = document.createElement('button');
+          retry.type = 'button';
+          retry.id = 'wb-delete-retry';
+          retry.className = 'outline';
+          retry.disabled = true;
+          retry.textContent = 'Retry deletion (unavailable)';
+          retry.setAttribute('aria-describedby', 'wb-delete-status');
+          check.after(retry);
+          check.focus();
+          check.onclick = () => {
+            check.disabled = true;
+            status.textContent =
+              'Prototype verification in progress… This prototype has no deletion backend; verification is simulated.';
+            setTimeout(() => {
+              status.textContent =
+                'Prototype verification: outcome remains unknown. No backend is available to confirm whether deletion occurred. Keep Delete disabled until production verifies the outcome.';
+              check.textContent = 'Re-check status';
+              check.disabled = false;
+              retry.disabled = true;
+            }, 900);
+          };
           return;
         }
         closeModal();
@@ -1099,24 +1161,222 @@
       approval: null,
     });
   };
+  /* V6 Workbench interaction layer: validation, save/start blocking, decoration and focus.
+     Moved here from the P-O.6 inline A.3 layer to keep Workbench behavior in the
+     V6-specific module and avoid duplicate listeners against the shared module. */
+  const showWbFieldError = (field, message, id) => {
+    if (!field) return;
+    let error = document.getElementById(id);
+    if (!error) {
+      error = document.createElement('p');
+      error.id = id;
+      error.className = 'inline-error';
+      error.setAttribute('role', 'alert');
+      const label = field.closest('label');
+      if (label) label.insertAdjacentElement('afterend', error);
+      else field.insertAdjacentElement('afterend', error);
+    }
+    error.hidden = false;
+    error.textContent = message;
+    error.tabIndex = -1;
+    field.setAttribute('aria-invalid', 'true');
+    const ids = new Set((field.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean));
+    ids.add(id);
+    field.setAttribute('aria-describedby', Array.from(ids).join(' '));
+    if (document.activeElement !== field) field.focus();
+  };
+  const clearWbFieldError = (field) => {
+    if (!field) return;
+    const ids = (field.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
+    const active = ids
+      .map((id) => document.getElementById(id))
+      .filter(
+        (el) =>
+          el &&
+          (el.classList.contains('inline-error') || el.id === 'wb-error') &&
+          (el.textContent.trim() || !el.hidden),
+      );
+    if (!active.length && field.getAttribute('aria-invalid') !== 'true') return;
+    active.forEach((el) => {
+      el.textContent = '';
+      if (el.classList.contains('inline-error')) el.hidden = true;
+    });
+    field.removeAttribute('aria-invalid');
+    const rest = ids.filter((id) => !active.some((el) => el.id === id));
+    if (rest.length) field.setAttribute('aria-describedby', rest.join(' '));
+    else field.removeAttribute('aria-describedby');
+  };
+  const wbFieldRules = {
+    'wb-threshold': (value) => (value !== '' && Number(value) >= 0 ? '' : 'Enter a subtotal of 0 or more.'),
+    'wb-replica-threshold': (value) =>
+      value !== '' && Number(value) >= 0 ? '' : 'Enter a subtotal of 0 or more.',
+    'wb-count': (value) =>
+      value !== '' && Number.isInteger(Number(value)) && Number(value) >= 1
+        ? ''
+        : 'Enter a whole row count of 1 or more.',
+    'wb-seed': (value) => (value !== '' && Number.isFinite(Number(value)) ? '' : 'Enter a numeric seed.'),
+    'wb-run-seed': (value) =>
+      value !== '' && Number.isFinite(Number(value)) ? '' : 'Enter a numeric seed.',
+  };
+  const validateWbField = (event) => {
+    const field = event.target;
+    if (!field || !field.id || !wbFieldRules[field.id]) return;
+    const message = wbFieldRules[field.id](field.value.trim());
+    if (message) showWbFieldError(field, message, field.id + '-error');
+    else clearWbFieldError(field);
+  };
+  const bindWbEnter = (inputId, targetId) => {
+    const input = document.getElementById(inputId);
+    if (!input || input.dataset.a3Enter) return;
+    input.dataset.a3Enter = '1';
+    input.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return;
+      const target = document.getElementById(targetId);
+      if (target && !target.disabled) {
+        e.preventDefault();
+        target.click();
+      }
+    });
+  };
+  const decorateWb = () => {
+    const wbError = document.getElementById('wb-error');
+    const wbName = document.getElementById('wb-name');
+    if (wbError && wbName && wbError.textContent.trim() && !wbError.dataset.a3Linked) {
+      wbError.dataset.a3Linked = '1';
+      wbError.hidden = false;
+      wbError.tabIndex = -1;
+      wbName.setAttribute('aria-invalid', 'true');
+      wbName.setAttribute(
+        'aria-describedby',
+        [...new Set((wbName.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean).concat('wb-error'))].join(' '),
+      );
+      wbName.focus({ preventScroll: true });
+    }
+    const search = document.getElementById('wb-inventory-search');
+    if (search && !search.dataset.a3Bound) {
+      search.dataset.a3Bound = '1';
+      let message = document.getElementById('wb-inventory-no-results');
+      if (!message) {
+        message = document.createElement('p');
+        message.id = 'wb-inventory-no-results';
+        message.setAttribute('role', 'status');
+        message.hidden = true;
+        message.textContent = 'No matching items. Clear or change your search.';
+        const host = search.closest('.wb-filter') || search;
+        host.insertAdjacentElement('afterend', message);
+      }
+      search.addEventListener('input', () => {
+        const visible = [...document.querySelectorAll('.wb040 tbody tr')].some((row) => !row.hidden);
+        message.hidden = visible;
+      });
+    }
+    bindWbEnter('wb-name', 'wb-create');
+    bindWbEnter('wb-replica-name', 'wb-replica-save');
+    bindWbEnter('wb-field', 'wb-add');
+    bindWbEnter('wb-delete-word', 'wb-delete-confirm');
+  };
+  document.addEventListener(
+    'input',
+    (event) => {
+      const field = event.target;
+      if (field && field.id && wbFieldRules[field.id]) validateWbField(event);
+      else if (field && field.matches && field.matches('input,select,textarea')) clearWbFieldError(field);
+    },
+    true,
+  );
+  document.addEventListener('change', (event) => {
+    const field = event.target;
+    if (field && field.id && wbFieldRules[field.id]) validateWbField(event);
+    else if (field && field.matches && field.matches('input,select,textarea')) clearWbFieldError(field);
+  }, true);
+  document.addEventListener(
+    'click',
+    (event) => {
+      const trigger = event.target.closest('#wb-save, #wb-replica-save, #wb-start-run');
+      if (!trigger) return;
+      const ids =
+        trigger.id === 'wb-save'
+          ? ['wb-threshold', 'wb-count', 'wb-seed']
+          : trigger.id === 'wb-replica-save'
+            ? ['wb-replica-threshold']
+            : ['wb-run-seed'];
+      for (const id of ids) {
+        const field = document.getElementById(id);
+        if (!field || field.disabled || !wbFieldRules[id]) continue;
+        const message = wbFieldRules[id](field.value.trim());
+        if (message) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          showWbFieldError(field, message, id + '-error');
+          return;
+        }
+      }
+    },
+    true,
+  );
+  document.addEventListener(
+    'click',
+    (event) => {
+      const tableTab = event.target.closest('[id^="wb-table-"]');
+      if (tableTab) {
+        setTimeout(() => document.getElementById(tableTab.id)?.focus({ preventScroll: true }), 0);
+        return;
+      }
+      if (event.target.closest('#wb-preview-rows')) {
+        setTimeout(() => {
+          const previewHeading = document.querySelector('#wb-preview-result h3');
+          if (previewHeading) {
+            previewHeading.tabIndex = -1;
+            previewHeading.focus({ preventScroll: true });
+          }
+        }, 0);
+        return;
+      }
+      if (event.target.closest('#wb-close-preview')) {
+        setTimeout(() => document.getElementById('wb-preview-rows')?.focus({ preventScroll: true }), 0);
+        return;
+      }
+      if (event.target.closest('#wb-add')) {
+        setTimeout(() => document.getElementById('wb-field')?.focus({ preventScroll: true }), 0);
+        return;
+      }
+      if (event.target.closest('#wb-archive, #wb-delete-confirm, #wb-next, [id^="wb-phase-"], #wb-stop')) {
+        setTimeout(() => {
+          const heading = document.querySelector('h1');
+          if (!heading) return;
+          if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
+          heading.focus({ preventScroll: true });
+        }, 0);
+      }
+    },
+    false,
+  );
+  new MutationObserver(decorateWb).observe(document.body, { childList: true, subtree: true });
+  decorateWb();
+
   window.wb040Terminate = (status) => {
     const allowed = ['Completed', 'Cancelled'];
     if (!allowed.includes(status)) return null;
     const siteId = state.runSite || state.activeSite;
     const s = store(siteId);
-    if (s.terminatedRun === s.runNumber && s.terminatedStatus) {
-      return s.terminatedStatus;
+    const run = s.runNumber;
+    // Idempotent for the current run; repeated calls never duplicate a dataset.
+    if (s.terminatedRun === run && s.terminatedStatus) return s.terminatedStatus;
+    // Reconcile normal completion (Packaging) with a termination call. A normal
+    // completion is terminal for this run and cannot be cancelled afterwards.
+    if (s.completedRun === run && s.completedStatus === 'Completed') {
+      // A normal completion is terminal for this run and cannot be cancelled.
+      return 'Completed';
     }
-    if (s.terminatedStatus === 'Completed' && status === 'Cancelled') return s.terminatedStatus;
-    if (s.terminatedStatus === 'Cancelled' && status === 'Completed') return s.terminatedStatus;
     if (status === 'Completed') {
       s.phase = 'Check-All passed';
       s.checked = false;
-      if (s.request && s.terminatedStatus !== 'Completed') {
-        s.selectedDataset = 'DS-' + s.runNumber;
+      const datasetId = 'DS-' + run;
+      if (s.request && s.completedRun !== run && !s.rows.some((r) => r.id === datasetId)) {
+        s.selectedDataset = datasetId;
         s.rows.push({
-          id: s.selectedDataset,
-          event: 'GEN-' + s.runNumber,
+          id: datasetId,
+          event: 'GEN-' + run,
           version: s.request.version ?? s.ready,
           rows: s.request.rows ?? s.count + 70000,
           threshold: s.request.threshold ?? s.thresholds[s.ready],
@@ -1124,10 +1384,21 @@
           formats: s.runFormat || 'CSV · SQL',
         });
       }
+      s.completedRun = run;
+      s.completedStatus = 'Completed';
     } else {
+      // Cancellation must not leave a partial dataset or partial delivery.
+      const datasetId = 'DS-' + run;
+      if (s.completedRun !== run) {
+        s.rows = s.rows.filter((r) => r.id !== datasetId && r.event !== 'GEN-' + run);
+        if (s.selectedDataset === datasetId) s.selectedDataset = null;
+      }
       s.phase = 'Cancelled';
+      s.checked = false;
+      s.completedRun = null;
+      s.completedStatus = null;
     }
-    s.terminatedRun = s.runNumber;
+    s.terminatedRun = run;
     s.terminatedStatus = status;
     state.runActive = false;
     state.runStatus = status;
