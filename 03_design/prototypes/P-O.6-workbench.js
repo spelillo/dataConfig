@@ -478,11 +478,21 @@
     on(
       'wb-add',
       guard(() => {
-        const value = $('wb-field').value.trim();
-        if (value && !activeFields.includes(value)) {
-          activeFields.push(value);
-          editor(page);
-        } else toast('Enter a unique field name.');
+        const field = $('wb-field');
+        const value = field.value.trim();
+        if (!value) {
+          showWbFieldError(field, 'Enter a field name.', 'wb-field-error');
+          field.focus({ preventScroll: true });
+          return;
+        }
+        if (activeFields.includes(value)) {
+          showWbFieldError(field, 'That field name already exists.', 'wb-field-error');
+          field.focus({ preventScroll: true });
+          return;
+        }
+        clearWbFieldError(field);
+        activeFields.push(value);
+        editor(page);
       }),
     );
     const refreshRule = () => {
@@ -1079,11 +1089,14 @@
     on(
       'wb-replica-save',
       guard(() => {
-        const name = $('wb-replica-name').value.trim();
+        const field = $('wb-replica-name');
+        const name = field.value.trim();
         if (!name) {
-          toast('Enter a configuration name.');
+          showWbFieldError(field, 'Enter a configuration name.', 'wb-replica-name-error');
+          field.focus({ preventScroll: true });
           return;
         }
+        clearWbFieldError(field);
         rep.name = name;
         rep.threshold = Number($('wb-replica-threshold').value);
         toast('Draft saved');
@@ -1280,14 +1293,14 @@
     (event) => {
       const field = event.target;
       if (field && field.id && wbFieldRules[field.id]) validateWbField(event);
-      else if (field && field.matches && field.matches('input,select,textarea')) clearWbFieldError(field);
+      else if (field && field.id && field.id.startsWith('wb-')) clearWbFieldError(field);
     },
     true,
   );
   document.addEventListener('change', (event) => {
     const field = event.target;
     if (field && field.id && wbFieldRules[field.id]) validateWbField(event);
-    else if (field && field.matches && field.matches('input,select,textarea')) clearWbFieldError(field);
+    else if (field && field.id && field.id.startsWith('wb-')) clearWbFieldError(field);
   }, true);
   document.addEventListener(
     'click',
@@ -1433,6 +1446,7 @@
     'Generation and retained data',
     [
       ['Resolved run preflight', 'run-review'],
+      ['Preflight blocked', 'run-review', 'preflight-blocked'],
       ['Generation entitlement blocked', 'run-review', 'no-entitlement'],
       ['Storage blocked', 'run-review', 'storage-blocked'],
       ['Credits blocked', 'run-review', 'credits-blocked'],
@@ -1446,6 +1460,7 @@
       ['Datasets', 'datasets'],
       ['Dataset details', 'dataset-details'],
       ['Preview empty', 'dataset-details', 'preview-empty'],
+      ['Preview eight rows', 'dataset-details', 'preview-eight'],
       ['Unsupported preview', 'dataset-details', 'preview-unsupported'],
       ['Integrity failure', 'dataset-details', 'integrity-failed'],
       ['History', 'history'],

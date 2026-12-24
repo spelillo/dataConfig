@@ -550,31 +550,13 @@ document.addEventListener('click', (event) => {
   go(target.dataset.destination);
 });
 window.addEventListener('hashchange', () => {
-  if (profileDirty && !navigationBypass && location.hash !== lastHash) {
-    discardPromptOpen = true;
-    const d = modal(
-      'Discard unsaved changes?',
-      '<p>Your profile will stay as it was.</p><div class="actions"><button id="hash-keep">Keep editing</button><button id="hash-discard" class="danger">Discard changes</button></div>',
-    );
-    const keep = d.querySelector('#hash-keep');
-    const discard = d.querySelector('#hash-discard');
-    keep.onclick = () => {
-      closeModal();
-      discardPromptOpen = false;
-      history.replaceState(null, '', lastHash);
-      keep.focus();
-    };
-    discard.onclick = () => {
-      closeModal();
-      discardPromptOpen = false;
-      profileDirty = false;
-      navigationBypass = true;
-      lastHash = location.hash;
-      refresh();
-      if (!sheet.open && !app.contains(document.activeElement)) app.focus({ preventScroll: true });
-      window.scrollTo(0, 0);
-    };
-    keep.focus();
+  if (discardPromptOpen) {
+    history.replaceState(null, '', lastHash);
+    return;
+  }
+  if (profileDirty && location.hash !== lastHash) {
+    showDiscardModal(location.hash.slice(1));
+    history.replaceState(null, '', lastHash);
     return;
   }
   navigationBypass = false;

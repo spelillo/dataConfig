@@ -1605,10 +1605,22 @@ window.closeModal = closeModal;
       if (helpKey === 'clear-filter') app.querySelector('select[name="filter"]')?.focus();
       else app.querySelector('.help037 h1')?.focus();
     }
-    if (helpKey === 'copy' && !navigator.clipboard) {
+    if (helpKey === 'copy') {
       e.preventDefault();
       e.stopImmediatePropagation();
-      toast('Select the reference to copy it manually.');
+      if (!navigator.clipboard?.writeText) {
+        toast('Clipboard unavailable. Select the reference to copy it manually.');
+        return;
+      }
+      const ref = app.querySelector('[data-reference]')?.textContent?.trim();
+      if (!ref) {
+        toast('Select the reference to copy it manually.');
+        return;
+      }
+      navigator.clipboard.writeText(ref).then(
+        () => toast('Reference copied'),
+        () => toast('Clipboard request rejected. Select the reference to copy it manually.'),
+      );
     }
     if (target.dataset?.readMsg) {
       const id = target.dataset.readMsg;

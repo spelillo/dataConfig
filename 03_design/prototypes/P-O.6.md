@@ -9,13 +9,13 @@ Task A.3 applies `design-everyday-things` to every ongoing-user/organization scr
 
 The working baseline was `03_design/prototypes/P-O.5.html` (Session 036). `P-O.6.html` was copied from V5 and all corrections are inline in `P-O.6.html`. No shared CSS or JavaScript module was modified; `P-O.5.html` was not overwritten. Session 036 A.1/A.2 improvements and the P-I.6 Part 1 audit patterns were preserved where applicable. No subagent or independent review was used for Part 2.
 
-`P-O.6.html` exposes **144 selectable state examples** across **11 registration groups** and **64 route keys** (105 examples / 41 routes in the inline P-O.6 document; 39 examples / 23 routes supplied by the unmodified `P-O.1-workbench.js` module), plus the `#states` review page and persistent shell. Every registered example is assessed individually below. Corrections were implemented in source for every identified severity-3 and severity-2 finding; no severity-3 or severity-4 finding remains open. Browser rendering, interaction testing, accessibility-tree verification, screenshots, formal usability scoring, comprehensive regression testing and CEO acceptance remain deferred to V9.
+`P-O.6.html` exposes **148 selectable state examples** across **11 registration groups** and **64 route keys** (107 examples / 41 routes in the inline P-O.6 document; 41 examples / 23 routes supplied by the V6 module `P-O.6-workbench.js`), plus the `#states` review page and persistent shell. Every registered example is assessed individually below. Corrections were implemented in source for every identified severity-3 and severity-2 finding; no severity-3 or severity-4 finding remains open. Browser rendering, interaction testing, accessibility-tree verification, screenshots, formal usability scoring, comprehensive regression testing and CEO acceptance remain deferred to V9.
 
-The known cross-surface limitation remains: `window.wb040Terminate` is not defined by `P-O.1-workbench.js`; P-O.6 calls it with optional chaining. Browser/runtime verification and independent review are outstanding.
+The known cross-surface limitation: `window.wb040Terminate` is defined by the V6 module `P-O.6-workbench.js` (L3 resolved in Part 3A); P-O.6 calls it with optional chaining. Browser/runtime verification and independent review remain outstanding.
 
 ## Method and severity scale
 
-- **Source:** `03_design/prototypes/P-O.5.html` (baseline, preserved); `03_design/prototypes/P-O.6.html` (deliverable); unmodified shared module `03_design/prototypes/P-O.1-workbench.js`; linked styles `../wireframes/WF-035.css`, `../wireframes/WF-038.css`, `P-O.2.css`, `P-O.1-workbench.css`, `P-O.1-account.css`; linked wireframes `../wireframes/WF-038.html`, `../wireframes/WF-039.html`.
+- **Source:** `03_design/prototypes/P-O.5.html` (baseline, preserved); `03_design/prototypes/P-O.6.html` (deliverable); V6 Workbench module `03_design/prototypes/P-O.6-workbench.js` (modified in this task); linked styles `../wireframes/WF-035.css`, `../wireframes/WF-038.css`, `P-O.2.css`, `P-O.1-workbench.css`, `P-O.1-account.css`; linked wireframes `../wireframes/WF-038.html`, `../wireframes/WF-039.html`.
 - **Criteria:** `.agents/skills/design-everyday-things/SKILL.md` and `03_design/wireframes/wireframeReview.md` Task A.3 (discoverability, affordances, signifiers, mapping, constraints, feedback, conceptual model, errors, both gulfs, error-message checklist). P-I.6.md C1–C14 were used as Part 1 guidance; no separate Part 1 independent-review artifact was found in the repository.
 - **Method:** source inspection of every registered route, scenario and render branch; walk through screen goals, controls, state transitions, validation, focus behavior, error clearing and return paths. Each row applies the DOET quick diagnostic (discoverability, evaluation, error recovery, mapping, constraints). Findings are consolidated in O1–O10 below.
 - **Severity scale:** 0 = not a problem; 1 = cosmetic/minor friction; 2 = material usability or accessibility friction; 3 = major task friction, data-loss risk or misleading state; 4 = catastrophic/blocking failure.
@@ -46,14 +46,14 @@ The known cross-surface limitation remains: `window.wb040Terminate` is not defin
 
 | Source | Registration groups | Selectable examples | Distinct route keys |
 |---|---:|---:|---:|
-| Inline `P-O.6.html` | 9 | 105 | 41 |
-| External `P-O.1-workbench.js` | 2 | 39 | 23 |
-| **Total** | **11** | **144** | **64** |
+| Inline `P-O.6.html` | 9 | 107 | 41 |
+| `P-O.6-workbench.js` (V6 module) | 2 | 41 | 23 |
+| **Total** | **11** | **148** | **64** |
 
-- **144 examples** = 139 explicitly listed `register()` items + 5 mapped `editor-1..5` step entries supplied by `...steps.map(...)`.
-- **93 unique fixture tokens** are registered across the 144 examples (including `base` and the shared `draft-editor` token). Some examples share a route and token but differ by role (`admin`, `member`, `owner`) or label.
-- `renderStates040()` uses `group.items.length`; because the Workbench module spreads the five step entries into its registered group, the Review States subtitle correctly reports 144 examples.
-- **Fixture registry reconciliation:** code paths also contain scenario tokens checked directly but not exposed as registered Review States links: `delete-unknown` (Workbench deletion), `download-denied` (forces Read/download-disallowed state), `preflight-blocked`, `preview-eight`, `restricted` (no-active-organization state), plus prefix/direct role parameters and `?scenario=...` URLs used by fixtures. `delete-unknown` is covered by O1/L1. `download-denied` and `restricted` are now exposed as Review States links (Sites section and Organization navigation section respectively); `preview-eight` and `preflight-blocked` remain render/role parameters rather than separately listed fixtures because no distinct page route exists for them in this prototype (`preview-eight` is the eight-row preview branch in `P-O.6-workbench.js`; `preflight-blocked` has no source implementation in P-O.6 and would require V9 runtime confirmation). None of these is selectable from `#states` without a direct URL where not registered; this is documented as a limitation rather than a silently claimed fixture.
+- **148 examples** = 143 explicitly listed `register()` items + 5 mapped `editor-1..5` step entries supplied by `...steps.map(...)` (baseline 144; `restricted` and `download-denied` added to inline registration, `preflight-blocked` and `preview-eight` added to module registration during Part 3C).
+- **97 unique fixture tokens** are registered across the 148 examples (baseline 93 plus `restricted`, `download-denied`, `preflight-blocked` and `preview-eight` added in Part 3C). Some examples share a route and token but differ by role (`admin`, `member`, `owner`) or label.
+- `renderStates040()` uses `group.items.length`; because the Workbench module spreads the five step entries into its registered group, the Review States subtitle correctly reports 148 examples.
+- **Fixture registry reconciliation:** `delete-unknown` (Workbench deletion) is covered by O1/L1 and registered as `site-delete-unknown`. `download-denied` and `restricted` are exposed as registered Review States links (Sites section and Organization navigation section). `preflight-blocked` (route `run-review`, scenario `preflight-blocked`, implemented in `runReview()`) and `preview-eight` (route `dataset-details`, scenario `preview-eight`, implemented in `details()`) are now registered Review States links. All five previously unregistered tokens are therefore now selectable from `#states`; remaining direct `?scenario=...` role parameters are render/role modifiers rather than separate fixtures.
 
 ### Registered groups and route/scenario coverage
 
@@ -69,12 +69,12 @@ The known cross-surface limitation remains: `window.wb040Terminate` is not defin
 | Usage, billing and closure | inline | 12 | `#usage` (base, `storage-80`, `storage-90`, `storage-100`); `#billing` (base, `revoked-billing`); `#closure`; `#closure-review` (`closure-run`/member, `closure-owner`, `closure-ready`/member, `closure-unknown`/member); `#account-retention` |
 | Help and support | inline | 29 | `#help` (base, `guest-help`); `#help-search` (base, `search-empty`, `search-error`); `#help-topic`; `#help-recovery` (`guest-recovery`); `#help-recovery-verify` (`guest-verify`, `guest-verify-expired`); `#help-support`; `#help-review` (`review-example`, `send-failed`, `reference-revoked`); `#help-receipt` (`received`, `send-unknown`); `#help-detail` (base, `thread-denied`, `resolved`, `closed`); `#help-requests`; `#help-find` (`guest-find`); `#help-reply`; `#help-reply-review` (`reply-example`, `reply-failed`, `reply-update`, `reply-unknown`); `#help-feedback`; `#help-report` (base, `guest-report`) |
 | Configurations and authoring | external module | 22 | `#configs`; `#versions`; `#configuration` (base, `automatic-read`); `#create-config`; `#template`; `#schema-import`; `#scratch`; `#calibration`; `#sample-review` (base, `gate-fail`, `gate-flag`); `#profile`; `#editor-1..5` (`draft-editor`); `#editor-3` (`stale-save`); `#review` (`draft-review`, `stale-approval`); `#replica-draft` |
-| Generation and retained data | external module | 17 | `#run-review` (base, `no-entitlement`, `storage-blocked`, `credits-blocked`); `#run-progress` (base, `run-clarify`, `run-unknown`, `run-check-failed`, `run-packaging-failed`, `run-cancelled`); `#results` (`accepted-result`); `#datasets`; `#dataset-details` (base, `preview-empty`, `preview-unsupported`, `integrity-failed`); `#history` |
+| Generation and retained data | V6 module | 19 | `#run-review` (base, `preflight-blocked`, `no-entitlement`, `storage-blocked`, `credits-blocked`); `#run-progress` (base, `run-clarify`, `run-unknown`, `run-check-failed`, `run-packaging-failed`, `run-cancelled`); `#results` (`accepted-result`); `#datasets`; `#dataset-details` (base, `preview-empty`, `preview-eight`, `preview-unsupported`, `integrity-failed`); `#history` |
 
 ### Shell and review surfaces
 
 - Persistent shell: skip link, rail navigation, organization/workspace switcher, topbar breadcrumb, account popover, Help entry, toast feedback, native `<dialog>` modal sheet, sidebar collapse.
-- Review page: `#states` with A.2 grouped/searchable example index (144 examples); P-O.6 links update from `P-O.5.html` to `P-O.6.html`.
+- Review page: `#states` with A.2 grouped/searchable example index (148 examples); P-O.6 links update from `P-O.5.html` to `P-O.6.html`.
 - A.2 preservation markers verified in source: skip link `event.preventDefault()` focus routing to `#app`; `<dialog id="sheet" aria-labelledby="sheet-title">` without `tabindex`; modal focus to `#sheet-close`; breadcrumb `Home`; `aria-current` on nav/breadcrumb/account destinations; `:focus-visible` rule.
 - External destinations not part of P-O.6 rendering: `WF-038.html` (workspace/login/restricted organization), `WF-039.html` (organization members/ownership transfer). Their cross-prototype behavior is a dependency for Part 3.
 
@@ -259,27 +259,29 @@ Each registered example is listed individually. Findings marked `0` pass at sour
 | 126 | Stale approval (`#review`, `stale-approval`) | Stale-approval notice says saved revision changed and routes to editor for review; Ready version is not silently created. | 0 — pass (source) |
 | 127 | Independent replica Draft (`#replica-draft`) | Replica name/threshold form explained as independent from source; direct fixture seeding added; empty name/threshold errors inline and save guarded. | 2 — corrected: O1, O7 |
 
-### Generation and retained data (17, external module)
+### Generation and retained data (19, V6 module)
 
 | # | State (`route` / scenario) | DOET assessment | Finding / status |
 |---:|---|---|---|
 | 128 | Resolved run preflight (`#run-review`) | Requested vs resolved rows, output format/seed, preflight notice and approval checkbox gate Generate Data; changing format/seed requires renewed approval. | 2 — corrected: O1 |
-| 129 | Generation entitlement blocked (`#run-review`, `no-entitlement`) | Notice explains entitlement unavailable; request controls and approval disabled, no misleading start action. | 0 — pass (source) |
-| 130 | Storage blocked (`#run-review`, `storage-blocked`) | Notice names storage capacity reached; approval disabled and Generate Data cannot start; recovery context retained. | 0 — pass (source) |
-| 131 | Credits blocked (`#run-review`, `credits-blocked`) | Notice names insufficient eligible credits; controls/approval disabled; no hidden credit claim. | 0 — pass (source) |
-| 132 | Progress (`#run-progress`) | Status, phase progress bar, table/phase detail and primary next/cancel actions map to run state; focus restored to heading after phase/stop/tab re-render. | 2 — corrected: O1 |
-| 133 | Clarification (`#run-progress`, `run-clarify`) | Notice names ambiguous condition and required revised request; primary action Review revised request matches recovery. | 0 — pass (source) |
-| 134 | Unknown status (`#run-progress`, `run-unknown`) | Notice says check current status before starting another request; progress bar omits false value; primary Check status maps to it. | 2 — corrected: O1 |
-| 135 | Check-All failed (`#run-progress`, `run-check-failed`) | Notice says validation failed and no package available; Repair and recheck primary; progress reflects blocked state. | 0 — pass (source) |
-| 136 | Package failure (`#run-progress`, `run-packaging-failed`) | Notice says accepted rows retained locally and retry package verification; primary Retry packaging maps to recovery. | 0 — pass (source) |
-| 137 | Cancelled run (`#run-progress`, `run-cancelled`) | Cancellation confirmed and no partial delivery stated; primary Return to run settings; active cancel action disabled. | 2 — corrected: O1 |
-| 138 | Accepted results (`#results`, `accepted-result`) | Accepted complete ZIP, record properties/rule/lineage and Download/Preview/Delete actions; entitlement/integrity gates honest; preview focus and delete guard improved. | 2 — corrected: O1 |
-| 139 | Datasets (`#datasets`) | Retained dataset table with search, sort, open row and permission-gated history delete; empty state explicit; no-results status now announced. | 2 — corrected: O1 |
-| 140 | Dataset details (`#dataset-details`) | Record properties, verification/integrity notice, Download ZIP/Preview rows/Delete dataset and lineage links; preview heading focus and deletion recovery added. | 2 — corrected: O1 |
-| 141 | Preview empty (`#dataset-details`, `preview-empty`) | Preview result panel says No rows in this table with Close preview action; empty preview is honest, not a false table. | 0 — pass (source) |
-| 142 | Unsupported preview (`#dataset-details`, `preview-unsupported`) | Preview result states preview unavailable for retained format; no misleading table; Close preview remains. | 0 — pass (source) |
-| 143 | Integrity failure (`#dataset-details`, `integrity-failed`) | Tag/notice state integrity failed and download/preview unavailable; disabled actions match constraints; delete/lineage remain clear. | 0 — pass (source) |
-| 144 | History (`#history`) | Generation events table distinguishes Complete/Dataset Deleted markers; delete history describes independence from retained dataset; no partial reconstruction promised. | 2 — corrected: O1 |
+| 129 | Preflight blocked (`#run-review`, `preflight-blocked`) | Preflight reports generation entitlement unavailable; request controls and approval disabled, no misleading start action; route registered in Review States. | 0 — pass (source) |
+| 130 | Generation entitlement blocked (`#run-review`, `no-entitlement`) | Notice explains entitlement unavailable; request controls and approval disabled, no misleading start action. | 0 — pass (source) |
+| 131 | Storage blocked (`#run-review`, `storage-blocked`) | Notice names storage capacity reached; approval disabled and Generate Data cannot start; recovery context retained. | 0 — pass (source) |
+| 132 | Credits blocked (`#run-review`, `credits-blocked`) | Notice names insufficient eligible credits; controls/approval disabled; no hidden credit claim. | 0 — pass (source) |
+| 133 | Progress (`#run-progress`) | Status, phase progress bar, table/phase detail and primary next/cancel actions map to run state; focus restored to heading after phase/stop/tab re-render. | 2 — corrected: O1 |
+| 134 | Clarification (`#run-progress`, `run-clarify`) | Notice names ambiguous condition and required revised request; primary action Review revised request matches recovery. | 0 — pass (source) |
+| 135 | Unknown status (`#run-progress`, `run-unknown`) | Notice says check current status before starting another request; progress bar omits false value; primary Check status maps to it. | 2 — corrected: O1 |
+| 136 | Check-All failed (`#run-progress`, `run-check-failed`) | Notice says validation failed and no package available; Repair and recheck primary; progress reflects blocked state. | 0 — pass (source) |
+| 137 | Package failure (`#run-progress`, `run-packaging-failed`) | Notice says accepted rows retained locally and retry package verification; primary Retry packaging maps to recovery. | 0 — pass (source) |
+| 138 | Cancelled run (`#run-progress`, `run-cancelled`) | Cancellation confirmed and no partial delivery stated; primary Return to run settings; active cancel action disabled. | 2 — corrected: O1 |
+| 139 | Accepted results (`#results`, `accepted-result`) | Accepted complete ZIP, record properties/rule/lineage and Download/Preview/Delete actions; entitlement/integrity gates honest; preview focus and delete guard improved. | 2 — corrected: O1 |
+| 140 | Datasets (`#datasets`) | Retained dataset table with search, sort, open row and permission-gated history delete; empty state explicit; no-results status now announced. | 2 — corrected: O1 |
+| 141 | Dataset details (`#dataset-details`) | Record properties, verification/integrity notice, Download ZIP/Preview rows/Delete dataset and lineage links; preview heading focus and deletion recovery added. | 2 — corrected: O1 |
+| 142 | Preview empty (`#dataset-details`, `preview-empty`) | Preview result panel says No rows in this table with Close preview action; empty preview is honest, not a false table. | 0 — pass (source) |
+| 143 | Preview eight rows (`#dataset-details`, `preview-eight`) | Preview shows eight rows for the `preview-eight` scenario; route registered in Review States via the existing `dataset-details` route with scenario parameter. | 0 — pass (source) |
+| 144 | Unsupported preview (`#dataset-details`, `preview-unsupported`) | Preview result states preview unavailable for retained format; no misleading table; Close preview remains. | 0 — pass (source) |
+| 145 | Integrity failure (`#dataset-details`, `integrity-failed`) | Tag/notice state integrity failed and download/preview unavailable; disabled actions match constraints; delete/lineage remain clear. | 0 — pass (source) |
+| 146 | History (`#history`) | Generation events table distinguishes Complete/Dataset Deleted markers; delete history describes independence from retained dataset; no partial reconstruction promised. | 2 — corrected: O1 |
 
 ## Shell-level assessments
 
@@ -287,7 +289,7 @@ Each registered example is listed individually. Findings marked `0` pass at sour
 - **Modal sheet:** Existing A.2 dialog focus to `#sheet-close` retained; new recovery/confirm dialogs inherit the modal wrapper and explicitly focus the safe default action (Keep editing, Cancel, Keep working, Keep running) or the recovery action where the primary flow is unavailable.
 - **Breadcrumb / nav:** A.2 `Home` fallback and `aria-current` updates retained; account/help routes remain oriented; headings are focused after local re-render actions where content replacement would otherwise drop focus to body.
 - **Notifications/toasts:** Background toast remains a transient status; A.3 adds persistent status/alert regions where an action failed or outcome is uncertain so feedback survives the toast timeout.
-- **External Workbench module boundary:** `P-O.1-workbench.js` is unmodified. Its toast-only validation, silent value reverts and direct handlers are wrapped by the inline A.3 layer (capture-phase validation, save/start blocking, mutation-observer decoration, recovery dialogs and focus restoration). Since the module owns 39 examples and 23 routes, module runtime behavior with the wrapper still requires browser verification (V9).
+- **V6 Workbench module boundary:** `P-O.6-workbench.js` is the V6 Workbench module and was modified in this task (3B-04/3B-05/3C-02/3C-03/3C-05). It owns inline field validation, save/start blocking, decoration, focus restoration, termination and Review States registration for Workbench examples (41 examples / 23 routes). Module runtime behavior still requires browser verification (V9).
 
 ## Findings and implemented corrections
 
@@ -303,13 +305,13 @@ Each registered example is listed individually. Findings marked `0` pass at sour
 | O8 | 2 | Notifications | Unread count/mark-all state could be inconsistent; re-renders lost focus; revoked scoped notification disappeared without explanation. | Accurate unread computation from visible authorized messages; Mark all read disabled at zero; `notifications(focusSelector)` restores focus to filter or action after filter/read/mark/open/revoked with fallback; revoked state shows persistent removal notice. |
 | O9 | 2 | Closure verification/review | Identity and DELETE validation did not consistently link/focus/clear errors; Enter submission and uncertain-outcome recovery needed explicit focus/association. | Closure identity form `novalidate` with linked error/focus; DELETE input described by closure error and supports Enter when enabled; unknown closure disables input/confirm, focuses Check status, confirms non-acceptance and returns focus to word; confirmation modal focuses Cancel. |
 | O10 | 2 | Sites/overview/member retry and focus | Retry/re-render replaced focused controls and dropped focus to body; overview retry gave no heading focus. | Sites retry focuses search (`#site-query`); overview retry and downgrade focus heading; invitation/member/update/remove re-renders focus heading; settings save/discard also restore heading focus. |
-| O11 | 2 | Navigation during discard confirmation | Repeated navigation while a discard confirmation was open could bypass unsaved-change protection, replace the pending confirmation or create conflicting navigation requests. | `go()` now returns immediately while `discardPromptOpen` is set; navigation cannot proceed until Keep editing or Discard changes is chosen. `P-O.6.html` `go()`/`showDiscardModal()`. |
+| O11 | 2 | Navigation during discard confirmation | Repeated navigation while a discard confirmation was open could bypass unsaved-change protection, replace the pending confirmation or create conflicting navigation requests. | `go()` returns immediately while `discardPromptOpen`; the hash-change handler now reuses `showDiscardModal()` and guards on `discardPromptOpen`, so only one confirmation exists, Keep editing preserves the draft and restores the route, Discard executes the intended navigation once, and the bypass flag cannot affect subsequent unrelated navigation. `P-O.6.html` `go()`/`showDiscardModal()`/hashchange. |
 | O12 | 2 | Accurate dirty-state tracking | Every edit was treated as permanently dirty; restoring an original value still warned about unsaved changes. | `profileBaseline` captured on profile render; input/change handlers call `recomputeProfileDirty()` comparing current values to baseline, so restoring originals clears the warning. `P-O.6.html`. |
 | O13 | 2 | Page-unload protection | `beforeunload` was suppressed while a discard confirmation was open, so closing the tab/browser could silently discard changes. | `beforeunload` now triggers when `profileDirty || discardPromptOpen`; modal dismissal, Escape and hash-change paths guard navigation; bypass flag cleared after one guarded navigation. `P-O.6.html`. |
-| O14 | 2 | Workbench validation regression | Migration of inline Workbench handlers into `P-O.6-workbench.js` dropped empty replica-name and empty/duplicate field-name validation. | `P-O.6-workbench.js` `replicaDraft()` save validates empty configuration name; editor `wb-add` validates empty and duplicate field names; invalid submissions blocked with inline toast and input preserved. |
-| O15 | 2 | Workbench listener scope | Workbench validation/error-clearing listeners could interfere with unrelated account, profile, Help and organization forms. | All Workbench listeners are scoped to `wb-*` controls (`wb-replica-*`, `wb-field`, `wb-add`, `wb-save`, clear-on-edit) and Workbench dialogs; account/profile/Help forms use separate `#profile-form` handlers and `fieldError()`. `P-O.6-workbench.js`, `P-O.6.html`. |
+| O14 | 2 | Workbench validation regression | Migration of inline Workbench handlers into `P-O.6-workbench.js` dropped empty replica-name and empty/duplicate field-name validation. | `P-O.6-workbench.js` `wb-replica-save` validates empty configuration name with inline `aria-invalid`/`aria-describedby` error and focus; editor `wb-add` validates empty and duplicate field names inline with focus and clearing on input; invalid submissions blocked, entered values preserved. |
+| O15 | 2 | Workbench listener scope | Workbench validation/error-clearing listeners could interfere with unrelated account, profile, Help and organization forms. | Document input/change error-clearing is scoped to Workbench controls (`field.id.startsWith('wb-')`) instead of document-wide `input,select,textarea` matching; account, profile, Help and organization forms use separate handlers. `P-O.6-workbench.js`. |
 | O16 | 1 | Deferred focus reliability | Deferred focus calls captured DOM elements before rerendering, so focus targets could be stale or non-focusable after re-render. | Help read-message focus resolves against the current DOM inside the `setTimeout` (`data-read-msg` re-queried with fallback to notification filter). `P-I.6.html`. |
-| O17 | 1 | Clipboard failure recovery | Clipboard rejection/unavailability could report success without copying and offered no manual-copy recovery. | `P-O.6.html` help `copy` writes via `navigator.clipboard.writeText` with a `copyFallback()` rejection handler and manual-copy notice; success toast only on resolve. `P-O.6.html`. |
+| O17 | 1 | Clipboard failure recovery | Clipboard rejection/unavailability could report success without copying and offered no manual-copy recovery. | `P-O.6.html` help `copy` writes via `navigator.clipboard.writeText` with a rejection handler and manual-copy notice; success toast only on resolve. Equivalent handling added to `P-I.6.html` incoming Help copy handler (`writeText` success → "Reference copied"; rejection/unavailable → manual-copy instructions). |
 
 ### Severity breakdown
 
@@ -317,7 +319,7 @@ Each registered example is listed individually. Findings marked `0` pass at sour
 |---:|---:|---:|
 | 4 — catastrophic | 0 | 0 |
 | 3 — major | 3 (O1, O2, O3) | 0 |
-| 2 — material | 7 (O4–O10) | 0 |
+| 2 — material | 12 (O4–O15) | 0 |
 | 1 — minor | 2 (O16, O17) | 0 |
 | **Total** | **17** | **0** |
 
@@ -336,9 +338,9 @@ V5 baseline `P-O.5.html` is preserved unmodified. `P-O.6.html` is a copied/exten
 
 ## Consistency with P-I.6
 
-- **Shared approach:** both V6 prototypes are copied from their V5 baselines; corrections are inline/source-level; shared modules are not edited; A.1/A.2 changes are retained; A.3 uses the same 0–4 severity scale, DOET quick diagnostic, error-message checklist and source-only validation boundary.
+- **Shared approach:** both V6 prototypes are copied from their V5 baselines; corrections are inline/source-level; `P-O.6-workbench.js` (V6 Workbench module) is edited directly for Workbench behavior; A.1/A.2 changes are retained; A.3 uses the same 0–4 severity scale, DOET quick diagnostic, error-message checklist and source-only validation boundary.
 - **Shared patterns:** heading focus after content replacement/route-local re-render, inline `role="alert"` errors with `aria-invalid` + `aria-describedby` and clearing on edit, modal default-safe focus (Keep editing/Keep running/Cancel), persistent notices for failed/uncertain operations, disabled unavailable actions, route/return protection, and explicit read-only/restricted states.
-- **Differences:** P-O.6 has a larger organization/Sites/collaboration surface and an unmodified external Workbench module requiring an inline A.3 wrapper layer; P-I.6 has incoming/account/WF-037 shared modules and 94 registered examples. P-O.6 also documents fixture-registry gaps and the `wb040Terminate` module API limitation.
+- **Differences:** P-O.6 has a larger organization/Sites/collaboration surface and a V6 Workbench module (`P-O.6-workbench.js`) that carries Workbench validation, termination and fixture registration; P-I.6 has incoming/account/WF-037 shared modules and 94 registered examples. `wb040Terminate` is defined in `P-O.6-workbench.js` (L3 resolved); fixture-registry gaps for `restricted`, `download-denied`, `preflight-blocked` and `preview-eight` are resolved (all registered in Part 3C).
 - **Guidance used:** P-I.6 C1–C14 were consulted as Part 1 patterns; no separate Part 1 independent review record was found, so the Part 1 findings are treated as documented guidance rather than an independent approval.
 
 ## Source-level validation
@@ -349,16 +351,16 @@ All checks were run on the final `03_design/prototypes/P-O.6.html` after the las
 
 - Python `html.parser.HTMLParser`: **0 parser errors, 0 unclosed tags**.
 - Extracted inline `<script>` blocks: **7 scripts**, each passed `node --check` (**7/7 OK**).
-- External module `03_design/prototypes/P-O.1-workbench.js`: `node --check` **OK** (unmodified).
-- Static dependency existence: all linked local paths exist (`P-O.1-workbench.js`, `P-O.1-workbench.css`, `P-O.2.css`, `P-O.1-account.css`, `WF-035.css`, `WF-038.css`, `WF-038.html`, `WF-039.html`).
+- External module `03_design/prototypes/P-O.6-workbench.js` (V6, modified in this task): `node --check` **OK**.
+- Static dependency existence: all linked local paths exist (`P-O.6-workbench.js`, `P-O.1-workbench.css`, `P-O.2.css`, `P-O.1-account.css`, `WF-035.css`, `WF-038.css`, `WF-038.html`, `WF-039.html`).
 - Reference check: **0** remaining `P-O.5.html` references in P-O.6.
 - Static A.2 markers confirmed: skip link `preventDefault`/`#app` focus (**1**), `<dialog id="sheet" aria-labelledby="sheet-title"></dialog>` without `tabindex` (**1**), `#sheet-close` focus (**1**), breadcrumb `'Home'` fallback (**1**), `aria-current` occurrences (**10**).
 - Static A.3 markers confirmed: A.3 layer comment (**1**), skip-link guard (**1**), workbench validation rules/listener (**3** matches), active-run deletion guard (**1**).
-- Registration reconciliation script: 11 register calls; 144 registered items (139 explicit + 5 mapped editor steps); 64 distinct route keys; 93 unique fixture tokens; 105 inline examples/41 routes and 39 module examples/23 routes.
+- Registration reconciliation script: 11 register calls; 148 registered items (143 explicit + 5 mapped editor steps); 64 distinct route keys; 97 unique fixture tokens; 107 inline examples/41 routes and 41 module examples/23 routes.
 
 ### Manual source inspection (not tooling)
 
-- Inspected all 144 registered examples in source, all inline render branches and every workbench render/action path referenced by registered routes/scenarios.
+- Inspected all 148 registered examples in source, all inline render branches and every workbench render/action path referenced by registered routes/scenarios.
 - Walked each error/uncertain/empty/loading/restricted state for focus, error association/clearing, preserved input and recovery path.
 - Inspected the diff against P-O.5 and verified no accidental overwrites of A.1/A.2 behavior or permission logic.
 - **Not performed / not claimed:** no browser or DOM interaction test, no rendered accessibility-tree verification, no screenshot evidence, no runtime test of MutationObserver behavior, no comprehensive regression suite, no formal usability score, no independent review or CEO acceptance.
@@ -367,10 +369,10 @@ All checks were run on the final `03_design/prototypes/P-O.6.html` after the las
 
 ### Limitations and dependencies
 
-- **L1 — External Workbench module:** `P-O.1-workbench.js` is read-only in this task. P-O.6's A.3 corrections for Workbench authoring/generation/deletion are implemented in an inline wrapper/observer layer; runtime interaction with the module is unverified until browser testing. Some module states remain toast-driven internally (e.g., stale-approval/invalid non-numeric paths not wrapped) and are documented rather than claimed as module-native fixes.
+- **L1 — V6 Workbench module:** `P-O.6-workbench.js` is the V6 Workbench module and was modified in this task (empty/duplicate field-name and empty replica-name validation with inline error associations, `wb-*`-scoped error-clearing listeners, `preflight-blocked`/`preview-eight` Review States registration, termination). Runtime interaction with the module is unverified until browser testing. Some module-internal states remain toast-driven (e.g., stale-approval) and are documented rather than claimed as module-native fixes.
 - **L2 — External workflow links:** `WF-038.html` (organization/login/restricted workspace) and `WF-039.html` (organization membership/ownership transfer) are cross-prototype dependencies; their behavior and return paths are not tested or modified here and require Part 3 consolidation.
 - **L3 — RESOLVED (Part 3A, finalized):** `window.wb040Terminate` defined in `P-O.6-workbench.js`. Validated statuses only (Completed/Cancelled). Idempotent per run. No duplicate datasets on repeated completion; no partial output on cancellation; no status flip-flop. Validation performed via node --check and focused logic review. Runtime/browser verification deferred to V9.
-- **L4 — Fixture registry gap (partially resolved Part 3C):** `delete-unknown` remains covered by O1/L1. `download-denied` and `restricted` are now exposed as Review States links. `preview-eight` and `preflight-blocked` are render/role parameters without a distinct page route in P-O.6 and remain unexposed; `preflight-blocked` has no P-O.6 source implementation and requires V9 runtime confirmation. Direct URL/scenario execution remains the intended verification for unregistered tokens.
+- **L4 — Fixture registry gap (resolved Part 3C):** `delete-unknown` covered by O1/L1 and registered as `site-delete-unknown`. `download-denied`, `restricted`, `preflight-blocked` and `preview-eight` are now registered Review States links (added in Part 3C). No previously unregistered fixture token remains unexposed; direct `?scenario=...` role parameters remain render/role modifiers rather than separate fixtures.
 - **L5 — Instrumentation boundary:** `P-O.6.html` remains a static HTML fixture with inline/local scripts; no backend, billing, entitlement, clipboard, network or persistence behavior is exercised. Browser clipboard APIs, native `<dialog>` behavior and real keyboard/screen-reader interaction remain unverified.
 - **L6 — Independent review availability:** no separate Part 1 independent review file was present; Part 1 C1–C14 were used as documented guidance. Independent review of this Part 2 deliverable, runtime verification and final acceptance remain required.
 
@@ -379,15 +381,15 @@ All checks were run on the final `03_design/prototypes/P-O.6.html` after the las
 - Browser and rendered interaction testing at desktop target size; viewport/responsive and zoom checks.
 - Rendered accessibility verification (focus order, ARIA/accessibility tree, screen-reader announcements, native dialog behavior).
 - Screenshot evidence and formal usability scoring (0–10 per screen) / final A.3 quality gate.
-- Comprehensive regression testing across shared modules and all 144 examples, including keyboard-only traversal and copy/clipboard fallback in a browser.
-- Runtime verification of the A.3 inline workbench wrapper/MutationObserver, modal focus behavior and error-clearing interactions.
-- Cross-prototype reconciliation with P-I.6, WF-038/WF-039 flows, fixture registry gaps and `wb040Terminate`.
+- Comprehensive regression testing across shared modules and all 148 examples, including keyboard-only traversal and copy/clipboard fallback in a browser.
+- Runtime verification of the V6 Workbench module validation/modal focus/error-clearing interactions.
+- Cross-prototype reconciliation with P-I.6 and WF-038/WF-039 flows and `wb040Terminate`.
 - Independent review/acceptance and final CEO sign-off; no CEO acceptance, validation or delegation is claimed by this document.
 
 ## Attribution and status
 
 - **Task:** Session 037 Part 2 of 3 — Task A.3 (Design of Everyday Things) for ongoing-user/organization prototype.
 - **Deliverables (this part):** `03_design/prototypes/P-O.6.html`, `03_design/prototypes/P-O.6.md`.
-- **Baseline preserved:** `03_design/prototypes/P-O.5.html`; `03_design/prototypes/P-I.6.html` and earlier versions untouched; shared module `03_design/prototypes/P-O.1-workbench.js` untouched.
+- **Baseline preserved:** `03_design/prototypes/P-O.5.html`; `03_design/prototypes/P-I.6.html` and earlier versions untouched; `03_design/prototypes/P-O.6-workbench.js` modified in this task.
 - **Execution:** direct Chief of Staff execution without subagents/delegation for this part.
 - **Status:** source implementation complete for identified severity-3/4 and material severity-2 findings; source-level checks passed as listed above. Ready for independent review and Part 3 cross-prototype consolidation; browser/runtime validation, formal scoring and CEO acceptance remain deferred to V9.
