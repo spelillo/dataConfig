@@ -59,8 +59,8 @@ The known cross-surface limitation: `window.wb040Terminate` is defined by the V6
 
 | Group | Source | Count | Routes / scenarios represented |
 |---|---|---:|---|
-| Organization navigation and access | inline | 4 | `#home`; `#organizations`; `#switch-run` (`active-run`); `#access-lost` (`lost`) |
-| Find and create organization Sites | inline | 10 | `#sites` (base, `read`/admin, `member-empty`/member, `same-name`, `sites-loading`, `sites-error`); `#site-create` (base, `site-create-error`, `site-create-unknown`, `site-create-access`) |
+| Organization navigation and access | inline | 5 | `#home`; `#organizations`; `#switch-run` (`active-run`); `#access-lost` (`lost`); `#sites` (`restricted`) |
+| Find and create organization Sites | inline | 11 | `#sites` (base, `read`/admin, `member-empty`/member, `same-name`, `sites-loading`, `sites-error`, `download-denied`); `#site-create` (base, `site-create-error`, `site-create-unknown`, `site-create-access`) |
 | Site overview and collaboration | inline | 13 | `#overview` (base, `edit`/member, `read`/admin, `automatic-read`/owner, `site-empty`, `overview-loading`, `overview-error`); `#site-members` (`site-pending`, `edit`/member, `read`/admin); `#invite` (base, `edit`/member, `invite-copy-failed`) |
 | Recipient Site invitation | inline | 11 | `#site-invite`: `invite-valid`/member, `invite-existing`, `invite-signin`, `invite-wrong`, `invite-not-member`, `invite-expired`, `invite-revoked`, `invite-used`, `invite-inviter-revoked`, `invite-changed`, `invite-deleted` |
 | Site settings and deletion | inline | 7 | `#site-settings` (base, `site-settings-error`, `read`/admin); `#site-delete` (`site-delete`, `site-delete-active`, `site-delete-error`, `site-delete-unknown`) |
@@ -82,7 +82,7 @@ The known cross-surface limitation: `window.wb040Terminate` is defined by the V6
 
 Each registered example is listed individually. Findings marked `0` pass at source inspection; corrected rows reference O1–O10 below. Quick Diagnostic coverage for each row is summarized by the combination of discoverability, evaluation, error recovery, mapping and constraints stated in the assessment.
 
-### Organization navigation and access (4)
+### Organization navigation and access (5)
 
 | # | State (`route` / scenario) | DOET assessment | Finding / status |
 |---:|---|---|---|
@@ -90,198 +90,200 @@ Each registered example is listed individually. Findings marked `0` pass at sour
 | 2 | My organizations (`#organizations`) | Membership list names active organization and offers labelled Switch; switching with an active run routes to the explicit `#switch-run` guard rather than silently dropping work. | 0 — pass (source) |
 | 3 | Active run switch guard (`#switch-run`, `active-run`) | Notice names the running Site and explains finish/cancel; Return to run and Cancel generation are mapped to the blocker; cancel confirmation defaults focus to Keep running. Cross-module run termination relies on optional `wb040Terminate` (limitation L3). | 0 — pass (source); L3 |
 | 4 | Lost Site access (`#access-lost`, `lost`) | Access-change heading explains why access is gone and points to Sites; protected preview/download state is cleared rather than showing stale content. | 0 — pass (source) |
+| 5 | Restricted workspace access, no active organization (`#sites`, `restricted`) | Heading identifies that no organization is active and explains the join requirement; the "No active organization" panel offers Find or create organization; no stale Sites table or protected content is shown; the recovery path is explicit. | 0 — pass (source) |
 
-### Find and create organization Sites (10)
+### Find and create organization Sites (11)
 
 | # | State (`route` / scenario) | DOET assessment | Finding / status |
 |---:|---|---|---|
-| 5 | Sites · Owner (`#sites`) | Search, access filter, result count, Clear filters and Create Site are visible with labelled controls; table row links name Site and ID; empty state distinguishes no matches from no Sites. | 0 — pass (source) |
-| 6 | Administrator automatic Read (`#sites`, `read`/admin) | Read badge and automatic-access note communicate why editing is limited; Sites remain viewable with clear navigation. | 0 — pass (source) |
-| 7 | Member · no Sites (`#sites`, `member-empty`/member) | No-Sites empty state explains Create Site/invitation path instead of an unexplained blank table. | 0 — pass (source) |
-| 8 | Duplicate names (`#sites`, `same-name`) | Same-name Sites remain distinguishable by Site ID in visible copy and link aria-label; mapping avoids wrong-Site selection. | 0 — pass (source) |
-| 9 | Loading Sites (`#sites`, `sites-loading`) | Loading panel uses status role and labelled progress; resolves automatically and preserves heading/filter context. | 0 — pass (source) |
-| 10 | List error and retry (`#sites`, `sites-error`) | Alert says list could not load; Retry restores rows and moves focus to the search field as the next actionable control. | 2 — corrected: O10 |
-| 11 | Create a Site (`#site-create`) | Labelled required name/optional description, modal Cancel and Create Site; name is focused on open; Enter submits through the modal form. | 0 — pass (source) |
-| 12 | Site creation error (`#site-create`, `site-create-error`) | Error says creation failed and details are retained; shared error now receives focus and is linked/cleared correctly on retry. | 2 — corrected: O4 |
-| 13 | Uncertain creation (`#site-create`, `site-create-unknown`) | Unknown outcome prevents duplicate creation with read-only fields/disabled submit, explains Check status, and confirms the original request before re-enabling. Error association/focus improved. | 2 — corrected: O4 |
-| 14 | Membership changed before submission (`#site-create`, `site-create-access`) | Modal closes, organization state clears and Sites explains access is no longer available; no false creation claim. | 0 — pass (source) |
+| 6 | Sites · Owner (`#sites`) | Search, access filter, result count, Clear filters and Create Site are visible with labelled controls; table row links name Site and ID; empty state distinguishes no matches from no Sites. | 0 — pass (source) |
+| 7 | Administrator automatic Read (`#sites`, `read`/admin) | Read badge and automatic-access note communicate why editing is limited; Sites remain viewable with clear navigation. | 0 — pass (source) |
+| 8 | Member · no Sites (`#sites`, `member-empty`/member) | No-Sites empty state explains Create Site/invitation path instead of an unexplained blank table. | 0 — pass (source) |
+| 9 | Duplicate names (`#sites`, `same-name`) | Same-name Sites remain distinguishable by Site ID in visible copy and link aria-label; mapping avoids wrong-Site selection. | 0 — pass (source) |
+| 10 | Loading Sites (`#sites`, `sites-loading`) | Loading panel uses status role and labelled progress; resolves automatically and preserves heading/filter context. | 0 — pass (source) |
+| 11 | List error and retry (`#sites`, `sites-error`) | Alert says list could not load; Retry restores rows and moves focus to the search field as the next actionable control. | 2 — corrected: O10 |
+| 12 | Create a Site (`#site-create`) | Labelled required name/optional description, modal Cancel and Create Site; name is focused on open; Enter submits through the modal form. | 0 — pass (source) |
+| 13 | Site creation error (`#site-create`, `site-create-error`) | Error says creation failed and details are retained; shared error now receives focus and is linked/cleared correctly on retry. | 2 — corrected: O4 |
+| 14 | Uncertain creation (`#site-create`, `site-create-unknown`) | Unknown outcome prevents duplicate creation with read-only fields/disabled submit, explains Check status, and confirms the original request before re-enabling. Error association/focus improved. | 2 — corrected: O4 |
+| 15 | Membership changed before submission (`#site-create`, `site-create-access`) | Modal closes, organization state clears and Sites explains access is no longer available; no false creation claim. | 0 — pass (source) |
+| 16 | Download denied (Read-only entitlement) (`#sites`, `download-denied`) | Read-only entitlement is communicated through Read badges and automatic administrative Read notes; the list remains viewable and exposes no download action; download entitlement is false downstream and denial is not presented as a list error; no false success claim. | 0 — pass (source) |
 
 ### Site overview and collaboration (13)
 
 | # | State (`route` / scenario) | DOET assessment | Finding / status |
 |---:|---|---|---|
-| 15 | Retail QA · Owner (`#overview`) | Access badge, owning org, Site Owner, role, created-by, counts and primary actions map directly to Site context; active run notice appears when relevant. | 0 — pass (source) |
-| 16 | Explicit Editor · Retail QA (`#overview`, `edit`/member) | Edit access shows creation/invite actions without Owner-only settings; read restrictions are not over-applied. | 0 — pass (source) |
-| 17 | Administrator automatic Read (`#overview`, `read`/admin) | Read notice explains Site-only scope and automatic administrative Read origin; disabled/missing edit actions match the model. | 0 — pass (source) |
-| 18 | Owner automatic Read (`#overview`, `automatic-read`/owner) | Read state and automatic origin remain explicit; no hidden Owner controls are shown when effective Site access is Read. | 0 — pass (source) |
-| 19 | Empty Site (`#overview`, `site-empty`) | Zero counts and empty description fallback are honest; create/invite path remains visible for permitted users. | 0 — pass (source) |
-| 20 | Loading overview (`#overview`, `overview-loading`) | Status panel and labelled progress announce loading and resolve to overview while retaining Site context. | 0 — pass (source) |
-| 21 | Overview error and retry (`#overview`, `overview-error`) | Alert says overview could not load and Retry restores content; focus now moves to the restored heading. | 2 — corrected: O10 |
-| 22 | Site member directory and management (`#site-members`, `site-pending`) | Member roles and pending invitations are visible with Owner-only Change access/Remove/Revoke; action labels map to rows; focus restored after re-render. | 2 — corrected: O4 |
-| 23 | Editor directory (`#site-members`, `edit`/member) | Editor view withholds Owner-only management columns while retaining permitted Invite members action; model matches permissions. | 0 — pass (source) |
-| 24 | Automatic Read directory restricted (`#site-members`, `read`/admin) | Automatic Read redirects to overview, which explains the restriction; no dead-end restricted table. | 0 — pass (source) |
-| 25 | Invite members · Owner (`#invite`) | Email/role fields are labelled; eligibility and pending-invite errors explain cause and next step, attach to email and move focus. | 2 — corrected: O4 |
-| 26 | Invite members · Editor (`#invite`, `edit`/member) | Editor can create recipient-specific link; pending-invite conflict tells Editor to ask Site Owner. | 2 — corrected: O4 |
-| 27 | Copy link fallback (`#invite`, `invite-copy-failed`) | Failed clipboard action focuses/selects the read-only link and tells user to copy manually; no false success claim. | 0 — pass (source) |
+| 17 | Retail QA · Owner (`#overview`) | Access badge, owning org, Site Owner, role, created-by, counts and primary actions map directly to Site context; active run notice appears when relevant. | 0 — pass (source) |
+| 18 | Explicit Editor · Retail QA (`#overview`, `edit`/member) | Edit access shows creation/invite actions without Owner-only settings; read restrictions are not over-applied. | 0 — pass (source) |
+| 19 | Administrator automatic Read (`#overview`, `read`/admin) | Read notice explains Site-only scope and automatic administrative Read origin; disabled/missing edit actions match the model. | 0 — pass (source) |
+| 20 | Owner automatic Read (`#overview`, `automatic-read`/owner) | Read state and automatic origin remain explicit; no hidden Owner controls are shown when effective Site access is Read. | 0 — pass (source) |
+| 21 | Empty Site (`#overview`, `site-empty`) | Zero counts and empty description fallback are honest; create/invite path remains visible for permitted users. | 0 — pass (source) |
+| 22 | Loading overview (`#overview`, `overview-loading`) | Status panel and labelled progress announce loading and resolve to overview while retaining Site context. | 0 — pass (source) |
+| 23 | Overview error and retry (`#overview`, `overview-error`) | Alert says overview could not load and Retry restores content; focus now moves to the restored heading. | 2 — corrected: O10 |
+| 24 | Site member directory and management (`#site-members`, `site-pending`) | Member roles and pending invitations are visible with Owner-only Change access/Remove/Revoke; action labels map to rows; focus restored after re-render. | 2 — corrected: O4 |
+| 25 | Editor directory (`#site-members`, `edit`/member) | Editor view withholds Owner-only management columns while retaining permitted Invite members action; model matches permissions. | 0 — pass (source) |
+| 26 | Automatic Read directory restricted (`#site-members`, `read`/admin) | Automatic Read redirects to overview, which explains the restriction; no dead-end restricted table. | 0 — pass (source) |
+| 27 | Invite members · Owner (`#invite`) | Email/role fields are labelled; eligibility and pending-invite errors explain cause and next step, attach to email and move focus. | 2 — corrected: O4 |
+| 28 | Invite members · Editor (`#invite`, `edit`/member) | Editor can create recipient-specific link; pending-invite conflict tells Editor to ask Site Owner. | 2 — corrected: O4 |
+| 29 | Copy link fallback (`#invite`, `invite-copy-failed`) | Failed clipboard action focuses/selects the read-only link and tells user to copy manually; no false success claim. | 0 — pass (source) |
 
 ### Recipient Site invitation (11)
 
 | # | State (`route` / scenario) | DOET assessment | Finding / status |
 |---:|---|---|---|
-| 28 | Review & join as current organization member (`#site-invite`, `invite-valid`/member) | Join summary names Site, owning organization, inviter and offered access; Cancel and primary Join Site map clearly to the decision. | 0 — pass (source) |
-| 29 | Existing Site member (`#site-invite`, `invite-existing`) | Already-have-access state names current access and offers Open Site; no redundant join action. | 0 — pass (source) |
-| 30 | Sign in / verification required (`#site-invite`, `invite-signin`) | Explains matching verified account requirement, keeps link context and offers Sign in or register. | 0 — pass (source) |
-| 31 | Wrong account (`#site-invite`, `invite-wrong`) | Alert tells user to use correct organization account; Switch account and Return to Sites provide recovery paths. | 0 — pass (source) |
-| 32 | Missing organization membership (`#site-invite`, `invite-not-member`) | Generic unavailable alert explains valid link + membership requirement and suggests asking Site Owner; avoids disclosing link details. | 0 — pass (source) |
-| 33 | Expired link (`#site-invite`, `invite-expired`) | Unavailable state blocks join with consistent recovery path (ask for new link / Return to Sites). | 0 — pass (source) |
-| 34 | Revoked link (`#site-invite`, `invite-revoked`) | Unavailable state blocks join with consistent recovery path; no misleading expiry-specific claim. | 0 — pass (source) |
-| 35 | Used link (`#site-invite`, `invite-used`) | Unavailable state blocks single-use reuse and explains asking for a new link. | 0 — pass (source) |
-| 36 | Inviter no longer authorized (`#site-invite`, `invite-inviter-revoked`) | Unavailable state blocks join and preserves owner-recovery instruction. | 0 — pass (source) |
-| 37 | Changed access (`#site-invite`, `invite-changed`) | Unavailable state avoids accepting a changed offer silently; points to new link if appropriate. | 0 — pass (source) |
-| 38 | Deleted Site (`#site-invite`, `invite-deleted`) | Unavailable state blocks join and return path; no stale Site details exposed. | 0 — pass (source) |
+| 30 | Review & join as current organization member (`#site-invite`, `invite-valid`/member) | Join summary names Site, owning organization, inviter and offered access; Cancel and primary Join Site map clearly to the decision. | 0 — pass (source) |
+| 31 | Existing Site member (`#site-invite`, `invite-existing`) | Already-have-access state names current access and offers Open Site; no redundant join action. | 0 — pass (source) |
+| 32 | Sign in / verification required (`#site-invite`, `invite-signin`) | Explains matching verified account requirement, keeps link context and offers Sign in or register. | 0 — pass (source) |
+| 33 | Wrong account (`#site-invite`, `invite-wrong`) | Alert tells user to use correct organization account; Switch account and Return to Sites provide recovery paths. | 0 — pass (source) |
+| 34 | Missing organization membership (`#site-invite`, `invite-not-member`) | Generic unavailable alert explains valid link + membership requirement and suggests asking Site Owner; avoids disclosing link details. | 0 — pass (source) |
+| 35 | Expired link (`#site-invite`, `invite-expired`) | Unavailable state blocks join with consistent recovery path (ask for new link / Return to Sites). | 0 — pass (source) |
+| 36 | Revoked link (`#site-invite`, `invite-revoked`) | Unavailable state blocks join with consistent recovery path; no misleading expiry-specific claim. | 0 — pass (source) |
+| 37 | Used link (`#site-invite`, `invite-used`) | Unavailable state blocks single-use reuse and explains asking for a new link. | 0 — pass (source) |
+| 38 | Inviter no longer authorized (`#site-invite`, `invite-inviter-revoked`) | Unavailable state blocks join and preserves owner-recovery instruction. | 0 — pass (source) |
+| 39 | Changed access (`#site-invite`, `invite-changed`) | Unavailable state avoids accepting a changed offer silently; points to new link if appropriate. | 0 — pass (source) |
+| 40 | Deleted Site (`#site-invite`, `invite-deleted`) | Unavailable state blocks join and return path; no stale Site details exposed. | 0 — pass (source) |
 
 ### Site settings and deletion (7)
 
 | # | State (`route` / scenario) | DOET assessment | Finding / status |
 |---:|---|---|---|
-| 39 | Site settings (`#site-settings`) | Site details form clearly separates Save changes and Cancel; dirty Cancel now opens Keep editing/discard confirmation, defaulting to Keep editing; save focuses restored heading. | 2 — corrected: O5 |
-| 40 | Settings error (`#site-settings`, `site-settings-error`) | Error says the Site could not be saved and changes are retained; error receives focus, links to field validation where applicable and clears on edit. | 2 — corrected: O5 |
-| 41 | Review Site deletion (`#site-delete`, `site-delete`) | Danger modal repeats scope/consequences, requires exact DELETE, explains 30-day purge and focuses Cancel by default; field error is linked/focused. | 2 — corrected: O4 |
-| 42 | Active generation blocks deletion (`#site-delete`, `site-delete-active`) | Blocker modal names active run, explains finish/cancel first, offers Cancel and Return to run, focuses Cancel; no partial deletion. | 0 — pass (source) |
-| 43 | Deletion failed (`#site-delete`, `site-delete-error`) | Error says deletion failed, preserves typed confirmation and lets user retry with focus on the field/error. | 2 — corrected: O4 |
-| 44 | Uncertain deletion (`#site-delete`, `site-delete-unknown`) | Alert disables retry, explains check original request, focuses Check status, then confirms Site remains available before re-enabling with field association. | 2 — corrected: O5 |
-| 45 | Administrator settings denied (`#site-settings`, `read`/admin) | Route redirects to overview with Read explanation; no settings action is exposed in nav. | 0 — pass (source) |
+| 41 | Site settings (`#site-settings`) | Site details form clearly separates Save changes and Cancel; dirty Cancel now opens Keep editing/discard confirmation, defaulting to Keep editing; save focuses restored heading. | 2 — corrected: O5 |
+| 42 | Settings error (`#site-settings`, `site-settings-error`) | Error says the Site could not be saved and changes are retained; error receives focus, links to field validation where applicable and clears on edit. | 2 — corrected: O5 |
+| 43 | Review Site deletion (`#site-delete`, `site-delete`) | Danger modal repeats scope/consequences, requires exact DELETE, explains 30-day purge and focuses Cancel by default; field error is linked/focused. | 2 — corrected: O4 |
+| 44 | Active generation blocks deletion (`#site-delete`, `site-delete-active`) | Blocker modal names active run, explains finish/cancel first, offers Cancel and Return to run, focuses Cancel; no partial deletion. | 0 — pass (source) |
+| 45 | Deletion failed (`#site-delete`, `site-delete-error`) | Error says deletion failed, preserves typed confirmation and lets user retry with focus on the field/error. | 2 — corrected: O4 |
+| 46 | Uncertain deletion (`#site-delete`, `site-delete-unknown`) | Alert disables retry, explains check original request, focuses Check status, then confirms Site remains available before re-enabling with field association. | 2 — corrected: O5 |
+| 47 | Administrator settings denied (`#site-settings`, `read`/admin) | Route redirects to overview with Read explanation; no settings action is exposed in nav. | 0 — pass (source) |
 
 ### Copy and replicate shared resources (11)
 
 | # | State (`route` / scenario) | DOET assessment | Finding / status |
 |---:|---|---|---|
-| 46 | Choose saved version and eligible destination (`#copy`) | Both selects label the choice and source context; read-only users now see an explicit Copy requires Edit/Owner notice; missing selections produce linked field errors with focus. | 2 — corrected: O6 |
-| 47 | No eligible destination (`#copy`, `no-destination`) | Notice explains no eligible destination Sites and Review copy is disabled; constraint is visible rather than a failed submit. | 0 — pass (source) |
-| 48 | Capacity exceeded (`#copy`, `copy-capacity`) | Review modal shows inline error with Return to review focused, then persistent notice and destination select focus on return. | 2 — corrected: O6 |
-| 49 | Included file missing (`#copy`, `copy-missing`) | Error names unavailable included file, explains review current source; recovery returns to review with persistent guidance. | 2 — corrected: O6 |
-| 50 | Changed selection (`#copy`, `copy-changed`) | Error says source changed and directs refreshed review; action returns focus to version selection with persistent notice. | 2 — corrected: O6 |
-| 51 | Uncertain copy (`#copy`, `copy-unknown`) | Uncertain-outcome error disables confirm and focuses Check status; check confirms no snapshot created, then focuses version and shows persistent notice. | 2 — corrected: O6 |
-| 52 | Permission changed (`#copy`, `copy-denied`) | Copy form discloses Read restriction; confirm path no longer silently closes: it reports changed authorization and returns focus to destination with notice. | 2 — corrected: O6 |
-| 53 | Independent imported snapshot (`#snapshot`, `snapshot-direct`) | Snapshot view names source Site, copied-by, organization and included counts; View datasets/history and Replicate (permission-gated) map to next actions. | 0 — pass (source) |
-| 54 | Replicate Draft (`#replicate`, `replicate-direct`) | Form explains new independent Draft has no inherited approvals/data; direct route seeds replica fixture; empty name shows linked field error and focus. | 2 — corrected: O7 |
-| 55 | Replication failed (`#replicate`, `replicate-failed`) | Explicit validation error reports Draft could not be created and retains typed name for retry. | 2 — corrected: O7 |
-| 56 | Replication access changed (`#replicate`, `replicate-denied`) | Permission change aborts through access-loss handling rather than creating a misleading Draft; lost-access screen explains next step. | 0 — pass (source) |
+| 48 | Choose saved version and eligible destination (`#copy`) | Both selects label the choice and source context; read-only users now see an explicit Copy requires Edit/Owner notice; missing selections produce linked field errors with focus. | 2 — corrected: O6 |
+| 49 | No eligible destination (`#copy`, `no-destination`) | Notice explains no eligible destination Sites and Review copy is disabled; constraint is visible rather than a failed submit. | 0 — pass (source) |
+| 50 | Capacity exceeded (`#copy`, `copy-capacity`) | Review modal shows inline error with Return to review focused, then persistent notice and destination select focus on return. | 2 — corrected: O6 |
+| 51 | Included file missing (`#copy`, `copy-missing`) | Error names unavailable included file, explains review current source; recovery returns to review with persistent guidance. | 2 — corrected: O6 |
+| 52 | Changed selection (`#copy`, `copy-changed`) | Error says source changed and directs refreshed review; action returns focus to version selection with persistent notice. | 2 — corrected: O6 |
+| 53 | Uncertain copy (`#copy`, `copy-unknown`) | Uncertain-outcome error disables confirm and focuses Check status; check confirms no snapshot created, then focuses version and shows persistent notice. | 2 — corrected: O6 |
+| 54 | Permission changed (`#copy`, `copy-denied`) | Copy form discloses Read restriction; confirm path no longer silently closes: it reports changed authorization and returns focus to destination with notice. | 2 — corrected: O6 |
+| 55 | Independent imported snapshot (`#snapshot`, `snapshot-direct`) | Snapshot view names source Site, copied-by, organization and included counts; View datasets/history and Replicate (permission-gated) map to next actions. | 0 — pass (source) |
+| 56 | Replicate Draft (`#replicate`, `replicate-direct`) | Form explains new independent Draft has no inherited approvals/data; direct route seeds replica fixture; empty name shows linked field error and focus. | 2 — corrected: O7 |
+| 57 | Replication failed (`#replicate`, `replicate-failed`) | Explicit validation error reports Draft could not be created and retains typed name for retry. | 2 — corrected: O7 |
+| 58 | Replication access changed (`#replicate`, `replicate-denied`) | Permission change aborts through access-loss handling rather than creating a misleading Draft; lost-access screen explains next step. | 0 — pass (source) |
 
 ### Account and session (8)
 
 | # | State (`route` / scenario) | DOET assessment | Finding / status |
 |---:|---|---|---|
-| 57 | Account (`#account`) | Grouped profile, security, memberships, usage/billing and close-account panels with labelled actions; destructive closure visually separated; reset-password feedback explicitly marked demo. | 0 — pass (source) |
-| 58 | Edit profile (`#account-profile`) | Required first/last labels, read-only email and field-specific errors linked/focused; unsaved changes now trigger Keep editing/discard confirmation on shell navigation; skip link excluded and save feedback clear. | 3 — corrected: O3 |
-| 59 | Notification preferences (`#notifications-preferences`) | Optional categories are labelled checkboxes with required-message limitation notice; Save preferences and Cancel are mapped clearly. | 0 — pass (source) |
-| 60 | Notifications (`#notifications`) | Filter, unread count, Open and Mark read/unread are labelled; Mark all read disables at zero unread; focus restored after filter/read re-render. | 2 — corrected: O8 |
-| 61 | Access loss on notification (`#notifications`, `notifications-revoked`) | Scoped Site update is removed when access is gone and a persistent notice explains removal; focus returns to filter when an item disappears. | 2 — corrected: O8 |
-| 62 | Sign out (`#account-logout`) | Clear confirmation, Cancel and primary Sign out; explains saved/authorized work remains after sign-in. | 0 — pass (source) |
-| 63 | Active run sign-out (`#account-logout`, `logout-active`) | Warns generation is still running, names Return to run and Stop run and sign out; stop confirmation defaults Keep running. Module termination depends on optional `wb040Terminate` (L3). | 0 — pass (source); L3 |
-| 64 | Signed out (`#signed-out`, `guest`) | Session-ended/closure-confirmed heading, clear Sign in/Help/report destinations; reverts to guest shell and clears protected preview state. | 0 — pass (source) |
+| 59 | Account (`#account`) | Grouped profile, security, memberships, usage/billing and close-account panels with labelled actions; destructive closure visually separated; reset-password feedback explicitly marked demo. | 0 — pass (source) |
+| 60 | Edit profile (`#account-profile`) | Required first/last labels, read-only email and field-specific errors linked/focused; unsaved changes now trigger Keep editing/discard confirmation on shell navigation; skip link excluded and save feedback clear. | 3 — corrected: O3 |
+| 61 | Notification preferences (`#notifications-preferences`) | Optional categories are labelled checkboxes with required-message limitation notice; Save preferences and Cancel are mapped clearly. | 0 — pass (source) |
+| 62 | Notifications (`#notifications`) | Filter, unread count, Open and Mark read/unread are labelled; Mark all read disables at zero unread; focus restored after filter/read re-render. | 2 — corrected: O8 |
+| 63 | Access loss on notification (`#notifications`, `notifications-revoked`) | Scoped Site update is removed when access is gone and a persistent notice explains removal; focus returns to filter when an item disappears. | 2 — corrected: O8 |
+| 64 | Sign out (`#account-logout`) | Clear confirmation, Cancel and primary Sign out; explains saved/authorized work remains after sign-in. | 0 — pass (source) |
+| 65 | Active run sign-out (`#account-logout`, `logout-active`) | Warns generation is still running, names Return to run and Stop run and sign out; stop confirmation defaults Keep running. Module termination depends on optional `wb040Terminate` (L3). | 0 — pass (source); L3 |
+| 66 | Signed out (`#signed-out`, `guest`) | Session-ended/closure-confirmed heading, clear Sign in/Help/report destinations; reverts to guest shell and clears protected preview state. | 0 — pass (source) |
 
 ### Usage, billing and closure (12)
 
 | # | State (`route` / scenario) | DOET assessment | Finding / status |
 |---:|---|---|---|
-| 65 | Usage (`#usage`) | Storage progress/text and labelled capacity surface; Manage Datasets adjacent to storage; billing/usage context explains illustrative status; no hidden cost model. | 0 — pass (source) |
-| 66 | Storage at 80% (`#usage`, `storage-80`) | 80% value, progress bar and approaching-limit notice agree; Manage Datasets points to recovery. | 0 — pass (source) |
-| 67 | Storage at 90% (`#usage`, `storage-90`) | 90% value, bar and nearly-full notice align; recovery action remains visible. | 0 — pass (source) |
-| 68 | Full storage (`#usage`, `storage-100`) | Full state explains new work requiring storage is blocked while existing data accessible; Manage Datasets remains primary recovery. | 0 — pass (source) |
-| 69 | Organization billing (`#billing`) | Owner-only destination names organization/eligibility and pending commercial definition; View usage/Account exits clear; no false pricing. | 0 — pass (source) |
-| 70 | Revoked billing link (`#billing`, `revoked-billing`) | Billing unavailable state explains Owner/current-access reason and offers Return to account; no billing details leak. | 0 — pass (source) |
-| 71 | Verify identity (`#closure`) | Password field is labelled/required; inline verification error now links, focuses field when invalid and clears on edit; Cancel/Verify clearly mapped. | 2 — corrected: O9 |
-| 72 | Active generation before closure (`#closure-review`, `closure-run`/member) | Active-generation panel explains finish/cancel blocker with Return to run and Stop run; confirmation defaults Keep running. | 0 — pass (source) |
-| 73 | Transfer prerequisite (`#closure-review`, `closure-owner`) | Ownership-transfer requirement names responsibility and links review transfer; Cancel returns to account; external WF-039 dependency documented (L2). | 0 — pass (source); L2 |
-| 74 | Closure review (`#closure-review`, `closure-ready`/member) | Lists deleted/retained data, permanence/30-day expectation and exact DELETE constraint; error linked to word, Enter submits, modal focuses Cancel and names consequences. | 2 — corrected: O9 |
-| 75 | Uncertain closure (`#closure-review`, `closure-unknown`/member) | Alert explains unconfirmed outcome, disables input/confirm, focuses Check status; check confirms closure not accepted and returns focus to word. | 2 — corrected: O9 |
-| 76 | Retention eligibility (`#account-retention`) | Policy wording explains day 60/83/90 schedule and organization exception; Back link returns to account. | 0 — pass (source) |
+| 67 | Usage (`#usage`) | Storage progress/text and labelled capacity surface; Manage Datasets adjacent to storage; billing/usage context explains illustrative status; no hidden cost model. | 0 — pass (source) |
+| 68 | Storage at 80% (`#usage`, `storage-80`) | 80% value, progress bar and approaching-limit notice agree; Manage Datasets points to recovery. | 0 — pass (source) |
+| 69 | Storage at 90% (`#usage`, `storage-90`) | 90% value, bar and nearly-full notice align; recovery action remains visible. | 0 — pass (source) |
+| 70 | Full storage (`#usage`, `storage-100`) | Full state explains new work requiring storage is blocked while existing data accessible; Manage Datasets remains primary recovery. | 0 — pass (source) |
+| 71 | Organization billing (`#billing`) | Owner-only destination names organization/eligibility and pending commercial definition; View usage/Account exits clear; no false pricing. | 0 — pass (source) |
+| 72 | Revoked billing link (`#billing`, `revoked-billing`) | Billing unavailable state explains Owner/current-access reason and offers Return to account; no billing details leak. | 0 — pass (source) |
+| 73 | Verify identity (`#closure`) | Password field is labelled/required; inline verification error now links, focuses field when invalid and clears on edit; Cancel/Verify clearly mapped. | 2 — corrected: O9 |
+| 74 | Active generation before closure (`#closure-review`, `closure-run`/member) | Active-generation panel explains finish/cancel blocker with Return to run and Stop run; confirmation defaults Keep running. | 0 — pass (source) |
+| 75 | Transfer prerequisite (`#closure-review`, `closure-owner`) | Ownership-transfer requirement names responsibility and links review transfer; Cancel returns to account; external WF-039 dependency documented (L2). | 0 — pass (source); L2 |
+| 76 | Closure review (`#closure-review`, `closure-ready`/member) | Lists deleted/retained data, permanence/30-day expectation and exact DELETE constraint; error linked to word, Enter submits, modal focuses Cancel and names consequences. | 2 — corrected: O9 |
+| 77 | Uncertain closure (`#closure-review`, `closure-unknown`/member) | Alert explains unconfirmed outcome, disables input/confirm, focuses Check status; check confirms closure not accepted and returns focus to word. | 2 — corrected: O9 |
+| 78 | Retention eligibility (`#account-retention`) | Policy wording explains day 60/83/90 schedule and organization exception; Back link returns to account. | 0 — pass (source) |
 
 ### Help and support (29)
 
 | # | State (`route` / scenario) | DOET assessment | Finding / status |
 |---:|---|---|---|
-| 77 | Help (`#help`) | Search field labelled and Enter submits; Browse topics and Contact us destinations grouped; heading focused on entry; warning/help model clear. | 2 — corrected: O2 |
-| 78 | Search results (`#help-search`) | Query remains visible, matching count notice maps to results, topic buttons repeat search; heading focus after render. | 2 — corrected: O2 |
-| 79 | No results (`#help-search`, `search-empty`) | Notice suggests shorter search/browse topics; browse actions remain available, avoiding dead end. | 0 — pass (source) |
-| 80 | Search unavailable (`#help-search`, `search-error`) | Alert says help could not load and Retry restores results with heading focus; search remains available. | 0 — pass (source) |
-| 81 | Help topic (`#help-topic`) | Topic heading, concrete guidance and Return to task/Back to Help; Return to task now restores prior non-help route. | 2 — corrected: O2 |
-| 82 | Signed-out Help (`#help`, `guest-help`) | Guest context is explicit; Find your request/security report remain; support/feedback routes respect sign-in; return path preserved. | 2 — corrected: O2 |
-| 83 | Account access (`#help-recovery`, `guest-recovery`) | Reply-address requirement and expiring link explained; required validation links/focuses field and clears on edit. | 2 — corrected: O2 |
-| 84 | Verify reply address (`#help-recovery-verify`, `guest-verify`) | Expiring-link model; Resend, Change address and Preview verified link mapped; resend feedback and heading focus after re-render. | 0 — pass (source) |
-| 85 | Expired verification (`#help-recovery-verify`, `guest-verify-expired`) | Expired notice names resend/change path; Preview link withheld until Resend restores verification. | 0 — pass (source) |
-| 86 | Describe issue (`#help-support`) | Step 1 of 2 labels verified email/category/subject/description; required errors list field names, link/focus fields and clear on edit; optional related item constrained by access. | 2 — corrected: O2 |
-| 87 | Review request (`#help-review`, `review-example`) | Step 2 recap names recipient/reply/content; Edit/Cancel/Send map clearly; discard draft defaults Keep editing; send failure shows persistent focused notice and retains draft. | 2 — corrected: O2 |
-| 88 | Request received (`#help-receipt`, `received`) | Success heading names recipient, reference, timestamp and next actions; copy failure selects reference and displays persistent manual-copy guidance. | 2 — corrected: O2 |
-| 89 | Unknown submission status (`#help-receipt`, `send-unknown`) | Says receipt could not be confirmed (no false success); Check status is recovery; guest support redirects to lookup; heading focus on re-render. | 2 — corrected: O2 |
-| 90 | Request rejected (`#help-review`, `send-failed`) | Persistent focused notice and toast report request not sent; draft/review preserved for retry. | 2 — corrected: O2 |
-| 91 | Related item removed (`#help-review`, `reference-revoked`) | Access-changed notice explains related item removed and requires re-review with reference set to None; entered text preserved. | 0 — pass (source) |
-| 92 | Request unavailable (`#help-detail`, `thread-denied`) | Heading says request unavailable, avoids leaking data and keeps contact destinations. | 0 — pass (source) |
-| 93 | Reply failed (`#help-reply-review`, `reply-failed`) | Persistent focused notice and toast report reply not sent; review remains with saved text for retry. | 2 — corrected: O2 |
-| 94 | Update during review (`#help-reply-review`, `reply-update`) | Focused persistent notice announces new Customer Success reply asking to confirm latest ZIP; review/reply preserved. | 2 — corrected: O2 |
-| 95 | Check reply status (`#help-reply-review`, `reply-unknown`) | First send changes action to Check status with focused notice that delivery is uncertain; no false success. | 2 — corrected: O2 |
-| 96 | My support requests (`#help-requests`) | Status filter labelled and request summary shows status/unread; no-matches offers Clear filter; focus restored to filter after re-render. | 2 — corrected: O2 |
-| 97 | Find your request (`#help-find`, `guest-find`) | Reference and reply email required; validation associates/focuses missing field; scoped verification explains access limit. | 2 — corrected: O2 |
-| 98 | Request details (`#help-detail`) | Thread shows status, messages and Reply/Back actions; state-dependent actions map to current thread status. | 0 — pass (source) |
-| 99 | Resolved request (`#help-detail`, `resolved`) | Resolved notice suggests fresh ZIP and offers Still need help/Confirm resolution; outcome model clear. | 0 — pass (source) |
-| 100 | Closed request (`#help-detail`, `closed`) | Closed thread offers Start a new request and Back; prevents accidental reply to closed request. | 0 — pass (source) |
-| 101 | Reply (`#help-reply`) | Warning notice and required reply field; empty reply validation links/focuses field and clears on edit. | 2 — corrected: O2 |
-| 102 | Review reply (`#help-reply-review`, `reply-example`) | Review recap and Edit/Cancel/Send reply are clearly separated; heading focus on entry. | 0 — pass (source) |
-| 103 | Feedback (`#help-feedback`) | Category, optional subject, required message and consent checkbox labelled; required errors link/focus; warning explains no guaranteed response. | 2 — corrected: O2 |
-| 104 | Security or privacy report (`#help-report`) | Issue type/description required, optional email validated, privacy warning names what not to include; errors link/focus fields. | 2 — corrected: O2 |
-| 105 | Signed-out security report (`#help-report`, `guest-report`) | Guest variant retains privacy warning and optional reply email validation, with receipt/check path explained. | 2 — corrected: O2 |
+| 79 | Help (`#help`) | Search field labelled and Enter submits; Browse topics and Contact us destinations grouped; heading focused on entry; warning/help model clear. | 2 — corrected: O2 |
+| 80 | Search results (`#help-search`) | Query remains visible, matching count notice maps to results, topic buttons repeat search; heading focus after render. | 2 — corrected: O2 |
+| 81 | No results (`#help-search`, `search-empty`) | Notice suggests shorter search/browse topics; browse actions remain available, avoiding dead end. | 0 — pass (source) |
+| 82 | Search unavailable (`#help-search`, `search-error`) | Alert says help could not load and Retry restores results with heading focus; search remains available. | 0 — pass (source) |
+| 83 | Help topic (`#help-topic`) | Topic heading, concrete guidance and Return to task/Back to Help; Return to task now restores prior non-help route. | 2 — corrected: O2 |
+| 84 | Signed-out Help (`#help`, `guest-help`) | Guest context is explicit; Find your request/security report remain; support/feedback routes respect sign-in; return path preserved. | 2 — corrected: O2 |
+| 85 | Account access (`#help-recovery`, `guest-recovery`) | Reply-address requirement and expiring link explained; required validation links/focuses field and clears on edit. | 2 — corrected: O2 |
+| 86 | Verify reply address (`#help-recovery-verify`, `guest-verify`) | Expiring-link model; Resend, Change address and Preview verified link mapped; resend feedback and heading focus after re-render. | 0 — pass (source) |
+| 87 | Expired verification (`#help-recovery-verify`, `guest-verify-expired`) | Expired notice names resend/change path; Preview link withheld until Resend restores verification. | 0 — pass (source) |
+| 88 | Describe issue (`#help-support`) | Step 1 of 2 labels verified email/category/subject/description; required errors list field names, link/focus fields and clear on edit; optional related item constrained by access. | 2 — corrected: O2 |
+| 89 | Review request (`#help-review`, `review-example`) | Step 2 recap names recipient/reply/content; Edit/Cancel/Send map clearly; discard draft defaults Keep editing; send failure shows persistent focused notice and retains draft. | 2 — corrected: O2 |
+| 90 | Request received (`#help-receipt`, `received`) | Success heading names recipient, reference, timestamp and next actions; copy failure selects reference and displays persistent manual-copy guidance. | 2 — corrected: O2 |
+| 91 | Unknown submission status (`#help-receipt`, `send-unknown`) | Says receipt could not be confirmed (no false success); Check status is recovery; guest support redirects to lookup; heading focus on re-render. | 2 — corrected: O2 |
+| 92 | Request rejected (`#help-review`, `send-failed`) | Persistent focused notice and toast report request not sent; draft/review preserved for retry. | 2 — corrected: O2 |
+| 93 | Related item removed (`#help-review`, `reference-revoked`) | Access-changed notice explains related item removed and requires re-review with reference set to None; entered text preserved. | 0 — pass (source) |
+| 94 | Request unavailable (`#help-detail`, `thread-denied`) | Heading says request unavailable, avoids leaking data and keeps contact destinations. | 0 — pass (source) |
+| 95 | Reply failed (`#help-reply-review`, `reply-failed`) | Persistent focused notice and toast report reply not sent; review remains with saved text for retry. | 2 — corrected: O2 |
+| 96 | Update during review (`#help-reply-review`, `reply-update`) | Focused persistent notice announces new Customer Success reply asking to confirm latest ZIP; review/reply preserved. | 2 — corrected: O2 |
+| 97 | Check reply status (`#help-reply-review`, `reply-unknown`) | First send changes action to Check status with focused notice that delivery is uncertain; no false success. | 2 — corrected: O2 |
+| 98 | My support requests (`#help-requests`) | Status filter labelled and request summary shows status/unread; no-matches offers Clear filter; focus restored to filter after re-render. | 2 — corrected: O2 |
+| 99 | Find your request (`#help-find`, `guest-find`) | Reference and reply email required; validation associates/focuses missing field; scoped verification explains access limit. | 2 — corrected: O2 |
+| 100 | Request details (`#help-detail`) | Thread shows status, messages and Reply/Back actions; state-dependent actions map to current thread status. | 0 — pass (source) |
+| 101 | Resolved request (`#help-detail`, `resolved`) | Resolved notice suggests fresh ZIP and offers Still need help/Confirm resolution; outcome model clear. | 0 — pass (source) |
+| 102 | Closed request (`#help-detail`, `closed`) | Closed thread offers Start a new request and Back; prevents accidental reply to closed request. | 0 — pass (source) |
+| 103 | Reply (`#help-reply`) | Warning notice and required reply field; empty reply validation links/focuses field and clears on edit. | 2 — corrected: O2 |
+| 104 | Review reply (`#help-reply-review`, `reply-example`) | Review recap and Edit/Cancel/Send reply are clearly separated; heading focus on entry. | 0 — pass (source) |
+| 105 | Feedback (`#help-feedback`) | Category, optional subject, required message and consent checkbox labelled; required errors link/focus; warning explains no guaranteed response. | 2 — corrected: O2 |
+| 106 | Security or privacy report (`#help-report`) | Issue type/description required, optional email validated, privacy warning names what not to include; errors link/focus fields. | 2 — corrected: O2 |
+| 107 | Signed-out security report (`#help-report`, `guest-report`) | Guest variant retains privacy warning and optional reply email validation, with receipt/check path explained. | 2 — corrected: O2 |
 
 ### Configurations and authoring (22, external module)
 
 | # | State (`route` / scenario) | DOET assessment | Finding / status |
 |---:|---|---|---|
-| 106 | Configurations (`#configs`) | Configuration inventory table, Find configuration, New configuration and recent generation links; Read access disables New configuration and explains restrictions in shell. | 0 — pass (source) |
-| 107 | Versions and lineage (`#versions`) | Version table names immutable Ready versions, contributor and rule; Edit as new Draft/Copy/Run/Archive/Delete labels map to consequences. | 0 — pass (source) |
-| 108 | Configuration details (`#configuration`) | Version history, saved-result table and configuration actions group discovery; Copy/Run disabled when not permitted. | 0 — pass (source) |
-| 109 | Read-only configuration (`#configuration`, `automatic-read`) | Read-access notice appears; editing/generation controls disabled and assistant changes require Edit access; model matches permissions. | 0 — pass (source) |
-| 110 | Choose configuration start (`#create-config`) | Three labelled cards (Template, Import schema, Start from scratch) explain methods and primary Continue; Cancel returns to configurations. | 0 — pass (source) |
-| 111 | Start from template (`#template`) | Industry/template selects and schema summary explain starting point; required configuration name error now linked/focused. | 2 — corrected: O1 |
-| 112 | Import schema (`#schema-import`) | File control, schema-only/local mapping explanation and detected fields table; optional calibration and name validation are clear. | 2 — corrected: O1 |
-| 113 | Start from scratch (`#scratch`) | Method select, optional use-case textarea and name field explain manual/dave paths; name error linked/focused. | 2 — corrected: O1 |
-| 114 | Synthetic Replacement (`#calibration`) | Default-off schema-only model explained; checkbox controls disabled/enabled sample review action; Continue schema-only path clear. | 0 — pass (source) |
-| 115 | Transformed sample approval (`#sample-review`) | Locally transformed sample table, explicit approval checkbox and disabled-until-approved Check action make consent explicit; schema-only exit available. | 0 — pass (source) |
-| 116 | Privacy gate failed (`#sample-review`, `gate-fail`) | Fail notice says transmission/contribution blocked and tells user to correct replacement or use schema only; Check disabled. | 0 — pass (source) |
-| 117 | Flagged privacy pass (`#sample-review`, `gate-flag`) | Flagged pass explains review flagged patterns before proceeding; explicit approval still required. | 0 — pass (source) |
-| 118 | Calibration profile (`#profile`) | Profile evidence table, Recalibrate/Keep prior/Accept profile actions; business-rules precedence stated. | 0 — pass (source) |
-| 119 | Structure (`#editor-1`, `draft-editor`) | Step tabs, table tabs, field table and Add field; empty/duplicate field errors now inline, linked/focused, Enter submits and clear on edit. | 2 — corrected: O1 |
-| 120 | Relationships (`#editor-2`, `draft-editor`) | Parent/child/cardinality table and dependency check notice; cardinality control labelled with valid options. | 0 — pass (source) |
-| 121 | Data Rules (`#editor-3`, `draft-editor`) | Rule table, discount style, subtotal threshold and boundary check mirror the rule model; invalid subtotal now shows inline error and blocks save. | 2 — corrected: O1 |
-| 122 | Distributions & Behavior (`#editor-4`, `draft-editor`) | Distribution/scenario selects and illustrative preview checkbox; preview data is separated from run/history and labelled illustrative. | 0 — pass (source) |
-| 123 | Generation Preferences (`#editor-5`, `draft-editor`) | Count/format/seed controls labelled with min constraints; invalid count/seed now inline errors that focus and block save/start. | 2 — corrected: O1 |
-| 124 | Stale save (`#editor-3`, `stale-save`) | Save reports newer revision exists in visible status region and does not claim success; user can review saved changes before retrying. | 0 — pass (source) |
-| 125 | Review configuration (`#review`, `draft-review`) | Exact saved Draft recap (structure, relationships, distribution, scenario, rows, rule, calibration, contributor); approval checkbox gates Approve configuration. | 0 — pass (source) |
-| 126 | Stale approval (`#review`, `stale-approval`) | Stale-approval notice says saved revision changed and routes to editor for review; Ready version is not silently created. | 0 — pass (source) |
-| 127 | Independent replica Draft (`#replica-draft`) | Replica name/threshold form explained as independent from source; direct fixture seeding added; empty name/threshold errors inline and save guarded. | 2 — corrected: O1, O7 |
+| 108 | Configurations (`#configs`) | Configuration inventory table, Find configuration, New configuration and recent generation links; Read access disables New configuration and explains restrictions in shell. | 0 — pass (source) |
+| 109 | Versions and lineage (`#versions`) | Version table names immutable Ready versions, contributor and rule; Edit as new Draft/Copy/Run/Archive/Delete labels map to consequences. | 0 — pass (source) |
+| 110 | Configuration details (`#configuration`) | Version history, saved-result table and configuration actions group discovery; Copy/Run disabled when not permitted. | 0 — pass (source) |
+| 111 | Read-only configuration (`#configuration`, `automatic-read`) | Read-access notice appears; editing/generation controls disabled and assistant changes require Edit access; model matches permissions. | 0 — pass (source) |
+| 112 | Choose configuration start (`#create-config`) | Three labelled cards (Template, Import schema, Start from scratch) explain methods and primary Continue; Cancel returns to configurations. | 0 — pass (source) |
+| 113 | Start from template (`#template`) | Industry/template selects and schema summary explain starting point; required configuration name error now linked/focused. | 2 — corrected: O1 |
+| 114 | Import schema (`#schema-import`) | File control, schema-only/local mapping explanation and detected fields table; optional calibration and name validation are clear. | 2 — corrected: O1 |
+| 115 | Start from scratch (`#scratch`) | Method select, optional use-case textarea and name field explain manual/dave paths; name error linked/focused. | 2 — corrected: O1 |
+| 116 | Synthetic Replacement (`#calibration`) | Default-off schema-only model explained; checkbox controls disabled/enabled sample review action; Continue schema-only path clear. | 0 — pass (source) |
+| 117 | Transformed sample approval (`#sample-review`) | Locally transformed sample table, explicit approval checkbox and disabled-until-approved Check action make consent explicit; schema-only exit available. | 0 — pass (source) |
+| 118 | Privacy gate failed (`#sample-review`, `gate-fail`) | Fail notice says transmission/contribution blocked and tells user to correct replacement or use schema only; Check disabled. | 0 — pass (source) |
+| 119 | Flagged privacy pass (`#sample-review`, `gate-flag`) | Flagged pass explains review flagged patterns before proceeding; explicit approval still required. | 0 — pass (source) |
+| 120 | Calibration profile (`#profile`) | Profile evidence table, Recalibrate/Keep prior/Accept profile actions; business-rules precedence stated. | 0 — pass (source) |
+| 121 | Structure (`#editor-1`, `draft-editor`) | Step tabs, table tabs, field table and Add field; empty/duplicate field errors now inline, linked/focused, Enter submits and clear on edit. | 2 — corrected: O1 |
+| 122 | Relationships (`#editor-2`, `draft-editor`) | Parent/child/cardinality table and dependency check notice; cardinality control labelled with valid options. | 0 — pass (source) |
+| 123 | Data Rules (`#editor-3`, `draft-editor`) | Rule table, discount style, subtotal threshold and boundary check mirror the rule model; invalid subtotal now shows inline error and blocks save. | 2 — corrected: O1 |
+| 124 | Distributions & Behavior (`#editor-4`, `draft-editor`) | Distribution/scenario selects and illustrative preview checkbox; preview data is separated from run/history and labelled illustrative. | 0 — pass (source) |
+| 125 | Generation Preferences (`#editor-5`, `draft-editor`) | Count/format/seed controls labelled with min constraints; invalid count/seed now inline errors that focus and block save/start. | 2 — corrected: O1 |
+| 126 | Stale save (`#editor-3`, `stale-save`) | Save reports newer revision exists in visible status region and does not claim success; user can review saved changes before retrying. | 0 — pass (source) |
+| 127 | Review configuration (`#review`, `draft-review`) | Exact saved Draft recap (structure, relationships, distribution, scenario, rows, rule, calibration, contributor); approval checkbox gates Approve configuration. | 0 — pass (source) |
+| 128 | Stale approval (`#review`, `stale-approval`) | Stale-approval notice says saved revision changed and routes to editor for review; Ready version is not silently created. | 0 — pass (source) |
+| 129 | Independent replica Draft (`#replica-draft`) | Replica name/threshold form explained as independent from source; direct fixture seeding added; empty name/threshold errors inline and save guarded. | 2 — corrected: O1, O7 |
 
 ### Generation and retained data (19, V6 module)
 
 | # | State (`route` / scenario) | DOET assessment | Finding / status |
 |---:|---|---|---|
-| 128 | Resolved run preflight (`#run-review`) | Requested vs resolved rows, output format/seed, preflight notice and approval checkbox gate Generate Data; changing format/seed requires renewed approval. | 2 — corrected: O1 |
-| 129 | Preflight blocked (`#run-review`, `preflight-blocked`) | Preflight reports generation entitlement unavailable; request controls and approval disabled, no misleading start action; route registered in Review States. | 0 — pass (source) |
-| 130 | Generation entitlement blocked (`#run-review`, `no-entitlement`) | Notice explains entitlement unavailable; request controls and approval disabled, no misleading start action. | 0 — pass (source) |
-| 131 | Storage blocked (`#run-review`, `storage-blocked`) | Notice names storage capacity reached; approval disabled and Generate Data cannot start; recovery context retained. | 0 — pass (source) |
-| 132 | Credits blocked (`#run-review`, `credits-blocked`) | Notice names insufficient eligible credits; controls/approval disabled; no hidden credit claim. | 0 — pass (source) |
-| 133 | Progress (`#run-progress`) | Status, phase progress bar, table/phase detail and primary next/cancel actions map to run state; focus restored to heading after phase/stop/tab re-render. | 2 — corrected: O1 |
-| 134 | Clarification (`#run-progress`, `run-clarify`) | Notice names ambiguous condition and required revised request; primary action Review revised request matches recovery. | 0 — pass (source) |
-| 135 | Unknown status (`#run-progress`, `run-unknown`) | Notice says check current status before starting another request; progress bar omits false value; primary Check status maps to it. | 2 — corrected: O1 |
-| 136 | Check-All failed (`#run-progress`, `run-check-failed`) | Notice says validation failed and no package available; Repair and recheck primary; progress reflects blocked state. | 0 — pass (source) |
-| 137 | Package failure (`#run-progress`, `run-packaging-failed`) | Notice says accepted rows retained locally and retry package verification; primary Retry packaging maps to recovery. | 0 — pass (source) |
-| 138 | Cancelled run (`#run-progress`, `run-cancelled`) | Cancellation confirmed and no partial delivery stated; primary Return to run settings; active cancel action disabled. | 2 — corrected: O1 |
-| 139 | Accepted results (`#results`, `accepted-result`) | Accepted complete ZIP, record properties/rule/lineage and Download/Preview/Delete actions; entitlement/integrity gates honest; preview focus and delete guard improved. | 2 — corrected: O1 |
-| 140 | Datasets (`#datasets`) | Retained dataset table with search, sort, open row and permission-gated history delete; empty state explicit; no-results status now announced. | 2 — corrected: O1 |
-| 141 | Dataset details (`#dataset-details`) | Record properties, verification/integrity notice, Download ZIP/Preview rows/Delete dataset and lineage links; preview heading focus and deletion recovery added. | 2 — corrected: O1 |
-| 142 | Preview empty (`#dataset-details`, `preview-empty`) | Preview result panel says No rows in this table with Close preview action; empty preview is honest, not a false table. | 0 — pass (source) |
-| 143 | Preview eight rows (`#dataset-details`, `preview-eight`) | Preview shows eight rows for the `preview-eight` scenario; route registered in Review States via the existing `dataset-details` route with scenario parameter. | 0 — pass (source) |
-| 144 | Unsupported preview (`#dataset-details`, `preview-unsupported`) | Preview result states preview unavailable for retained format; no misleading table; Close preview remains. | 0 — pass (source) |
-| 145 | Integrity failure (`#dataset-details`, `integrity-failed`) | Tag/notice state integrity failed and download/preview unavailable; disabled actions match constraints; delete/lineage remain clear. | 0 — pass (source) |
-| 146 | History (`#history`) | Generation events table distinguishes Complete/Dataset Deleted markers; delete history describes independence from retained dataset; no partial reconstruction promised. | 2 — corrected: O1 |
+| 130 | Resolved run preflight (`#run-review`) | Requested vs resolved rows, output format/seed, preflight notice and approval checkbox gate Generate Data; changing format/seed requires renewed approval. | 2 — corrected: O1 |
+| 131 | Preflight blocked (`#run-review`, `preflight-blocked`) | Preflight reports generation entitlement unavailable; request controls and approval disabled, no misleading start action; route registered in Review States. | 0 — pass (source) |
+| 132 | Generation entitlement blocked (`#run-review`, `no-entitlement`) | Notice explains entitlement unavailable; request controls and approval disabled, no misleading start action. | 0 — pass (source) |
+| 133 | Storage blocked (`#run-review`, `storage-blocked`) | Notice names storage capacity reached; approval disabled and Generate Data cannot start; recovery context retained. | 0 — pass (source) |
+| 134 | Credits blocked (`#run-review`, `credits-blocked`) | Notice names insufficient eligible credits; controls/approval disabled; no hidden credit claim. | 0 — pass (source) |
+| 135 | Progress (`#run-progress`) | Status, phase progress bar, table/phase detail and primary next/cancel actions map to run state; focus restored to heading after phase/stop/tab re-render. | 2 — corrected: O1 |
+| 136 | Clarification (`#run-progress`, `run-clarify`) | Notice names ambiguous condition and required revised request; primary action Review revised request matches recovery. | 0 — pass (source) |
+| 137 | Unknown status (`#run-progress`, `run-unknown`) | Notice says check current status before starting another request; progress bar omits false value; primary Check status maps to it. | 2 — corrected: O1 |
+| 138 | Check-All failed (`#run-progress`, `run-check-failed`) | Notice says validation failed and no package available; Repair and recheck primary; progress reflects blocked state. | 0 — pass (source) |
+| 139 | Package failure (`#run-progress`, `run-packaging-failed`) | Notice says accepted rows retained locally and retry package verification; primary Retry packaging maps to recovery. | 0 — pass (source) |
+| 140 | Cancelled run (`#run-progress`, `run-cancelled`) | Cancellation confirmed and no partial delivery stated; primary Return to run settings; active cancel action disabled. | 2 — corrected: O1 |
+| 141 | Accepted results (`#results`, `accepted-result`) | Accepted complete ZIP, record properties/rule/lineage and Download/Preview/Delete actions; entitlement/integrity gates honest; preview focus and delete guard improved. | 2 — corrected: O1 |
+| 142 | Datasets (`#datasets`) | Retained dataset table with search, sort, open row and permission-gated history delete; empty state explicit; no-results status now announced. | 2 — corrected: O1 |
+| 143 | Dataset details (`#dataset-details`) | Record properties, verification/integrity notice, Download ZIP/Preview rows/Delete dataset and lineage links; preview heading focus and deletion recovery added. | 2 — corrected: O1 |
+| 144 | Preview empty (`#dataset-details`, `preview-empty`) | Preview result panel says No rows in this table with Close preview action; empty preview is honest, not a false table. | 0 — pass (source) |
+| 145 | Preview eight rows (`#dataset-details`, `preview-eight`) | Preview shows eight rows for the `preview-eight` scenario; route registered in Review States via the existing `dataset-details` route with scenario parameter. | 0 — pass (source) |
+| 146 | Unsupported preview (`#dataset-details`, `preview-unsupported`) | Preview result states preview unavailable for retained format; no misleading table; Close preview remains. | 0 — pass (source) |
+| 147 | Integrity failure (`#dataset-details`, `integrity-failed`) | Tag/notice state integrity failed and download/preview unavailable; disabled actions match constraints; delete/lineage remain clear. | 0 — pass (source) |
+| 148 | History (`#history`) | Generation events table distinguishes Complete/Dataset Deleted markers; delete history describes independence from retained dataset; no partial reconstruction promised. | 2 — corrected: O1 |
 
 ## Shell-level assessments
 

@@ -291,7 +291,11 @@ function lost() {
 }
 function register(title, items, render) {
   groups.push({ title, items });
-  for (const [label, route] of items) if (!routes.has(route)) routes.set(route, { label, render });
+  for (const [label, route, fixture] of items) {
+    const existing = routes.get(route);
+    if (!existing || (existing.fixture && !fixture))
+      routes.set(route, { label, render, fixture: fixture || 'base' });
+  }
 }
 const accountRoutes =
   /^(account(?:-.*)?|usage|billing|help(?:-.*)?|notifications(?:-.*)?|closure(?:-.*)?|signed-out|states|home|sites|site-create|organizations|switch-run|access-lost|site-invite(?:-.*)?)$/;
