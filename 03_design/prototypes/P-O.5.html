@@ -24,7 +24,7 @@
 </style>
 </head>
 <body>
-  <a class="skip" href="#app">Skip to main content</a>
+  <a class="skip" href="#app" onclick="event.preventDefault();var t=document.getElementById('app');if(t){t.focus({preventScroll:true});}return false;">Skip to main content</a>
   <aside id="rail">
     <div class="brand">
       <a class="logo" href="#home"><strong>data</strong>Config</a>

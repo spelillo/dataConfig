@@ -24,7 +24,7 @@
 </style>
 </head>
   <body>
-    <a class="skip" href="#app">Skip to main content</a>
+    <a class="skip" href="#app" onclick="event.preventDefault();var t=document.getElementById('app');if(t){t.focus({preventScroll:true});}return false;">Skip to main content</a>
     <aside id="rail">
       <div class="brand">
         <span class="logo"><strong>data</strong>Config</span
@@ -64,7 +64,7 @@
       </header>
       <main id="app" tabindex="-1"></main>
     </div>
-    <dialog id="sheet" aria-labelledby="sheet-title" tabindex="-1"></dialog>
+    <dialog id="sheet" aria-labelledby="sheet-title"></dialog>
     <div id="feedback" role="status" aria-live="polite" aria-atomic="true" hidden></div>
                         <script>
 const paths = {
@@ -133,7 +133,7 @@ function modal(title, html) {
     '</button></div>' +
     html;
   sheet.showModal();
-  sheet.focus();
+  (sheet.querySelector('#sheet-close') || sheet.querySelector('button'))?.focus();
   return sheet;
 }
 document.getElementById('collapse').onclick = (e) => {

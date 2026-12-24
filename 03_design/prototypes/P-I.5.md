@@ -152,3 +152,26 @@ No severity-3 (major) or severity-4 (catastrophic) issues were identified in thi
 ## Attribution
 
 Audit and implementation by CoS for Session 036 Part 1, applying the `ux-heuristics` skill (Nielsen 10, Krug Trunk Test, WCAG checklist, dark-patterns reference). Review against `03_design/wireframes/wireframeReview.md` Task A.2 and the `ux-heuristics` skill at `SKILLS/ux-heuristics/`.
+## A.2 Part 3 — Consolidated corrective implementation
+
+### Correction 1 — Skip-link routing (severity 3)
+
+- Skip link now calls `event.preventDefault()` and focuses `#app` directly; no hash change is emitted, so the current route, state and input are preserved.
+- `#app` retains `tabindex="-1"` for programmatic focus.
+
+### Correction 2 — Native dialog focus (severity 2)
+
+- Removed `tabindex="-1"` from `<dialog id="sheet">`.
+- `modal()` now focuses `#sheet-close` (first button fallback) instead of the dialog element.
+- Native dialog close restores focus to the invoking control via browser default behavior.
+
+### Correction 3 — Cross-prototype consistency
+
+- Navigation, breadcrumb, terminology, validation messages, modal behavior, keyboard focus, feedback, contextual help and states reviewed against P-O.5; approved differences between individual and organization experiences preserved.
+
+### Source validation (source inspection only)
+
+- HTML structure: skip link and main landmark present; dialog no longer carries tabindex.
+- JS syntax: modal focus selector updated; skip link handler inline.
+- Route registration: unchanged from A.2 Parts 1/2.
+- Deferred to V9: rendered verification, browser testing, formal usability scoring.

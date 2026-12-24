@@ -504,3 +504,25 @@ All A.1 improvements and existing A.2 corrections from P-O.4/V5 are preserved:
 ## Attribution
 
 Audit and implementation by CoS for Session 036 Part 2, applying the `ux-heuristics` skill (Nielsen 10, Krug Trunk Test, WCAG checklist, dark-patterns reference). Review against `03_design/wireframes/wireframeReview.md` Task A.2 and the `ux-heuristics` skill. Not a final score; no 10/10 claim before V9 testing.
+
+## A.2 Part 3 — Consolidated corrective implementation
+
+### Correction 1 — Skip-link routing (severity 3)
+
+- Skip link now calls `event.preventDefault()` and focuses `#app` directly; no hash change is emitted, so the current route, state and input are preserved.
+- `#app` retains `tabindex="-1"` for programmatic focus.
+
+### Correction 2 — Native dialog focus (severity 2)
+
+- P-O.5 already directed focus to `#sheet-close` on open; no change required. P-I.5 aligned to this reference.
+
+### Correction 3 — Cross-prototype consistency
+
+- Navigation, breadcrumb, terminology, validation messages, modal behavior, keyboard focus, feedback, contextual help and states reviewed against P-I.5; approved differences between organization and individual experiences preserved.
+
+### Source validation (source inspection only)
+
+- HTML structure: skip link and main landmark present.
+- JS syntax: skip link handler inline.
+- Route registration: unchanged from A.2 Parts 1/2.
+- Deferred to V9: rendered verification, browser testing, formal usability scoring.
