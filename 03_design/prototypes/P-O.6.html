@@ -132,6 +132,7 @@ document.getElementById('collapse').onclick = (e) => {
 const app = document.getElementById('app');
 const sheet = document.getElementById('sheet');
 let profileDirty = false;
+let profileBaseline = { first: '', last: '' };
 let navigationBypass = false;
 let lastHash = location.hash;
 let discardPromptOpen = false;
@@ -337,12 +338,13 @@ function showDiscardModal(route) {
   keep.focus();
 }
 function go(route) {
+  if (discardPromptOpen) return;
   if (navigationBypass) {
     navigationBypass = false;
     goRaw(route);
     return;
   }
-  if (profileDirty && route !== state.page && !discardPromptOpen) {
+  if (profileDirty && route !== state.page) {
     showDiscardModal(route);
     return;
   }
@@ -582,22 +584,29 @@ window.addEventListener('hashchange', () => {
   window.scrollTo(0, 0);
 });
 window.addEventListener('beforeunload', (event) => {
-  if (profileDirty && !discardPromptOpen) {
+  if (profileDirty || discardPromptOpen) {
     event.preventDefault();
     event.returnValue = '';
   }
 });
+function recomputeProfileDirty() {
+  const form = document.querySelector('#profile-form');
+  if (!form) return;
+  const first = form.elements.first?.value.trim() || '';
+  const last = form.elements.last?.value.trim() || '';
+  profileDirty = first !== profileBaseline.first || last !== profileBaseline.last;
+}
 document.addEventListener(
   'input',
   (event) => {
-    if (event.target.closest?.('#profile-form')) profileDirty = true;
+    if (event.target.closest?.('#profile-form')) recomputeProfileDirty();
   },
   true,
 );
 document.addEventListener(
   'change',
   (event) => {
-    if (event.target.closest?.('#profile-form')) profileDirty = true;
+    if (event.target.closest?.('#profile-form')) recomputeProfileDirty();
   },
   true,
 );
@@ -688,6 +697,7 @@ register(
     ['My organizations', 'organizations'],
     ['Active run switch guard', 'switch-run', 'active-run'],
     ['Lost Site access', 'access-lost', 'lost'],
+    ['Restricted workspace access (no active organization)', 'sites', 'restricted'],
   ],
   (page) => {
     if (page === 'home') {
@@ -1745,6 +1755,7 @@ window.closeModal = closeModal;
       ['Site creation error', 'site-create', 'site-create-error'],
       ['Uncertain creation', 'site-create', 'site-create-unknown'],
       ['Membership changed before submission', 'site-create', 'site-create-access'],
+      ['Download denied (Read-only entitlement)', 'sites', 'download-denied'],
     ],
     (page) => {
       showList();
@@ -1926,6 +1937,7 @@ window.closeModal = closeModal;
   function profile() {
     profileDirty = false;
     const [first, ...last] = accountName().split(' ');
+    profileBaseline = { first: first, last: last.join(' ') };
     frame(
       'Edit profile',
       'Update your personal identity.',

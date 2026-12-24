@@ -220,6 +220,18 @@ Findings listed as `0` pass at source inspection. Corrected findings reference c
 | C12 | Help forms relied on plain error text without invalid association/clearing; help re-render actions could lose focus; copy action failed silently when Clipboard API absent (error recovery, feedback). | 2 | A.3 capture-phase submit guard prevents missing/whitespace-only required submissions, marks invalid controls and associates `#help-error`, focuses first missing, and input clearing removes error/invalid; help action focus retention (C9); copy fallback toast when clipboard API unavailable. |
 | C13 | Account closure/profile errors did not associate or clear on edit; identity failure cleared password without saying so; unknown closure error did not support edit recovery/Enter confirm and focus recovery (error recovery, prevention). | 2 | A.3 associates profile/verify/closure errors, clears them on input, clarifies password-cleared verify message, focuses and associates Check status, clears closure error when editing DELETE, and supports Enter to confirm closure. |
 | C14 | Notifications Mark all remained enabled when no unread items existed; action re-renders lost focus and revoked/open-cycle actions lacked a stable focus destination (signifiers, feedback). | 2 | A.3 mutation sync disables Mark all when no unread items; focus is placed on the next toggle, filter or retry-recovered filter after notifications re-renders. |
+| C15 | Deferred focus calls captured DOM elements before re-rendering, so focus targets could be stale or non-focusable after re-render (focus management). | 1 | Help read-message focus resolves against the current DOM inside the deferred callback (`data-read-msg` re-queried with fallback to notification filter). `P-I.6.html`. |
+| C16 | Clipboard rejection or unavailable Clipboard API could report success without copying and offered no manual-copy recovery (clipboard failure recovery). | 1 | Help `copy` writes via `navigator.clipboard.writeText` with a `copyFallback()` rejection handler and manual-copy notice; success toast only on resolve. `P-I.6.html`; matching behavior in `P-O.6.html`. |
+
+### Part 3C cross-prototype and independent-review reconciliation (Session 037)
+
+**IR-I03 — Finding-count reconciliation.** Original A.3 baseline: 94 incoming state assessments (P-I.6) + 144 ongoing state assessments (P-O.6) = 238. The provider-missing recovery finding (P-I.6 row 4, severity 3, corrected under C3/C5 plus C4) is a single distinct finding with identifier `provider-missing` and correction references C3, C5 (plus C4). It is counted once within the 94 incoming assessments and once only in the P-I.6 severity-3 total; it is not double-counted in P-O.6 or in any cross-prototype total. 238 = 94 + 144 remains the correct combined assessment count; no count was changed without a documented reason.
+
+**IR-O05 — Missing Review States.** `download-denied` and `restricted` are now exposed as Review States links in `P-O.6.html` (Sites section; Organization navigation section). `delete-unknown` was already exposed (`site-delete`, `site-delete-unknown`, O1/L1). `preview-eight` and `preflight-blocked` are render/role parameters without a distinct page route in P-O.6 (`preview-eight` is the eight-row preview branch in `P-O.6-workbench.js`; `preflight-blocked` has no P-O.6 source implementation and requires V9 runtime confirmation), so they are not added as Review States links; their intended verification is direct URL/scenario execution under V9.
+
+**IR-O06 — External workflow navigation.** P-O.6 ↔ WF-038/WF-039 return links and scenario parameters (registration `WF-038.html?scenario=restricted-empty#restricted`, login `WF-038.html#login`, home-member `WF-038.html?scenario=home-member#home`, organization `WF-039.html?role=...#members`, transfer `WF-039.html#transfer`) were source-inspected for destination/return/state-parameter consistency; no historical wireframe or shared asset was modified. Organization registration/login, restricted workspace access, membership, ownership transfer, individual-to-organization transition, organization switching and return-path parameters preserve existing authorization rules. External workflow dependencies requiring V9 runtime verification are noted below.
+
+**Cross-prototype consistency.** P-I.6 and P-O.6 preserve intentional differences (incoming individual vs returning organization user) and retain A.1/A.2 improvements (skip links, native dialog accessibility, breadcrumb navigation, current-page indicators). No new product requirements introduced; no A.4 design begun.
 
 ### Severity breakdown
 
@@ -228,7 +240,7 @@ Findings listed as `0` pass at source inspection. Corrected findings reference c
 | 4 — catastrophic | 0 | 0 |
 | 3 — major | 2 (C1, C3) | 0 |
 | 2 — material | 12 (C2, C4, C5, C6, C7, C8, C9, C10, C11, C12, C13, C14) | 0 |
-| 1 — minor | 0 standalone (copy fallback included within C12) | 0 |
+| 1 — minor | 2 standalone (C15, C16; copy fallback included within C12) | 0 |
 | 0 — not a problem | All other assessed behaviors above | 0 |
 
 All identified severity-3 and severity-2 findings were implemented directly in `P-I.6.html`. No severity-3+ issue is deferred without sign-off. One documented severity-2 cross-prototype dependency remains outside this task's scope: Organization registration links to external `WF-038.html`; the Individual prototype does not alter that module.

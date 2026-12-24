@@ -1613,7 +1613,10 @@ window.closeModal = closeModal;
     if (target.dataset?.readMsg) {
       const id = target.dataset.readMsg;
       const next = app.querySelector('[data-read-msg="' + id + '"]');
-      setTimeout(() => (next ? next.focus() : app.querySelector('#acct-notification-filter')?.focus()), 0);
+      setTimeout(() => {
+        const target = app.querySelector('[data-read-msg="' + id + '"]') || app.querySelector('#acct-notification-filter');
+        target?.focus();
+      }, 0);
     } else if (target.id === 'acct-mark-all' || target.id === 'acct-notify-retry') {
       setTimeout(() => app.querySelector('#acct-notification-filter')?.focus(), 0);
     } else if (target.dataset?.openMsg) {
