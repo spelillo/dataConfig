@@ -24,7 +24,7 @@
 </style>
 </head>
   <body>
-    <button class="skip" onclick="app.focus()">Skip to main content</button>
+    <a class="skip" href="#app">Skip to main content</a>
     <aside id="rail">
       <div class="brand">
         <span class="logo"><strong>data</strong>Config</span
@@ -64,7 +64,7 @@
       </header>
       <main id="app" tabindex="-1"></main>
     </div>
-    <dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+    <dialog id="sheet" aria-labelledby="sheet-title" tabindex="-1"></dialog>
     <div id="feedback" role="status" aria-live="polite" aria-atomic="true" hidden></div>
                         <script>
 const paths = {
@@ -133,6 +133,7 @@ function modal(title, html) {
     '</button></div>' +
     html;
   sheet.showModal();
+  sheet.focus();
   return sheet;
 }
 document.getElementById('collapse').onclick = (e) => {
@@ -224,7 +225,7 @@ function refresh() {
     }[page] || item?.label;
   document.title = title + ' · P-I.5 · dataConfig';
   document.querySelector('#crumb').innerHTML =
-    icon('user') + '<span>Personal</span><b class="slash">/</b>' + esc(title);
+    icon('user') + '<span>' + (guest ? 'Home' : 'Personal') + '</span><b class="slash">/</b>' + esc(title);
   document.querySelector('#rail nav').innerHTML = [
     ['Dashboard', 'grid', '#dashboard'],
     ['Workbench', 'layers', '../wireframes/WF-035.html'],
@@ -818,14 +819,19 @@ window.closeModal = closeModal;
         last = app.querySelector('#a-last').value.trim(),
         email = app.querySelector('#a-email').value.trim();
       const input = app.querySelector('#a-password');
-      if (!first || !last || !validEmail(email)) {
-        error('a-register-error', 'Enter your first name, last name and a valid email.');
-        (!first
-          ? app.querySelector('#a-first')
-          : !last
-            ? app.querySelector('#a-last')
-            : app.querySelector('#a-email')
-        ).focus();
+      if (!first) {
+        error('a-register-error', 'Enter your first name.');
+        app.querySelector('#a-first').focus();
+        return;
+      }
+      if (!last) {
+        error('a-register-error', 'Enter your last name.');
+        app.querySelector('#a-last').focus();
+        return;
+      }
+      if (!validEmail(email)) {
+        error('a-register-error', 'Enter a valid email address.');
+        app.querySelector('#a-email').focus();
         return;
       }
       if (input && !rules.every(([, fn]) => fn(input.value))) {
@@ -934,9 +940,14 @@ window.closeModal = closeModal;
     bind('a-sign-in', () => {
       const email = app.querySelector('#a-login-email'),
         pass = app.querySelector('#a-login-password');
-      if (!validEmail(email.value.trim()) || !pass.value) {
-        error('a-login-error', 'Enter a valid email and password.');
-        (!validEmail(email.value.trim()) ? email : pass).focus();
+      if (!validEmail(email.value.trim())) {
+        error('a-login-error', 'Enter a valid email address.');
+        email.focus();
+        return;
+      }
+      if (!pass.value) {
+        error('a-login-error', 'Enter your password.');
+        pass.focus();
         return;
       }
       if ((failure && !consumed.has('login-error')) || email.value.trim().toLowerCase() !== demoEmail || pass.value !== demoPassword) {
