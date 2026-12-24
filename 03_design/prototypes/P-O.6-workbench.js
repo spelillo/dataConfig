@@ -70,8 +70,10 @@
         format: 'CSV',
         seed: 42,
         selectedDataset: directResult ? 'DS-1049' : 'DS-1048',
-        phase: 'Generating',
-        checked: false,
+         phase: 'Generating',
+         checked: false,
+         terminatedRun: null,
+         terminatedStatus: null,
       });
     return stores.get(key);
   };
@@ -1096,13 +1098,19 @@
     });
   };
   window.wb040Terminate = (status) => {
+    const allowed = ['Completed', 'Cancelled'];
+    if (!allowed.includes(status)) return null;
     const siteId = state.runSite || state.activeSite;
     const s = store(siteId);
-    const normalized = status === 'Completed' ? 'Completed' : 'Cancelled';
-    if (normalized === 'Completed') {
+    if (s.terminatedRun === s.runNumber && s.terminatedStatus) {
+      return s.terminatedStatus;
+    }
+    if (s.terminatedStatus === 'Completed' && status === 'Cancelled') return s.terminatedStatus;
+    if (s.terminatedStatus === 'Cancelled' && status === 'Completed') return s.terminatedStatus;
+    if (status === 'Completed') {
       s.phase = 'Check-All passed';
       s.checked = false;
-      if (s.request) {
+      if (s.request && s.terminatedStatus !== 'Completed') {
         s.selectedDataset = 'DS-' + s.runNumber;
         s.rows.push({
           id: s.selectedDataset,
@@ -1116,12 +1124,13 @@
       }
     } else {
       s.phase = 'Cancelled';
-      // Cancelled runs deliver no partial output.
     }
+    s.terminatedRun = s.runNumber;
+    s.terminatedStatus = status;
     state.runActive = false;
-    state.runStatus = normalized;
+    state.runStatus = status;
     state.runSite = siteId;
-    return normalized;
+    return status;
   };
   register(
     'Configurations and authoring',

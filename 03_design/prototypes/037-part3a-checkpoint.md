@@ -1,31 +1,28 @@
-# Session 037 Part 3A — P-O.6 Design of Everyday Things
+# Session 037 Part 3A — P-O.6 Design of Everyday Things (Finalized)
 
-## Work completed
-- Created V6-specific Workbench module `P-O.6-workbench.js` (copied from `P-O.1-workbench.js`, preserved predecessor).
-- Implemented `window.wb040Terminate(status)` for generation termination and state synchronization.
-- Updated `P-O.6.html` to reference `P-O.6-workbench.js`.
-- Resolved IR-O01 (provisional severity 3).
-
-## Current references
-- Prototype: `P-O.6.html`
-- Module: `P-O.6-workbench.js`
-- Predecessor (unchanged): `P-O.1-workbench.js`
+## Part 3A completion status
+Complete. IR-O01 resolved at source level.
 
 ## Files modified
-- `03_design/prototypes/P-O.6-workbench.js` (new)
-- `03_design/prototypes/P-O.6.html`
-- `03_design/prototypes/P-O.6.md`
+- 03_design/prototypes/P-O.6-workbench.js (new V6 module; wb040Terminate finalized)
+- 03_design/prototypes/P-O.6.html (references V6 module)
+- 03_design/prototypes/P-O.6.md
+- 03_design/prototypes/037-part3a-checkpoint.md
 
-## Validation
-- `node --check P-O.6-workbench.js` → pass
-- HTML script reference updated to V6 module
-- Termination hook defined and called from switch-run completion/cancellation
+## Validation performed
+- node --check P-O.6-workbench.js → pass
+- HTML script reference → P-O.6-workbench.js
+- Termination hook defined; call sites in switch-run completion/cancellation
+- Idempotency: repeated completion/cancellation guarded by terminatedRun/terminatedStatus
+- Invalid status returns null without modifying state
+- No partial dataset on cancellation
+- Separate runs unaffected (terminatedRun keyed to runNumber)
 
-## Remaining IR findings
-- IR-O02..IR-O09 (not attempted, strict scope)
+## Outstanding V9 checks
+- Browser/rendered verification deferred.
 
-## Recommended next task
-- Part 3B: remaining independent review findings.
+## Remaining independent review findings
+- IR-O02..IR-O09 (Part 3B).
 
-## Blockers
-- None. Browser/runtime verification deferred to V9.
+## Next task
+- Part 3B.
