@@ -24,7 +24,7 @@
 </style>
 </head>
 <body>
-  <button class="skip" onclick="app.focus()">Skip to main content</button>
+  <a class="skip" href="#app">Skip to main content</a>
   <aside id="rail">
     <div class="brand">
       <a class="logo" href="#home"><strong>data</strong>Config</a>
@@ -118,6 +118,7 @@ function modal(title, html) {
     '</button></div>' +
     html;
   sheet.showModal();
+  sheet.querySelector('#sheet-close')?.focus();
   return sheet;
 }
 document.getElementById('collapse').onclick = (e) => {
@@ -425,7 +426,7 @@ function shell040(page) {
   document.getElementById('crumb').innerHTML =
     icon('users') +
     '<span>' +
-    esc(state.activeOrg ? org : 'Organization account') +
+    esc(state.signedIn && state.activeOrg ? org : 'Home') +
     '</span>' +
     (scoped
       ? '<b class="slash">/</b><strong>' +
