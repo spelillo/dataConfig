@@ -11,12 +11,14 @@
 
 ## Session Outcomes
 
-Session 037 was executed across four parts (3A, 3B, 3C, 3D):
+Session 037 was executed across six parts:
 
-1. **Part 3A** — Generation termination idempotency and state sync (commit `8faf36c`, `f1ce73e`, `3d99aae`).
-2. **Part 3B** — Error handling, draft protection and interaction reliability (commit `21f056e`).
-3. **Part 3C** — Navigation, fixture coverage and interaction corrections; independent audit findings resolved (commits `7038e9c`, `551d007`).
-4. **Part 3D (this session)** — D-01–D-04 resolution, comprehensive V6 validation, A.3 documentation finalization, V9 deferred register, closeout, commit/push/verify.
+1. **Part 1** — P-I.6 Design of Everyday Things audit and implementation (commit `4c658ea`).
+2. **Part 2** — P-O.6 Design of Everyday Things audit and implementation (commit `d03fb63`).
+3. **Part 3A** — Generation termination idempotency and state sync (commits `8faf36c`, `f1ce73e`, `3d99aae`).
+4. **Part 3B** — Error handling, draft protection and interaction reliability (commit `21f056e`).
+5. **Part 3C** — Navigation, fixture coverage and interaction corrections; independent audit findings resolved (commits `7038e9c`, `551d007`).
+6. **Part 3D (this session)** — D-01–D-04 resolution, comprehensive V6 validation, A.3 documentation finalization, V9 deferred register, closeout, commit/push/verify.
 
 Implemented in source during Session 037:
 - `register()` route-shadowing fix in `P-O.6.html`: stored `fixture` and overwrites when `existing.fixture && !fixture`; fixes shadowed bases `help-detail` and `sites`; `#sites` renders "Sites", `#help-detail` default renders "Support request SR-K7M4Q".
@@ -34,9 +36,13 @@ Independent source reviews verified the mandatory code corrections in both V6 pr
 - `03_design/prototypes/P-O.6-workbench.js` (V6 Workbench module; source-corrected)
 - `03_design/037-session-closeout.md`
 - `03_design/037-v9-deferred-register.md`
+- `03_design/037-cos-report.md`
+- `03_design/validation/` (preserved V6 test harnesses and `results.md`)
+- `03_design/037-v9-deferred-register.md` (verification methods and acceptance conditions per D-F08)
 
-**Final implementation commit:** pending (Part 3D changes in working tree; see Outstanding Items)  
-**Final remote branch tip:** `551d007` (Session 037 Part 3C); Part 3D commit to be created on `main`.
+**Final implementation commit:** `8b6677a` (Session 037 Part 3D: D-01–D-04 closeout, V6 validation, A.3 docs finalized)  
+**Final closeout commit:** `d55a4ea` (Session 037 Part 3D: CoS closeout report)  
+**Final remote branch tip:** `d55a4ea` on `main` (verified).
 
 ## Outstanding Items
 
@@ -64,19 +70,54 @@ Consolidated in `03_design/037-v9-deferred-register.md` (IDs V9-01 through V9-15
 - CEO acceptance (V9-14).
 - Independent QA review (V9-15).
 
+## Consolidated Finding Disposition (D-F07)
+
+### Session 036 carried-forward exceptions (from `036-session-closeout.md`)
+1. Incomplete individual heuristic documentation for certain screens, Workbench steps and edge states — carried forward; assessed in Session 037 Part 2/3 (P-O.6 148 states).
+2. Historical audit statements requiring reconciliation with final corrections — addressed in P-I.6.md (IR-I03) and P-O.6.md (D-01/D-02).
+3. Repository session index, stage context and Command Center updates requiring verification — addressed in D-F03 (CONTEXT.md updates; no formal session index exists).
+
+### Session 037 independent findings (from Part 3C independent audit)
+- IR-O01 (generation termination idempotency) — resolved Part 3A (`3d99aae`); validated 23/23 in Part 3D.
+- IR-O02–IR-O04 (navigation, fixture coverage, interaction) — resolved Part 3C (`7038e9c`, `551d007`).
+- IR-O05 (missing Review States) — resolved Part 3C/3D: `download-denied`, `restricted`, `preview-eight`, `preflight-blocked` now registered links.
+- IR-O06 (external workflow navigation) — resolved Part 3C: P-O.6 ↔ WF-038/WF-039 return links and scenario parameters source-inspected; no historical assets modified.
+- D-01 (missing assessment rows) — resolved Part 3D: `restricted`, `download-denied` added; P-O.6 148/148 assessed.
+- D-02 (script counts) — resolved Part 3D: counts characterized and recorded.
+- D-03 (behavioral validation) — resolved Part 3D: 70/70 focused jsdom tests pass.
+- D-04 (P-I.6.md IR-O05/IR-I03 corrections) — resolved Part 3D.
+
+### Disposition summary
+- Resolved source defects: IR-O01, IR-O02–IR-O04, IR-O05, IR-O06, D-01, D-02, D-04 (committed `8b6677a`).
+- Deferred runtime verification: D-03 jsdom-only evidence (V9-06, V9-10, V9-12, V9-13); `closure-review` no-base decision (V9-11); independent QA review (V9-15).
+- No severity-3 or severity-4 finding remains open; no severity-3+ deferred without sign-off.
+
+## Validation Reproducibility (D-F06)
+
+Focused behavioral test harnesses were executed during Part 3D and are preserved in the repository under `03_design/validation/`:
+- `matrix2.js` — fixture render matrix (P-O.6 146/148, P-I.6 94/94).
+- `test_profile_discard2.js` — profile discard/dirty lifecycle (16/16).
+- `test_wb_validation.js` — Workbench empty/duplicate field and replica-name validation (13/13).
+- `test_listener_scope.js` — listener scoping (5/5).
+- `test_help_clipboard.js` — Help clipboard success/rejection/unavailable (8/8).
+- `test_generation_terminal.js` — generation terminal identity/idempotence/distinct run (23/23).
+- `test_uncertain_deletion.js` — uncertain-deletion recovery (21/21).
+
+Results are recorded in `03_design/validation/results.md`. The harnesses require jsdom 29.1.1 (temporary install at `/tmp/domtest/node_modules/jsdom` during the session; not committed). If jsdom is unavailable, the harnesses cannot run without reinstalling; this limitation is documented here. No reconstruction or rerun of the full suite was performed in this correction.
+
 ## Final Disposition
 
-Session 037 is administratively closed with source implementation complete for V6. A.3 source corrections are implemented and committed/pending-commit, but exhaustive audit coverage, browser/runtime validation, formal scoring and final design acceptance remain outstanding.
+Session 037 is administratively closed with source implementation complete for V6. A.3 source corrections are implemented and committed (`8b6677a`, `d55a4ea`), but exhaustive audit coverage, browser/runtime validation, formal scoring and final design acceptance remain outstanding and are deferred to V9 (Session 040), which follows A.4 (V7, Session 038) and A.5 (V8, Session 039).
 
-V6 is established as the working baseline for A.3. Stage 04 remains pending.
+V6 is established as the working baseline for A.3. Stage 03 remains active. Stage 04 remains pending.
 
 ## Next Session
 
 **SESSION:** 038  
-**STAGE:** 03 — Design / Prototypes (complete) → Stage 04 pending  
-**TOPIC:** V9 deferred work and independent QA review  
-**EXPECTED DELIVERABLE:** Browser/rendered evidence for V9-01 through V9-15, independent QA review, and CEO acceptance disposition.
+**STAGE:** 03 — Design / Prototypes (active)  
+**TOPIC:** A.4 — Steve Jobs Design Review (V7)  
+**EXPECTED DELIVERABLE:** V7 prototypes with A.4 corrections; V9 deferred work remains deferred until after A.4 and A.5.
 
-Preserve all A.1 and A.2 improvements. Do not start A.4/V7. Do not represent V9-deferred items as complete.
+Preserve all A.1 and A.2 improvements. This correction task does not begin A.4 or create V7; Session 038 proceeds to A.4 (V7). Do not represent V9-deferred items as complete.
 
 END SESSION 037.

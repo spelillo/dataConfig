@@ -5,12 +5,12 @@
 **Date:** 2026-12-24  
 **Repository:** https://github.com/spelillo/dataConfig  
 **Branch:** main  
-**Commit:** `8b6677a` (pushed; `origin/main` = `8b6677a`)  
+**Commit:** `d55a4ea` (pushed; `origin/main` = `d55a4ea`)  
 **Artifact:** `03_design/037-session-closeout.md`  
 **V9 Register:** `03_design/037-v9-deferred-register.md`
 
 ## 1. Executive Summary
-Session 037 Part 3D is closed. V6 prototypes (P-I.6 and P-O.6) source implementation is complete for A.3 Design of Everyday Things. D-01–D-04 resolved. Comprehensive V6 validation performed via jsdom (no browser available); all focused behavior tests pass. Commit `8b6677a` pushed to `main`; remote tip verified. No A.4/V7 started; no browser testing; no formal usability scores; no CEO acceptance claimed.
+Session 037 Part 3D is closed. V6 prototypes (P-I.6 and P-O.6) source implementation is complete for A.3 Design of Everyday Things. D-01–D-04 resolved. Comprehensive V6 validation performed via jsdom (no browser available); all focused behavior tests pass. Commit `d55a4ea` pushed to `main`; remote tip verified. No A.4/V7 started; no browser testing; no formal usability scores; no CEO acceptance claimed.
 
 ## 2. Objective & Scope
 Complete formal closeout of Session 037 Part 3D: resolve D-01–D-04, run V6 validation, finalize A.3 docs, create V9 deferred register and closeout, admin updates, commit/push/verify, and this report. Explicitly out of scope: A.4/V7, browser/Playwright/Puppeteer testing, formal usability scoring, CEO acceptance.
@@ -62,7 +62,7 @@ None required for this commit (routine reversible internal design work within po
 - Model usage: this CoS turn only; no API/catalog changes; within existing $20/month ceiling (no observable usage to report).
 
 ## 13. Commit & Push Verification
-- Local commit `8b6677a` on `main`; pushed to `origin/main`; remote tip verified as `8b6677a`; working tree clean except intentional untracked do-not-commit files.
+- Local commits `8b6677a` (D-01-D-04) and `d55a4ea` (CoS report) on `main`; pushed to `origin/main`; remote tip verified as `d55a4ea`; working tree clean except intentional untracked do-not-commit files.
 
 ## 14. Admin Updates
 - `03_design/CONTEXT.md` — Session 037 V6 status added.
@@ -71,8 +71,8 @@ None required for this commit (routine reversible internal design work within po
 - No product decision-log entry (no product decision made in this session).
 
 ## 15. Next Session / Next Steps
-**SESSION:** 038 — Stage 03 complete; Stage 04 pending.  
-Work V9-01 through V9-15 in order: obtain browser/rendered evidence and independent QA review before CEO acceptance. Do not start A.4/V7. Do not represent V9-deferred items as complete.
+**SESSION:** 038 — Stage 03 active; A.4 (V7, Steve Jobs Design Review).  
+Work V9-01 through V9-15 only after A.4 (V7, Session 038) and A.5 (V8, Session 039) are complete; obtain browser/rendered evidence and independent QA review before CEO acceptance. Do not represent V9-deferred items as complete.
 
 ## 16. Scope Boundary & What Was Not Done
 Not done (explicitly): A.4/V7 work; browser/Playwright/Puppeteer testing; formal usability scoring; screenshots; CEO acceptance; independent QA review; any change to `.agents/`, `.claude/`, `skills-lock.json`, or `.DS_Store` files.

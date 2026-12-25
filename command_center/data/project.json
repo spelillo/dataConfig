@@ -882,6 +882,24 @@
       "path": "03_design",
       "children": [
         {
+          "type": "file",
+          "name": "037-cos-report.md",
+          "path": "03_design/037-cos-report.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/037-cos-report.md"
+        },
+        {
+          "type": "file",
+          "name": "037-v9-deferred-register.md",
+          "path": "03_design/037-v9-deferred-register.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/037-v9-deferred-register.md"
+        },
+        {
+          "type": "file",
+          "name": "037-session-closeout.md",
+          "path": "03_design/037-session-closeout.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/037-session-closeout.md"
+        },
+        {
           "type": "folder",
           "name": "design-systems",
           "path": "03_design/design-systems",
@@ -2933,7 +2951,7 @@
       "from": "README.md",
       "to": "_shared/codex-session-prompts.md",
       "kind": "references",
-      "tooltip": "The root README retains the existing session starter and ender prompt bodies for Stages 00–01 and directs Stages 02–05 to this shared Codex Organizational Execution Prompt pack."
+      "tooltip": "The root README retains the existing session starter and ender prompt bodies for Stages 00\u201301 and directs Stages 02\u201305 to this shared Codex Organizational Execution Prompt pack."
     },
     {
       "from": "_shared/codex-session-prompts.md",
@@ -2945,7 +2963,7 @@
       "from": "_shared/codex-session-prompts.md",
       "to": "01_product/roles/CoS/overview.txt",
       "kind": "implements",
-      "tooltip": "The Codex prompt pack operationalizes the CoS-led intake, delegation, executive review, consolidation, and escalation model for lifecycle Stages 02–05."
+      "tooltip": "The Codex prompt pack operationalizes the CoS-led intake, delegation, executive review, consolidation, and escalation model for lifecycle Stages 02\u201305."
     },
     {
       "from": "_shared/codex-session-prompts.md",
@@ -3141,13 +3159,13 @@
     },
     {
       "kind": "informs",
-      "tooltip": "Session 029 CEO decisions P-176–183 govern organization accounts and Sites.",
+      "tooltip": "Session 029 CEO decisions P-176\u2013183 govern organization accounts and Sites.",
       "from": "02_research/sessions/029-organization-purchasing.md",
       "to": "01_product/requirements.md"
     },
     {
       "kind": "informs",
-      "tooltip": "Session 029 CEO decisions P-176–183 govern organization accounts and Sites.",
+      "tooltip": "Session 029 CEO decisions P-176\u2013183 govern organization accounts and Sites.",
       "from": "02_research/sessions/029-organization-purchasing.md",
       "to": "_shared/decision-log.md"
     },
@@ -3267,13 +3285,13 @@
     },
     {
       "kind": "informs",
-      "tooltip": "Part C records P-232–234 for UF-35 and P-235–246 for UF-41. P-274–275 record delegated items 3–4. P-248 revises UF-04. P-249–251 cover organization invitations and admission. P-252–255 cover switching, departure, ownership and billing visibility.",
+      "tooltip": "Part C records P-232\u2013234 for UF-35 and P-235\u2013246 for UF-41. P-274\u2013275 record delegated items 3\u20134. P-248 revises UF-04. P-249\u2013251 cover organization invitations and admission. P-252\u2013255 cover switching, departure, ownership and billing visibility.",
       "from": "03_design/user-flows/030-dataset-management.md",
       "to": "03_design/user-flows/inventory.md"
     },
     {
       "kind": "informs",
-      "tooltip": "P-232–255 and P-271–272 cover membership, registration and related Part C decisions.",
+      "tooltip": "P-232\u2013255 and P-271\u2013272 cover membership, registration and related Part C decisions.",
       "from": "03_design/user-flows/030-dataset-management.md",
       "to": "_shared/decision-log.md"
     },
@@ -3291,7 +3309,7 @@
     },
     {
       "kind": "informs",
-      "tooltip": "The approved Workbench flows cover UF-07–19 and UF-33.",
+      "tooltip": "The approved Workbench flows cover UF-07\u201319 and UF-33.",
       "from": "03_design/user-flows/030-workbench.md",
       "to": "03_design/user-flows/inventory.md"
     },
@@ -3315,7 +3333,7 @@
     },
     {
       "kind": "informs",
-      "tooltip": "P-260–263 approve UF-20 through UF-26.",
+      "tooltip": "P-260\u2013263 approve UF-20 through UF-26.",
       "from": "03_design/user-flows/030-generation.md",
       "to": "03_design/user-flows/inventory.md"
     },
@@ -3327,13 +3345,13 @@
     },
     {
       "kind": "informs",
-      "tooltip": "P-260–263 approve generation and repeat.",
+      "tooltip": "P-260\u2013263 approve generation and repeat.",
       "from": "03_design/user-flows/030-generation.md",
       "to": "_shared/decision-log.md"
     },
     {
       "kind": "informs",
-      "tooltip": "P-265–272 complete the main paths for lifecycle and organization registration.",
+      "tooltip": "P-265\u2013272 complete the main paths for lifecycle and organization registration.",
       "from": "03_design/user-flows/030-lifecycle.md",
       "to": "03_design/user-flows/inventory.md"
     },
@@ -3345,7 +3363,7 @@
     },
     {
       "kind": "informs",
-      "tooltip": "Lifecycle and registration approvals P-265–272.",
+      "tooltip": "Lifecycle and registration approvals P-265\u2013272.",
       "from": "03_design/user-flows/030-lifecycle.md",
       "to": "_shared/decision-log.md"
     },
@@ -3545,7 +3563,7 @@
       "kind": "informs",
       "from": "03_design/user-flows/030-generation.md",
       "to": "03_design/wireframes/WF-031.md",
-      "tooltip": "P-262–263 govern authenticated package delivery and repeat retrieval."
+      "tooltip": "P-262\u2013263 govern authenticated package delivery and repeat retrieval."
     },
     {
       "kind": "informs",
@@ -3563,7 +3581,7 @@
       "kind": "informs",
       "from": "03_design/user-flows/030-personal-dashboard.md",
       "to": "03_design/wireframes/WF-032.md",
-      "tooltip": "P-203–205 define personal recents and Beta credits."
+      "tooltip": "P-203\u2013205 define personal recents and Beta credits."
     },
     {
       "kind": "informs",
@@ -3575,7 +3593,7 @@
       "kind": "informs",
       "from": "03_design/wireframes/WF-032.md",
       "to": "03_design/wireframes/WF-032.png",
-      "tooltip": "Desktop preview at 1440 × 900."
+      "tooltip": "Desktop preview at 1440 \u00d7 900."
     },
     {
       "kind": "informs",
@@ -3587,13 +3605,13 @@
       "kind": "informs",
       "from": "03_design/user-flows/030-personal-dashboard.md",
       "to": "03_design/wireframes/WF-033.md",
-      "tooltip": "P-226–231 define details and read-only previews."
+      "tooltip": "P-226\u2013231 define details and read-only previews."
     },
     {
       "kind": "informs",
       "from": "03_design/user-flows/030-dataset-management.md",
       "to": "03_design/wireframes/WF-033.md",
-      "tooltip": "P-232–234 define individual deletion and confirmation."
+      "tooltip": "P-232\u2013234 define individual deletion and confirmation."
     },
     {
       "kind": "informs",
@@ -3605,7 +3623,7 @@
       "kind": "informs",
       "from": "03_design/wireframes/WF-033.md",
       "to": "03_design/wireframes/WF-033.png",
-      "tooltip": "Desktop preview at 1440 × 900."
+      "tooltip": "Desktop preview at 1440 \u00d7 900."
     },
     {
       "kind": "informs",
@@ -3629,7 +3647,7 @@
       "kind": "informs",
       "from": "03_design/wireframes/WF-034.md",
       "to": "03_design/wireframes/WF-034.png",
-      "tooltip": "Desktop Generation History at 1440 × 900."
+      "tooltip": "Desktop Generation History at 1440 \u00d7 900."
     },
     {
       "kind": "informs",
