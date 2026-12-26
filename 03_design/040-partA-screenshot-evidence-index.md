@@ -11,6 +11,19 @@
 
 ---
 
+## Session 040 · Rendered hierarchy update
+
+[Purposeful depth findings and acceptance tests](040-partA-depth.md) · [Screenshot index](evidence/040-depth/README.md)
+
+The linked index records each exact query, route, heading and PNG, plus reproduction steps for the four additional states. Byte-identical entries are grouped for follow-up.
+
+**Status update.** Chrome is now available and all 242 registered links were captured. Detailed visual review covers selected states. The earlier browser blocker and zero-coverage statements below describe the original assessment. Full accessibility, keyboard, workflow and independent QA checks remain open.
+
+---
+
+## Original assessment record
+
+
 ## 1. Screenshot evidence status
 
 **BLOCKER:** No browser is available on this system. Zero screenshots have been captured. No full-page or component screenshots exist for any of the 242 registered states.

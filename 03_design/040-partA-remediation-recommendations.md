@@ -11,6 +11,19 @@
 
 ---
 
+## Session 040 · Rendered hierarchy update
+
+[Purposeful depth findings and acceptance tests](040-partA-depth.md) · [Screenshot index](evidence/040-depth/README.md)
+
+**Part C candidates only.** Carry severity 2 findings as P2 and severity 1 refinements as P3. Review the task and expected attention order in Part B before selecting changes. Start with draft recovery and preview interpretation. Compare matched views at the same permissions and viewport against the linked tests. Preserve navy #162456, focus indicators and explicit status text. Reject decorative elevation or removal of useful feedback. Independent QA remains required before acceptance.
+
+**Status update.** Chrome is now available and all 242 registered links were captured. Detailed visual review covers selected states. The earlier browser blocker and zero-coverage statements below describe the original assessment. Full accessibility, keyboard, workflow and independent QA checks remain open.
+
+---
+
+## Original assessment record
+
+
 ## 1. Purpose
 
 Distinguish essential corrections from optional visual refinements. Prioritize actual customer experience improvements over superficial styling changes. Part A is an assessment only — no remediation is implemented here.

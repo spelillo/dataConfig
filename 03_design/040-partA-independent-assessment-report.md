@@ -11,6 +11,19 @@
 
 ---
 
+## Session 040 · Rendered hierarchy update
+
+[Purposeful depth findings and acceptance tests](040-partA-depth.md) · [Screenshot index](evidence/040-depth/README.md)
+
+The CEO’s additional direction pairs Okular-style restraint with perceptible depth. The linked assessment applies the original five criteria to selected rendered cases. All original rubric scores and open decisions remain unchanged.
+
+**Status update.** Chrome is now available and all 242 registered links were captured. Detailed visual review covers selected states. The earlier browser blocker and zero-coverage statements below describe the original assessment. Full accessibility, keyboard, workflow and independent QA checks remain open.
+
+---
+
+## Original assessment record
+
+
 ## 1. Executive summary
 
 Session 040 Part A is an independent assessment of the cumulative V8 implementation of all five design skills (A.1 Hillclimb, A.2 UX Heuristics, A.3 Design of Everyday Things, A.4 Steve Jobs Design Review, A.5 Refactoring UI) across both prototypes (P-I.8 individual, P-O.8 organization), evaluated against the original skill requirements and the CEO-requested Okular-inspired Functional Simplicity direction.

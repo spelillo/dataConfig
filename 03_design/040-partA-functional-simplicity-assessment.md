@@ -11,6 +11,21 @@
 
 ---
 
+## Session 040 · Rendered hierarchy update
+
+[Purposeful depth findings and acceptance tests](040-partA-depth.md) · [Screenshot index](evidence/040-depth/README.md)
+
+**Read the workflow first.** On the [personal dashboard](evidence/040-depth/I14.png), a customer returning to a draft has to scan past four totals to reach Resume. On the [Workbench](evidence/040-depth/O74-preview.png), the customer needs to connect the changed inputs to their illustrative output before continuing. Give each decision a clear place in the reading order. Preserve the quiet shell, navy #162456 and current customer controls.
+
+Apply this direction across surface, information and action hierarchy, purposeful elevation, functional composition and restraint. Use the linked acceptance tests under A.1–A.5. No additional skill or score applies.
+
+**Status update.** Chrome is now available and all 242 registered links were captured. Detailed visual review covers selected states. The earlier browser blocker and zero-coverage statements below describe the original assessment. Full accessibility, keyboard, workflow and independent QA checks remain open.
+
+---
+
+## Original assessment record
+
+
 ## 1. Purpose
 
 Functional Simplicity is a cross-cutting design lens (not a sixth design skill) evaluating whether dataConfig feels like mature, intuitive, human-designed productivity software rather than a generic AI-generated SaaS application. Reference: Okular (https://okular.kde.org/).

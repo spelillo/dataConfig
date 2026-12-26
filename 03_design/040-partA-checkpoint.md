@@ -11,6 +11,19 @@
 
 ---
 
+## Session 040 · Rendered hierarchy update
+
+[Purposeful depth findings and acceptance tests](040-partA-depth.md) · [Screenshot index](evidence/040-depth/README.md)
+
+**Assignment record.** CEO supplied the additional direction. CoS captured and indexed both prototypes and verified the integration. The CTO independently assessed selected renders and authored the findings. One inherited OpenAI GPT-6 executive session, no workers, no explicit model switch. Exact variant, tier, effort and subscription utilization were unavailable. No paid capacity added. This design review does not satisfy independent release QA.
+
+**Status update.** Chrome is now available and all 242 registered links were captured. Detailed visual review covers selected states. The earlier browser blocker and zero-coverage statements below describe the original assessment. Full accessibility, keyboard, workflow and independent QA checks remain open.
+
+---
+
+## Original assessment record
+
+
 ## 1. Session status
 
 **Session 040 Part A: PARTIALLY DONE (blocked).**

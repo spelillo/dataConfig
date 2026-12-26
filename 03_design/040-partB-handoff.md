@@ -11,6 +11,19 @@
 
 ---
 
+## Session 040 · Rendered hierarchy update
+
+[Purposeful depth findings and acceptance tests](040-partA-depth.md) · [Screenshot index](evidence/040-depth/README.md)
+
+Reuse the linked captures and verify the duplicate groups through actual interactions. Complete outstanding Part A checks before treating the handoff as ready. Carry hierarchy proposals forward for Part C only.
+
+**Status update.** Chrome is now available and all 242 registered links were captured. Detailed visual review covers selected states. The earlier browser blocker and zero-coverage statements below describe the original assessment. Full accessibility, keyboard, workflow and independent QA checks remain open.
+
+---
+
+## Original assessment record
+
+
 ## 1. Purpose
 
 Handoff from Session 040 Part A (independent assessment, blocked) to Session 040 Part B (browser-based regression, workflow, and usability testing). Part B executes the browser-dependent V9 items that Part A could not complete.

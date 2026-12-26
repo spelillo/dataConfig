@@ -11,6 +11,19 @@
 
 ---
 
+## Session 040 · Rendered hierarchy update
+
+[Purposeful depth findings and acceptance tests](040-partA-depth.md) · [Screenshot index](evidence/040-depth/README.md)
+
+Track the linked D-series as Part C proposals separately from V9-01–33. V9-32 tooling is available locally. Keep V9-33 and U1–U3 open.
+
+**Status update.** Chrome is now available and all 242 registered links were captured. Detailed visual review covers selected states. The earlier browser blocker and zero-coverage statements below describe the original assessment. Full accessibility, keyboard, workflow and independent QA checks remain open.
+
+---
+
+## Original assessment record
+
+
 ## 1. Purpose
 
 Consolidated register of all V9 deferred findings (V9-01 through V9-31) plus open CEO decisions (U1, U2, U3/P-277). Part A assessed each finding against available evidence. No finding was silently resolved. New findings use unique IDs without replacing existing findings.

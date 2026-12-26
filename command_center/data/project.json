@@ -1033,6 +1033,12 @@
         },
         {
           "type": "file",
+          "name": "040-partA-depth.md",
+          "path": "03_design/040-partA-depth.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/040-partA-depth.md"
+        },
+        {
+          "type": "file",
           "name": "040-partA-functional-simplicity-assessment.md",
           "path": "03_design/040-partA-functional-simplicity-assessment.md",
           "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/040-partA-functional-simplicity-assessment.md"

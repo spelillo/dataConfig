@@ -11,6 +11,19 @@
 
 ---
 
+## Session 040 · Rendered hierarchy update
+
+[Purposeful depth findings and acceptance tests](040-partA-depth.md) · [Screenshot index](evidence/040-depth/README.md)
+
+94 individual and 148 organization links rendered with matching query and hash. Four additional interactions cover menus, a modal and the enabled preview. The 246 captures produced 210 distinct PNGs. Verify equivalent-looking scenarios through their triggers before crediting behavioral coverage.
+
+**Status update.** Chrome is now available and all 242 registered links were captured. Detailed visual review covers selected states. The earlier browser blocker and zero-coverage statements below describe the original assessment. Full accessibility, keyboard, workflow and independent QA checks remain open.
+
+---
+
+## Original assessment record
+
+
 ## 1. Browser tooling status
 
 **BLOCKER:** No browser (Chromium, Google Chrome, Chromium-browser, or Firefox) is installed or available on this system. No Playwright, Puppeteer, Selenium, or equivalent browser automation tooling is available. No headless browser runtime is available.

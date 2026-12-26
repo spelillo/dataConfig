@@ -11,6 +11,21 @@
 
 ---
 
+## Session 040 · Rendered hierarchy update
+
+[Purposeful depth findings and acceptance tests](040-partA-depth.md) · [Screenshot index](evidence/040-depth/README.md)
+
+**Shared rule, different priorities.** The [personal dashboard](evidence/040-depth/I14.png) should lead a returning customer to the draft. [Organization home](evidence/040-depth/O0.png) should establish the active organization and route to Sites. Compare [personal storage at capacity](evidence/040-depth/I11.png) and [organization storage at capacity](evidence/040-depth/O110.png) as useful controls. Both make Manage datasets prominent when recovery matters. Preserve the different entitlement copy.
+
+The [personal menu](evidence/040-depth/I14-menu.png) and [organization menu](evidence/040-depth/O0-menu.png) float beside their triggers. The [cancellation dialog](evidence/040-depth/O2-modal.png) dims the workspace. Keep that distinction between temporary choices and an interrupting decision. A persistent panel needs neither treatment.
+
+**Status update.** Chrome is now available and all 242 registered links were captured. Detailed visual review covers selected states. The earlier browser blocker and zero-coverage statements below describe the original assessment. Full accessibility, keyboard, workflow and independent QA checks remain open.
+
+---
+
+## Original assessment record
+
+
 ## 1. Purpose
 
 Assess both prototypes (P-I.8 individual, P-O.8 organization) together, comparing visual consistency, cumulative design experience, and cross-cutting quality across all five design skills (A.1–A.5) and the Functional Simplicity lens.
