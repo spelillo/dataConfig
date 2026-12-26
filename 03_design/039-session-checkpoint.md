@@ -1,8 +1,8 @@
 # Session 039 · Checkpoint
 
-Session 039 (A.5 — Refactoring UI) Parts 1–4 are COMPLETE at source level. Session 039 remains open — awaiting formal CEO closure. Session 040 / V9 not started.
+Session 039 (A.5 — Refactoring UI) Parts 1–4 are COMPLETE at source level. Session 039 closed under 03-R2 by CEO authorization on December 25, 2026. Session 040 / V9 not started.
 
-Current origin/main HEAD: 259335d59fe8c3ae372401cc02ecba034bb240b4 (Part 4 commit).
+V8 implementation baseline: 259335d59fe8c3ae372401cc02ecba034bb240b4; administrative correction: f1cb687f1789b85a874e68abfc891a590dce9183.
 
 ## Session 039 Part 1 — A.5 individual prototype P-I.8 (complete, source level)
 - P-I.8 derived from P-I.7; retains 94 registered state examples / 9 groups / 41 routes unchanged.
@@ -26,7 +26,7 @@ Current origin/main HEAD: 259335d59fe8c3ae372401cc02ecba034bb240b4 (Part 4 commi
 - R5: Validator coverage extended to JS modules and injected CSS (both validators).
 - R6: Overstated visual consistency claims narrowed in reconciliation document.
 - R7: Notification finding documented as V9-25; P-277 placement remains open.
-- V9 deferred register consolidated: V9-01 through V9-27 plus U1, U2, U3/P-277.
+- V9 deferred register consolidated: V9-01 through V9-31 plus U1, U2, U3/P-277.
 - Session 040 / V9 handoff created: 03_design/039-v9-handoff.md.
 - Formal Session 039 closeout: 03_design/039-session-closeout.md.
 - Fresh validation: P-I.8 29/29 passed; P-O.8 25/25 passed. Historical assets unchanged vs 287951c.
@@ -36,10 +36,10 @@ Current origin/main HEAD: 259335d59fe8c3ae372401cc02ecba034bb240b4 (Part 4 commi
 - Regression coverage: V9-04 deferred; source validators are the Part 1–4 guards.
 - Steps-to-value (U1): open product decision, CEO authorization needed.
 - Production copy (U2): prototype-only disclaimers retained; production pass deferred.
-- V9 items V1–V27: all deferred to V9; none implemented or verified.
+- V9 items V9-01–V9-31: all deferred to V9; none implemented or verified.
 
-## Required next steps (CEO closure)
-- Formal CEO closure of Session 039 (do not pre-grant acceptance).
+## Required next steps (Session 040)
+- CEO closure recorded; final design acceptance remains pending.
 - Session 040 / V9 may begin after CEO closure (independent assessment first, then remediation).
 - Do NOT create P-I.9 or P-O.9. Do NOT begin Stage 04.
 

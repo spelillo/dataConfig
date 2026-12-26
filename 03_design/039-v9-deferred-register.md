@@ -76,4 +76,6 @@ Final acceptance applies to the consolidated V9 prototypes incorporating all fiv
 
 ## Next action (V9 / Session 040)
 
-Work through V9-01 through V9-31 only after A.4 (V7, Session 038) and A.5 (V8, Session 039) are complete, obtaining browser/rendered evidence and independent QA review before CEO acceptance. Final acceptance applies to the consolidated V9 prototypes incorporating all five design skills (A.1–A.5). Do not treat source-level passes as acceptance. Session 039 remains open until CEO grants formal closure.
+Work through V9-01 through V9-31 only after A.4 (V7, Session 038) and A.5 (V8, Session 039) are complete, obtaining browser/rendered evidence and independent QA review before CEO acceptance. Final acceptance applies to the consolidated V9 prototypes incorporating all five design skills (A.1–A.5). Do not treat source-level passes as acceptance. Session 039 closed under 03-R2 on December 25, 2026; final design acceptance remains pending.
+
+**Closure update:** CEO closed Session 039 at source level on December 25, 2026. Session 040 is authorized for planning handoff only and has not started; begin execution only on a separate CEO directive. All 31 findings and three open CEO decisions remain outstanding.
