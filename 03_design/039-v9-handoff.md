@@ -196,3 +196,5 @@ Prioritize independent assessment before remediation. Do not begin executing Ses
 ## 14. Attribution
 
 Direct CoS execution; no subagents, no executive/worker assignments, no independent review, no model switches, no fabricated approvals. Self-authored; requires independent review and CEO acceptance before acceptance.
+
+**Closure update:** CEO closed Session 039 at source level on December 25, 2026. Session 040 is authorized for planning handoff only and has not started; begin execution only on a separate CEO directive. All 31 findings and three open CEO decisions remain outstanding.
