@@ -6,25 +6,25 @@
     .acct037 .acct-head p{margin:7px 0 0}
     .acct037 .acct-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,1fr);gap:18px;align-items:start}
     .acct037 .acct-meta{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;margin:0;font-size:14px}
-    .acct037 .acct-meta dt{color:#555b65}
+    .acct037 .acct-meta dt{color:var(--ink-600)}
     .acct037 .acct-meta dd{margin:0;text-align:right;font-weight:550;overflow-wrap:anywhere}
     .acct037 .acct-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-    .acct037 .acct-card{display:flex;justify-content:space-between;align-items:start;gap:16px;padding:13px 0;border-bottom:1px solid #e5e7eb}
+    .acct037 .acct-card{display:flex;justify-content:space-between;align-items:start;gap:var(--s-4);padding:13px 0;border-bottom:1px solid var(--line)}
     .acct037 .acct-card:last-child{border-bottom:0}
     .acct037 .acct-card h3{font-size:17px;margin-bottom:5px}
     .acct037 .acct-card p{font-size:13px;line-height:1.55}
     .acct037 .acct-card button{flex:none}
-    .acct037 .acct-danger{border-color:#edcece}
+    .acct037 .acct-danger{border-color:var(--error-border)}
     .acct037 .acct-narrow{max-width:630px;margin:auto;width:100%}
     .acct037 .acct-message-list{display:grid;gap:10px}
-    .acct037 .acct-message{border:1px solid #e2e4e8;border-radius:10px;padding:14px;display:grid;gap:9px}
-    .acct037 .acct-message.unread{background:#f2f5fa;border-color:#d9e0ef}
-    .acct037 .acct-message .acct-message-time{font-size:12px;color:#555b65}
+    .acct037 .acct-message{border:1px solid var(--line);border-radius:var(--radius);padding:14px;display:grid;gap:9px}
+    .acct037 .acct-message.unread{background:var(--surface-muted);border-color:var(--line)}
+    .acct037 .acct-message .acct-message-time{font-size:12px;color:var(--ink-600)}
     .acct037 .acct-toggle{display:flex;align-items:flex-start;gap:10px;cursor:pointer}
     .acct037 .acct-toggle input{width:auto;margin-top:4px}
     .acct037 .acct-list{margin:0;padding-left:20px;line-height:1.8}
-    .acct037 .acct-mail{max-width:700px;margin:auto;border:1px solid #e0e3e8;border-radius:12px;padding:24px;background:white}
-    .acct037 .acct-mail .acct-mail-meta{display:grid;gap:7px;font-size:13px;border-bottom:1px solid #e5e7eb;padding-bottom:18px;margin-bottom:18px}
+    .acct037 .acct-mail{max-width:700px;margin:auto;border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:var(--surface)}
+    .acct037 .acct-mail .acct-mail-meta{display:grid;gap:7px;font-size:13px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:18px}
     .acct037 .acct-mail p{line-height:1.65;margin:12px 0}
     .acct037 .acct-mail h2{font-size:25px}
     .acct037 .acct-close-list{display:grid;gap:9px;margin:0;padding-left:20px}
@@ -151,7 +151,7 @@
     frame(
       'Notification preferences',
       'Choose the optional in-app updates you want to receive.',
-      `<section class="panel stack" style="max-width:730px"><h2>In-app updates</h2>${categories.map(([k, label]) => `<label class="acct-toggle"><input type="checkbox" data-pref="${k}" ${saved[k] ? 'checked' : ''}><span><strong>${label}</strong><p class="small muted">${k === 'support' ? 'Signed-in support requests.' : k === 'generation' ? 'Completion and failure messages.' : 'Changes you are authorized to see.'}</p></span></label>`).join('')}<div class="notice">Verification, security, required retention messages and task-blocking errors remain available regardless of these preferences.</div><p id="acct-pref-error" role="alert" class="error" hidden></p><div class="actions">${btn('acct-pref-cancel', 'Cancel')}${btn('acct-pref-save', 'Save preferences', 'primary')}</div></section>`,
+      `<section class="panel stack narrow"><h2>In-app updates</h2>${categories.map(([k, label]) => `<label class="acct-toggle"><input type="checkbox" data-pref="${k}" ${saved[k] ? 'checked' : ''}><span><strong>${label}</strong><p class="small muted">${k === 'support' ? 'Signed-in support requests.' : k === 'generation' ? 'Completion and failure messages.' : 'Changes you are authorized to see.'}</p></span></label>`).join('')}<div class="notice">Verification, security, required retention messages and task-blocking errors remain available regardless of these preferences.</div><p id="acct-pref-error" role="alert" class="error" hidden></p><div class="actions">${btn('acct-pref-cancel', 'Cancel')}${btn('acct-pref-save', 'Save preferences', 'primary')}</div></section>`,
     );
     nav('acct-pref-cancel', 'account');
     bind('acct-pref-save', () => {
@@ -225,7 +225,7 @@
     frame(
       'Notifications',
       `${all.filter((x) => !x.read).length} unread · Private authorized updates`,
-      `<section class="panel stack" style="max-width:760px"><div class="between"><label>Show<select id="acct-notification-filter"><option ${notificationFilter === 'All' ? 'selected' : ''}>All</option><option ${notificationFilter === 'Unread' ? 'selected' : ''}>Unread</option></select></label>${btn('acct-mark-all', 'Mark all read', 'outline', !canMarkAll)}</div>${content}</section>`,
+      `<section class="panel stack narrow"><div class="between"><label>Show<select id="acct-notification-filter"><option ${notificationFilter === 'All' ? 'selected' : ''}>All</option><option ${notificationFilter === 'Unread' ? 'selected' : ''}>Unread</option></select></label>${btn('acct-mark-all', 'Mark all read', 'outline', !canMarkAll)}</div>${content}</section>`,
     );
     app.querySelector('#acct-notification-filter').onchange = (e) => {
       notificationFilter = e.target.value;

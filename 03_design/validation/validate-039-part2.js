@@ -258,7 +258,19 @@ check(
     html.includes("P-O.8 · '"),
   `P-O.8 refs=${(html.match(/P-O\.8/g) || []).length}`,
 );
-check('No P-I.8 artifact modified by Part 2', true); // P-I.8 already committed separately
+/* Authorized P-I.8 Part 2 corrections present (brand → navy, contrast → #6b7280, calc fixed). */
+const pI8Path = path.join(protoDir, 'P-I.8.html');
+const pI8Html = fs.existsSync(pI8Path) ? fs.readFileSync(pI8Path, 'utf8') : '';
+check(
+  'Authorized P-I.8 Part 2 corrections present',
+  pI8Html.includes('--brand: #162456;') &&
+    pI8Html.includes('--ink-400: #6b7280;') &&
+    pI8Html.includes('calc(100% - 80px)') &&
+    !pI8Html.includes('--brand: #2563eb') &&
+    !pI8Html.includes('--ink-400: #9ca3af') &&
+    !pI8Html.includes('calc(100%-80px)'),
+  `P-I.8 corrections: brand=${pI8Html.includes('--brand: #162456;') ? 'navy' : 'missing'}, contrast=${pI8Html.includes('--ink-400: #6b7280;') ? '#6b7280' : 'missing'}, calc=${pI8Html.includes('calc(100% - 80px)') ? 'fixed' : 'missing'}`,
+);
 
 /* 5. Preserved A.1–A.3 improvements (across P-O.8 sources). */
 const combined = sources.map(([, s]) => s).join('\n');
@@ -362,6 +374,16 @@ const wiringTokens = [
 const missingWiring = wiringTokens.filter((t) => !html.includes(t));
 check('Navigation and interaction wiring tokens present', missingWiring.length === 0, missingWiring.join(', ') || `${wiringTokens.length}/${wiringTokens.length} present`);
 
+/* R4: no hardcoded colors that bypass the visual foundation. (#1e3a5f is a deliberate primary hover state.) */
+const hardcodedColors = ['#315bb5', '#9b2525', '#9ca3af', '#2563eb', '#1e40af'];
+const foundHardcoded = hardcodedColors.filter((c) => html.includes(c));
+check('No hardcoded focus-ring/error/contrast/brand colors bypassing CSS variables', foundHardcoded.length === 0, foundHardcoded.length ? foundHardcoded.join(', ') : 'none found');
+check('Focus ring uses var(--brand)', html.includes('outline:3px solid var(--brand)'));
+check('Notice text uses var(--brand)', html.includes('.notice{display:block;padding:13px 16px;border-radius:9px;background:var(--brand-bg);color:var(--brand);'));
+
+/* R4: no outline:none on focusable elements. */
+check('No outline:none or outline:0 suppressing focus indicators', !/outline:\s*(none|0)\b/.test(html));
+
 /* 8. Static shell IDs unique and present. */
 const staticMarkup = stripRawBlocks(html);
 const ids = [...staticMarkup.matchAll(/\bid=["']([^"']+)["']/g)].map((x) => x[1]);
@@ -384,14 +406,17 @@ if (fs.existsSync(md)) {
   check('P-O.8.md contains required A.5 output sections', missingDoc.length === 0, missingDoc.join(', ') || 'required headings present');
 }
 
-/* 10. Historical/shared file integrity (git required). */
+/* 10. Historical/shared file integrity vs pinned baseline commit 287951c (Part 1B baseline).
+   Comparing against HEAD cannot detect unauthorized changes already committed.
+   P-I.8.html/P-I.8.md are EXCLUDED from the "unchanged" check because they were
+   intentionally modified in Part 2 (brand → navy #162456, contrast → #6b7280,
+   calc(100% - 80px)); those authorized corrections are verified separately above. */
+const BASELINE_COMMIT = '287951c';
 const protectedPaths = [
   '03_design/prototypes/P-I.6.html',
   '03_design/prototypes/P-I.6.md',
   '03_design/prototypes/P-I.7.html',
   '03_design/prototypes/P-I.7.md',
-  '03_design/prototypes/P-I.8.html',
-  '03_design/prototypes/P-I.8.md',
   '03_design/prototypes/P-O.6.html',
   '03_design/prototypes/P-O.6.md',
   '03_design/prototypes/P-O.6-workbench.js',
@@ -409,12 +434,17 @@ const protectedPaths = [
 ];
 const gitProbe = cp.spawnSync('git', ['-C', root, 'rev-parse', '--is-inside-work-tree'], { encoding: 'utf8' });
 if (gitProbe.status === 0 && gitProbe.stdout.trim() === 'true') {
-  const diff = cp.spawnSync('git', ['-C', root, 'diff', '--quiet', 'HEAD', '--', ...protectedPaths], { encoding: 'utf8' });
+  const diff = cp.spawnSync('git', ['-C', root, 'diff', '--quiet', BASELINE_COMMIT, '--', ...protectedPaths], { encoding: 'utf8' });
   const untracked = protectedPaths.filter((p) => !fs.existsSync(path.join(root, p)));
-  check('Historical P-I/P-O and shared assets unchanged vs HEAD', diff.status === 0 && untracked.length === 0, untracked.length ? 'missing: ' + untracked.join(', ') : 'git diff clean for protected paths');
+  check(
+    `Historical P-I/P-O and shared assets unchanged vs ${BASELINE_COMMIT}`,
+    diff.status === 0 && untracked.length === 0,
+    untracked.length ? 'missing: ' + untracked.join(', ') : `git diff clean vs ${BASELINE_COMMIT} for protected paths`,
+  );
   for (const p of protectedPaths) {
     if (fs.existsSync(path.join(root, p))) lines.push(`HASH  ${p} sha256=${sha256(path.join(root, p))}`);
   }
+  lines.push(`BASELINE  pinned historical comparison commit: ${BASELINE_COMMIT}`);
 } else {
   lines.push('SKIP  Git integrity comparison (git unavailable)');
 }
