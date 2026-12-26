@@ -241,7 +241,7 @@ check(
     html.includes("<p>P-I.8 · '"),
   `P-I.8 refs=${(html.match(/P-I\.8/g) || []).length}`,
 );
-check('No P-O.8 artifact created by Part 1', !fs.existsSync(path.join(protoDir, 'P-O.8.html')));
+check('P-O.8 artifact exists (Part 2 deliverable)', fs.existsSync(path.join(protoDir, 'P-O.8.html')));
 
 /* 5. Preserved A.1–A.3 improvements (across P-I.8 sources). */
 const combined = sources.map(([, s]) => s).join('\n');
