@@ -1,0 +1,143 @@
+I28 [
+  'H1 / Create your indi / "Cal Sans", Inter, sans-serif / 36px / rgb(17, 24, 39) /  /  / none',
+  'SECTION / G\n' +
+    'Continue with  / Inter, Arial, sans-serif / 14px / rgb(17, 24, 39) / rgb(255, 255, 255) /  / rgba(0, 0, 0, 0.05) 0px 1px 2px 0px',
+  'SPAN / ▦ / Inter, Arial, sans-serif / 17px / rgb(22, 36, 86) / rgb(255, 255, 255) /  / none',
+  'I / ○ / Inter, Arial, sans-serif / 12px / rgb(75, 85, 99) / rgb(255, 255, 255) /  / none',
+  'BUTTON / Create account / Inter, Arial, sans-serif / 13px / rgb(255, 255, 255) / rgb(22, 36, 86) /  / none'
+]
+I30 [
+  'H1 / Create your indi / "Cal Sans", Inter, sans-serif / 36px / rgb(17, 24, 39) /  /  / none',
+  'SECTION / G\n' +
+    'Continue with  / Inter, Arial, sans-serif / 14px / rgb(17, 24, 39) / rgb(255, 255, 255) /  / rgba(0, 0, 0, 0.05) 0px 1px 2px 0px',
+  'SPAN / ▦ / Inter, Arial, sans-serif / 17px / rgb(22, 36, 86) / rgb(255, 255, 255) /  / none',
+  'I / ○ / Inter, Arial, sans-serif / 12px / rgb(75, 85, 99) / rgb(255, 255, 255) /  / none',
+  'BUTTON / Create account / Inter, Arial, sans-serif / 13px / rgb(255, 255, 255) / rgb(22, 36, 86) /  / none'
+]
+I33 [
+  'H1 / Sign in to dataC / "Cal Sans", Inter, sans-serif / 36px / rgb(17, 24, 39) /  /  / none',
+  'SECTION / G\n' +
+    'Sign in with G / Inter, Arial, sans-serif / 14px / rgb(17, 24, 39) / rgb(255, 255, 255) /  / rgba(0, 0, 0, 0.05) 0px 1px 2px 0px',
+  'SPAN / ▦ / Inter, Arial, sans-serif / 17px / rgb(22, 36, 86) / rgb(255, 255, 255) /  / none',
+  'DIV / Demo only\n' +
+    'alex@e / Inter, Arial, sans-serif / 13px / rgb(22, 36, 86) / rgb(232, 238, 247) /  / none',
+  'BUTTON / Sign in / Inter, Arial, sans-serif / 13px / rgb(255, 255, 255) / rgb(22, 36, 86) /  / none'
+]
+I34 [
+  'H1 / Sign in to dataC / "Cal Sans", Inter, sans-serif / 36px / rgb(17, 24, 39) /  /  / none',
+  'SECTION / G\n' +
+    'Sign in with G / Inter, Arial, sans-serif / 14px / rgb(17, 24, 39) / rgb(255, 255, 255) /  / rgba(0, 0, 0, 0.05) 0px 1px 2px 0px',
+  'SPAN / ▦ / Inter, Arial, sans-serif / 17px / rgb(22, 36, 86) / rgb(255, 255, 255) /  / none',
+  'DIV / Demo only\n' +
+    'alex@e / Inter, Arial, sans-serif / 13px / rgb(22, 36, 86) / rgb(232, 238, 247) /  / none',
+  'BUTTON / Sign in / Inter, Arial, sans-serif / 13px / rgb(255, 255, 255) / rgb(22, 36, 86) /  / none'
+]
+I38 [
+  'H1 / Choose a new pas / "Cal Sans", Inter, sans-serif / 36px / rgb(17, 24, 39) /  /  / none',
+  'SECTION / PASSWORD (REQUIR / Inter, Arial, sans-serif / 14px / rgb(17, 24, 39) / rgb(255, 255, 255) /  / rgba(0, 0, 0, 0.05) 0px 1px 2px 0px',
+  'I / ○ / Inter, Arial, sans-serif / 12px / rgb(75, 85, 99) / rgb(255, 255, 255) /  / none',
+  'BUTTON / Reset password / Inter, Arial, sans-serif / 13px / rgb(255, 255, 255) / rgb(22, 36, 86) /  / none'
+]
+I0 [
+  'BUTTON / Alex M. / Inter, Arial, sans-serif / 14px / rgb(17, 24, 39) /  / Alex Morgan account menu / none',
+  'H1 / Usage / "Cal Sans", Inter, sans-serif / 36px / rgb(17, 24, 39) /  /  / none',
+  'SECTION / Beta credits\n' +
+    '72% / Inter, Arial, sans-serif / 14px / rgb(17, 24, 39) / rgb(255, 255, 255) /  / rgba(0, 0, 0, 0.05) 0px 1px 2px 0px',
+  'SECTION / Current storage\n' +
+    ' / Inter, Arial, sans-serif / 14px / rgb(17, 24, 39) / rgb(255, 255, 255) /  / rgba(0, 0, 0, 0.05) 0px 1px 2px 0px',
+  'SECTION / Lifetime activit / Inter, Arial, sans-serif / 14px / rgb(17, 24, 39) / rgb(255, 255, 255) /  / rgba(0, 0, 0, 0.05) 0px 1px 2px 0px'
+]
+O107 [
+  'BUTTON / Alex M. / Inter, Arial, sans-serif / 14px / rgb(17, 24, 39) /  / Alex Morgan account menu / none',
+  'H1 / Usage / "Cal Sans", Inter, sans-serif / 36px / rgb(17, 24, 39) /  /  / none',
+  'SECTION / Storage\n' +
+    '64%\n' +
+    'of a / Inter, Arial, sans-serif / 14px / rgb(17, 24, 39) / rgb(255, 255, 255) /  / rgba(0, 0, 0, 0.05) 0px 1px 2px 0px',
+  'SECTION / Beta credits\n' +
+    '\n' +
+    'Cr / Inter, Arial, sans-serif / 14px / rgb(17, 24, 39) / rgb(255, 255, 255) /  / rgba(0, 0, 0, 0.05) 0px 1px 2px 0px',
+  'SECTION / Usage context\n' +
+    '\n' +
+    'I / Inter, Arial, sans-serif / 14px / rgb(17, 24, 39) / rgb(255, 255, 255) /  / rgba(0, 0, 0, 0.05) 0px 1px 2px 0px'
+]
+I65 [
+  'BUTTON / Alex M. / Inter, Arial, sans-serif / 14px / rgb(17, 24, 39) /  / Alex Morgan account menu / none',
+  'H1 / Help / "Cal Sans", Inter, sans-serif / 36px / rgb(17, 24, 39) /  /  / none',
+  'DIV / SEARCH HELP\n' +
+    'Sear / Inter, Arial, sans-serif / 14px / rgb(17, 24, 39) / rgb(255, 255, 255) /  / rgba(0, 0, 0, 0.05) 0px 1px 2px 0px',
+  'BUTTON / Search / Inter, Arial, sans-serif / 13px / rgb(255, 255, 255) / rgb(22, 36, 86) /  / none',
+  'DIV / Contact us\n' +
+    '\n' +
+    'Choo / Inter, Arial, sans-serif / 14px / rgb(17, 24, 39) / rgb(255, 255, 255) /  / rgba(0, 0, 0, 0.05) 0px 1px 2px 0px'
+]
+heading focus [ 'H1', '3px solid rgb(22, 36, 86)' ]
+O119 [
+  'BUTTON / Alex M. / Inter, Arial, sans-serif / 14px / rgb(17, 24, 39) /  / Alex Morgan account menu / none',
+  'H1 / Help / "Cal Sans", Inter, sans-serif / 36px / rgb(17, 24, 39) /  /  / none',
+  'DIV / SEARCH HELP\n' +
+    'Sear / Inter, Arial, sans-serif / 14px / rgb(17, 24, 39) / rgb(255, 255, 255) /  / rgba(0, 0, 0, 0.05) 0px 1px 2px 0px',
+  'BUTTON / Search / Inter, Arial, sans-serif / 13px / rgb(255, 255, 255) / rgb(22, 36, 86) /  / none',
+  'DIV / Contact us\n' +
+    '\n' +
+    'Choo / Inter, Arial, sans-serif / 14px / rgb(17, 24, 39) / rgb(255, 255, 255) /  / rgba(0, 0, 0, 0.05) 0px 1px 2px 0px'
+]
+heading focus [ 'H1', '3px solid rgb(22, 36, 86)' ]
+O31 [
+  'BUTTON / Alex M. / Inter, Arial, sans-serif / 14px / rgb(17, 24, 39) /  / Alex Morgan account menu / none',
+  'H1 / Continue to your / "Cal Sans", Inter, sans-serif / 36px / rgb(17, 24, 39) /  /  / none',
+  'SECTION / The link remains / Inter, Arial, sans-serif / 14px / rgb(17, 24, 39) / rgb(255, 255, 255) /  / rgba(0, 0, 0, 0.05) 0px 1px 2px 0px',
+  'A / Sign in or regis / Inter, Arial, sans-serif / 13px / rgb(255, 255, 255) / rgb(22, 36, 86) /  / none'
+]
+I76 [
+  'BUTTON / Alex M. / Inter, Arial, sans-serif / 14px / rgb(17, 24, 39) /  / Alex Morgan account menu / none',
+  'H1 / Support request  / "Cal Sans", Inter, sans-serif / 36px / rgb(17, 24, 39) /  /  / none',
+  'DIV / SR-K7M4Q\n' +
+    '\n' +
+    'Dec 19 / Inter, Arial, sans-serif / 14px / rgb(17, 24, 39) / rgb(255, 255, 255) /  / rgba(0, 0, 0, 0.05) 0px 1px 2px 0px',
+  'BUTTON / Return to task / Inter, Arial, sans-serif / 13px / rgb(255, 255, 255) / rgb(22, 36, 86) /  / none'
+]
+[
+  [ 'SR-K7M4Q' ],
+  'T\n' +
+    '\n' +
+    'Copy reference\n' +
+    'View request\n' +
+    'Return to task\n' +
+    'Back to Help\n' +
+    'Select the reference to copy it manually.'
+]
+ec 19, 2026 at 7:24 PM EST
+
+Copy reference
+View request
+Return to task
+Back to Help
+Reference copied
+O130 [
+  'BUTTON / Alex M. / Inter, Arial, sans-serif / 14px / rgb(17, 24, 39) /  / Alex Morgan account menu / none',
+  'H1 / Support request  / "Cal Sans", Inter, sans-serif / 36px / rgb(17, 24, 39) /  /  / none',
+  'DIV / SR-K7M4Q\n' +
+    '\n' +
+    'Dec 19 / Inter, Arial, sans-serif / 14px / rgb(17, 24, 39) / rgb(255, 255, 255) /  / rgba(0, 0, 0, 0.05) 0px 1px 2px 0px',
+  'BUTTON / Return to task / Inter, Arial, sans-serif / 13px / rgb(255, 255, 255) / rgb(22, 36, 86) /  / none'
+]
+[
+  [ 'SR-K7M4Q' ],
+  'ess.\n' +
+    '\n' +
+    'SR-K7M4Q\n' +
+    '\n' +
+    'Dec 19, 2026 at 7:24 PM EST\n' +
+    '\n' +
+    'Copy reference\n' +
+    'View request\n' +
+    'Return to task\n' +
+    'Back to Help'
+]
+ec 19, 2026 at 7:24 PM EST
+
+Copy reference
+View request
+Return to task
+Back to Help
+Reference copied

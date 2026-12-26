@@ -11,7 +11,13 @@
 
 ---
 
-## Session 040 · Rendered hierarchy update
+## Current Part A result
+
+**Assessment complete. Acceptance withheld.** The [rendered A.1–A.5 report](040-partA-rendered-report.md) supersedes the earlier source-only conclusions below. All [94 individual](040-partA-I.md) and [148 organization](040-partA-O.md) entries received visual review. See [browser validation](040-partA-validation.md), [entry evidence](evidence/040-validation/README.md) and [independent QA](040-partA-independent-QA.md).
+
+**Shared issue.** I77/O131 and I81–83/I90/O135–137/O144 contradict their support outcomes in the breadcrumb. Both shells need label alignment. O100 and O31 additionally require independent organization recovery and sign-in tests. Preserve distinct personal and organization account scopes.
+
+## Earlier targeted review
 
 [Purposeful depth findings and acceptance tests](040-partA-depth.md) · [Screenshot index](evidence/040-depth/README.md)
 
@@ -19,7 +25,6 @@
 
 The [personal menu](evidence/040-depth/I14-menu.png) and [organization menu](evidence/040-depth/O0-menu.png) float beside their triggers. The [cancellation dialog](evidence/040-depth/O2-modal.png) dims the workspace. Keep that distinction between temporary choices and an interrupting decision. A persistent panel needs neither treatment.
 
-**Status update.** Chrome is now available and all 242 registered links were captured. Detailed visual review covers selected states. The earlier browser blocker and zero-coverage statements below describe the original assessment. Full accessibility, keyboard, workflow and independent QA checks remain open.
 
 ---
 

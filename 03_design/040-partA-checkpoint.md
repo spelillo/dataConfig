@@ -11,13 +11,18 @@
 
 ---
 
-## Session 040 · Rendered hierarchy update
+## Current Part A result
+
+**Assessment complete. Acceptance withheld.** The [rendered A.1–A.5 report](040-partA-rendered-report.md) supersedes the earlier source-only conclusions below. All [94 individual](040-partA-I.md) and [148 organization](040-partA-O.md) entries received visual review. See [browser validation](040-partA-validation.md), [entry evidence](evidence/040-validation/README.md) and [independent QA](040-partA-independent-QA.md).
+
+**Assignment record.** CoS coordinated the sweep, inspected exceptions and verified evidence. The CTO led assessment, reviewed organization entries and checked one individual reviewer’s work. The CISO performed independent QA outside the CTO branch. OpenAI GPT-6 sessions used inherited settings. Exact model variants, tier, effort and quota consumption were unavailable. No paid capacity or model change. V8 files remain unchanged.
+
+## Earlier targeted review
 
 [Purposeful depth findings and acceptance tests](040-partA-depth.md) · [Screenshot index](evidence/040-depth/README.md)
 
 **Assignment record.** CEO supplied the additional direction. CoS captured and indexed both prototypes and verified the integration. The CTO independently assessed selected renders and authored the findings. One inherited OpenAI GPT-6 executive session, no workers, no explicit model switch. Exact variant, tier, effort and subscription utilization were unavailable. No paid capacity added. This design review does not satisfy independent release QA.
 
-**Status update.** Chrome is now available and all 242 registered links were captured. Detailed visual review covers selected states. The earlier browser blocker and zero-coverage statements below describe the original assessment. Full accessibility, keyboard, workflow and independent QA checks remain open.
 
 ---
 

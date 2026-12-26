@@ -1,0 +1,39 @@
+{
+ "O48": {
+  "options": [
+   [
+    "Choose an eligible Site",
+    false
+   ]
+  ],
+  "values": [
+   "",
+   "",
+   "",
+   "",
+   ""
+  ]
+ },
+ "O64": {
+  "fileChooser": "single"
+ },
+ "O72": {
+  "options": [
+   [
+    "One to many",
+    false
+   ],
+   [
+    "One to one",
+    false
+   ]
+  ],
+  "values": [
+   "One to many",
+   "One to one",
+   "One to many",
+   "One to many",
+   "One to many"
+  ]
+ }
+}

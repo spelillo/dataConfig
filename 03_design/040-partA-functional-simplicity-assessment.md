@@ -11,7 +11,13 @@
 
 ---
 
-## Session 040 · Rendered hierarchy update
+## Current Part A result
+
+**Assessment complete. Acceptance withheld.** The [rendered A.1–A.5 report](040-partA-rendered-report.md) supersedes the earlier source-only conclusions below. All [94 individual](040-partA-I.md) and [148 organization](040-partA-O.md) entries received visual review. See [browser validation](040-partA-validation.md), [entry evidence](evidence/040-validation/README.md) and [independent QA](040-partA-independent-QA.md).
+
+**Attention follows the decision.** Keep scope, current outcome and recovery together. A false status in a quiet breadcrumb can outweigh accurate body content. Compare I77 and O131 before adjusting emphasis. Keep menu elevation and dialog dimming. Use restrained grouping for persistent work. The entry reviews extend D01–D07 to both complete registries.
+
+## Earlier targeted review
 
 [Purposeful depth findings and acceptance tests](040-partA-depth.md) · [Screenshot index](evidence/040-depth/README.md)
 
@@ -19,7 +25,6 @@
 
 Apply this direction across surface, information and action hierarchy, purposeful elevation, functional composition and restraint. Use the linked acceptance tests under A.1–A.5. No additional skill or score applies.
 
-**Status update.** Chrome is now available and all 242 registered links were captured. Detailed visual review covers selected states. The earlier browser blocker and zero-coverage statements below describe the original assessment. Full accessibility, keyboard, workflow and independent QA checks remain open.
 
 ---
 

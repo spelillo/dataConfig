@@ -1,0 +1,43 @@
+initial ["#account-profile",false,false,0,"Alex","","Edit profile"]
+dirty ["#account-profile",true,false,0,"Changed","","Edit profile"]
+modal ["#account-profile",true,true,1,"Changed","discard-keep","Edit profile"]
+nav repeated ["#account-profile",true,true,1,"Changed","discard-keep","Edit profile"]
+kept ["#account-profile",true,false,0,"Changed","","Edit profile"]
+cleared ["#account-profile",false,false,0,"Alex","","Edit profile"]
+direct hash ["#account-profile",true,true,1,"ChangedAgain","discard-keep","Edit profile"]
+hash kept ["#account-profile",true,false,0,"ChangedAgain","","Edit profile"]
+reopened ["#account-profile",true,true,1,"ChangedAgain","discard-keep","Edit profile"]
+discarded ["#account",false,false,0,null,"app","Account"]
+new route ["#home",false,false,0,null,"app","Northstar Outfitters"]
+initial ["#account-profile",false,false,0,"Alex","","Edit profile"]
+dirty ["#account-profile",true,false,0,"Changed","","Edit profile"]
+modal ["#account-profile",true,true,1,"Changed","discard-keep","Edit profile"]
+Escape ["#account-profile",true,true,0,"Changed","","Edit profile"]
+cancel again ["#account-profile",true,true,0,"Changed","","Edit profile"]
+home ["#account-profile",true,true,0,"Changed","","Edit profile"]
+initial ["#account-profile",false,false,0,"Alex","","Edit profile"]
+dirty ["#account-profile",true,false,0,"Changed","","Edit profile"]
+modal ["#account-profile",true,true,1,"Changed","discard-keep","Edit profile"]
+close ["#account-profile",true,true,0,"Changed","","Edit profile"]
+cancel again ["#account-profile",true,true,0,"Changed","","Edit profile"]
+home ["#account-profile",true,true,0,"Changed","","Edit profile"]
+pending [
+  'ent organization membership.\n\nINVITATION LINK\nDone\nCopy link',
+  0
+]
+resolved [
+  'hip.\n\nINVITATION LINK\nDone\nCopy link\nInvitation link copied.',
+  0
+]
+rejected [
+  'ION LINK\nDone\nCopy link\nSelect and copy the invitation link.',
+  43
+]
+missing [
+  'ION LINK\nDone\nCopy link\nSelect and copy the invitation link.',
+  43
+]
+?scenario=read&role=admin#states ["#states",false,false,0,null,"","Organization Sites and account"]
+?scenario=read&role=admin#site-settings ["#site-settings",false,false,0,null,"","Site settings"]
+#sites ["#sites",false,false,0,null,"","Sites"]
+#help-detail ["#help-detail",false,false,0,null,"ux-page-heading","Support request SR-K7M4Q"]

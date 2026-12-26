@@ -1039,6 +1039,36 @@
         },
         {
           "type": "file",
+          "name": "040-partA-rendered-report.md",
+          "path": "03_design/040-partA-rendered-report.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/040-partA-rendered-report.md"
+        },
+        {
+          "type": "file",
+          "name": "040-partA-I.md",
+          "path": "03_design/040-partA-I.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/040-partA-I.md"
+        },
+        {
+          "type": "file",
+          "name": "040-partA-O.md",
+          "path": "03_design/040-partA-O.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/040-partA-O.md"
+        },
+        {
+          "type": "file",
+          "name": "040-partA-validation.md",
+          "path": "03_design/040-partA-validation.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/040-partA-validation.md"
+        },
+        {
+          "type": "file",
+          "name": "040-partA-independent-QA.md",
+          "path": "03_design/040-partA-independent-QA.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/040-partA-independent-QA.md"
+        },
+        {
+          "type": "file",
           "name": "040-partA-functional-simplicity-assessment.md",
           "path": "03_design/040-partA-functional-simplicity-assessment.md",
           "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/040-partA-functional-simplicity-assessment.md"

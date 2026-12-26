@@ -11,13 +11,25 @@
 
 ---
 
-## Session 040 · Rendered hierarchy update
+## Current Part A result
+
+**Assessment complete. Acceptance withheld.** The [rendered A.1–A.5 report](040-partA-rendered-report.md) supersedes the earlier source-only conclusions below. All [94 individual](040-partA-I.md) and [148 organization](040-partA-O.md) entries received visual review. See [browser validation](040-partA-validation.md), [entry evidence](evidence/040-validation/README.md) and [independent QA](040-partA-independent-QA.md).
+
+| Register items | Current disposition |
+|---|---|
+| V9-01, 03, 19, 20 | Rendered, captured and measured. AV1 naming flags require follow-up. |
+| V9-02, 16, 18, 28–31 | Rendered judgments and historical reconciliation recorded. A.1 remains capped. Historical missing evidence cannot be recreated as past results. |
+| V9-05, 13, 15, 26 | Traversal and independent reviews executed. QA-01 blocks recovery acceptance. QA-02 contradicts the expected sign-in boundary. |
+| V9-04, 06–10, 12, 17, 21–25 | Carry QA probes and width evidence into Part B and later device and scale checks. No blanket workflow pass. |
+| V9-11, 14, 27 and U1–U3 | Decisions remain with the CEO. |
+| V9-32, 33 | Closed as availability blockers. Browser and independent reviewer were available. |
+
+## Earlier targeted review
 
 [Purposeful depth findings and acceptance tests](040-partA-depth.md) · [Screenshot index](evidence/040-depth/README.md)
 
-Track the linked D-series as Part C proposals separately from V9-01–33. V9-32 tooling is available locally. Keep V9-33 and U1–U3 open.
+Track the linked D-series as Part C proposals separately from V9-01–33. V9-32 tooling is available locally. U1–U3 remain open.
 
-**Status update.** Chrome is now available and all 242 registered links were captured. Detailed visual review covers selected states. The earlier browser blocker and zero-coverage statements below describe the original assessment. Full accessibility, keyboard, workflow and independent QA checks remain open.
 
 ---
 

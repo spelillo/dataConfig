@@ -1,0 +1,278 @@
+{
+  "I28": {
+    "route": "#verify",
+    "title": "Verify your email",
+    "outcome": "Verify your email | Check the address below for your verification link. | Check your inbox | A verification link for alex@example.com expires after 24 hours. This page recognizes verification automatically. | Waiting for email verification… | Change email | Resend link | Verification wireframe | Use the illustrative link action to simulate successful verification in this tab. | Open example verification link"
+  },
+  "I30": {
+    "route": "#register",
+    "title": "Create your individual account",
+    "outcome": "✓ | At least 8 characters · met | ✓ | Uppercase letter · met | ✓ | Lowercase letter · met | ✓ | Number · met | ✓ | Symbol · met | All 5 password requirements met. | Account creation could not be confirmed. Re-enter your password and retry; your identity fields are kept."
+  },
+  "I42": {
+    "route": "#account",
+    "title": "Account",
+    "outcome": "Account | Testing M. | Account | Manage your Personal account and preferences. | Your profile | Edit profile | NAME | Testing Morgan | EMAIL | alex@example.com | SIGN-IN METHOD | Account security | Password | Reset the password associated with your login email. | Reset password | Account updates | Read updates about your account and work. | Notifications | Notification preferences | Manage optional in-app updates. Essential account messages remain available. | Preferences | Session | Sign out securely. Saved Drafts remain available after sign-in. | Sign out | Usage and billing | Usage | Credits, storage and lifetime activity. | View usage | Billing | Account billing information. | View billing | Close account | This permanently closes your account and removes applicable private resources. Review the details before you confirm. | Close acc"
+  },
+  "I43": {
+    "route": "#profile",
+    "title": "Profile and settings",
+    "outcome": "We couldn’t confirm your changes. Your input is retained. Try again."
+  },
+  "I44": {
+    "route": "#login",
+    "title": "Sign in to dataConfig",
+    "outcome": "Sign in to dataConfig | Access your saved configurations, datasets and Sites. | G | Sign in with Google | ▦ | Sign in with Microsoft | or use email | Demo only | alex@example.com · Demo123! | Fill demo | EMAIL (REQUIRED) | PASSWORD (REQUIRED) | Show | Sign in | Forgot your password? | New to dataConfig? Get Started | Your session expired. Sign in to continue."
+  },
+  "I45": {
+    "route": "#account",
+    "title": "Account",
+    "outcome": "Account | Account | Manage your Personal account and preferences. | Your profile | Edit profile | NAME | Alex Morgan | EMAIL | alex@example.com | VERIFICATION | Verified | ACCOUNT TYPE | Individual | SIGN-IN METHOD | Email and password | Account security | Password | Reset the password associated with your login email. | Reset password | Account updates | Read updates about your account and work. | Notifications | Manage optional in-app updates. Essential account messages remain available. | Preferences | Session | Sign out securely. Saved Drafts remain available after sign-in. | Sign out | Usage and billing | Usage | Credits, storage and lifetime activity. | View usage | Billing | Account billing information. | View billing | Close account | This permanently closes your account and removes applicable private resources. Review the details"
+  },
+  "I46": {
+    "route": "#notification-preferences",
+    "title": "Notification preferences",
+    "outcome": "Preferences could not be saved. Your changes are retained for retry."
+  },
+  "I47": {
+    "route": "#dashboard",
+    "title": "Welcome back, Alex",
+    "outcome": "New Configuration | Welcome back, Alex | CONFIGURATIONS | 2 | DATASETS | 4 | ROWS STORED | 275,000 | STORAGE USED | 28.2 MB | Continue Working | Retail Orders · Draft v3 · Step 3 of 5 | Last edited 10 minutes ago | Resume | Recent Configurations | View all configurations | CONFIGURATION\tVERSION\tSTATUS\tLAST ACTIVITY\tACTION | Store Locations\tv1\tReady\t1 hour ago\tReview & Generate | Recent Datasets | View all datasets | SOURCE CONFIGURATION\tVERSION\tROWS\tCOMPLETED\tACTION | Retail Orders · DS-1050\tv2\t50,000\tDec 21, 4:30 PM\tDownload ZIP | Retail Orders · DS-1049\tv2\t100,000\tDec 21, 2:15 PM\tDownload ZIP | Retail Orders · DS-1048\tv1\t100,000\tDec 21, 10:04 AM\tDownload ZIP | Product Catalog · DS-1047\tv1\t25,000\tDec 18, 9:15 AM\tDownload ZIP"
+  },
+  "I51": {
+    "route": "#notifications",
+    "title": "Notifications",
+    "outcome": "This update is no longer available."
+  },
+  "I52": {
+    "route": "#notifications",
+    "title": "Notifications",
+    "outcome": "Keep the active run open. This destination can be opened after the run ends."
+  },
+  "I55": {
+    "route": "#closure-review",
+    "title": "Review account closure",
+    "outcome": "Review closure | Review account closure | This action is permanent. Access ends immediately after confirmed closure. | What will be deleted | Your Individual account and private profile data | Personal configurations and all versions | Personal datasets and ZIP files | Generation History, deletion records, execution and validation details | Lifetime usage statistics | Retail QA — individually owned Site and all its contents | Deletion completes within 30 calendar days, including applicable backups and replicas. You cannot undo or restore this account. | TYPE DELETE TO CONFIRM | Permanently Close Account"
+  },
+  "I56": {
+    "route": "#closure",
+    "title": "Close account",
+    "outcome": "Identity could not be verified. Your password was cleared; re-enter it and try again."
+  },
+  "I58": {
+    "route": "#closed",
+    "title": "Account closure confirmed",
+    "outcome": "Account closure confirmed | Your account access has ended. | Account closed | Confirmed closure is permanent. Applicable private data and backups are scheduled for deletion within 30 calendar days. | Return to dataConfig | This is a wireframe outcome. No actual account was closed."
+  },
+  "I60": {
+    "route": "#closure-review",
+    "title": "Review account closure",
+    "outcome": "We couldn’t confirm closure. Check the original request before retrying. | Check status"
+  },
+  "I75": {
+    "route": "#help-receipt",
+    "title": "Support request received",
+    "outcome": "Request received | Support request received | Your submission was accepted by Customer Success. | SR-K7M4Q | Dec 19, 2026 at 7:24 PM EST | Copy reference | View request | Return to task | Back to Help"
+  },
+  "I78": {
+    "route": "#help-review",
+    "title": "2 of 2 · Review and send",
+    "outcome": "Request not sent. Review your text and try again."
+  },
+  "I81": {
+    "route": "#help-reply-review",
+    "title": "Review reply",
+    "outcome": "Reply not sent. Your message is saved here."
+  },
+  "I82": {
+    "route": "#help-reply-review",
+    "title": "Review reply",
+    "outcome": "New reply from Customer Success · Please confirm you used the latest ZIP link. Review your answer again."
+  },
+  "I83": {
+    "route": "#help-reply-review",
+    "title": "Review reply",
+    "outcome": "Delivery is uncertain. Check this reply before retrying. | Check status"
+  },
+  "I90": {
+    "route": "#help-detail",
+    "title": "Support request SR-K7M4Q",
+    "outcome": "Request unavailable | Support request SR-K7M4Q | In progress · Last update Dec 19, 2026 | You · Dec 19, 7:24 PM | ZIP verification failed twice. | Customer Success · Dec 19, 7:42 PM | Did verification fail again after you selected Retry verification? | You | Reply | Back"
+  },
+  "O11": {
+    "route": "#site/ST-004824/overview",
+    "title": "Fixture QA",
+    "outcome": "All Sites | Fixture QA | Overview | Workbench | Datasets | Members | Settings | Fixture QA | Shared Site · Owner | Overview | Fixture QA | Shared Site · Northstar Outfitters | Site overview | No description provided. | OWNING ORGANIZATION | SITE OWNER (MANAGES THIS SITE) | Alex Morgan | YOUR ORGANIZATION ROLE | CREATED BY | Alex Morgan | SITE ID | ST-004824 | 0 | Configurations  | 0 | Datasets  | Shared work | Create a configuration or invite a current member of Northstar Outfitters. | Invite members | Create configuration | Prototype-only simulation | Fixture QA created."
+  },
+  "O12": {
+    "route": "#site-create",
+    "title": "Sites",
+    "outcome": "Create failed. Your details are retained. Try again."
+  },
+  "O13": {
+    "route": "#site-create",
+    "title": "Sites",
+    "outcome": "The outcome is uncertain. Check the original request before creating again. | Check status"
+  },
+  "O14": {
+    "route": "#sites",
+    "title": "Find or create an organization",
+    "outcome": "Find or create organization | Home | Find or create an organization | Join an organization to access its Sites. | No active organization | Find or create organization | Organization access is no longer available."
+  },
+  "O26": {
+    "route": "#invite",
+    "title": "Site invitation link",
+    "outcome": "Site invitation link | RECIPIENT | sam@example.com | EXPIRES | Jan 12, 2027 · 21 days | Share this single-use link directly. No email is sent by dataConfig. Acceptance requires a matching verified email and current organization membership. | INVITATION LINK | Done | Copy link | Invitation link copied."
+  },
+  "O28": {
+    "route": "#invite",
+    "title": "Site invitation link",
+    "outcome": "Site invitation link | RECIPIENT | sam@example.com | EXPIRES | Jan 12, 2027 · 21 days | Share this single-use link directly. No email is sent by dataConfig. Acceptance requires a matching verified email and current organization membership. | INVITATION LINK | Done | Copy link | Select and copy the invitation link."
+  },
+  "O40": {
+    "route": "#site-settings",
+    "title": "Site settings",
+    "outcome": "Fixture QA | Fixture QA | Northstar Outfitters · Fixture QA · ST-004821 | Site details saved."
+  },
+  "O41": {
+    "route": "#site-settings",
+    "title": "Site settings",
+    "outcome": "Unable to save. Your changes are retained."
+  },
+  "O47": {
+    "route": "#site/ST-004822/snapshot",
+    "title": "Retail Orders · imported snapshot",
+    "outcome": "Seasonal QA | Seasonal QA | Shared Site · Edit | Independent imported snapshot | Retail Orders · imported snapshot | Northstar Outfitters · Seasonal QA · ST-004822 | Imported · Read-only | Ready v1 | SOURCE SITE | COPIED BY | Alex Morgan | ORGANIZATION | INCLUDED | One saved version, 1 dataset(s), 1 history entry(s) | Snapshot contents and attributed lineage are independently retained. No private source link or new generation event. | View datasets | View history | Replicate | Independent snapshot copied to Seasonal QA."
+  },
+  "O50": {
+    "route": "#copy",
+    "title": "Copy to Site",
+    "outcome": "Review copy to Site | SOURCE | Retail QA · Retail Orders v1 | DESTINATION | Seasonal QA · ST-004822 · Northstar Outfitters | INCLUDED | 1 saved version, 1 retained dataset(s) and 1 retained history entry(s) | DS-1048 · CSV · SQL · GEN-1048 | Copied history and datasets remain immutable independent snapshots. Copying creates no generation event. | Verified destination storage and current authorization will be checked before copying. | An included file is unavailable. Review the current source. | Cancel | Return to review"
+  },
+  "O51": {
+    "route": "#copy",
+    "title": "Copy to Site",
+    "outcome": "Review copy to Site | SOURCE | Retail QA · Retail Orders v1 | DESTINATION | Seasonal QA · ST-004822 · Northstar Outfitters | INCLUDED | 1 saved version, 1 retained dataset(s) and 1 retained history entry(s) | DS-1048 · CSV · SQL · GEN-1048 | Copied history and datasets remain immutable independent snapshots. Copying creates no generation event. | Verified destination storage and current authorization will be checked before copying. | The source changed. Refresh the copy review before confirming. | Cancel | Return to review"
+  },
+  "O52": {
+    "route": "#copy",
+    "title": "Copy to Site",
+    "outcome": "Review copy to Site | SOURCE | Retail QA · Retail Orders v1 | DESTINATION | Seasonal QA · ST-004822 · Northstar Outfitters | INCLUDED | 1 saved version, 1 retained dataset(s) and 1 retained history entry(s) | DS-1048 · CSV · SQL · GEN-1048 | Copied history and datasets remain immutable independent snapshots. Copying creates no generation event. | Verified destination storage and current authorization will be checked before copying. | The outcome is uncertain. Check the original copy request before retrying. | Cancel | Check status"
+  },
+  "O53": {
+    "route": "#copy",
+    "title": "Copy to Site",
+    "outcome": "Review copy to Site | SOURCE | Retail QA · Retail Orders v1 | DESTINATION | Seasonal QA · ST-004822 · Northstar Outfitters | INCLUDED | 1 saved version, 1 retained dataset(s) and 1 retained history entry(s) | DS-1048 · CSV · SQL · GEN-1048 | Copied history and datasets remain immutable independent snapshots. Copying creates no generation event. | Verified destination storage and current authorization will be checked before copying. | Copy authorization changed. Choose a current eligible destination. | Cancel | Return to review"
+  },
+  "O55": {
+    "route": "#site/ST-004822/configs",
+    "title": "Configurations",
+    "outcome": "Configurations | Northstar Outfitters / Seasonal QA · Edit access | Configuration inventory for this Site | New configuration | Saved configurations | FIND CONFIGURATION | CONFIGURATION\tVERSION\tSTATUS\tCONTRIBUTOR\t | Retail Orders\tv1\tImported · Read-only\tMarina Patel\tView snapshot | Retail Orders — QA\tv1\tDraft\tAlex Morgan\tResume | Retail Orders | CFG-1048 · Retail & commerce\tv1\tReady\tMarina Patel\tView versions | Recent generation | See retained datasets and generation history for this Site. | Generation history | Independent Draft created."
+  },
+  "O56": {
+    "route": "#replicate",
+    "title": "Replicate configuration",
+    "outcome": "Could not create the Draft. Your input is retained."
+  },
+  "O57": {
+    "route": "#access-lost",
+    "title": "Site unavailable",
+    "outcome": "Sites | Lost Site access | Site unavailable | Your current access has changed. | Access is no longer available | Return to Sites to open an authorized workspace. Protected previews, downloads and actions are cleared. | Return to Sites"
+  },
+  "O93": {
+    "rows": 25,
+    "route": "#dataset-details",
+    "title": "Dataset details",
+    "outcome": "Orders · Preview | Close preview | Showing 25 rows (maximum 25). | ORDER_ID\tCUSTOMER_ID\tSUBTOTAL\tDISCOUNT | 10001\t1001\t99.99\t10.00 | 10002\t1002\t100.00\t10.00 | 10003\t1003\t100.01\t10.00 | 10004\t1004\t123.00\t12.30 | 10005\t1005\t124.00\t12.40 | 10006\t1006\t125.00\t12.50 | 10007\t1007\t126.00\t12.60 | 10008\t1008\t127.00\t12.70 | 10009\t1009\t128.00\t12.80 | 10010\t1010\t129.00\t12.90 | 10011\t1011\t130.00\t13.00 | 10012\t1012\t131.00\t13.10 | 10013\t1013\t132.00\t13.20 | 10014\t1014\t133.00\t13.30 | 10015\t1015\t134.00\t13.40 | 10016\t1016\t135.00\t13.50 | 10017\t1017\t136.00\t13.60 | 10018\t1018\t137.00\t13.70 | 10019\t1019\t138.00\t13.80 | 10020\t1020\t139.00\t13.90 | 10021\t1021\t140.00\t14.00 | 10022\t1022\t141.00\t14.10 | 10023\t1023\t142.00\t14.20 | 10024\t1024\t143.00\t14.30 | 10025\t1025\t144.00\t14.40"
+  },
+  "O94": {
+    "rows": 0,
+    "route": "#dataset-details",
+    "title": "Dataset details",
+    "outcome": "Orders · Preview | Close preview | No rows in this table. | ORDER_ID\tCUSTOMER_ID\tSUBTOTAL\tDISCOUNT"
+  },
+  "O95": {
+    "rows": 8,
+    "route": "#dataset-details",
+    "title": "Dataset details",
+    "outcome": "Orders · Preview | Close preview | Showing 8 rows (maximum 25). | ORDER_ID\tCUSTOMER_ID\tSUBTOTAL\tDISCOUNT | 10001\t1001\t99.99\t10.00 | 10002\t1002\t100.00\t10.00 | 10003\t1003\t100.01\t10.00 | 10004\t1004\t123.00\t12.30 | 10005\t1005\t124.00\t12.40 | 10006\t1006\t125.00\t12.50 | 10007\t1007\t126.00\t12.60 | 10008\t1008\t127.00\t12.70"
+  },
+  "O96": {
+    "rows": 0,
+    "route": "#dataset-details",
+    "title": "Dataset details",
+    "outcome": "Orders · Preview | Close preview | Preview unavailable for this retained format."
+  },
+  "O116": {
+    "route": "#closure-review",
+    "title": "Review account closure",
+    "outcome": "Confirm permanent closure | Confirm closure of your account and the listed private data. | Close account"
+  },
+  "O117": {
+    "route": "#closure-review",
+    "title": "Review account closure",
+    "outcome": "Closure outcome could not be confirmed. Check the original attempt. | Check status"
+  },
+  "O129": {
+    "route": "#help-receipt",
+    "title": "Support request received",
+    "outcome": "Request received | Support request received | Your submission was accepted by Customer Success. | SR-K7M4Q | Dec 19, 2026 at 7:24 PM EST | Copy reference | View request | Return to task | Back to Help"
+  },
+  "O132": {
+    "route": "#help-review",
+    "title": "2 of 2 · Review and send",
+    "outcome": "Request not sent. Review your text and try again. | Request not sent. Review your text and try again."
+  },
+  "O135": {
+    "route": "#help-reply-review",
+    "title": "Review reply",
+    "outcome": "Reply not sent. Your message is saved here. | Reply not sent. Your message is saved here."
+  },
+  "O136": {
+    "route": "#help-reply-review",
+    "title": "Review reply",
+    "outcome": "New reply from Customer Success · Please confirm you used the latest ZIP link. Review your answer again."
+  },
+  "O137": {
+    "route": "#help-reply-review",
+    "title": "Review reply",
+    "outcome": "Delivery is uncertain. Check this reply before retrying. | Check status"
+  },
+  "O144": {
+    "route": "#help-detail",
+    "title": "Support request SR-K7M4Q",
+    "outcome": "Request details | Support request SR-K7M4Q | In progress · Last update Dec 19, 2026 | You · Dec 19, 7:24 PM | ZIP verification failed twice. | Customer Success · Dec 19, 7:42 PM | Did verification fail again after you selected Retry verification? | You | Reply | Back"
+  },
+  "O81": {
+    "blocked": true,
+    "approval": true,
+    "route": "#run-review",
+    "title": "Review generation request",
+    "outcome": ""
+  },
+  "O25": {
+    "route": "#site/ST-004821/overview",
+    "title": "Retail QA",
+    "outcome": "Shared Site · Northstar Outfitters | Read | Automatic administrative Read | Site overview | Validate checkout totals, discounts and order data before release. | OWNING ORGANIZATION | SITE OWNER (MANAGES THIS SITE) | Marina Patel | YOUR ORGANIZATION ROLE | Administrator | CREATED BY | Marina Patel | SITE ID | ST-004821 | Read access applies to this Site only. You can view shared inventory; editing and Site management are unavailable. Download availability follows your current permissions. Automatic administrative Read comes from your organization role, not Site membership; it does not grant editing or Site management. | 1 | Configurations  | 1 | Datasets  | Prototype-only simulation"
+  },
+  "O46": {
+    "route": "#site/ST-004821/overview",
+    "title": "Retail QA",
+    "outcome": "Shared Site · Northstar Outfitters | Read | Automatic administrative Read | Site overview | Validate checkout totals, discounts and order data before release. | OWNING ORGANIZATION | SITE OWNER (MANAGES THIS SITE) | Marina Patel | YOUR ORGANIZATION ROLE | Administrator | CREATED BY | Marina Patel | SITE ID | ST-004821 | Read access applies to this Site only. You can view shared inventory; editing and Site management are unavailable. Download availability follows your current permissions. Automatic administrative Read comes from your organization role, not Site membership; it does not grant editing or Site management. | 1 | Configurations  | 1 | Datasets  | Prototype-only simulation"
+  },
+  "O103": {
+    "route": "#notifications",
+    "title": "Notifications",
+    "outcome": ""
+  },
+  "O5": {
+    "route": "#sites",
+    "title": "Sites",
+    "outcome": ""
+  },
+  "O140": {
+    "route": "#help-detail",
+    "title": "Support request SR-K7M4Q",
+    "outcome": ""
+  }
+}

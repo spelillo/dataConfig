@@ -104,6 +104,8 @@ Place the existing personal warning beside the remaining value and lower the typ
 - **Menus.** The open Alex M. menus on [P-I.8 Dashboard](evidence/040-depth/I14-menu.png) and [P-O.8 Home](evidence/040-depth/O0-menu.png) use an anchored edge and light shadow to float above the page. The organization menu separates personal and organization destinations. Keep those scope labels and leave the workspace undimmed.
 - **Dialogs.** On P-O.8, [Cancel generation on active-run `#switch-run`](evidence/040-depth/O2-modal.png) and [site-delete `#site-delete`](evidence/040-depth/O42.png) use dimming to keep the underlying site recognizable and a raised panel to isolate the decision. In contrast, [P-I.8 base `#logout`, view 6-12](evidence/040-depth/I53.png) is an in-page review with Cancel focused. A modal treatment there would misrepresent the page structure.
 
-## Review boundary
+## Original review boundary
+
+The subsequent [full review](040-partA-rendered-report.md) extends this initial comparison to all 242 entries. Its priorities supersede the initial sequence below.
 
 The CTO reviewed the linked examples for the CEO’s additional direction. This is a targeted visual assessment within Session 040. A capture inventory alone cannot establish full state-by-state review, keyboard containment, live recalculation, cross-viewport behavior or customer outcomes. Part C should test D04–D06 first because they affect editing and data actions, then D01, D03 and D07. Leave D02 until the workflow checks pass. No product changes, scoring changes or acceptance decisions were made.

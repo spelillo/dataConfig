@@ -12,6 +12,12 @@
 
 ---
 
+## Current Part A result
+
+**Assessment complete. Acceptance withheld.** The [rendered A.1–A.5 report](040-partA-rendered-report.md) supersedes the earlier source-only conclusions below. All [94 individual](040-partA-I.md) and [148 organization](040-partA-O.md) entries received visual review. See [browser validation](040-partA-validation.md), [entry evidence](evidence/040-validation/README.md) and [independent QA](040-partA-independent-QA.md).
+
+## Earlier source assessment
+
 ## 1. Original skill requirement
 
 The Design of Everyday Things skill focuses on discoverability and intuitiveness — bridging the Gulf of Execution ("How do I do what I want?") and the Gulf of Evaluation ("What happened? Did it work?").

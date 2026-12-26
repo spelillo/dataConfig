@@ -11,13 +11,16 @@
 
 ---
 
-## Session 040 · Rendered hierarchy update
+## Current Part A result
+
+**Assessment complete. Acceptance withheld.** The [rendered A.1–A.5 report](040-partA-rendered-report.md) supersedes the earlier source-only conclusions below. All [94 individual](040-partA-I.md) and [148 organization](040-partA-O.md) entries received visual review. See [browser validation](040-partA-validation.md), [entry evidence](evidence/040-validation/README.md) and [independent QA](040-partA-independent-QA.md).
+
+## Earlier targeted review
 
 [Purposeful depth findings and acceptance tests](040-partA-depth.md) · [Screenshot index](evidence/040-depth/README.md)
 
 The CEO’s additional direction pairs Okular-style restraint with perceptible depth. The linked assessment applies the original five criteria to selected rendered cases. All original rubric scores and open decisions remain unchanged.
 
-**Status update.** Chrome is now available and all 242 registered links were captured. Detailed visual review covers selected states. The earlier browser blocker and zero-coverage statements below describe the original assessment. Full accessibility, keyboard, workflow and independent QA checks remain open.
 
 ---
 

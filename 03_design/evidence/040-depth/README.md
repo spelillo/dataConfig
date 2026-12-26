@@ -4,7 +4,7 @@
 
 Chrome 159.0.8154.113, headless Playwright, 1440 × 900 CSS pixels, full-page PNG. V8 files match baseline `259335d`. Open the indicated HTML file locally at `#states`, follow the exact registered link below and wait for fonts. IDs use zero-based link order within each prototype. All 242 requested query strings and fragments matched after navigation and all produced an H1. A full-page image includes content below the initial fold. Focus outlines can vary with navigation.
 
-These are entry captures. Loading, delayed, permission-dependent and simulated transitions require separate checks. The 246 files contain **210 distinct PNGs by SHA-256**. Identical captures are listed below for follow-up before inferring differences between scenarios. Only the cases discussed in the findings received detailed hierarchy review.
+These are entry captures. Loading, delayed, permission-dependent and simulated transitions require separate checks. The 246 files contain **210 distinct PNGs by SHA-256**. Identical captures are listed below for follow-up before inferring differences between scenarios. The subsequent [individual](../../040-partA-I.md) and [organization](../../040-partA-O.md) reviews cover all entries. [Independent QA](../../040-partA-independent-QA.md) examined the 19 identical-entry groups.
 
 ## Additional interactions
 

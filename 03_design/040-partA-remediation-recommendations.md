@@ -11,13 +11,18 @@
 
 ---
 
-## Session 040 · Rendered hierarchy update
+## Current Part A result
+
+**Assessment complete. Acceptance withheld.** The [rendered A.1–A.5 report](040-partA-rendered-report.md) supersedes the earlier source-only conclusions below. All [94 individual](040-partA-I.md) and [148 organization](040-partA-O.md) entries received visual review. See [browser validation](040-partA-validation.md), [entry evidence](evidence/040-validation/README.md) and [independent QA](040-partA-independent-QA.md).
+
+**Part C order.** First reconcile false support outcomes (IA4, O-G), restore profile navigation after dismissing discard (QA-01), and separate sign-in invitations from Owner navigation (QA-02). Next review labels (AV1/IA5), pending copy feedback (QA-03), the viewport constraint (AV2) and the state-specific IA and O candidates. Use D01–D07 for the visual pass. Repeat each linked acceptance test at its original scope and role. These are proposals only.
+
+## Earlier targeted review
 
 [Purposeful depth findings and acceptance tests](040-partA-depth.md) · [Screenshot index](evidence/040-depth/README.md)
 
 **Part C candidates only.** Carry severity 2 findings as P2 and severity 1 refinements as P3. Review the task and expected attention order in Part B before selecting changes. Start with draft recovery and preview interpretation. Compare matched views at the same permissions and viewport against the linked tests. Preserve navy #162456, focus indicators and explicit status text. Reject decorative elevation or removal of useful feedback. Independent QA remains required before acceptance.
 
-**Status update.** Chrome is now available and all 242 registered links were captured. Detailed visual review covers selected states. The earlier browser blocker and zero-coverage statements below describe the original assessment. Full accessibility, keyboard, workflow and independent QA checks remain open.
 
 ---
 

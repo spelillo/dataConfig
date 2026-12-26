@@ -1,0 +1,58 @@
+I76 missing [
+  [
+    'Clipboard unavailable. Select the reference to copy it manually.'
+  ],
+  ''
+]
+I76 rejected [ [ 'Select the reference to copy it manually.' ], '' ]
+I76 pending [ [ 'Select the reference to copy it manually.' ], '' ]
+resolved [ [ 'Reference copied' ], '' ]
+O130 missing [
+  [
+    'Copy unavailable. The reference is selected; copy it manually.',
+    'Select and copy the reference manually.'
+  ],
+  'SR-K7M4Q'
+]
+O130 rejected [
+  [
+    'Copy unavailable. The reference is selected; copy it manually.',
+    'Select and copy the reference manually.'
+  ],
+  'SR-K7M4Q'
+]
+O130 pending [ [], '' ]
+resolved [ [ 'Reference copied' ], '' ]
+O0 Organization WF-039.html?role=owner#members [ 'Members' ]
+back true
+O0 Organization
+View organization membership  WF-039.html?role=owner#members [ 'Members' ]
+back true
+O4 Find or create organization WF-038.html?scenario=restricted-empty#restricted [ 'Find your organization' ]
+back true
+O4 Find or create organization WF-038.html?scenario=restricted-empty#restricted [ 'Find your organization' ]
+back true
+O31 Organization WF-039.html?role=owner#members [ 'Members' ]
+back true
+O31 Sign in or register WF-038.html#login [ 'Sign in to dataConfig' ]
+back true
+O32 Organization WF-039.html?role=owner#members [ 'Members' ]
+back true
+O32 Switch account WF-038.html#login [ 'Sign in to dataConfig' ]
+back true
+O115 Organization WF-039.html?role=owner#members [ 'Members' ]
+back true
+O115 Review ownership transfer WF-039.html#transfer [ 'Transfer organization ownership' ]
+back true
+O106 data
+Config WF-038.html [ 'Build realistic synthetic datasets for your work.' ]
+back true
+O106 Sign in WF-038.html#login [ 'Sign in to dataConfig' ]
+back true
+O17 Organization WF-039.html?role=member#members [ 'Members' ]
+back true
+O18 Organization WF-039.html?role=administrator#members [ 'Members' ]
+back true
+O19 Organization WF-039.html?role=owner#members [ 'Members' ]
+back true
+[]
