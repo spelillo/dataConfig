@@ -23,7 +23,7 @@ The objective of V9 (Session 040) is to independently assess, test, reconcile an
 | A.5 audit (individual) | `03_design/039-part1-a5-audit.md` | P-I.8 A.5 findings and traceability |
 | A.5 audit (organization) | `03_design/039-part2-a5-audit.md` | P-O.8 A.5 findings and traceability |
 | Cross-prototype reconciliation | `03_design/039-part3-reconciliation.md` | V8 visual baseline + claim boundaries |
-| V9 deferred register | `03_design/039-v9-deferred-register.md` | Consolidated V9-01 through V9-27 |
+| V9 deferred register | `03_design/039-v9-deferred-register.md` | Consolidated V9-01 through V9-31 |
 | Implementation reports | `03_design/039-part{1,2,3}-implementation-report.md` | Execution history per part |
 | Validation results | `03_design/validation/039-part{1,2,3}-results.md` | Observed validator output |
 | Validators | `03_design/validation/validate-039.js`, `validate-039-part2.js` | Portable source validators |
@@ -42,7 +42,7 @@ The objective of V9 (Session 040) is to independently assess, test, reconcile an
 
 ## 4. Consolidated V9 deferred register
 
-All items from `03_design/039-v9-deferred-register.md` (V9-01 through V9-27) plus open CEO decisions U1, U2, U3/P-277. V9-01 through V9-15 originate from Session 037 (A.3); V9-16 through V9-27 originate from Sessions 038–039 (A.4/A.5).
+All items from `03_design/039-v9-deferred-register.md` (V9-01 through V9-31) plus open CEO decisions U1, U2, U3/P-277. V9-01 through V9-15 originate from Session 037 (A.3); V9-16 through V9-27 originate from Sessions 038–039 (A.4/A.5).
 
 ## 5. Recommended V9 testing sequence
 
@@ -158,8 +158,6 @@ No V9 item may be marked complete without evidence. No item may be silently mark
 
 Final CEO acceptance is NOT pre-granted. Session 040 does not establish final design acceptance.
 
-## 13. Sessioned execution plan (~70,000 tokens per session)
-
 ## 13. Sessioned execution plan (~70,000 tokens per part within Session 040)
 
 **Session 040 Part A (V9 Phase 1 — Independent assessment):**
@@ -198,3 +196,7 @@ Prioritize independent assessment before remediation. Do not begin executing Ses
 Direct CoS execution; no subagents, no executive/worker assignments, no independent review, no model switches, no fabricated approvals. Self-authored; requires independent review and CEO acceptance before acceptance.
 
 **Closure update:** CEO closed Session 039 at source level on December 25, 2026. Session 040 is authorized for planning handoff only and has not started; begin execution only on a separate CEO directive. All 31 findings and three open CEO decisions remain outstanding.
+
+## Session 040 pre-session integration
+
+Read [040-pre-doc.md](040-pre-doc.md) before 03-R1. It integrates the CEO-requested Okular-inspired Functional Simplicity lens into Parts A–D, explicitly adds V9-28–31 assessment and V9-25 testing, and places remediation after independent assessment and authorized scope. Preserve the detailed testing inventory above. This is planning only; Session 040 remains not started.
