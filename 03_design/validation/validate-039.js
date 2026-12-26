@@ -381,15 +381,20 @@ const wiringTokens = [
 const missingWiring = wiringTokens.filter((t) => !html.includes(t));
 check('Navigation and interaction wiring tokens present', missingWiring.length === 0, missingWiring.join(', ') || `${wiringTokens.length}/${wiringTokens.length} present`);
 
-/* R4: no hardcoded colors that bypass the visual foundation. */
+/* R4/R5: no hardcoded colors that bypass the visual foundation.
+   Check HTML plus version-specific JS modules (including dynamically
+   injected CSS via style.textContent). */
 const hardcodedColors = ['#315bb5', '#9b2525', '#9ca3af', '#2563eb', '#555b65', '#1e40af'];
-const foundHardcoded = hardcodedColors.filter((c) => html.includes(c));
-check('No hardcoded focus-ring/error/contrast/brand colors bypassing CSS variables', foundHardcoded.length === 0, foundHardcoded.length ? foundHardcoded.join(', ') : 'none found');
+const jsSources = sources.map(([, s]) => s).join('\n');
+const foundHardcodedHtml = hardcodedColors.filter((c) => html.includes(c));
+const foundHardcodedJs = hardcodedColors.filter((c) => jsSources.includes(c));
+check('No hardcoded focus-ring/error/contrast/brand colors in HTML bypassing CSS variables', foundHardcodedHtml.length === 0, foundHardcodedHtml.length ? foundHardcodedHtml.join(', ') : 'none found');
+check('No hardcoded focus-ring/error/contrast/brand colors in version-specific JS modules bypassing CSS variables', foundHardcodedJs.length === 0, foundHardcodedJs.length ? foundHardcodedJs.join(', ') : 'none found');
 check('Focus ring uses var(--brand)', html.includes('outline:3px solid var(--brand)'));
 check('Notice text uses var(--brand)', html.includes('.notice{display:block;padding:13px 16px;border-radius:9px;background:var(--brand-bg);color:var(--brand);'));
 
-/* R4: no outline:none on focusable elements. */
-check('No outline:none or outline:0 suppressing focus indicators', !/outline:\s*(none|0)\b/.test(html));
+/* R4/R5: no outline:none on focusable elements in HTML or injected CSS. */
+check('No outline:none or outline:0 suppressing focus indicators', !/outline:\s*(none|0)\b/.test(html) && !/outline:\s*(none|0)\b/.test(jsSources));
 
 /* 9. Static shell IDs unique and present. */
 const staticMarkup = stripRawBlocks(html);

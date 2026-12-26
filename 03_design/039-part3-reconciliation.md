@@ -14,7 +14,7 @@ Systematically compared P-I.8 (individual, 94 states / 9 groups / 41 routes) and
 
 ## 2. Common V8 visual baseline (shared foundation)
 
-Both prototypes now share an identical applied CSS foundation in their respective HTML files. The foundation is **not** unused variables — every rule targets rendered classes and elements.
+Both prototypes share a common applied CSS foundation in their respective HTML files. The foundation targets rendered classes and elements — it is not unused variables. The common foundation governs shared components (panels, buttons, inputs, labels, tables, dialogs, notices, badges, empty/loading/error states, shell). Prototype-specific surfaces (e.g., P-I.8 `.a037` welcome card, P-O.8 `.workspace040` site stats) use the same variables but retain component-internal padding/gap values documented as justified exceptions below.
 
 | Scale | Values | Applied to |
 |---|---|---|
@@ -36,37 +36,47 @@ Both prototypes now share an identical applied CSS foundation in their respectiv
 | Shadow — xl | `0 20px 25px rgba(0,0,0,0.10)` (`--shadow-xl`) | Dialogs, sheets |
 | Radius | 10px (`--radius`) | Panels, buttons, inputs, dialogs |
 
-### Component rules (identical in both prototypes)
+### Component rules (shared foundation for common components)
+
+Common component rules use the same variables in both prototypes. Prototype-specific surfaces (e.g., `.a037`, `.workspace040`, `.acct037`, `.help037`) use the same color variables but retain component-internal padding/gap values documented as justified exceptions.
 
 | Component | P-I.8 | P-O.8 | Status |
 |---|---|---|---|
-| `.panel`, `.card` | border + shadow-sm + radius | border + shadow-sm + radius | ✓ Identical |
-| `.stack` | grid gap var(--s-4) | grid gap var(--s-4) | ✓ Identical |
-| `label`/`dt` | text-sm, fw-semibold, ink-600, uppercase | text-sm, fw-semibold, ink-600, uppercase | ✓ Identical |
-| `dd` | text-base, fw-medium, ink | text-base, fw-medium, ink | ✓ Identical |
-| `.primary` | brand-filled, min-height 39px | brand-filled, min-height 39px | ✓ Identical |
-| `.outline` | line-strong border, ink text | line-strong border, ink text | ✓ Identical |
-| `.danger` | error-filled | error-filled | ✓ Identical |
-| `.link` | transparent, brand color | transparent, brand color | ✓ Identical |
-| `input`/`textarea`/`select` | line border, radius, surface bg | line border, radius, surface bg | ✓ Identical |
-| `:focus-visible` | 3px brand ring | 3px brand ring | ✓ Identical |
-| `[aria-invalid]` | error border + inset shadow | error border + inset shadow | ✓ Identical |
-| `.notice` | brand-bg bg, brand text | brand-bg bg, brand text | ✓ Identical |
-| `.notice.error` | error-bg bg, error text | error-bg bg, error text | ✓ Identical |
-| `.notice.success` | success-bg bg, success text | success-bg bg, success text | ✓ Identical |
-| `table`/`th`/`td` | collapse, line borders, ink-400 headers | collapse, line borders, ink-400 headers | ✓ Identical |
-| `.badge` | surface-muted bg, ink-600 text | surface-muted bg, ink-600 text | ✓ Identical |
-| `.badge.success` | success-bg bg, success text | success-bg bg, success text | ✓ Identical |
-| `dialog` | line border, radius, shadow-xl | line border, radius, shadow-xl | ✓ Identical |
-| `.empty-state` | center, 65ch max-width | center, 65ch max-width | ✓ Identical |
-| `.loading-state` | center, padding var(--s-12) | center, padding var(--s-12) | ✓ Identical |
-| `.error-state` | center, padding var(--s-12) | center, padding var(--s-12) | ✓ Identical |
-| `.state-actions` | flex gap var(--s-2) | flex gap var(--s-2) | ✓ Identical |
-| `#rail` | #fafafa bg, line border-right | #fafafa bg, line border-right | ✓ Identical |
-| `#rail nav .active` | brand-bg bg, brand text | brand-bg bg, brand text | ✓ Identical |
-| `#topbar` | line border-bottom | line border-bottom | ✓ Identical |
-| `#app` | max-width 1192px, calc(100% - 80px) | max-width 1192px, calc(100% - 80px) | ✓ Identical |
-| `.skip` | fixed, focus-visible top:10px | fixed, focus-visible top:10px | ✓ Identical |
+| `.panel`, `.card` | border + shadow-sm + radius | border + shadow-sm + radius | Shared foundation |
+| `.stack` | grid gap var(--s-4) | grid gap var(--s-4) | Shared foundation |
+| `label`/`dt` | text-sm, fw-semibold, ink-600, uppercase | text-sm, fw-semibold, ink-600, uppercase | Shared foundation |
+| `dd` | text-base, fw-medium, ink | text-base, fw-medium, ink | Shared foundation |
+| `.primary` | brand-filled, min-height 39px | brand-filled, min-height 39px | Shared foundation |
+| `.outline` | line-strong border, ink text | line-strong border, ink text | Shared foundation |
+| `.danger` | error-filled | error-filled | Shared foundation |
+| `.link` | transparent, brand color | transparent, brand color | Shared foundation |
+| `input`/`textarea`/`select` | line border, radius, surface bg | line border, radius, surface bg | Shared foundation |
+| `:focus-visible` | 3px brand ring | 3px brand ring | Shared foundation |
+| `[aria-invalid]` | error border + inset shadow | error border + inset shadow | Shared foundation |
+| `.notice` | brand-bg bg, brand text | brand-bg bg, brand text | Shared foundation |
+| `.notice.error` | error-bg bg, error text | error-bg bg, error text | Shared foundation |
+| `.notice.success` | success-bg bg, success text | success-bg bg, success text | Shared foundation |
+| `table`/`th`/`td` | collapse, line borders, ink-400 headers | collapse, line borders, ink-400 headers | Shared foundation |
+| `.badge` | surface-muted bg, ink-600 text | surface-muted bg, ink-600 text | Shared foundation |
+| `.badge.success` | success-bg bg, success text | success-bg bg, success text | Shared foundation |
+| `dialog` | line border, radius, shadow-xl | line border, radius, shadow-xl | Shared foundation |
+| `.empty-state` | center, 65ch max-width | center, 65ch max-width | Shared foundation |
+| `.loading-state` | center, padding var(--s-12) | center, padding var(--s-12) | Shared foundation |
+| `.error-state` | center, padding var(--s-12) | center, padding var(--s-12) | Shared foundation |
+| `.state-actions` | flex gap var(--s-2) | flex gap var(--s-2) | Shared foundation |
+| `#rail` | #fafafa bg, line border-right | #fafafa bg, line border-right | Shared foundation |
+| `#rail nav .active` | brand-bg bg, brand text | brand-bg bg, brand text | Shared foundation |
+| `#topbar` | line border-bottom | line border-bottom | Shared foundation |
+| `#app` | max-width 1192px, calc(100% - 80px) | max-width 1192px, calc(100% - 80px) | Shared foundation |
+| `.skip` | fixed, focus-visible top:10px | fixed, focus-visible top:10px | Shared foundation |
+
+### Claim boundaries (source level only)
+
+The following claims are **source-level only** and do not constitute rendered acceptance:
+
+- "Hardcoded colors replaced with CSS variables": Verified by source inspection for the specific hardcoded colors checked (#315bb5, #9b2525, #9ca3af, #2563eb, #555b65, #1e40af, #edcece, #e2e4e8, #f2f5fa, #d9e0ef, #e0e3e8, #f4f6fa, #eceff6, #c7d1db, #b7c4d1, #dfe1e5, #f0f2f7) in HTML and version-specific JS modules. Other hardcoded layout values (e.g., component padding 9px 13px, notice padding 13px 16px) remain as justified exceptions. Computed/rendered color verification deferred to V9.
+- "Focus outline fix applied": `.help037 h1:focus{outline:none}` changed to `:focus-visible{outline:3px solid var(--brand)}` in P-I.8-help.js source. Rendered focus indicator verification deferred to V9.
+- "All registered states validated": Source-level registration, group counts, route uniqueness, and wiring verified. Rendered state validation deferred to V9.
 
 ### Justified exceptions (component-internal, not on scale)
 
@@ -111,7 +121,7 @@ These differences are **not** inconsistencies — they reflect different user ta
 | **R1** Hardcoded passing assertion (`check(..., true)`) | **CORRECTED** | Replaced with meaningful check verifying P-I.8 Part 2 corrections (navy brand, #6b7280 contrast, fixed calc) are present and old values absent |
 | **R2** Historical asset integrity vs HEAD | **CORRECTED** | Both validators now compare protected files against pinned baseline commit `287951c` instead of HEAD; P-I.8 excluded from "unchanged" check (authorized Part 2 modifications verified separately) |
 | **R3** Inconsistent validation totals | **CORRECTED** | Both validators rerun: P-I.8 28/28 passed, P-O.8 24/24 passed. Reports agree with observed results |
-| **R4** Visual consistency reconciliation | **CORRECTED** | Focus ring unified to var(--brand); notice color unified to var(--brand); invalid `outline:0`/`outline:none` removed from #app; hardcoded colors (#315bb5, #9b2525, #555b65, #9ca3af, #2563eb, #1e40af, #edcece, #e2e4e8, #f2f5fa, #d9e0ef, #e0e3e8, #f4f6fa, #eceff6, #c7d1db, #b7c4d1, #dfe1e5, #f0f2f7) replaced with CSS variables; `.help037 h1:focus{outline:none}` accessibility regression fixed |
+| **R4** Visual consistency reconciliation | **CORRECTED** | Focus ring unified to var(--brand); notice color unified to var(--brand); invalid `outline:0`/`outline:none` removed from #app; hardcoded colors (#315bb5, #9b2525, #555b65, #9ca3af, #2563eb, #1e40af, #edcece, #e2e4e8, #f2f5fa, #d9e0ef, #e0e3e8, #f4f6fa, #eceff6, #c7d1db, #b7c4d1, #dfe1e5, #f0f2f7) replaced with CSS variables; `.help037 h1:focus{outline:none}` accessibility regression fixed. Source-level only — rendered acceptance deferred to V9. |
 
 ## 5. Corrections implemented
 
