@@ -1525,7 +1525,7 @@ window.closeModal = closeModal;
         versions
           .map(
             (version) =>
-              '<option value="' + version + '">' + esc(source.name) + ' · v' + version + ' · Ready</option>',
+              '<option value="' + version + '">' + esc(source.versions[version].name) + ' · v' + version + ' · Ready</option>',
           )
           .join('') +
         '</select></label>' +
@@ -1585,7 +1585,7 @@ window.closeModal = closeModal;
         '<div class="stack"><dl class="copy-meta"><dt>Source</dt><dd>' +
           esc(s.name) +
           ' · ' +
-          esc(source.name) +
+          esc(source.versions[version].name) +
           ' v' +
           version +
           '</dd><dt>Destination</dt><dd>' +
@@ -1677,7 +1677,7 @@ window.closeModal = closeModal;
           sourceSite: s.name,
           version,
           creator: 'Alex Morgan',
-          name: source.name,
+          name: source.versions[version].name,
           datasets: rows.length,
           events: events.length,
         };

@@ -12,7 +12,7 @@ PASS 7 inline scripts, Workbench and six local references
 PASS Version markers
 PASS V6 = V7 registration order, labels, roles, routes and scenarios: 11 groups, 143 + 5 states, 64 routes, 97 tokens
 PASS Navigation, A.1–A.3 safeguards and F1–F7 source markers
-PASS Both assessment tables match all registrations, 75 occurrences across 72 corrected states
+PASS Both assessment tables match all registrations, 84 occurrences across 77 corrected states
 PASS ../prototypes/P-O.6.html 4c4dc5d4d854ecbd3a0c371e2a30451149c6ea43345b1135fc232725e41b785d
 PASS ../prototypes/P-O.6.md cdb2073efb5ece1c16b53e28becdf432e6c300f71acbf61ce31299fadc67ae48
 PASS ../prototypes/P-O.6-workbench.js 31f0dba6feb30cda40d779f7535d4572e4ff377182a26a1e63646cb2489bdfd7
@@ -34,17 +34,50 @@ PASS ../wireframes/WF-039.html 182dfa6a9fc2e35a0288813760ad1cf766441dd924f542ab5
 PASS ../wireframes/WF-034.html d8018ac3c613fb8b672f2ef6a94bb655bf14956ad8b1dd84decf953aff9c6918
 ```
 
-## Optional DOM checks
+## Corrective pass after independent review
 
-Use an isolated dependency directory. This run reused jsdom 29.1.1 already installed at /tmp/domtest.
+[Original hold](../038-part2-independent-review.md) · [Independent retest and reviewed hashes](../038-part2-retest.md)
+
+Before edits at `7b1a07e`, the unchanged reproduction script exited 1 on P-O.7. Ready v1 displayed 237 instead of 30,000, approval was blocked, Every order could become a $137 minimum and schema-only recovery landed on Saved configuration. During retesting the copy flow leaked the Draft name and invalid minimums survived a style switch. Both were corrected. An intermediate test selected the version placeholder. It now selects v1 explicitly.
+
+The source validator above and all three jsdom commands below exited 0 on the corrected files. Use the isolated install below or the existing dependency directory used for capture. The expanded suite uses local simulated approvals, generation, completion and copying only. The original reproduction remains unchanged for comparison.
 
 ```sh
 deps=$(mktemp -d)
 npm install --prefix "$deps" --no-save jsdom@29.1.1
-NODE_PATH="$deps/node_modules" node 03_design/validation/check-038-part2-dom.js
-# Equivalent invocation used for this capture
-NODE_PATH=/tmp/domtest/node_modules node 03_design/validation/check-038-part2-dom.js
+export NODE_PATH="$deps/node_modules"
+# For this capture: export NODE_PATH=/tmp/domtest/node_modules
+node 03_design/validation/review-038-ready.js 7
+node 03_design/validation/check-038-corrections.js
+node 03_design/validation/check-038-part2-dom.js
 ```
+
+### Original regression cases after correction
+
+```text
+{
+  before: { title: 'Retail Orders · v1', orders: '30,000' },
+  after: { title: 'Retail Orders · v1', orders: '30,000' },
+  approvalDisabled: false,
+  draftBlock: false
+}
+Schema-only destination: Retail Orders · v2 Draft
+```
+
+### Extended R1–R3 checks
+
+```text
+PASS R1 Edit as new Draft copies saved fields independently
+PASS R1 saved v1, approval reset, completion and retained identity: draft
+PASS R1 saved v1, approval reset, completion and retained identity: packaging
+PASS R1 saved v1, approval reset, completion and retained identity: termination
+PASS R1 four blocked preflights
+PASS R2 both discount styles through navigation, preview and review
+PASS R1 copy selection, confirmation and destination use saved name
+PASS R3 privacy failure and named import reach editable schema-only drafts
+```
+
+### All registered states after correction
 
 ```text
 148 links, one app heading each, unchanged hashes, no jsdom errors

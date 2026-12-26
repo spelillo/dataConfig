@@ -35,7 +35,8 @@ function navigate(w, route) {
     w.go(route);
   });
 }
-(async () => {
+module.exports = {visit, navigate, errors};
+if (require.main === module) (async () => {
   const links = await visit('#states', d => Array.from(d.querySelectorAll('#app .state-groups a'),a=>a.href));
   assert.equal(new Set(links).size,148);
   const none=[], disabled=[], multiple=[];

@@ -6,18 +6,30 @@
 **BASELINE:** P-O.6 plus version-specific `P-O.6-workbench.js` (Session 037, source-complete)
 **DELIVERABLE:** P-O.7 plus version-specific `P-O.7-workbench.js` (V7 candidate source baseline)
 **DATE:** 2026-12-25
-**STATUS:** Part 2 source implementation and portable source validation complete; supplementary headless checks complete; independent review and CEO acceptance pending; Session 038 open (Part 3 not started)
+**STATUS:** Corrective pass and independent source retest complete. Session 038 open. Part 3 not started.
 **REPOSITORY:** https://github.com/spelillo/dataConfig · **BRANCH:** main
 
 ## Executive summary
 
 This session part ran the A.4 Steve Jobs design review over the organization/Sites/Workbench prototype and implemented justified in-scope corrections directly in `03_design/prototypes/P-O.7.html` and the version-specific `03_design/prototypes/P-O.7-workbench.js`. The working baseline was `P-O.6.html` plus its Workbench module. P-O.7 retains **148 registered state examples across 11 groups and 64 routes** (107 examples / 41 routes inline; 41 examples / 23 routes in the module; 143 explicit entries + 5 mapped `editor-1..5` entries; 97 unique fixture tokens).
 
-All 148 registered examples were assessed individually. Findings used the established 0–4 severity scale. **Seven unique in-scope findings** were implemented directly in source: **six severity-2 findings** (F1 restricted-route honesty, F2 primary/recovery hierarchy, F3 blocked/uncertain submit hierarchy, F4 simulation presentation, F6 Help hierarchy, F7 draft preview continuity) and **one severity-1 finding** (F5 internal fixture jargon). No severity-3 or severity-4 finding was identified, and no in-scope source finding remains open. These corrections affect **72 registered states**; the remaining **76 states pass at source inspection**. No registered state, route, permission rule, approval gate or approved capability was removed.
+All 148 examples were reviewed. The initial seven findings affected 72 states. The [independent review](038-part2-independent-review.md) identified three additional defects across six original audit rows. Retesting extended R1 to the copy picker and destination. The cumulative ledger has **10 unique findings, 84 occurrences and 77 distinct corrected states**. The other 71 examples had no recorded source correction.
 
-The A.4 verdict is **NOT DONE (4/10), provisional source-level**: this part did not run a real browser, rendered visual review, accessibility-tree check, target-device cold walkthrough, formal usability evaluation or independent review. Those remain in the V9 deferred register and are prerequisites for acceptance. The CEO/decider owns the final verdict. Working dispositions U1–U5 are recorded below; no consequential product-flow change was made.
+### Corrective pass · Session 038 Part 2
 
-The interrupted CoS pass produced F1–F6. Resumption included CTO and focused independent QA checks. See the session audit for scope. CEO-commissioned Part 2 review remains pending.
+The [independent retest](038-part2-retest.md) and [validation results](validation/038-part2-results.md) cover the following corrections. These R identifiers belong to the Part 2 review and are separate from the Part 1 lessons. Original F-series source line references refer to commit `a53460f`.
+
+| ID | Severity | Rows | Corrective evidence |
+|---|---:|---|---|
+| R1 | 3 | 48, 55, 60, 78, 81 | Compare Ready v1 before and after draft edits. Run v1 alongside the draft and again after approving v2. Check both completion paths, approval reset and the copied name. |
+| R2 | 3 | 74, 78 | Leave and revisit Every order. Check negative and blank values, inactive minimum, then switch to a $137 minimum and verify preview and review. |
+| R3 | 2 | 67, 69 | Follow schema-only recovery from a named import and a failed privacy gate through editable Step 1. |
+
+The reviewer withdrew diagnostic row 6 on the original build (2/7, at most 3/10). The corrected source assessment credits row 6 again based on the recovery checks. This restores 3/7 at source level only. No rendered or device acceptance is implied.
+
+The A.4 verdict is **NOT DONE (4/10), provisional source-level**: this part did not run a real browser, rendered visual review, accessibility-tree check, target-device cold walkthrough, formal usability evaluation or final independent QA. Those remain in the V9 deferred register and are prerequisites for acceptance. The CEO/decider owns the final verdict. Working dispositions U1–U5 are recorded below; no consequential product-flow change was made.
+
+The interrupted CoS pass produced F1–F6. Resumption included CTO and focused independent QA checks. See the session audit for scope. The commissioned review and corrective retest are linked above.
 
 ## Scope and boundaries
 
@@ -47,7 +59,7 @@ Group reconciliation: Organization navigation and access 5; Find and create orga
 
 Every registered example was assessed individually. Full A.4 evidence and dispositions are in `03_design/prototypes/P-O.7.md` under "Individual screen and state assessments"; the same table is reproduced here for the session record.
 
-Each row is an A.4 assessment of the named registered state. `0 — pass` means no in-scope A.4 source defect was found. Referenced `F1–F7` findings are implemented directly in P-O.7 source unless marked open under U1–U5. Informational/equal-choice states are not forced to display a primary action.
+Each row is an A.4 assessment of the named registered state. `0 — pass` means no in-scope A.4 source defect was found. Referenced `F1–F7` and Part 2 `R1–R3` findings are implemented directly in P-O.7 source unless marked open under U1–U5. Informational/equal-choice states are not forced to display a primary action.
 
 ### Organization navigation and access (5)
 
@@ -125,14 +137,14 @@ Each row is an A.4 assessment of the named registered state. `0 — pass` means 
 
 | # | State (route / scenario) | A.4 assessment | Finding / status |
 |---:|---|---|---|
-| 48 | Choose saved version and eligible destination (`#copy`) | Version and destination selects are labelled; Review copy is primary; the Read restriction is disclosed and missing selections get linked, focused errors. | 0 — pass |
+| 48 | Choose saved version and eligible destination (`#copy`) | The picker and confirmation identify the saved version by its own name even after starting a differently named import. Destination eligibility and review are preserved. | 3 — corrected: R1 |
 | 49 | No eligible destination (`#copy` / `no-destination`) | Baseline left disabled Review copy styled primary beside Back. Back is now primary, the unavailable Review copy is demoted and disabled, and the no-eligible-destination constraint is stated. | 2 — corrected: F3 |
 | 50 | Capacity exceeded (`#copy` / `copy-capacity`) | After Review copy, capacity failure appears inline in the modal with primary Return to review, the disabled confirm demoted, and a persistent notice plus destination focus on return. | 2 — corrected: F3 (submit-time) |
 | 51 | Included file missing (`#copy` / `copy-missing`) | After Review copy, missing included file produces inline error with primary Return to review, demoted disabled confirm, and persistent source-review guidance with version focus on return. | 2 — corrected: F3 (submit-time) |
 | 52 | Changed selection (`#copy` / `copy-changed`) | After Review copy, changed source produces inline error and primary Return to review; the refreshed form shows a persistent notice and focuses the version selection. | 2 — corrected: F3 (submit-time) |
 | 53 | Uncertain copy (`#copy` / `copy-unknown`) | After Review copy, uncertain copy disables confirm and promotes Check status primary; checking confirms no snapshot was created, then shows a persistent notice and focuses version. | 2 — corrected: F3 (submit-time) |
 | 54 | Permission changed (`#copy` / `copy-denied`) | After Review copy, changed authorization is reported in the modal with primary Return to review and demoted confirm; returning shows a persistent notice and focuses destination instead of closing silently. | 2 — corrected: F3 (submit-time) |
-| 55 | Independent imported snapshot (`#snapshot` / `snapshot-direct`) | Imported snapshot names source Site, creator, organization and included counts; Replicate is the primary action and View datasets/history remain secondary. | 0 — pass |
+| 55 | Independent imported snapshot (`#snapshot` / `snapshot-direct`) | The destination snapshot retains the selected saved name, version and source. Replication stays separate from approval and generation. | 3 — corrected: R1 |
 | 56 | Replicate Draft (`#replicate` / `replicate-direct`) | Replicate Draft explains the new independent Draft inherits no approvals or data; Create Draft is primary; empty name error is linked and focused. | 0 — pass |
 | 57 | Replication failed (`#replicate` / `replicate-failed`) | Replication failure states the Draft was not created and retains the typed name for a careful retry. | 0 — pass |
 | 58 | Replication access changed (`#replicate` / `replicate-denied`) | Replication authorization change aborts through lost-access handling rather than producing a misleading Draft; next step is explicit. | 0 — pass |
@@ -142,25 +154,25 @@ Each row is an A.4 assessment of the named registered state. `0 — pass` means 
 | # | State (route / scenario) | A.4 assessment | Finding / status |
 |---:|---|---|---|
 | 59 | Configurations (`#configs`) | Configuration inventory table, Find configuration and recent generation links support the list; New configuration is primary and Read restrictions disable editing with explanation. | 0 — pass |
-| 60 | Versions and lineage (`#versions`) | Version table distinguishes immutable Ready versions and contributors; Edit as new Draft is primary in the base state while Copy/Run/Archive/Delete labels map to consequences. | 0 — pass |
+| 60 | Versions and lineage (`#versions`) | Saved review and run settings use the selected Ready version. A separate Draft remains available and does not change the saved values. | 3 — corrected: R1 |
 | 61 | Configuration details (`#configuration`) | Version history, saved results and configuration actions are grouped clearly; Edit as new Draft is the primary action in the base state. | 0 — pass |
 | 62 | Read-only configuration (`#configuration` / `automatic-read`) | Baseline left disabled Edit as new Draft styled primary on Read access. View saved version is now primary and the disabled edit action is demoted, matching the permission model. | 2 — corrected: F3 |
 | 63 | Choose configuration start (`#create-config`) | Three equal starting methods (Template, Import schema, Start from scratch) each carry primary emphasis deliberately; Continue and the equal choice are not forced into a single arbitrary primary (documented equal-choice exemption). | 0 — pass (equal-choice exemption) |
 | 64 | Start from template (`#template`) | Industry and template selects explain the starting point; Create Draft is primary and required name errors are linked and focused. | 0 — pass |
 | 65 | Import schema (`#schema-import`) | File/local schema mapping explanation and detected fields are clear; Create Draft is the single primary and validation is linked. | 0 — pass |
 | 66 | Start from scratch (`#scratch`) | Method select, optional use-case text and name field explain manual/dave paths; Create Draft is primary and name errors are linked and focused. | 0 — pass |
-| 67 | Synthetic Replacement (`#calibration`) | Default schema-only behavior is explained; Continue schema-only is now primary when schema-only is on, while the disabled Review transformed sample is demoted until Synthetic Replacement is toggled on, when emphasis swaps. | 2 — corrected: F3 |
+| 67 | Synthetic Replacement (`#calibration`) | Schema-only is primary by default. Continuing from import retains the configuration name and opens editable Structure without requiring sample approval. | 2 — corrected: F3 + R3 |
 | 68 | Transformed sample approval (`#sample-review`) | Transformed sample table and explicit approval checkbox gate the disabled Check approved sample; the gated disabled primary is an intentional checkbox constraint and Use schema only is a clear secondary exit. | 0 — pass (checkbox gate) |
-| 69 | Privacy gate failed (`#sample-review` / `gate-fail`) | Privacy-gate failure blocks transmission and contribution; Use schema only is promoted primary, Back to calibration is added and the disabled Check approved sample is demoted; approval checkbox is disabled. | 2 — corrected: F3 |
+| 69 | Privacy gate failed (`#sample-review` / `gate-fail`) | Failed approval stays disabled. Use schema only opens an editable draft without carrying sample approval or an accepted calibration profile. | 2 — corrected: F3 + R3 |
 | 70 | Flagged privacy pass (`#sample-review` / `gate-flag`) | Flagged-pass copy asks for deliberate review before proceeding; explicit approval checkbox gates the disabled Check approved sample (acceptable checkbox gate). | 0 — pass (checkbox gate) |
 | 71 | Calibration profile (`#profile`) | Profile evidence table maps to the configuration; Accept profile is primary; Recalibrate/Keep prior are secondary and business-rule precedence is stated. | 0 — pass |
 | 72 | Structure (`#editor-1` / `draft-editor`) | Step tabs, field table and Add field support structure editing; Continue is primary; empty/duplicate field errors are inline, linked, focused and clear on edit. | 0 — pass |
 | 73 | Relationships (`#editor-2` / `draft-editor`) | Parent/child/cardinality table and dependency notice mirror the model; Continue is primary. | 0 — pass |
-| 74 | Data Rules (`#editor-3` / `draft-editor`) | Rule table, discount style and subtotal threshold are visible; Continue is primary and invalid subtotal blocks save with an inline error. | 0 — pass |
+| 74 | Data Rules (`#editor-3` / `draft-editor`) | Every order keeps the minimum field inactive after navigation. Switching back to Minimum subtotal updates the boundary and the rule sent to review. | 3 — corrected: R2 |
 | 75 | Distributions & Behavior (`#editor-4` / `draft-editor`) | Distribution/scenario selects and illustrative preview are clearly separated from run/history data; Continue is primary. Opt in here. Committed distribution and scenario changes refresh the displayed sample context. | 2 — corrected: F7 |
 | 76 | Generation Preferences (`#editor-5` / `draft-editor`) | Count, format and seed controls are labelled with constraints; Review configuration is primary and invalid count/seed blocks save with linked focus. An enabled discount illustration now follows the draft with current count, format and seed. | 2 — corrected: F7 |
 | 77 | Stale save (`#editor-3` / `stale-save`) | Stale-save notice reports a newer revision exists without claiming success; Continue remains primary and the review/reload path is clear. | 0 — pass |
-| 78 | Review configuration (`#review` / `draft-review`) | Draft recap shows saved structure, relationships, distribution, scenario, rows, rule, calibration and contributor; the disabled Approve configuration is an intentional approval-checkbox gate. Resuming the editable draft clears a prior saved-version selection. Review shows the enabled illustration for the current draft only. | 2 — corrected: F7 |
+| 78 | Review configuration (`#review` / `draft-review`) | Review separates saved and draft settings. The active discount rule agrees with the opted-in illustration. Draft approval remains explicit and reopening the draft clears the saved selection. | 3 — corrected: F7 + R1 + R2 |
 | 79 | Stale approval (`#review` / `stale-approval`) | Stale-approval notice states the saved revision changed and requires review in the editor; the disabled approval action is an intentional approval gate and no Ready version is created silently. | 0 — pass (approval gate) |
 | 80 | Independent replica Draft (`#replica-draft`) | Replica name/threshold form explains independence from the source; Save Draft is primary and empty name/threshold errors are inline, linked and focused. | 0 — pass |
 
@@ -168,7 +180,7 @@ Each row is an A.4 assessment of the named registered state. `0 — pass` means 
 
 | # | State (route / scenario) | A.4 assessment | Finding / status |
 |---:|---|---|---|
-| 81 | Resolved run preflight (`#run-review`) | Requested versus resolved rows, format and seed are shown; Generate Data is deliberately disabled behind the approval checkbox (acceptable gate) and Return to versions is secondary. | 0 — pass (approval gate) |
+| 81 | Resolved run preflight (`#run-review`) | Run review keeps the selected Ready version and its defaults even alongside a draft. Changing the request resets approval. Both completion paths retain the approved version and count. | 3 — corrected: R1 |
 | 82 | Preflight blocked (`#run-review` / `preflight-blocked`) | Preflight failure copy now says to return to versions and review the request; the disabled Generate Data is demoted and Return to versions is promoted primary. | 2 — corrected: F3 |
 | 83 | Generation entitlement blocked (`#run-review` / `no-entitlement`) | Entitlement notice explains generation entitlement is unavailable; disabled Generate Data is demoted and Return to versions is primary. | 2 — corrected: F3 |
 | 84 | Storage blocked (`#run-review` / `storage-blocked`) | Storage-blocked notice names capacity reached; disabled Generate Data is demoted and Return to versions is primary. | 2 — corrected: F3 |
@@ -261,15 +273,15 @@ Each row is an A.4 assessment of the named registered state. `0 — pass` means 
 | Site overview and collaboration | 13 | 6 | 7 | F4 (17–21), F2 (23), F1 (26) |
 | Recipient Site invitation | 11 | 3 | 8 | F2 (33–40) |
 | Site settings and deletion | 7 | 5 | 2 | F3 (46), F1 (47) |
-| Copy and replicate shared resources | 11 | 5 | 6 | F3 (49–54) |
-| Configurations and authoring | 22 | 16 | 6 | F3 (62, 67, 69), F7 (75, 76, 78) |
-| Generation and retained data | 19 | 3 | 16 | F3 (82–85, 98), F4 (86–92, 94–98), F5 (90) |
+| Copy and replicate shared resources | 11 | 3 | 8 | F3 (49–54), R1 (48, 55) |
+| Configurations and authoring | 22 | 14 | 8 | F3 (62, 67, 69), F7 (75, 76, 78), R1 (60, 78), R2 (74, 78), R3 (67, 69) |
+| Generation and retained data | 19 | 2 | 17 | R1 (81), F3 (82–85, 98), F4 (86–92, 94–98), F5 (90) |
 | Account and session | 8 | 6 | 2 | F2 (106, 107) |
 | Usage, billing and closure | 12 | 7 | 5 | F2 (110, 111, 113, 115, 116) |
 | Help and support | 29 | 13 | 16 | F6 (120–129, 131, 140, 143, 146–148) |
-| **Total** | **148** | **76** | **72** | **75 finding occurrences** |
+| **Total** | **148** | **71** | **77** | **84 finding occurrences** |
 
-Finding occurrences by ID: F1 = 2; F2 = 19; F3 = 16; F4 = 18; F5 = 1; F6 = 16; F7 = 3; total 75. Unique corrected states = 72 because rows 3 (F2+F4), 90 (F4+F5) and 98 (F3+F4) carry two findings. No state was removed or merged.
+F1–F7 contributed 75 occurrences across 72 states. R1–R3 add nine occurrences across eight states, three already counted (67, 69, 78). Rows 48, 55, 60, 74 and 81 expand the total to 77 distinct corrected states. Each row carries its highest severity.
 
 ## Findings classified by severity
 
@@ -288,7 +300,7 @@ Finding occurrences by ID: F1 = 2; F2 = 19; F3 = 16; F4 = 18; F5 = 1; F6 = 16; F
 | U4 | 1 | Unknown-route/404 policy absent | Deferred production policy; no route invented |
 | U5 | — | `closure-review` base-route product question | V9-11 deferral preserved |
 
-**Severity totals:** 4 catastrophic: **0 findings, 0 open**; 3 major: **0 findings, 0 open**; 2 material: **6 findings (F1, F2, F3, F4, F6, F7), 0 in-scope source findings open**, plus open product decision U1; 1 minor: **1 finding (F5), 0 in-scope source findings open**, plus open/deferred U2/U4; 0: remaining assessed states. Finding occurrences: 74 severity-2 + 1 severity-1 = 75 across 72 unique corrected states.
+**Cumulative severity totals.** Severity 4 has zero findings. Severity 3 has two findings (seven occurrences), severity 2 has seven (76 occurrences) and severity 1 has one (one occurrence). U1–U5 remain separate product dispositions.
 
 ## A.4 Quick Diagnostic (7 rows)
 
@@ -299,7 +311,7 @@ Finding occurrences by ID: F1 = 2; F2 = 19; F3 = 16; F4 = 18; F5 = 1; F6 = 16; F
 | 3 | Reviewer experienced the product cold as a customer? | Fail | Source audit + headless surrogate only; no real browser/device cold pass (V9). |
 | 4 | Working demo on a real device? | Fail | jsdom with dialog polyfill is a surrogate; no device demo or derby (V9). |
 | 5 | Anything removed this cycle? | Pass | Silent redirect-only failures replaced with explicit explanations; duplicate/competing primaries, duplicate Create Site emphasis, internal fixture jargon and customer-facing simulation presentation removed. No registered state/route/permission/capability removed. |
-| 6 | Error/empty/edge states match hero quality? | Pass (source-level) | All 148 assessed; 72 corrected, 76 pass; surrogate renders 148/148 with one `<h1>` each, zero script errors; intentional non-primary/multi-primary cases documented. Rendered comparison remains V9. |
+| 6 | Error/empty/edge states match hero quality? | Pass (source-level) | All 148 assessed; 77 corrected, 71 pass; surrogate renders 148/148 with one `<h1>` each, zero script errors; intentional non-primary/multi-primary cases documented. Rendered comparison remains V9. |
 | 7 | Team would proudly use daily and sign? | Fail | No rendered design seen or signed; U1–U5 open/deferred, prototype-only disclosure remains (U2). |
 
 **Score mapping:** 3/7 pass → **4/10** → `≤4 = NOT DONE (back to demos)`. Provisional source-level verdict only; rendered/device/independent evidence required for final acceptance.
@@ -310,7 +322,7 @@ Finding occurrences by ID: F1 = 2; F2 = 19; F3 = 16; F4 = 18; F5 = 1; F6 = 16; F
 - **The One Thing:** Help collaborators resume work in the right Site and produce a verified dataset within their permissions.
 - **Keeps its promise?** No (provisional). In-scope source defects that undermined hierarchy, recovery clarity, access-state honesty and trust are corrected; all 148 states render in the headless surrogate with one `<h1>` each and zero script errors. However no browser/device cold run, rendered accessibility check or visual sign-off occurred, Steps to Value remains >3 transitions (U1), and prototype disclosures/U2–U5 remain open. Source inspection cannot establish a rendered promise.
 - **Steps to value:** More than three transitions: external organization access where applicable → organization home/my organizations → Sites → Create configuration → template/import/scratch → author five Workbench steps → calibration/sample privacy gate → review configuration/approval → run review → Generate Data → progress/accept/verify → Download ZIP. Copy/replicate, retention, billing and account closure are additional destinations.
-- **Rationale:** In-scope findings F1–F7 are implemented without changing approved workflows, permissions, shared assets or historical artifacts. Remaining Fail rows reflect product-flow length (U1), missing rendered/device evidence (V9) and honest prototype disclosure/open policy (U2–U5), not unresolved in-scope source defects.
+- **Rationale:** In-scope findings F1–F7 and R1–R3 are implemented without changing approved workflows, permissions, shared assets or historical artifacts. Remaining Fail rows reflect product-flow length (U1), missing rendered/device evidence (V9) and honest prototype disclosure/open policy (U2–U5), not unresolved in-scope source defects.
 
 ## Cut list (implemented)
 
@@ -324,6 +336,8 @@ Finding occurrences by ID: F1 = 2; F2 = 19; F3 = 16; F4 = 18; F5 = 1; F6 = 16; F
 No registered state, route, scenario, permission rule, approval/privacy gate, dave responsibility, Step 4–5 preview or approved Workbench capability was removed.
 
 ## Fix list (ranked)
+
+The corrective pass closed R1 and R2 first in severity, then R3. The initial F-series ranking follows.
 
 1. **F1 (severity 2) — implemented:** explicit `restrictedSiteAccess()` denial states for restricted Site member/settings/delete routes (`P-O.7.html` L510–532, L561; rows 26, 47).
 2. **F2 (severity 2) — implemented:** primary/recovery hierarchy corrections across guard, Sites empty/error, overview error, invitation outcomes, account/active-run sign-out, signed-out, storage ≥90/100, revoked billing, active-run closure and ownership transfer (`P-O.7.html`; 19 states).
@@ -399,10 +413,12 @@ No registered state, route, scenario, permission rule, approval/privacy gate, da
 
 ## Technical debt and evidence boundaries
 
+- This local prototype supports one working Draft per Site. If another import encounters an existing Draft, it offers Resume Draft or Review mapping. It preserves existing edits. Local example columns stand in for file parsing. No external file processing, transmission or production run was tested.
+
 - F7 implements the [approved preview flow](user-flows/030-workbench.md) in `P-O.7-workbench.js` at editor entry, field change, review and `draftPreview`. The local illustration recalculates discount boundaries and displays current settings. It does not model generated distributions or call a backend. Stale responses, failure and retry need a service simulation or integration. Verify these and current-revision behavior in V9.
 - R2 retains inherited A.3 decoration (`MutationObserver(decorateWb)`). No A.4 observer was added. P-I.7 wrapper and selector fragility remain for Part 3 and dynamic V9 checks.
 - R3 rows 84–85 have blocking flags but no paired request and remaining amounts. Usage percentages alone cannot establish a shortfall. Show required, available and difference when compatible units and actual request data exist.
-- F7 ranks alongside F3 for protecting review accuracy. The original six corrections covered 69 states. Three additional states bring the total to 72.
+- F7 ranks alongside F3 for protecting review accuracy. The original six corrections covered 69 states. Three more brought the initial count to 72 before the corrective pass.
 
 **U1 opportunity for V9.** Test whether returning customers can identify their last Site and resume a draft from the existing list without revisiting configuration setup. Compare time and wrong turns before proposing shortcuts. Preserve approval and eligibility checks.
 
@@ -443,7 +459,11 @@ Browser-rendered inspection of all 148 states; desktop/mobile viewport and zoom 
 
 ## Delegation and review disclosure
 
-The interrupted CoS pass produced F1–F6. Resumption included CTO and focused independent QA checks. See the session audit for scope. CEO-commissioned Part 2 review remains pending.
+For the corrective pass, the CTO (OpenAI GPT-6.2 Sol, Advanced, medium) implemented Workbench changes directly. CoS corrected the copy picker, confirmation and destination, expanded tests and reconciled the audit. The separate CTO reviewer who raised R1–R3 (OpenAI GPT-6.2 Sol, Advanced, high) retested the frozen files and recommended lifting the source hold. Neither reviewer nor implementer used additional workers on this pass. Usage telemetry was unavailable.
+
+### Original implementation record
+
+The interrupted CoS pass produced F1–F6. Resumption included CTO and focused independent QA checks. See the session audit for scope. The commissioned review and corrective retest are linked above.
 
 ### CTO assurance on resumption
 
@@ -465,4 +485,4 @@ Local and remote main started at 99c9277. Four untracked deliverables contained 
 
 - **Task:** Stage 03 / Session 038 Part 2 / Task A.4 — organization Sites, Workbench, generation and account prototype.
 - **Artifacts:** `03_design/prototypes/P-O.7.html`, `03_design/prototypes/P-O.7-workbench.js`, `03_design/prototypes/P-O.7.md`, `03_design/038-part2-a4-audit.md`, `03_design/validation/validate-038-part2.js`, `03_design/validation/check-038-part2-dom.js`, `03_design/validation/038-part2-results.md`.
-- **Status:** Part 2 source implementation + portable source validation complete; supplementary headless surrogate checks complete; provisional **NOT DONE (4/10)**; awaiting independent review and V9 evidence. **Stop after Part 2; do not start Part 3, edit P-I.7/Command Center records, or close Session 038 in this part.**
+- **Status:** Corrective pass and independent source retest complete. CEO authorization required before Part 3. V9 acceptance remains open.

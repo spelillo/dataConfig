@@ -85,12 +85,21 @@ items.forEach(([label,route,scenario,role],i)=>{
 });
 const counts = Array.from({length:7},(_,i)=>rows[0].filter(l=>l.includes('F'+(i+1))).length);
 assert.deepEqual(counts,[2,19,16,18,1,16,3]);
-assert.equal(rows[0].filter(l=>l.includes('corrected:')).length,72);
+const mapped = rows[0].map(l => l.split('|').at(-2).match(/[FR]\d+/g) || []);
+for (const [id, expected] of Object.entries({R1:[48,55,60,78,81],R2:[74,78],R3:[67,69]})) {
+  assert.deepEqual(mapped.flatMap((ids,i)=>ids.includes(id)?[i+1]:[]),expected);
+}
+assert.equal(mapped.flat().length,84);
+assert.equal(mapped.filter(ids=>ids.length).length,77);
+const severity = {F1:2,F2:2,F3:2,F4:2,F5:1,F6:2,F7:2,R1:3,R2:3,R3:2};
+assert.deepEqual([1,2,3,4].map(n=>mapped.flat().filter(id=>severity[id]===n).length),[1,76,7,0]);
+mapped.forEach((ids,i)=>assert.equal(Number(rows[0][i].split('|').at(-2).trim()[0]),
+  Math.max(0,...ids.map(id=>severity[id])), 'Row '+(i+1)));
 for(const d of docs) {
   assert.ok(!d.includes('{{'));
   for(const title of ['Quick Diagnostic','Provisional verdict','One Thing','Cut list','Fix list','Back-of-the-fence','Unresolved decisions']) assert.ok(d.includes(title),title);
 }
-check('Both assessment tables match all registrations, 75 occurrences across 72 corrected states',true);
+check('Both assessment tables match all registrations, 84 occurrences across 77 corrected states',true);
 // SHA-256 from git show 99c9277:<path>, fixed independently of HEAD.
 const hashes = {
   '../prototypes/P-O.6.html': '4c4dc5d4d854ecbd3a0c371e2a30451149c6ea43345b1135fc232725e41b785d',

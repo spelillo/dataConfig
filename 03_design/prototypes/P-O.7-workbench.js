@@ -17,12 +17,25 @@
   };
   const tag = (value) => `<span class="badge">${esc(value)}</span>`;
   const siteName = () => currentSite()?.name || '';
+  // Keep Ready values independent of the editable buffer, including nested fields.
+  function revision(s) {
+    return Object.freeze({
+      name: s.name, updated: s.updated, threshold: s.threshold,
+      cardinality: s.cardinality, distribution: s.distribution, behavior: s.behavior,
+      count: s.count, format: s.format, seed: s.seed, profile: s.profile,
+      fields: Object.freeze([...s.fields]),
+      tableFields: Object.freeze({
+        Customers: Object.freeze([...s.tableFields.Customers]),
+        Items: Object.freeze([...s.tableFields.Items]),
+      }),
+    });
+  }
   const store = (siteId = state.activeSite) => {
     const key = siteId;
     const site = state.sites.find((item) => item.id === siteId);
     const directResult = scenario === 'accepted-result';
-    if (!stores.has(key))
-      stores.set(key, {
+    if (!stores.has(key)) {
+      const initial = {
         name: site?.name === 'Inventory Testing' ? 'Stock Movements' : 'Retail Orders',
         ready: site?.empty ? 0 : directResult ? 2 : 1,
         deletedConfig: !!site?.empty,
@@ -33,7 +46,7 @@
           scenario === 'stale-approval',
         archived: false,
         threshold: 100,
-        thresholds: directResult ? { 1: null, 2: 100 } : { 1: null },
+        versions: {},
         selected: 1,
         table: 'Orders',
         tableFields: {
@@ -76,7 +89,13 @@
          terminatedStatus: null,
          completedRun: null,
          completedStatus: null,
-      });
+      };
+      if (initial.ready) {
+        initial.versions[1] = revision({ ...initial, threshold: null, updated: initial.author });
+        if (directResult) initial.versions[2] = revision(initial);
+      }
+      stores.set(key, initial);
+    }
     return stores.get(key);
   };
   const scope = () => `${org} / ${siteName()} · ${currentSite()?.access || ''} access`;
@@ -125,7 +144,7 @@
     if (!s.deletedConfig) {
       if (s.ready)
         rows.push([
-          `<strong>${esc(s.name)}</strong><br><span class="muted">CFG-1048 · Retail & commerce</span>`,
+          `<strong>${esc(s.versions[s.ready].name)}</strong><br><span class="muted">CFG-1048 · Retail & commerce</span>`,
           `v${s.ready}`,
           tag(s.archived ? 'Archived' : 'Ready'),
           esc(s.author),
@@ -169,40 +188,29 @@
       );
       return;
     }
-    const versions = [
-      [
-        `v${s.ready}`,
+    const versions = Object.keys(s.versions).reverse().map((key) => {
+      const version = Number(key);
+      const saved = s.versions[version];
+      return [
+        `v${version}`,
         tag(s.archived ? 'Archived' : 'Ready'),
-        esc(s.ready === 1 ? s.author : 'Alex Morgan'),
-        ruleText(s.thresholds[s.ready]),
-        action('wb-view-current', 'View saved version', !canEdit() ? 'primary' : ''),
-      ],
-      ...(s.ready > 1
-        ? [
-            [
-              'v1',
-              tag('Ready'),
-              esc(s.author),
-              ruleText(s.thresholds[1]),
-              action('wb-view-v1', 'View saved version'),
-            ],
-          ]
-        : []),
-      ...(s.draft
-        ? [
-            [
-              `v${s.ready + 1}`,
-              tag('Draft'),
-              esc(s.updated),
-              ruleText(s.threshold),
-              btn('Resume', 'editor-3'),
-            ],
-          ]
-        : []),
-    ];
+        esc(saved.updated),
+        ruleText(saved.threshold),
+        action(version === s.ready ? 'wb-view-current' : 'wb-view-v' + version,
+          'View saved version', !canEdit() && version === s.ready ? 'primary' : ''),
+      ];
+    });
+    if (s.draft)
+      versions.push([
+        `v${s.ready + 1}`,
+        tag('Draft'),
+        esc(s.updated),
+        ruleText(s.threshold),
+        btn('Resume', 'editor-3'),
+      ]);
     render(
-      s.name,
-      `${panel('Version history', `${table(['Version', 'Status', 'Contributor', 'Rule', ''], versions)}<p class="muted">Organization-owned configuration · Created by ${esc(s.author)} · Ready versions are immutable.</p>`)}<div class="panel stack"><h2>Configuration actions</h2><div class="actions">${action('wb-new', 'Edit as new Draft', canEdit() && !s.archived ? 'primary' : '', canEdit() && !s.archived)}${btn('Copy to Site', 'copy')}${btn('Run saved version', 'run-review')}${action('wb-archive', s.archived ? 'Restore' : 'Archive', s.archived && canEdit() ? 'primary' : '', canEdit())}${action('wb-delete-config', 'Delete configuration', 'danger', canEdit())}</div></div>${panel(
+      s.versions[s.ready]?.name || s.name,
+      `${panel('Version history', `${table(['Version', 'Status', 'Contributor', 'Rule', ''], versions)}<p class="muted">Organization-owned configuration · Created by ${esc(s.author)} · Ready versions are immutable.</p>`)}<div class="panel stack"><h2>Configuration actions</h2><div class="actions">${action('wb-new', s.draft ? 'Resume Draft' : 'Edit as new Draft', canEdit() && !s.archived ? 'primary' : '', canEdit() && !s.archived)}${btn('Copy to Site', 'copy')}${action('wb-run-saved', 'Run saved version v' + (s.reviewVersion || s.ready), '', !!s.ready && canEdit())}${action('wb-archive', s.archived ? 'Restore' : 'Archive', s.archived && canEdit() ? 'primary' : '', canEdit())}${action('wb-delete-config', 'Delete configuration', 'danger', canEdit())}</div></div>${panel(
         'Saved results',
         table(
           ['Dataset', 'Generation', 'Version', 'Generated by'],
@@ -215,16 +223,17 @@
         ),
       )}`,
     );
-    if (!canEdit())
-      for (const route of ['copy', 'run-review'])
-        document.querySelector(`.wb040 [data-destination="${route}"]`).disabled = true;
-    on('wb-view-current', () => {
-      s.reviewVersion = s.ready;
-      go('review');
-    });
-    on('wb-view-v1', () => {
-      s.reviewVersion = 1;
-      go('review');
+    if (!canEdit()) document.querySelector('.wb040 [data-destination="copy"]').disabled = true;
+    for (const key of Object.keys(s.versions)) {
+      const version = Number(key);
+      on(version === s.ready ? 'wb-view-current' : 'wb-view-v' + version, () => {
+        s.reviewVersion = version;
+        go('review');
+      });
+    }
+    on('wb-run-saved', () => {
+      s.reviewVersion = s.reviewVersion || s.ready;
+      go('run-review');
     });
     s.rows.forEach((r, i) =>
       on(`wb-version-row-${i}`, () => {
@@ -235,8 +244,18 @@
     on(
       'wb-new',
       guard(() => {
+        if (!s.draft) {
+          const base = s.versions[s.reviewVersion || s.ready];
+          if (!base) return;
+          Object.assign(s, base, {
+            fields: [...base.fields],
+            tableFields: { Customers: [...base.tableFields.Customers], Items: [...base.tableFields.Items] },
+          });
+          s.lastMinimum = base.threshold;
+          s.previewEnabled = false;
+          s.draft = true;
+        }
         s.reviewVersion = null;
-        s.previewEnabled = false; s.draft = true;
         s.updated = 'Alex Morgan';
         go('editor-3');
       }),
@@ -294,6 +313,11 @@
       calibration(page);
       return;
     }
+    if (page === 'schema-import') {
+      s.importName ??= 'Retail Orders';
+      s.schemaOnly = true;
+      s.sampleGate = null;
+    }
     const inner =
       page === 'template'
         ? `<label>Industry<select><option>Retail & commerce</option><option>Finance</option><option>Operations</option></select></label><label>Template<select><option>Retail Orders</option><option>Personal Budget</option><option>Warehouse Stock</option></select></label><div class="notice">Customers → Orders → Items · 3 tables · 16 fields</div>`
@@ -316,7 +340,7 @@
       grid(
         panel(
           'Create a Draft',
-          `${inner}<label>Configuration name (required)<input id="wb-name" value="Retail Orders"></label><p id="wb-error" role="alert"></p><div class="actions">${btn('Back', 'create-config')}${action('wb-create', 'Create Draft', 'primary')}</div>`,
+          `${inner}<label>Configuration name (required)<input id="wb-name" value="${page === 'schema-import' ? esc(s.importName) : 'Retail Orders'}"></label><p id="wb-error" role="alert"></p><div class="actions">${btn('Back', 'create-config')}${action('wb-create', 'Create Draft', 'primary')}</div>`,
         ),
         panel(
           'Destination',
@@ -324,6 +348,11 @@
         ),
       ),
     );
+    if (page === 'schema-import') {
+      $('wb-name').oninput = $('wb-name').onchange = () => {
+        s.importName = $('wb-name').value.trim();
+      };
+    }
     on(
       'wb-create',
       guard(() => {
@@ -331,17 +360,53 @@
           $('wb-error').textContent = 'Enter a configuration name.';
           return;
         }
+        if (s.draft) {
+          toast('Resume your current Draft before starting another.');
+          go('editor-1');
+          return;
+        }
+        if (page === 'schema-import') {
+          s.importName = $('wb-name').value.trim();
+          return applyImport(s, false);
+        }
         s.name = $('wb-name').value.trim();
         s.deletedConfig = false;
-        s.previewEnabled = false; s.draft = true;
+        s.previewEnabled = false;
+        s.draft = true;
         s.updated = 'Alex Morgan';
         go('editor-1');
       }),
     );
   }
+  function applyImport(s, approvedProfile) {
+    if (s.importName === '') {
+      toast('Enter a configuration name before applying the schema.');
+      go('schema-import');
+      return;
+    }
+    if (s.draft) {
+      render('Import schema', panel('Draft in progress',
+        `<p>Finish ${esc(s.name)} before applying the imported fields. Your current Draft is still saved.</p>${btn('Resume Draft', 'editor-1', 'primary')}${btn('Review mapping', 'schema-import')}`));
+      return;
+    }
+    s.name = s.importName || 'Retail Orders';
+    s.fields = ['order_id', 'subtotal', 'order_date'];
+    s.draft = true;
+    s.deletedConfig = false;
+    s.previewEnabled = false;
+    s.reviewVersion = null;
+    s.updated = 'Alex Morgan';
+    s.table = 'Orders';
+    s.schemaOnly = !approvedProfile;
+    s.profile = approvedProfile;
+    if (!approvedProfile) s.sampleGate = null;
+    s.importName = null;
+    go('editor-1');
+  }
   function calibration(page) {
     const s = store();
     if (page === 'calibration') {
+      s.sampleGate = null;
       const schemaOnly = !!s.schemaOnly;
       render(
         'Historical calibration',
@@ -350,7 +415,7 @@
           `<label class="wb-check"><input id="wb-replace" type="checkbox" ${schemaOnly ? '' : 'checked'}> Synthetic Replacement</label><p>Default OFF: schema only. ON replaces values locally with consistent fictional values. No raw records are sent. Approved transformed samples can be checked and contribute only after governed review.</p><div class="actions">${action('wb-schema-only', 'Continue schema-only', schemaOnly ? 'primary' : '')}${action('wb-samples', 'Review transformed sample', schemaOnly ? '' : 'primary', !schemaOnly)}</div>`,
         ),
       );
-      on('wb-schema-only', guard(() => go('editor-1')));
+      on('wb-schema-only', guard(() => applyImport(s, false)));
       $('wb-replace').onchange = (e) => {
         s.schemaOnly = !e.target.checked;
         $('wb-samples').disabled = s.schemaOnly;
@@ -361,6 +426,7 @@
       return;
     }
     if (page === 'sample-review') {
+      s.sampleGate = null;
       const fail = scenario === 'gate-fail',
         flagged = scenario === 'gate-flag';
       render(
@@ -376,13 +442,13 @@
           )}<p>Approve this transformed sample and privacy gate. Raw records stay local.</p><label class="wb-check"><input id="wb-sample-approve" type="checkbox" ${fail ? 'disabled' : ''}> I approve this transformed sample for the gate.</label>`,
         )}${panel('Privacy gate', `<div class="notice">${fail ? 'Fail · Transmission and contribution blocked. Correct the local replacement or use schema only.' : flagged ? 'Flagged pass · Review flagged patterns before proceeding.' : 'Awaiting explicit sample approval.'}</div><div class="actions">${fail ? btn('Back to calibration', 'calibration') : ''}${action('wb-use-schema-only', 'Use schema only', fail ? 'primary' : '')}${action('wb-check-sample', 'Check approved sample', fail ? '' : 'primary', false)}</div>`)}`,
       );
-      on('wb-use-schema-only', guard(() => go('editor-1')));
+      on('wb-use-schema-only', guard(() => applyImport(s, false)));
       if (!$('wb-sample-approve').disabled)
         $('wb-sample-approve').onchange = (e) => ($('wb-check-sample').disabled = !e.target.checked);
       on(
         'wb-check-sample',
         guard(() => {
-          if (fail) return;
+          if (fail || !$('wb-sample-approve').checked) return;
           s.sampleGate = flagged ? 'Flagged pass' : 'Pass';
           go('profile');
         }),
@@ -405,9 +471,12 @@
     on(
       'wb-accept-profile',
       guard(() => {
-        s.profile = true;
+        if (scenario === 'gate-fail' || !s.sampleGate) {
+          go('sample-review');
+          return;
+        }
         toast('Profile accepted');
-        go('editor-1');
+        applyImport(s, true);
       }),
     );
   }
@@ -427,6 +496,7 @@
       return;
     }
     if (!isRead) s.reviewVersion = null;
+    const threshold = isRead ? s.versions[s.reviewVersion || s.ready]?.threshold : s.threshold;
     const disabled = isRead ? 'disabled' : '';
     const tabs = `<nav class="wb-steps" aria-label="Configuration steps">${steps.map((title, i) => `<a href="#site/${state.activeSite}/editor-${i + 1}" data-destination="editor-${i + 1}" ${i === step - 1 ? 'aria-current="step"' : ''}><small>Step ${i + 1}</small><strong>${title}</strong></a>`).join('')}</nav>`;
     const content = [
@@ -451,7 +521,7 @@
           ['Orders.order_id', 'Items.order_id', 'One to many'],
         ],
       )}<label>Relationship cardinality<select id="wb-cardinality" ${disabled}><option>One to many</option><option>One to one</option></select></label><p class="notice">Dependency check · Orders and Items have valid parents.</p>`,
-      `${table(['Rule', 'Current definition', 'Status'], [['Flat discount', `<span id="wb-rule-current">${esc(ruleText(isRead ? s.thresholds[s.ready] : s.threshold))}</span>`, tag('Valid')]])}<label>Discount style<select id="wb-discount" ${disabled}><option ${s.threshold !== null ? 'selected' : ''}>Minimum subtotal</option><option ${s.threshold === null ? 'selected' : ''}>Every order</option></select></label><label>Minimum subtotal (USD)<input type="number" id="wb-threshold" value="${s.threshold ?? 100}" min="0" step="0.01" ${disabled}></label><h3>Boundary check</h3><div id="wb-boundary">${boundary(isRead ? s.thresholds[s.ready] : s.threshold)}</div>`,
+      `${table(['Rule', 'Current definition', 'Status'], [['Flat discount', `<span id="wb-rule-current">${esc(ruleText(threshold))}</span>`, tag('Valid')]])}<label>Discount style<select id="wb-discount" ${disabled}><option ${threshold !== null ? 'selected' : ''}>Minimum subtotal</option><option ${threshold === null ? 'selected' : ''}>Every order</option></select></label><label>Minimum subtotal (USD)<input type="number" id="wb-threshold" value="${threshold ?? s.lastMinimum ?? 100}" min="0" step="0.01" ${isRead || threshold === null ? 'disabled' : ''}></label><h3>Boundary check</h3><div id="wb-boundary">${boundary(threshold)}</div>`,
       `<label>Order subtotal distribution<select id="wb-distribution" ${disabled}><option>Right skewed</option><option>Uniform</option></select></label><label>Scenario<select id="wb-behavior" ${disabled}><option>Baseline</option><option>Peak season</option><option>Edge cases</option></select></label><label class="wb-check"><input type="checkbox" id="wb-preview" ${s.previewEnabled && !isRead ? 'checked' : ''} ${disabled}> Enable illustrative preview</label><div id="wb-preview-data"></div><p class="muted">Preview creates no run or history.</p>`,
       `<label>Default row count (Orders)<input id="wb-count" type="number" min="1" value="${s.count}" ${disabled}></label><label>Preferred format<select id="wb-format" ${disabled}>${['CSV', 'SQL', 'Excel', 'JSON'].map((f) => `<option ${s.format === f ? 'selected' : ''}>${f}</option>`).join('')}</select></label><label>Seed<input id="wb-seed" type="number" value="${s.seed}" ${disabled}></label><p>Run entitlement and resolved request are checked separately before generation.</p><div id="wb-preview-data"></div>`,
     ][step - 1];
@@ -469,7 +539,6 @@
           toast('Enter a valid value before continuing.');
           return;
         }
-        if (key === 'format') s.preferredFormat = field.value;
         s[key] = field.type === 'number' ? Number(field.value) : field.value;
         if (step >= 4 && s.previewEnabled) $('wb-preview-data').innerHTML = draftPreview(s);
         s.updated = 'Alex Morgan';
@@ -505,19 +574,25 @@
       if ($('wb-rule-current')) $('wb-rule-current').textContent = ruleText(s.threshold);
       if ($('wb-boundary')) $('wb-boundary').innerHTML = boundary(s.threshold);
     };
-    if ($('wb-threshold'))
-      $('wb-threshold').oninput = (e) => {
-        if (canEdit() && e.target.value !== '' && Number(e.target.value) >= 0) {
-          s.threshold = Number(e.target.value);
-          refreshRule();
-        }
-      };
-    if ($('wb-discount'))
-      $('wb-discount').onchange = (e) => {
-        s.threshold = e.target.value === 'Every order' ? null : Number($('wb-threshold').value);
-        $('wb-threshold').disabled = s.threshold === null;
+    const minimum = $('wb-threshold');
+    if (minimum && !isRead) {
+      const updateMinimum = () => {
+        if (!canEdit() || minimum.disabled || s.threshold === null) return;
+        if (minimum.value === '' || !minimum.checkValidity()) return;
+        s.threshold = minimum.valueAsNumber;
         refreshRule();
       };
+      minimum.oninput = minimum.onchange = updateMinimum;
+      $('wb-discount').onchange = (e) => {
+        if (!canEdit()) return;
+        if (s.threshold !== null) s.lastMinimum = s.threshold;
+        s.threshold = e.target.value === 'Every order' ? null : (s.lastMinimum ?? 100);
+        minimum.disabled = s.threshold === null;
+        minimum.value = s.lastMinimum ?? 100;
+        clearWbFieldError(minimum);
+        refreshRule();
+      };
+    }
     if (!isRead && step >= 4) {
       const updatePreview = () => { $('wb-preview-data').innerHTML = s.previewEnabled ? draftPreview(s) : ''; };
       updatePreview();
@@ -586,25 +661,32 @@
     );
   }
   function review() {
-    const s = store(),
-      editable = canEdit() && s.draft && !s.reviewVersion,
-      version = s.reviewVersion || s.ready + (s.draft ? 1 : 0);
+    const s = store();
+    const editable = canEdit() && s.draft && !s.reviewVersion;
+    const version = s.reviewVersion || s.ready + (editable ? 1 : 0);
+    const settings = editable ? revision(s) : s.versions[version];
+    if (!settings || s.deletedConfig) {
+      render('Configuration unavailable', btn('Return to configurations', 'configs'));
+      return;
+    }
     render(
       'Review configuration',
       grid(
         panel(
-          `${esc(s.name)} · v${version}`,
+          `${esc(settings.name)} · v${version}`,
           `<p>${editable ? 'Review the exact saved Draft before approval. Approved Ready versions are immutable.' : 'Saved version · Ready'}</p>${table(
             ['Scope', 'Definition'],
             [
               ['Structure', 'Customers, Orders, Items'],
-              ['Relationships', esc(s.cardinality || 'One to many')],
-              ['Distribution', esc(s.distribution || 'Right skewed')],
-              ['Scenario', esc(s.behavior || 'Baseline')],
-              ['Orders', s.count.toLocaleString()],
-              ['Rule', esc(ruleText(editable ? s.threshold : s.thresholds[version]))],
-              ['Calibration', s.profile ? 'Approved profile' : 'Schema only'],
-              ['Contributor', esc(s.updated)],
+              ['Relationships', esc(settings.cardinality || 'One to many')],
+              ['Distribution', esc(settings.distribution || 'Right skewed')],
+              ['Scenario', esc(settings.behavior || 'Baseline')],
+              ['Orders', settings.count.toLocaleString()],
+              ['Preferred format', esc(settings.format)],
+              ['Seed', String(settings.seed)],
+              ['Rule', esc(ruleText(settings.threshold))],
+              ['Calibration', settings.profile ? 'Approved profile' : 'Schema only'],
+              ['Contributor', esc(settings.updated)],
             ],
           )}${editable && s.previewEnabled ? draftPreview(s) : ''}${editable ? `<label class="wb-check"><input id="wb-confirm-version" type="checkbox"> I approve this exact saved configuration version.</label>${action('wb-approve', 'Approve configuration', 'primary', false)}` : btn('View versions', 'versions')}`,
         ),
@@ -619,6 +701,7 @@
     on(
       'wb-approve',
       guard(() => {
+        if (!editable || !$('wb-confirm-version').checked || s.archived || !s.draft || s.ready + 1 !== version) return;
         if (scenario === 'stale-approval') {
           toast('Saved revision changed. Review the new version.');
           go('editor-3');
@@ -626,7 +709,7 @@
         }
         s.reviewVersion = null;
         s.ready++;
-        s.thresholds[s.ready] = s.threshold;
+        s.versions[version] = settings;
         s.draft = false;
         s.updated = 'Alex Morgan';
         toast('Configuration is Ready');
@@ -636,16 +719,18 @@
   }
   function runReview() {
     const s = store();
+    const version = s.reviewVersion || (s.draft ? null : s.ready);
+    const saved = s.versions[version];
+    const settings = saved || s;
     const blocked =
       !canEdit() ||
       ['no-entitlement', 'credits-blocked', 'storage-blocked', 'preflight-blocked'].includes(scenario) ||
-      s.archived ||
-      s.draft;
+      s.archived || s.deletedConfig || !saved;
     const why = !canEdit()
       ? 'Edit access required.'
       : s.archived
         ? 'Archived version must be restored.'
-        : s.draft
+        : !saved || s.deletedConfig
           ? 'Approve the configuration version first.'
           : scenario === 'preflight-blocked'
             ? 'Preflight check failed. Return to versions and review the request.'
@@ -658,15 +743,15 @@
       'Review generation request',
       grid(
         panel(
-          `${esc(s.name)} · Ready v${s.ready}`,
+          `${esc(settings.name)} · ${saved ? 'Ready v' + version : 'Draft v' + (s.ready + 1)}`,
           `${table(
             ['Requested', 'Resolved', 'Rows'],
             [
               ['Customers', 'Included', '10,000'],
-              ['Orders', 'Included', s.count.toLocaleString()],
+              ['Orders', 'Included', settings.count.toLocaleString()],
               ['Items', 'Included', '60,000'],
             ],
-          )}<label>Output format<select id="wb-run-format" ${blocked ? 'disabled' : ''}><option>CSV · SQL</option><option>CSV</option><option>SQL</option><option>JSON</option><option>Excel</option></select></label><label>Seed<input id="wb-run-seed" type="number" value="${s.seed}" ${blocked ? 'disabled' : ''}></label><p>All requested formats include the same accepted rows in one ZIP.</p><div class="notice">${blocked ? esc(why) : 'Preflight passed · workspace, version, dependencies, generation entitlement, illustrative credits and storage checked.'}</div><label class="wb-check"><input id="wb-run-approve" type="checkbox" ${blocked ? 'disabled' : ''}> I approve this resolved request and its scope.</label>${action('wb-start-run', 'Generate Data', blocked ? '' : 'primary', false)}`,
+          )}<p>${esc(ruleText(settings.threshold))} · ${esc(settings.distribution || 'Right skewed')} · ${esc(settings.behavior || 'Baseline')}</p><label>Output format<select id="wb-run-format" ${blocked ? 'disabled' : ''}><option>CSV · SQL</option><option>CSV</option><option>SQL</option><option>JSON</option><option>Excel</option></select></label><label>Seed<input id="wb-run-seed" type="number" value="${settings.seed}" ${blocked ? 'disabled' : ''}></label><p>All requested formats include the same accepted rows in one ZIP.</p><div class="notice">${blocked ? esc(why) : 'Preflight passed · workspace, version, dependencies, generation entitlement, illustrative credits and storage checked.'}</div><label class="wb-check"><input id="wb-run-approve" type="checkbox" ${blocked ? 'disabled' : ''}> I approve this resolved request and its scope.</label>${action('wb-start-run', 'Generate Data', blocked ? '' : 'primary', false)}`,
         ),
         panel(
           'Scope and eligibility',
@@ -674,10 +759,10 @@
         ),
       ),
     );
-    if (s.preferredFormat) $('wb-run-format').value = s.preferredFormat;
+    $('wb-run-format').value = settings.format;
     // Any change to the resolved request requires renewed approval.
     for (const id of ['wb-run-format', 'wb-run-seed']) {
-      $(id).oninput = () => {
+      $(id).oninput = $(id).onchange = () => {
         $('wb-run-approve').checked = false;
         $('wb-start-run').disabled = true;
       };
@@ -687,25 +772,39 @@
     on(
       'wb-start-run',
       guard(() => {
-        if (blocked || !$('wb-run-approve').checked || state.runActive) return;
+        if (blocked || !$('wb-run-approve').checked || state.runActive || s.archived ||
+            s.deletedConfig || s.versions[version] !== saved) return;
         // A new generation always needs a distinct identity. The first run of a
         // fresh store keeps its initial number; every subsequent run increments.
         if (s.request || s.completedRun || s.terminatedRun) s.runNumber++;
-        s.request = { version: s.ready, rows: s.count + 70000, threshold: s.thresholds[s.ready] };
+        s.request = Object.freeze({
+          ...saved, version, rows: saved.count + 70000,
+          seed: Number($('wb-run-seed').value), format: $('wb-run-format').value,
+        });
          s.phase = 'Queued';
          s.checked = false;
          s.terminatedRun = null;
          s.terminatedStatus = null;
          s.completedRun = null;
          s.completedStatus = null;
-         s.runFormat = $('wb-run-format').value;
-        s.seed = Number($('wb-run-seed').value);
         state.runActive = true;
         state.runSite = state.activeSite;
         state.runStatus = 'Queued';
         go('run-progress');
       }),
     );
+  }
+  function retainResult(s) {
+    const id = 'DS-' + s.runNumber;
+    s.selectedDataset = id;
+    if (s.rows.some((row) => row.id === id)) return;
+    const request = s.request || s.versions[s.ready];
+    if (!request) return;
+    s.rows.push({
+      ...request, id, event: 'GEN-' + s.runNumber,
+      version: request.version ?? s.ready, rows: request.rows ?? request.count + 70000,
+      author: 'Alex Morgan', formats: request.format,
+    });
   }
   function progress() {
     const s = store();
@@ -745,7 +844,7 @@
       'Generation progress',
       grid(
         panel(
-          `GEN-${s.runNumber} · ${esc(s.name)} v${s.request?.version ?? s.ready}`,
+          `GEN-${s.runNumber} · ${esc(s.request?.name ?? s.name)} v${s.request?.version ?? s.ready}`,
           `<div class="between"><strong>${esc(status)}</strong>${tag(terminal.includes(status) ? 'Attention needed' : 'In progress')}</div><div class="wb-progress" role="progressbar" aria-label="Generation progress" ${status === 'Status unknown' ? '' : `aria-valuenow="${finished ? 100 : 62}" aria-valuemin="0" aria-valuemax="100"`}><span style="width:${finished ? '100%' : status === 'Queued' ? '10%' : '62%'}"></span></div>${table(
             ['Table', 'Progress'],
             [
@@ -814,21 +913,7 @@
             s.checked = true;
             state.runActive = false;
             state.runStatus = 'Complete';
-            const datasetId = 'DS-' + s.runNumber;
-            if (!s.rows.some((r) => r.id === datasetId)) {
-              s.selectedDataset = datasetId;
-              s.rows.push({
-                id: datasetId,
-                event: 'GEN-' + s.runNumber,
-                version: s.request?.version ?? s.ready,
-                rows: s.request?.rows ?? s.count + 70000,
-                threshold: s.request ? s.request.threshold : s.thresholds[s.ready],
-                author: 'Alex Morgan',
-                formats: s.runFormat || 'CSV · SQL',
-              });
-            } else {
-              s.selectedDataset = datasetId;
-            }
+            retainResult(s);
             s.completedRun = s.runNumber;
             s.completedStatus = 'Completed';
             s.terminatedRun = s.runNumber;
@@ -939,7 +1024,7 @@
       page === 'results' ? 'Generation results' : 'Dataset details',
       grid(
         panel(
-          `${esc(record.id)} · ${esc(s.name)} v${record.version}`,
+          `${esc(record.id)} · ${esc(record.name || s.versions[record.version]?.name || s.name)} v${record.version}`,
           `<div class="row">${tag(integrity ? 'Integrity check failed' : 'Accepted complete ZIP')}${tag('Organization owned')}</div>${table(
             ['Property', 'Value'],
             [
@@ -950,12 +1035,13 @@
                 'Rule',
                 esc(
                   ruleText(
-                    Object.hasOwn(record, 'threshold') ? record.threshold : s.thresholds[record.version],
+                    Object.hasOwn(record, 'threshold') ? record.threshold : s.versions[record.version]?.threshold,
                   ),
                 ),
               ],
               ['Rows', (record.rows ?? 100000).toLocaleString()],
               ['Formats', esc(record.formats)],
+              ['Seed', String(record.seed ?? s.versions[record.version]?.seed ?? 42)],
               ['Manifest', 'Customers · Orders · Items'],
             ],
           )}<div class="notice">${integrity ? 'Integrity failed. Download and preview unavailable. Review the source configuration or remove this dataset.' : !canDownload() ? 'Current download entitlement unavailable.' : 'Check-All passed · Package verified · All requested formats contain the same rows.'}</div><div class="actions">${action('wb-download', 'Download ZIP', entitlement ? 'primary' : '', entitlement)}${action('wb-preview-rows', 'Preview rows', '', entitlement)}${action('wb-delete-dataset', 'Delete dataset', 'danger', canEdit())}</div><div id="wb-preview-result"></div>`,
@@ -986,7 +1072,7 @@
                 (() => {
                   const threshold = Object.hasOwn(record, 'threshold')
                     ? record.threshold
-                    : s.thresholds[record.version];
+                    : s.versions[record.version]?.threshold;
                   const base = threshold ?? 100;
                   const subtotal = i === 0 ? base - 0.01 : i === 1 ? base : i === 2 ? base + 0.01 : 120 + i;
                   return [
@@ -1027,7 +1113,7 @@
     items.sort((a, b) => b.event.localeCompare(a.event, 'en', { numeric: true }));
     const rows = items.map((r, i) => [
       action(`wb-row-${i}`, isHistory ? r.event : r.id),
-      `${esc(s.name)} · v${r.version}`,
+      `${esc(r.name || s.versions[r.version]?.name || s.name)} · v${r.version}`,
       esc(r.author),
       isHistory ? tag(s.deleted.includes(r) ? 'Dataset Deleted' : 'Complete') : esc(r.formats),
       isHistory ? action(`wb-del-${i}`, 'Delete history', 'danger', canEdit()) : tag('Available'),
@@ -1154,18 +1240,18 @@
       event: `GEN-C${destinationId.slice(-3)}-${serial}-${index + 1}`,
       sourceDataset: row.id,
       sourceEvent: row.event,
-      threshold: source.thresholds[v],
+      threshold: source.versions[v].threshold,
     }));
     destination.rows.push(...copied);
     copied.forEach((row, index) => {
       if (source.removedEvents.includes(originals[index].event)) destination.removedEvents.push(row.event);
     });
     destination.snapshots.push({
-      name: source.name,
+      name: source.versions[v].name,
       version: v,
       author: source.author,
-      threshold: source.thresholds[v],
-      fields: [...source.fields],
+      threshold: source.versions[v].threshold,
+      fields: [...source.versions[v].fields],
       datasets: copied.map((row) => row.id),
     });
     if (copied.length) destination.selectedDataset = copied[0].id;
@@ -1178,7 +1264,7 @@
       name,
       sourceVersion: Number(version),
       author: 'Alex Morgan',
-      threshold: snapshot?.threshold ?? 100,
+      threshold: snapshot ? snapshot.threshold : 100,
       fields: [...(snapshot?.fields ?? destination.fields)],
       datasets: [],
       history: [],
@@ -1395,19 +1481,7 @@
     if (status === 'Completed') {
       s.phase = 'Check-All passed';
       s.checked = false;
-      const datasetId = 'DS-' + run;
-      if (s.request && s.completedRun !== run && !s.rows.some((r) => r.id === datasetId)) {
-        s.selectedDataset = datasetId;
-        s.rows.push({
-          id: datasetId,
-          event: 'GEN-' + run,
-          version: s.request.version ?? s.ready,
-          rows: s.request.rows ?? s.count + 70000,
-          threshold: s.request.threshold ?? s.thresholds[s.ready],
-          author: 'Alex Morgan',
-          formats: s.runFormat || 'CSV · SQL',
-        });
-      }
+      if (s.request) retainResult(s);
       s.completedRun = run;
       s.completedStatus = 'Completed';
     } else {
