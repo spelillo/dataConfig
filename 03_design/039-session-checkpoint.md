@@ -2,7 +2,7 @@
 
 Session 039 (A.5 — Refactoring UI) Parts 1–4 are COMPLETE at source level. Session 039 remains open — awaiting formal CEO closure. Session 040 / V9 not started.
 
-Current origin/main HEAD: c360a33ca39f4541a5e88b583aa69208e2fd1942 (Part 3 commit). Part 4 changes (validator coverage, claim narrowing, V9 register, handoff, closeout) staged and ready to commit.
+Current origin/main HEAD: 259335d59fe8c3ae372401cc02ecba034bb240b4 (Part 4 commit).
 
 ## Session 039 Part 1 — A.5 individual prototype P-I.8 (complete, source level)
 - P-I.8 derived from P-I.7; retains 94 registered state examples / 9 groups / 41 routes unchanged.
@@ -44,4 +44,4 @@ Current origin/main HEAD: c360a33ca39f4541a5e88b583aa69208e2fd1942 (Part 3 commi
 - Do NOT create P-I.9 or P-O.9. Do NOT begin Stage 04.
 
 ## Commit
-Part 1–4 changes committed and pushed to origin/main at c360a33. Part 4 deliverables staged and ready to commit: 039-v9-deferred-register.md, 039-v9-handoff.md, 039-session-closeout.md, validation/039-part4-results.md, plus validator and reconciliation updates.
+Part 1–4 changes committed and pushed to origin/main at 259335d.

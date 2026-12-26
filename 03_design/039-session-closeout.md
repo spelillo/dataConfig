@@ -9,7 +9,7 @@
 **SESSION STATUS:** Open — awaiting formal CEO closure; Session 040 not started  
 **REPOSITORY:** https://github.com/spelillo/dataConfig  
 **BRANCH:** main  
-**FINAL COMMIT:** c360a33ca39f4541a5e88b583aa69208e2fd1942 (verified on origin/main)
+**FINAL COMMIT:** 259335d59fe8c3ae372401cc02ecba034bb240b4 (verified on origin/main)
 
 ## 1. Session objective
 
@@ -20,11 +20,11 @@ Apply Task A.5 (Refactoring UI) from `03_design/wireframes/wireframeReview.md` u
 - **P-I.8:** Derived from P-I.7; retains 94 registered state examples / 9 groups / 41 routes unchanged. Replaced the 12-line unused-variable A.5 baseline with a complete applied Refactoring UI foundation. All 8 Quick Diagnostic rows corrected (F1–F8).
 - **P-O.8:** Derived from P-O.7; retains 148 registered state examples / 11 groups / 64 routes unchanged. P-O.7 had NO A.5 foundation; P-O.8 adds complete applied foundation. All 8 Quick Diagnostic rows corrected (O1–O8).
 - **Combined:** 242 registered state examples across both prototypes.
-- **Common V8 visual baseline:** Identical spacing/type/color/shadow/radius/component scales for shared components in both prototypes; brand reconciled to approved navy #162456 (P-278); contrast fixed to WCAG AA levels; focus ring unified; invalid calc fixed; accessibility regression (.help037 h1:focus{outline:none}) corrected.
+- **Common V8 visual baseline:** Shared spacing/type/color/shadow/radius/component scales for shared components in both prototypes; brand reconciled to approved navy #162456 (P-278); contrast values set to WCAG AA targets in source (rendered verification deferred to V9-19); focus ring unified; invalid calc fixed; accessibility regression (.help037 h1:focus{outline:none}) corrected in source.
 - **Validation:** P-I.8 validator 29/29 passed; P-O.8 validator 25/25 passed. Historical assets unchanged vs pinned baseline 287951c.
 - **R1–R4 (Part 3):** All resolved.
 - **R5–R7 (Part 4):** All resolved (validator coverage extended; overstated claims narrowed; notification finding documented as V9-25).
-- **V9 deferred register:** Consolidated as V9-01 through V9-27 plus open CEO decisions U1, U2, U3/P-277.
+- **V9 deferred register:** Consolidated as V9-01 through V9-31 plus open CEO decisions U1, U2, U3/P-277.
 - **Session 040 handoff:** Created at `03_design/039-v9-handoff.md`.
 
 ## 3. Methodology and skill application
@@ -93,7 +93,7 @@ Apply Task A.5 (Refactoring UI) from `03_design/wireframes/wireframeReview.md` u
 | U2 | Production copy | Prototype-only disclaimers retained; production pass deferred | CEO / Product |
 | U3 / P-277 | Notification placement | Notification entry placement remains open; rendered internal note removed (A.4 J7 preserved) | CEO / Product |
 
-### V9 deferred findings (V9-01 through V9-27)
+### V9 deferred findings (V9-01 through V9-31)
 
 Consolidated in `03_design/039-v9-deferred-register.md`. Key items:
 - V9-01: Browser rendering + accessibility-tree for all 242 states
@@ -125,6 +125,10 @@ Consolidated in `03_design/039-v9-deferred-register.md`. Key items:
 
 ## 8. P-I.8 and P-O.8 deliverables
 
+## 8. P-I.8 and P-O.8 deliverables
+
+### Files changed across all Session 039 parts (Parts 1–3)
+
 | File | Status | Description |
 |---|---|---|
 | `P-I.8.html` | Modified | A.5 foundation + version labels + R4 corrections |
@@ -140,15 +144,26 @@ Consolidated in `03_design/039-v9-deferred-register.md`. Key items:
 | `039-part2-implementation-report.md` | New | P-O.8 Part 2 report |
 | `039-part3-reconciliation.md` | New | Cross-prototype reconciliation + V8 baseline |
 | `039-part3-implementation-report.md` | New | Part 3 report |
-| `039-v9-deferred-register.md` | New | Consolidated V9-01 through V9-27 |
-| `039-v9-handoff.md` | New | Session 040 / V9 handoff |
 | `validate-039.js` | Modified | R1/R2/R4/R5 fixes; P-I.8 validator |
 | `validate-039-part2.js` | Modified | R1/R2/R4/R5 fixes; P-O.8 validator |
 | `039-results.md` | Existing | Part 1 validation results |
 | `039-part2-results.md` | Existing | Part 2 validation results |
-| `039-part3-results.md` | New | Part 3 validation results |
-| `039-part4-results.md` | New | Part 4 validation results |
 | `039-session-checkpoint.md` | Updated | Session 039 checkpoint |
+
+### Files changed in Session 039 Part 4 (commit 259335d)
+
+| File | Status | Description |
+|---|---|---|
+| `039-part3-reconciliation.md` | Modified | R6: narrowed overstated visual consistency claims |
+| `039-session-checkpoint.md` | Updated | Part 4 completion reference |
+| `039-session-closeout.md` | New | Formal Session 039 closeout record |
+| `039-v9-deferred-register.md` | New | Consolidated V9-01 through V9-31 |
+| `039-v9-handoff.md` | New | Session 040 / V9 handoff |
+| `validate-039.js` | Modified | R5: validator coverage extended to JS modules |
+| `validate-039-part2.js` | Modified | R5: validator coverage extended to JS modules |
+| `039-part4-results.md` | New | Part 4 validation results |
+
+Prototype source files (`P-I.8.html`, `P-I.8-account.js`, `P-I.8-help.js`, `P-O.8.html`, `P-O.8-workbench.js`) were NOT modified in Part 4 — they were changed in Parts 1–3 only.
 
 ## 9. Common V8 visual baseline
 
@@ -168,7 +183,7 @@ All protected historical assets unchanged vs pinned baseline commit `287951c` (g
 
 ## 11. Remaining risks and limitations
 
-- **No rendered/browser acceptance:** V9-01 through V9-27 open; source-level verdict is not final acceptance
+- **No rendered/browser acceptance:** V9-01 through V9-31 open; source-level verdict is not final acceptance
 - **Independent QA not performed:** required before CEO acceptance; no subagent/executive review used (direct CoS execution only)
 - **Computed contrast/typography:** source values only; rendered measurement deferred to V9 (V9-19)
 - **Accessibility-tree inspection:** deferred to V9 (V9-20)
@@ -183,7 +198,7 @@ All protected historical assets unchanged vs pinned baseline commit `287951c` (g
 
 ## 12. V9 deferred register references
 
-- Full register: `03_design/039-v9-deferred-register.md` (V9-01 through V9-27)
+- Full register: `03_design/039-v9-deferred-register.md` (V9-01 through V9-31)
 - Open CEO decisions: U1 (steps-to-value), U2 (production copy), U3/P-277 (notification placement)
 - Session 040 handoff: `03_design/039-v9-handoff.md`
 
@@ -193,7 +208,7 @@ Session 040 (V9) objective: independently assess, test, reconcile and improve th
 
 ## 14. What future sessions need to know
 
-1. V8 baseline is at commit `c360a33` on `origin/main` — verified remote match.
+1. V8 baseline is at commit `259335d` on `origin/main` — verified remote match.
 2. Both validators pass (29/29 P-I.8, 25/25 P-O.8) but are source-level only.
 3. Historical assets unchanged vs pinned baseline `287951c`.
 4. V9 deferred register has 27 items plus 3 open CEO decisions (U1, U2, U3/P-277).

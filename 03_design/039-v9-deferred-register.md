@@ -7,7 +7,7 @@
 **REGISTER STATUS:** Open — all items deferred to V9; none implemented or verified in this session.  
 **REPOSITORY:** https://github.com/spelillo/dataConfig  
 **BRANCH:** main  
-**V8 BASELINE COMMIT:** c360a33ca39f4541a5e88b583aa69208e2fd1942 (Session 039 Part 3)
+**V8 BASELINE COMMIT:** 259335d59fe8c3ae372401cc02ecba034bb240b4 (Session 039 Part 4)
 
 ## Purpose
 
@@ -18,7 +18,7 @@ This register consolidates every item explicitly deferred to V9 from Sessions 03
 - **P-I.8:** 94 registered state examples, 9 groups, 41 routes (individual account prototype)
 - **P-O.8:** 148 registered state examples, 11 groups, 64 routes (organization Sites/Workbench prototype)
 - **Combined:** 242 registered state examples across both prototypes
-- Source-level A.5 implementation complete (Session 039 Parts 1–3): 28/28 (P-I.8) + 24/24 (P-O.8) validator checks passed
+- Source-level A.5 implementation complete (Session 039 Parts 1–4): 29/29 (P-I.8) + 25/25 (P-O.8) validator checks passed
 - Historical assets unchanged vs pinned baseline commit 287951c
 
 ## Deferred items
@@ -52,6 +52,10 @@ This register consolidates every item explicitly deferred to V9 from Sessions 03
 | V9-25 | 039 | A.5 | P-I.8 notifications-revoked | Notification access-sensitive behavior (R7) | 2 | Deferred | P-I.8 notifications are account-level (no siteId); P-O.8 has scopedHidden for Site-scoped notifications; P-277 placement open | Verify P-I.8 notifications-revoked removal behavior; verify P-O.8 scopedHidden notice; confirm P-277 placement decision | Notification access-sensitive behavior verified; P-277 decision recorded | CEO decision (P-277) | Product |
 | V9-26 | 039 | A.5 | P-I.8 / P-O.8 | Independent QA review of A.5 source corrections | 2 | Deferred | Requires independent reviewer | Independent QA reviewer inspects A.5 source corrections against audit findings | QA review completed; all severity-3+ findings resolved or deferred with sign-off | V9-01 through V9-25 | Independent QA |
 | V9-27 | 039 | A.5 | Consolidated V8 prototypes | CEO acceptance of V8 prototypes | 3 | Deferred | Requires CEO review | Present V8 source implementation and V9 evidence to CEO | CEO accepts or returns with findings; acceptance recorded | V9-01 through V9-26 | CEO |
+| V9-28 | 035 | A.1 | P-I.4 / P-O.4 | Hillclimb scoring — score every frozen row with evidence, capture baseline and kept-round snapshots, rank failures and apply one root-cause move per round if needed | 2 | Deferred | Requires browser rendering and scored rounds; not performed in Session 035 | Score every frozen row per Session 035 validation debt checklist; record score, stop reason, open rows and actual CEO judgment | All rows scored with evidence; baseline and kept-round snapshots captured; CEO judgment recorded | V9-01 | Independent QA |
+| V9-29 | 035 | A.1 | P-I.4 / P-O.4 | Reconcile historical scores — individual stated 8.9 vs gains 9.0; organization 8.7 vs gains 8.9 | 1 | Deferred | Requires source review of historical score arithmetic | Reconcile historical scores; preserve history; do not treat arithmetic as independent rating | Historical scores reconciled; discrepancies documented; no retroactive invention of evidence | V9-28 | Independent QA |
+| V9-30 | 036 | A.2 | P-I.5 / P-O.5 | Incomplete individual heuristic documentation for certain screens, Workbench steps and edge states | 2 | Deferred | Requires source review of heuristic documentation against Session 036 closeout exceptions | Complete heuristic documentation for remaining screens, Workbench steps and edge states; reconcile with final corrections | All heuristic documentation complete; no incomplete screen or edge state documentation | V9-01 | Independent QA |
+| V9-31 | 036 | A.2 | P-I.5 / P-O.5 | Historical audit statements requiring reconciliation with final corrections | 1 | Deferred | Requires source review of historical audit statements | Reconcile historical audit statements with final A.2 corrections | Historical audit statements reconciled; discrepancies documented | V9-30 | Independent QA |
 
 ## Open CEO decisions (preserved, not resolved)
 
@@ -68,8 +72,8 @@ Final acceptance applies to the consolidated V9 prototypes incorporating all fiv
 - **Open:** not addressed in this session; candidate for V9.
 - **Deferred to V9:** explicitly carried forward; not represented as complete.
 - **No browser verdict:** source-level/jsdom-only evidence; not a substitute for rendered testing.
-- **Source-level pass is not acceptance:** validator checks (28/28 P-I.8, 24/24 P-O.8) verify source structure only, not rendered quality.
+- **Source-level pass is not acceptance:** validator checks (29/29 P-I.8, 25/25 P-O.8) verify source structure only, not rendered quality.
 
 ## Next action (V9 / Session 040)
 
-Work through V9-01 through V9-27 only after A.4 (V7, Session 038) and A.5 (V8, Session 039) are complete, obtaining browser/rendered evidence and independent QA review before CEO acceptance. Final acceptance applies to the consolidated V9 prototypes incorporating all five design skills (A.1–A.5). Do not treat source-level passes as acceptance. Session 039 remains open until CEO grants formal closure.
+Work through V9-01 through V9-31 only after A.4 (V7, Session 038) and A.5 (V8, Session 039) are complete, obtaining browser/rendered evidence and independent QA review before CEO acceptance. Final acceptance applies to the consolidated V9 prototypes incorporating all five design skills (A.1–A.5). Do not treat source-level passes as acceptance. Session 039 remains open until CEO grants formal closure.

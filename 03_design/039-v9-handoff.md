@@ -7,7 +7,7 @@
 **DATE:** 2026-12-26  
 **REPOSITORY:** https://github.com/spelillo/dataConfig  
 **BRANCH:** main  
-**V8 BASELINE COMMIT:** c360a33ca39f4541a5e88b583aa69208e2fd1942  
+**V8 BASELINE COMMIT:** 259335d59fe8c3ae372401cc02ecba034bb240b4  
 
 ## 1. Objective
 
@@ -114,7 +114,7 @@ Each of the five design skills (A.1–A.5) is assessed independently against its
 | A.2 UX Heuristics | 036 | V5 | Source corrections | Deferred to V9 |
 | A.3 Design of Everyday Things | 037 | V6 | Source complete | Deferred to V9 |
 | A.4 Steve Jobs Design Review | 038 | V7 | Source corrections | Deferred to V9 |
-| A.5 Refactoring UI | 039 | V8 | Source complete (28/28 + 24/24) | Deferred to V9 |
+| A.5 Refactoring UI | 039 | V8 | Source complete (29/29 + 25/25) | Deferred to V9 |
 
 Final acceptance applies to the consolidated V9 prototypes incorporating all five skills, not V8 alone.
 
@@ -160,21 +160,23 @@ Final CEO acceptance is NOT pre-granted. Session 040 does not establish final de
 
 ## 13. Sessioned execution plan (~70,000 tokens per session)
 
-**Session 040 (V9 Phase 1 — Independent assessment):**
+## 13. Sessioned execution plan (~70,000 tokens per part within Session 040)
+
+**Session 040 Part A (V9 Phase 1 — Independent assessment):**
 - Browser rendering + accessibility-tree verification for all 242 states (V9-01)
 - Computed contrast and typography verification (V9-19)
 - Accessibility-tree inspection (V9-20)
 - Keyboard-only traversal (V9-05)
 - Screenshot evidence (V9-03)
 
-**Session 041 (V9 Phase 2 — Regression and workflow):**
+**Session 040 Part B (V9 Phase 2 — Regression and workflow):**
 - Comprehensive regression testing (V9-04)
 - Clipboard behavior (V9-06)
 - Cross-prototype workflow navigation (V9-07)
 - Outcome confirmations (V9-08, V9-09, V9-10, V9-11, V9-12)
 - Profile discard/dirty lifecycle (V9-13)
 
-**Session 042 (V9 Phase 3 — Usability and acceptance):**
+**Session 040 Part C (V9 Phase 3 — Usability and acceptance):**
 - Formal usability scoring (V9-02)
 - Independent QA reviews (V9-15, V9-26)
 - Responsive/target-device testing (V9-21)
@@ -182,7 +184,7 @@ Final CEO acceptance is NOT pre-granted. Session 040 does not establish final de
 - Exceptional states (V9-23)
 - Organization/Site permissions (V9-24)
 
-**Session 043 (V9 Phase 4 — CEO acceptance):**
+**Session 040 Part D (V9 Phase 4 — CEO acceptance):**
 - Notification placement decision (V9-17, U3/P-277)
 - Steps-to-value decision (U1)
 - Production copy decision (U2)

@@ -883,6 +883,12 @@
       "children": [
         {
           "type": "file",
+          "name": "036-session-closeout.md",
+          "path": "03_design/036-session-closeout.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/036-session-closeout.md"
+        },
+        {
+          "type": "file",
           "name": "037-cos-report.md",
           "path": "03_design/037-cos-report.md",
           "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/037-cos-report.md"
@@ -898,6 +904,72 @@
           "name": "037-session-closeout.md",
           "path": "03_design/037-session-closeout.md",
           "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/037-session-closeout.md"
+        },
+        {
+          "type": "file",
+          "name": "039-part1-a5-audit.md",
+          "path": "03_design/039-part1-a5-audit.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/039-part1-a5-audit.md"
+        },
+        {
+          "type": "file",
+          "name": "039-part1-implementation-report.md",
+          "path": "03_design/039-part1-implementation-report.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/039-part1-implementation-report.md"
+        },
+        {
+          "type": "file",
+          "name": "039-part2-a5-audit.md",
+          "path": "03_design/039-part2-a5-audit.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/039-part2-a5-audit.md"
+        },
+        {
+          "type": "file",
+          "name": "039-part2-implementation-report.md",
+          "path": "03_design/039-part2-implementation-report.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/039-part2-implementation-report.md"
+        },
+        {
+          "type": "file",
+          "name": "039-part3-reconciliation.md",
+          "path": "03_design/039-part3-reconciliation.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/039-part3-reconciliation.md"
+        },
+        {
+          "type": "file",
+          "name": "039-part3-implementation-report.md",
+          "path": "03_design/039-part3-implementation-report.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/039-part3-implementation-report.md"
+        },
+        {
+          "type": "file",
+          "name": "039-part4-results.md",
+          "path": "03_design/validation/039-part4-results.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/validation/039-part4-results.md"
+        },
+        {
+          "type": "file",
+          "name": "039-session-checkpoint.md",
+          "path": "03_design/039-session-checkpoint.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/039-session-checkpoint.md"
+        },
+        {
+          "type": "file",
+          "name": "039-session-closeout.md",
+          "path": "03_design/039-session-closeout.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/039-session-closeout.md"
+        },
+        {
+          "type": "file",
+          "name": "039-v9-deferred-register.md",
+          "path": "03_design/039-v9-deferred-register.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/039-v9-deferred-register.md"
+        },
+        {
+          "type": "file",
+          "name": "039-v9-handoff.md",
+          "path": "03_design/039-v9-handoff.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/039-v9-handoff.md"
         },
         {
           "type": "folder",
@@ -940,6 +1012,48 @@
               "name": "CONTEXT.md",
               "path": "03_design/prototypes/CONTEXT.md",
               "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/prototypes/CONTEXT.md"
+            },
+            {
+              "type": "file",
+              "name": "P-I.8.html",
+              "path": "03_design/prototypes/P-I.8.html",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/prototypes/P-I.8.html"
+            },
+            {
+              "type": "file",
+              "name": "P-I.8.md",
+              "path": "03_design/prototypes/P-I.8.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/prototypes/P-I.8.md"
+            },
+            {
+              "type": "file",
+              "name": "P-I.8-account.js",
+              "path": "03_design/prototypes/P-I.8-account.js",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/prototypes/P-I.8-account.js"
+            },
+            {
+              "type": "file",
+              "name": "P-I.8-help.js",
+              "path": "03_design/prototypes/P-I.8-help.js",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/prototypes/P-I.8-help.js"
+            },
+            {
+              "type": "file",
+              "name": "P-O.8.html",
+              "path": "03_design/prototypes/P-O.8.html",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/prototypes/P-O.8.html"
+            },
+            {
+              "type": "file",
+              "name": "P-O.8.md",
+              "path": "03_design/prototypes/P-O.8.md",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/prototypes/P-O.8.md"
+            },
+            {
+              "type": "file",
+              "name": "P-O.8-workbench.js",
+              "path": "03_design/prototypes/P-O.8-workbench.js",
+              "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/prototypes/P-O.8-workbench.js"
             }
           ]
         },
