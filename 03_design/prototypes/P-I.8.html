@@ -44,14 +44,14 @@
   /* Color: tinted grays, darkest is ink not black; brand accent added last */
   --ink: #111827;
   --ink-600: #4b5563;
-  --ink-400: #9ca3af;
+  --ink-400: #6b7280;
   --line: #e5e7eb;
   --line-strong: #d1d5db;
   --surface: #ffffff;
   --surface-muted: #f9fafb;
-  --brand: #2563eb;
-  --brand-bg: #eff6ff;
-  --brand-border: #bfdbfe;
+  --brand: #162456;
+  --brand-bg: #e8eef7;
+  --brand-border: #c7d2ea;
   --success: #15803d;
   --success-bg: #f0fdf4;
   --success-border: #bbf7d0;
@@ -106,6 +106,10 @@ p{color:var(--ink-600);line-height:var(--lh-relaxed);margin:0 0 var(--s-4) 0}
 .mt-12{margin-top:var(--s-12)}.mb-12{margin-bottom:var(--s-12)}
 
 /* ---------- Surfaces, borders, depth ---------- */
+/* Layout spacing uses the scale (4/8/16/24/32/48/64). Component-internal
+   padding (notice, button, input, badge, dialog) is a justified exception
+   kept at WF-035/Cal.com component proportions rather than forced onto the
+   scale; these are visual-dense components where scale steps are too coarse. */
 .panel,.card{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-sm);min-width:0}
 .surface-muted{background:var(--surface-muted)}
 .shadow-sm{box-shadow:var(--shadow-sm)}
@@ -129,7 +133,7 @@ button,.btn,.primary,.outline,.danger,.link{
 }
 button:hover,.outline:hover{background:var(--surface-muted)}
 .primary{background:var(--brand);border-color:var(--brand);color:#fff}
-.primary:hover{background:#1d4ed8}
+.primary:hover{background:#1e3a5f}
 .outline{border-color:var(--line-strong);color:var(--ink)}
 .outline:hover{border-color:var(--brand);background:var(--brand-bg)}
 .danger{background:var(--error);border-color:var(--error);color:#fff}
@@ -173,7 +177,7 @@ dialog::backdrop{background:#11182752}
   height:44px;color:var(--ink-600);font-weight:500;padding:0 13px;width:100%;margin-bottom:4px;border-radius:var(--radius)}
 #rail nav .active{background:var(--brand-bg);color:var(--brand);font-weight:600}
 #topbar{border-bottom:1px solid var(--line);padding:0 34px;font-weight:550}
-#app{max-width:1192px;width:calc(100%-80px);margin:34px auto 56px;outline:0}
+#app{max-width:1192px;width:calc(100% - 80px);margin:34px auto 56px;outline:0}
 .skip{position:fixed;left:12px;top:-100px;z-index:30}
 .skip:focus{top:10px}
 
