@@ -31,3 +31,7 @@ Start with the [Design roadmap](roadmap.md), [customer journey inventory](user-f
 ## Session 039 · Closed under 03-R2 — A.5 source complete (V8)
 
 [Formal closeout](039-session-closeout.md) records CEO closure on December 25, 2026. [P-I.8](prototypes/P-I.8.md) and [P-O.8](prototypes/P-O.8.md) are the provisional working baselines at `259335d`. All five skills are source-implemented; final rendered and functional acceptance is pending. [Session 040 handoff](039-v9-handoff.md) and [31 deferred findings](039-v9-deferred-register.md) supersede earlier testing-sequence guidance. Session 040 Parts A–D are planned, not started. Stage 04 remains pending.
+
+## Session 040 · Parts A and B executed — acceptance withheld
+
+[Part A rendered assessment](040-partA-rendered-report.md) reviewed all [94 individual](040-partA-I.md) and [148 organization](040-partA-O.md) entries in Chrome; [independent QA](040-partA-independent-QA.md) records QA-01, QA-02 and QA-03. [Part B validation](040-partB-validation.md) and [findings for Part C](040-partB-findings.md) record full-state regression (242/242 states, zero console errors), cross-prototype navigation and targeted workflow results against the unchanged V8 baseline at `259335d`. QA-01 (profile passive dismissal), QA-02 (invitation sign-in owner context) and QA-03 (individual clipboard race) remain open; V9-11 and U1–U3 remain CEO decisions. No prototype change or acceptance; Stage 04 remains pending.

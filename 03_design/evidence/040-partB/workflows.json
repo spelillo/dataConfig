@@ -1,0 +1,2499 @@
+{
+ "generatedAt": "2026-12-26T17:47:10.603Z",
+ "browser": "159.0.8154.113",
+ "clipboard": {
+  "I76": {
+   "pending": {
+    "mode": "pending",
+    "pending": {
+     "feedback": "Select the reference to copy it manually.",
+     "feedbackHidden": false,
+     "fallback": "",
+     "selectedText": "",
+     "activeId": null,
+     "activeName": null,
+     "calls": [
+      "SR-K7M4Q"
+     ],
+     "settled": false
+    },
+    "resolved": {
+     "feedback": "Reference copied",
+     "feedbackHidden": false,
+     "fallback": "",
+     "selectedText": "",
+     "activeId": null,
+     "activeName": null,
+     "calls": [
+      "SR-K7M4Q"
+     ],
+     "settled": true
+    },
+    "errors": [],
+    "checks": {
+     "noPrematureSuccess": true,
+     "noPrematureManualFallback": false,
+     "settledSuccess": true,
+     "wroteReference": true
+    },
+    "pass": false
+   },
+   "resolve": {
+    "mode": "resolve",
+    "pending": {
+     "feedback": "Select the reference to copy it manually.",
+     "feedbackHidden": false,
+     "fallback": "",
+     "selectedText": "",
+     "activeId": null,
+     "activeName": null,
+     "calls": [
+      "SR-K7M4Q"
+     ],
+     "settled": true
+    },
+    "resolved": null,
+    "errors": [],
+    "checks": {
+     "success": false,
+     "noManualFallback": false,
+     "wroteReference": true
+    },
+    "pass": false
+   },
+   "reject": {
+    "mode": "reject",
+    "pending": {
+     "feedback": "Select the reference to copy it manually.",
+     "feedbackHidden": false,
+     "fallback": "",
+     "selectedText": "",
+     "activeId": null,
+     "activeName": null,
+     "calls": [
+      "SR-K7M4Q"
+     ],
+     "settled": true
+    },
+    "resolved": null,
+    "errors": [],
+    "checks": {
+     "noSuccess": true,
+     "manualRecovery": true,
+     "wroteReference": true
+    },
+    "pass": true
+   },
+   "unavailable": {
+    "mode": "unavailable",
+    "pending": {
+     "feedback": "Clipboard unavailable. Select the reference to copy it manually.",
+     "feedbackHidden": false,
+     "fallback": "",
+     "selectedText": "",
+     "activeId": null,
+     "activeName": null,
+     "calls": [],
+     "settled": false
+    },
+    "resolved": null,
+    "errors": [],
+    "checks": {
+     "noSuccess": true,
+     "manualRecovery": true,
+     "noWrite": true
+    },
+    "pass": true
+   }
+  },
+  "O130": {
+   "pending": {
+    "mode": "pending",
+    "pending": {
+     "feedback": "",
+     "feedbackHidden": true,
+     "fallback": "",
+     "selectedText": "",
+     "activeId": null,
+     "activeName": null,
+     "calls": [
+      "SR-K7M4Q"
+     ],
+     "settled": false
+    },
+    "resolved": {
+     "feedback": "Reference copied",
+     "feedbackHidden": false,
+     "fallback": "",
+     "selectedText": "",
+     "activeId": null,
+     "activeName": null,
+     "calls": [
+      "SR-K7M4Q"
+     ],
+     "settled": true
+    },
+    "errors": [],
+    "checks": {
+     "noPrematureSuccess": true,
+     "noPrematureManualFallback": true,
+     "settledSuccess": true,
+     "wroteReference": true
+    },
+    "pass": true
+   },
+   "resolve": {
+    "mode": "resolve",
+    "pending": {
+     "feedback": "Reference copied",
+     "feedbackHidden": false,
+     "fallback": "",
+     "selectedText": "",
+     "activeId": null,
+     "activeName": null,
+     "calls": [
+      "SR-K7M4Q"
+     ],
+     "settled": true
+    },
+    "resolved": null,
+    "errors": [],
+    "checks": {
+     "success": true,
+     "noManualFallback": true,
+     "wroteReference": true
+    },
+    "pass": true
+   },
+   "reject": {
+    "mode": "reject",
+    "pending": {
+     "feedback": "Select and copy the reference manually.",
+     "feedbackHidden": false,
+     "fallback": "Copy unavailable. The reference is selected; copy it manually.",
+     "selectedText": "SR-K7M4Q",
+     "activeId": null,
+     "activeName": null,
+     "calls": [
+      "SR-K7M4Q"
+     ],
+     "settled": true
+    },
+    "resolved": null,
+    "errors": [],
+    "checks": {
+     "noSuccess": true,
+     "manualRecovery": true,
+     "wroteReference": true
+    },
+    "pass": true
+   },
+   "unavailable": {
+    "mode": "unavailable",
+    "pending": {
+     "feedback": "Select and copy the reference manually.",
+     "feedbackHidden": false,
+     "fallback": "Copy unavailable. The reference is selected; copy it manually.",
+     "selectedText": "SR-K7M4Q",
+     "activeId": null,
+     "activeName": null,
+     "calls": [],
+     "settled": false
+    },
+    "resolved": null,
+    "errors": [],
+    "checks": {
+     "noSuccess": true,
+     "manualRecovery": true,
+     "noWrite": true
+    },
+    "pass": true
+   }
+  },
+  "O26": {
+   "pending": {
+    "mode": "pending",
+    "link": "https://dataconfig.example/site-invite/IN-1",
+    "pending": {
+     "feedback": "",
+     "feedbackHidden": true,
+     "fallback": "",
+     "selectedText": "",
+     "activeId": "copy-invite",
+     "activeName": null,
+     "calls": [
+      "https://dataconfig.example/site-invite/IN-1"
+     ],
+     "settled": false
+    },
+    "resolved": {
+     "feedback": "Invitation link copied.",
+     "feedbackHidden": false,
+     "fallback": "",
+     "selectedText": "",
+     "activeId": "copy-invite",
+     "activeName": null,
+     "calls": [
+      "https://dataconfig.example/site-invite/IN-1"
+     ],
+     "settled": true
+    },
+    "errors": [],
+    "checks": {
+     "noPrematureSuccess": true,
+     "noPrematureManualFallback": true,
+     "settledSuccess": true,
+     "wroteLink": true
+    },
+    "pass": true
+   },
+   "resolve": {
+    "mode": "resolve",
+    "link": "https://dataconfig.example/site-invite/IN-1",
+    "pending": {
+     "feedback": "Invitation link copied.",
+     "feedbackHidden": false,
+     "fallback": "",
+     "selectedText": "",
+     "activeId": "copy-invite",
+     "activeName": null,
+     "calls": [
+      "https://dataconfig.example/site-invite/IN-1"
+     ],
+     "settled": true
+    },
+    "resolved": null,
+    "errors": [],
+    "checks": {
+     "success": true,
+     "noManualFallback": true,
+     "wroteLink": true
+    },
+    "pass": true
+   },
+   "reject": {
+    "mode": "reject",
+    "link": "https://dataconfig.example/site-invite/IN-1",
+    "pending": {
+     "feedback": "Select and copy the invitation link.",
+     "feedbackHidden": false,
+     "fallback": "",
+     "selectedText": "https://dataconfig.example/site-invite/IN-1",
+     "activeId": "invitation-link",
+     "activeName": null,
+     "calls": [
+      "https://dataconfig.example/site-invite/IN-1"
+     ],
+     "settled": true
+    },
+    "resolved": null,
+    "errors": [],
+    "checks": {
+     "noSuccess": true,
+     "manualRecovery": true,
+     "selectsInput": true,
+     "activeInput": true,
+     "wroteLink": true
+    },
+    "pass": true
+   },
+   "unavailable": {
+    "mode": "unavailable",
+    "link": "https://dataconfig.example/site-invite/IN-1",
+    "pending": {
+     "feedback": "Select and copy the invitation link.",
+     "feedbackHidden": false,
+     "fallback": "",
+     "selectedText": "https://dataconfig.example/site-invite/IN-1",
+     "activeId": "invitation-link",
+     "activeName": null,
+     "calls": [],
+     "settled": false
+    },
+    "resolved": null,
+    "errors": [],
+    "checks": {
+     "noSuccess": true,
+     "manualRecovery": true,
+     "selectsInput": true,
+     "activeInput": true,
+     "noWrite": true
+    },
+    "pass": true
+   }
+  }
+ },
+ "navigation": {
+  "I": [
+   {
+    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-035.html",
+    "expectedFinalHash": "",
+    "aliasApplied": false,
+    "sourceEntry": "?scenario=base&view=0-0#usage",
+    "sourceLabel": "Usage",
+    "linkText": "Workbench",
+    "pass": true,
+    "clicked": true,
+    "destination": {
+     "pathname": "wireframes/WF-035.html",
+     "search": "",
+     "hash": "",
+     "heading": "Configurations",
+     "back": {
+      "hash": "#usage",
+      "search": "?scenario=base&view=0-0",
+      "pathname": "/03_design/prototypes/P-I.8.html",
+      "heading": "Usage",
+      "restored": true
+     }
+    },
+    "errors": []
+   },
+   {
+    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-036.html",
+    "expectedFinalHash": "",
+    "aliasApplied": false,
+    "sourceEntry": "?scenario=base&view=0-0#usage",
+    "sourceLabel": "Usage",
+    "linkText": "Datasets",
+    "pass": true,
+    "clicked": true,
+    "destination": {
+     "pathname": "wireframes/WF-036.html",
+     "search": "",
+     "hash": "",
+     "heading": "Datasets",
+     "back": {
+      "hash": "#usage",
+      "search": "?scenario=base&view=0-0",
+      "pathname": "/03_design/prototypes/P-I.8.html",
+      "heading": "Usage",
+      "restored": true
+     }
+    },
+    "errors": []
+   },
+   {
+    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-036.html#sites",
+    "expectedFinalHash": "#sites",
+    "aliasApplied": false,
+    "sourceEntry": "?scenario=base&view=0-0#usage",
+    "sourceLabel": "Usage",
+    "linkText": "Sites",
+    "pass": true,
+    "clicked": true,
+    "destination": {
+     "pathname": "wireframes/WF-036.html",
+     "search": "",
+     "hash": "#sites",
+     "heading": "Sites",
+     "back": {
+      "hash": "#usage",
+      "search": "?scenario=base&view=0-0",
+      "pathname": "/03_design/prototypes/P-I.8.html",
+      "heading": "Usage",
+      "restored": true
+     }
+    },
+    "errors": []
+   },
+   {
+    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-036.html#datasets",
+    "expectedFinalHash": "#datasets",
+    "aliasApplied": false,
+    "sourceEntry": "?scenario=base&view=0-0#usage",
+    "sourceLabel": "Usage",
+    "linkText": "Manage datasets",
+    "pass": true,
+    "clicked": true,
+    "destination": {
+     "pathname": "wireframes/WF-036.html",
+     "search": "",
+     "hash": "#datasets",
+     "heading": "Datasets",
+     "back": {
+      "hash": "#usage",
+      "search": "?scenario=base&view=0-0",
+      "pathname": "/03_design/prototypes/P-I.8.html",
+      "heading": "Usage",
+      "restored": true
+     }
+    },
+    "errors": []
+   },
+   {
+    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-035.html#original/review",
+    "expectedFinalHash": "#run/review",
+    "aliasApplied": true,
+    "sourceEntry": "?scenario=shortfall&view=0-7#usage",
+    "sourceLabel": "Request exceeds credits",
+    "linkText": "Adjust request",
+    "pass": true,
+    "clicked": true,
+    "destination": {
+     "pathname": "wireframes/WF-035.html",
+     "search": "",
+     "hash": "#run/review",
+     "heading": "Review & Generate Data",
+     "back": {
+      "hash": "#usage",
+      "search": "?scenario=shortfall&view=0-7",
+      "pathname": "/03_design/prototypes/P-I.8.html",
+      "heading": "Usage",
+      "restored": true
+     }
+    },
+    "errors": []
+   },
+   {
+    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-035.html#start/choose",
+    "expectedFinalHash": "#start/choose",
+    "aliasApplied": false,
+    "sourceEntry": "?scenario=base&view=2-0#dashboard",
+    "sourceLabel": "Dashboard",
+    "linkText": "New Configuration",
+    "pass": true,
+    "clicked": true,
+    "destination": {
+     "pathname": "wireframes/WF-035.html",
+     "search": "",
+     "hash": "#start/choose",
+     "heading": "New Configuration",
+     "back": {
+      "hash": "#dashboard",
+      "search": "?scenario=base&view=2-0",
+      "pathname": "/03_design/prototypes/P-I.8.html",
+      "heading": "Welcome back, Alex",
+      "restored": true
+     }
+    },
+    "errors": []
+   },
+   {
+    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-035.html?example=returning#editor/3",
+    "expectedFinalHash": "#editor/3",
+    "aliasApplied": false,
+    "sourceEntry": "?scenario=base&view=2-0#dashboard",
+    "sourceLabel": "Dashboard",
+    "linkText": "Resume",
+    "pass": true,
+    "clicked": true,
+    "destination": {
+     "pathname": "wireframes/WF-035.html",
+     "search": "?example=returning",
+     "hash": "#editor/3",
+     "heading": "Retail Orders",
+     "back": {
+      "hash": "#dashboard",
+      "search": "?scenario=base&view=2-0",
+      "pathname": "/03_design/prototypes/P-I.8.html",
+      "heading": "Welcome back, Alex",
+      "restored": true
+     }
+    },
+    "errors": []
+   },
+   {
+    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-035.html?example=mixed#list",
+    "expectedFinalHash": "#list",
+    "aliasApplied": false,
+    "sourceEntry": "?scenario=base&view=2-0#dashboard",
+    "sourceLabel": "Dashboard",
+    "linkText": "View all configurations",
+    "pass": true,
+    "clicked": true,
+    "destination": {
+     "pathname": "wireframes/WF-035.html",
+     "search": "?example=mixed",
+     "hash": "#list",
+     "heading": "Configurations",
+     "back": {
+      "hash": "#dashboard",
+      "search": "?scenario=base&view=2-0",
+      "pathname": "/03_design/prototypes/P-I.8.html",
+      "heading": "Welcome back, Alex",
+      "restored": true
+     }
+    },
+    "errors": []
+   },
+   {
+    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-036.html#details/DS-1050",
+    "expectedFinalHash": "#details/DS-1050",
+    "aliasApplied": false,
+    "sourceEntry": "?scenario=base&view=2-0#dashboard",
+    "sourceLabel": "Dashboard",
+    "linkText": "Retail Orders · DS-1050",
+    "pass": true,
+    "clicked": true,
+    "destination": {
+     "pathname": "wireframes/WF-036.html",
+     "search": "",
+     "hash": "#details/DS-1050",
+     "heading": "Retail Orders v2",
+     "back": {
+      "hash": "#dashboard",
+      "search": "?scenario=base&view=2-0",
+      "pathname": "/03_design/prototypes/P-I.8.html",
+      "heading": "Welcome back, Alex",
+      "restored": true
+     }
+    },
+    "errors": []
+   },
+   {
+    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-036.html#details/DS-1049",
+    "expectedFinalHash": "#details/DS-1049",
+    "aliasApplied": false,
+    "sourceEntry": "?scenario=base&view=2-0#dashboard",
+    "sourceLabel": "Dashboard",
+    "linkText": "Retail Orders · DS-1049",
+    "pass": true,
+    "clicked": true,
+    "destination": {
+     "pathname": "wireframes/WF-036.html",
+     "search": "",
+     "hash": "#details/DS-1049",
+     "heading": "Retail Orders v2",
+     "back": {
+      "hash": "#dashboard",
+      "search": "?scenario=base&view=2-0",
+      "pathname": "/03_design/prototypes/P-I.8.html",
+      "heading": "Welcome back, Alex",
+      "restored": true
+     }
+    },
+    "errors": []
+   },
+   {
+    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-036.html#details/DS-1048",
+    "expectedFinalHash": "#details/DS-1048",
+    "aliasApplied": false,
+    "sourceEntry": "?scenario=base&view=2-0#dashboard",
+    "sourceLabel": "Dashboard",
+    "linkText": "Retail Orders · DS-1048",
+    "pass": true,
+    "clicked": true,
+    "destination": {
+     "pathname": "wireframes/WF-036.html",
+     "search": "",
+     "hash": "#details/DS-1048",
+     "heading": "Retail Orders v1",
+     "back": {
+      "hash": "#dashboard",
+      "search": "?scenario=base&view=2-0",
+      "pathname": "/03_design/prototypes/P-I.8.html",
+      "heading": "Welcome back, Alex",
+      "restored": true
+     }
+    },
+    "errors": []
+   },
+   {
+    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-036.html#details/DS-1047",
+    "expectedFinalHash": "#details/DS-1047",
+    "aliasApplied": false,
+    "sourceEntry": "?scenario=base&view=2-0#dashboard",
+    "sourceLabel": "Dashboard",
+    "linkText": "Product Catalog · DS-1047",
+    "pass": true,
+    "clicked": true,
+    "destination": {
+     "pathname": "wireframes/WF-036.html",
+     "search": "",
+     "hash": "#details/DS-1047",
+     "heading": "Product Catalog v1",
+     "back": {
+      "hash": "#dashboard",
+      "search": "?scenario=base&view=2-0",
+      "pathname": "/03_design/prototypes/P-I.8.html",
+      "heading": "Welcome back, Alex",
+      "restored": true
+     }
+    },
+    "errors": []
+   },
+   {
+    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-035.html?example=first-save#editor/3",
+    "expectedFinalHash": "#editor/3",
+    "aliasApplied": false,
+    "sourceEntry": "?scenario=first-save&view=2-2#dashboard",
+    "sourceLabel": "First autosave",
+    "linkText": "Resume",
+    "pass": true,
+    "clicked": true,
+    "destination": {
+     "pathname": "wireframes/WF-035.html",
+     "search": "?example=first-save",
+     "hash": "#editor/3",
+     "heading": "Retail Orders",
+     "back": {
+      "hash": "#dashboard",
+      "search": "?scenario=first-save&view=2-2",
+      "pathname": "/03_design/prototypes/P-I.8.html",
+      "heading": "Welcome back, Alex",
+      "restored": true
+     }
+    },
+    "errors": []
+   },
+   {
+    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-035.html?example=save-failed#editor/3",
+    "expectedFinalHash": "#editor/3",
+    "aliasApplied": false,
+    "sourceEntry": "?scenario=save-failed&view=2-3#dashboard",
+    "sourceLabel": "Save failed",
+    "linkText": "Return to editor",
+    "pass": true,
+    "clicked": true,
+    "destination": {
+     "pathname": "wireframes/WF-035.html",
+     "search": "?example=save-failed",
+     "hash": "#editor/3",
+     "heading": "Retail Orders",
+     "back": {
+      "hash": "#dashboard",
+      "search": "?scenario=save-failed&view=2-3",
+      "pathname": "/03_design/prototypes/P-I.8.html",
+      "heading": "Welcome, Alex",
+      "restored": true
+     }
+    },
+    "errors": []
+   },
+   {
+    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-035.html?example=inventory-draft#editor/3",
+    "expectedFinalHash": "#editor/3",
+    "aliasApplied": false,
+    "sourceEntry": "?scenario=recent&view=2-4#dashboard",
+    "sourceLabel": "Recent work and versions",
+    "linkText": "Resume",
+    "pass": true,
+    "clicked": true,
+    "destination": {
+     "pathname": "wireframes/WF-035.html",
+     "search": "?example=inventory-draft",
+     "hash": "#editor/3",
+     "heading": "Inventory Management",
+     "back": {
+      "hash": "#dashboard",
+      "search": "?scenario=recent&view=2-4",
+      "pathname": "/03_design/prototypes/P-I.8.html",
+      "heading": "Welcome back, Alex",
+      "restored": true
+     }
+    },
+    "errors": []
+   },
+   {
+    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-035.html?example=run#run/review",
+    "expectedFinalHash": "#run/review",
+    "aliasApplied": false,
+    "sourceEntry": "?scenario=recent&view=2-4#dashboard",
+    "sourceLabel": "Recent work and versions",
+    "linkText": "Review & Generate v2",
+    "pass": true,
+    "clicked": true,
+    "destination": {
+     "pathname": "wireframes/WF-035.html",
+     "search": "?example=run",
+     "hash": "#run/review",
+     "heading": "Review & Generate Data",
+     "back": {
+      "hash": "#dashboard",
+      "search": "?scenario=recent&view=2-4",
+      "pathname": "/03_design/prototypes/P-I.8.html",
+      "heading": "Welcome back, Alex",
+      "restored": true
+     }
+    },
+    "errors": []
+   },
+   {
+    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-035.html?example=run#run/clarify",
+    "expectedFinalHash": "#run/clarify",
+    "aliasApplied": false,
+    "sourceEntry": "?scenario=clarify&view=2-5#dashboard",
+    "sourceLabel": "Run needs clarification",
+    "linkText": "Answer question",
+    "pass": true,
+    "clicked": true,
+    "destination": {
+     "pathname": "wireframes/WF-035.html",
+     "search": "?example=run",
+     "hash": "#run/clarify",
+     "heading": "Clarification required",
+     "back": {
+      "hash": "#dashboard",
+      "search": "?scenario=clarify&view=2-5",
+      "pathname": "/03_design/prototypes/P-I.8.html",
+      "heading": "Welcome back, Alex",
+      "restored": true
+     }
+    },
+    "errors": []
+   },
+   {
+    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-036.html#history/GEN-1045",
+    "expectedFinalHash": "#history/GEN-1045",
+    "aliasApplied": false,
+    "sourceEntry": "?scenario=stopped&view=2-6#dashboard",
+    "sourceLabel": "Stopped generation",
+    "linkText": "View details",
+    "pass": true,
+    "clicked": true,
+    "destination": {
+     "pathname": "wireframes/WF-036.html",
+     "search": "",
+     "hash": "#history/GEN-1045",
+     "heading": "Generation History",
+     "back": {
+      "hash": "#dashboard",
+      "search": "?scenario=stopped&view=2-6",
+      "pathname": "/03_design/prototypes/P-I.8.html",
+      "heading": "Welcome back, Alex",
+      "restored": true
+     }
+    },
+    "errors": []
+   },
+   {
+    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-034.html",
+    "expectedFinalHash": "",
+    "aliasApplied": false,
+    "sourceEntry": "?scenario=empty-after&view=2-7#dashboard",
+    "sourceLabel": "Empty after deletion",
+    "linkText": "Generation History",
+    "pass": true,
+    "clicked": true,
+    "destination": {
+     "pathname": "wireframes/WF-034.html",
+     "search": "",
+     "hash": "",
+     "heading": "Generation History",
+     "back": {
+      "hash": "#dashboard",
+      "search": "?scenario=empty-after&view=2-7",
+      "pathname": "/03_design/prototypes/P-I.8.html",
+      "heading": "Your workspace is empty",
+      "restored": true
+     }
+    },
+    "errors": []
+   },
+   {
+    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-035.html?example=run#run/progress",
+    "expectedFinalHash": "#run/progress",
+    "aliasApplied": false,
+    "sourceEntry": "?scenario=base&view=3-1#active-run",
+    "sourceLabel": "Help during generation",
+    "linkText": "View generation progress",
+    "pass": true,
+    "clicked": true,
+    "destination": {
+     "pathname": "wireframes/WF-035.html",
+     "search": "?example=run",
+     "hash": "#run/progress",
+     "heading": "Generation progress",
+     "back": {
+      "hash": "#active-run",
+      "search": "?scenario=base&view=3-1",
+      "pathname": "/03_design/prototypes/P-I.8.html",
+      "heading": "Generation in progress",
+      "restored": true
+     }
+    },
+    "errors": []
+   }
+  ],
+  "O": [
+   {
+    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-039.html?role=owner#members",
+    "expectedFinalHash": "#members",
+    "aliasApplied": false,
+    "sourceEntry": "P-O.8.html?scenario=base#home",
+    "sourceLabel": "Organization home",
+    "linkText": "Organization",
+    "pass": true,
+    "clicked": true,
+    "destination": {
+     "pathname": "wireframes/WF-039.html",
+     "search": "?role=owner",
+     "hash": "#members",
+     "heading": "Members",
+     "back": {
+      "hash": "#home",
+      "search": "?scenario=base",
+      "pathname": "/03_design/prototypes/P-O.8.html",
+      "heading": "Northstar Outfitters",
+      "restored": true
+     }
+    },
+    "errors": []
+   },
+   {
+    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-039.html?role=owner&scenario=leave-run#members",
+    "expectedFinalHash": "#members",
+    "aliasApplied": false,
+    "sourceEntry": "P-O.8.html?scenario=active-run#switch-run",
+    "sourceLabel": "Active run switch guard",
+    "linkText": "Organization",
+    "pass": true,
+    "clicked": true,
+    "destination": {
+     "pathname": "wireframes/WF-039.html",
+     "search": "?role=owner&scenario=leave-run",
+     "hash": "#members",
+     "heading": "Members",
+     "back": {
+      "hash": "#switch-run",
+      "search": "?scenario=active-run",
+      "pathname": "/03_design/prototypes/P-O.8.html",
+      "heading": "Generation in progress",
+      "restored": true
+     }
+    },
+    "errors": []
+   },
+   {
+    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-038.html?scenario=restricted-empty#restricted",
+    "expectedFinalHash": "#restricted",
+    "aliasApplied": false,
+    "sourceEntry": "P-O.8.html?scenario=restricted#sites",
+    "sourceLabel": "Restricted workspace access (no active organization)",
+    "linkText": "Find or create organization",
+    "pass": true,
+    "clicked": true,
+    "destination": {
+     "pathname": "wireframes/WF-038.html",
+     "search": "?scenario=restricted-empty",
+     "hash": "#restricted",
+     "heading": "Find your organization",
+     "back": {
+      "hash": "#sites",
+      "search": "?scenario=restricted",
+      "pathname": "/03_design/prototypes/P-O.8.html",
+      "heading": "Find or create an organization",
+      "restored": true
+     }
+    },
+    "errors": []
+   },
+   {
+    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-039.html?role=administrator#members",
+    "expectedFinalHash": "#members",
+    "aliasApplied": false,
+    "sourceEntry": "P-O.8.html?scenario=read&role=admin#sites",
+    "sourceLabel": "Administrator automatic Read",
+    "linkText": "Organization",
+    "pass": true,
+    "clicked": true,
+    "destination": {
+     "pathname": "wireframes/WF-039.html",
+     "search": "?role=administrator",
+     "hash": "#members",
+     "heading": "Members",
+     "back": {
+      "hash": "#sites",
+      "search": "?scenario=read&role=admin",
+      "pathname": "/03_design/prototypes/P-O.8.html",
+      "heading": "Sites",
+      "restored": true
+     }
+    },
+    "errors": []
+   },
+   {
+    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-039.html?role=member#members",
+    "expectedFinalHash": "#members",
+    "aliasApplied": false,
+    "sourceEntry": "P-O.8.html?scenario=member-empty&role=member#sites",
+    "sourceLabel": "Member · no Sites",
+    "linkText": "Organization",
+    "pass": true,
+    "clicked": true,
+    "destination": {
+     "pathname": "wireframes/WF-039.html",
+     "search": "?role=member",
+     "hash": "#members",
+     "heading": "Members",
+     "back": {
+      "hash": "#sites",
+      "search": "?scenario=member-empty&role=member",
+      "pathname": "/03_design/prototypes/P-O.8.html",
+      "heading": "Sites",
+      "restored": true
+     }
+    },
+    "errors": []
+   },
+   {
+    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-038.html#login",
+    "expectedFinalHash": "#login",
+    "aliasApplied": false,
+    "sourceEntry": "P-O.8.html?scenario=invite-signin#site-invite",
+    "sourceLabel": "Sign in / verification required",
+    "linkText": "Sign in or register",
+    "pass": true,
+    "clicked": true,
+    "destination": {
+     "pathname": "wireframes/WF-038.html",
+     "search": "",
+     "hash": "#login",
+     "heading": "Sign in to dataConfig",
+     "back": {
+      "hash": "#site-invite",
+      "search": "?scenario=invite-signin",
+      "pathname": "/03_design/prototypes/P-O.8.html",
+      "heading": "Continue to your Site invitation",
+      "restored": true
+     }
+    },
+    "errors": []
+   },
+   {
+    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-038.html",
+    "expectedFinalHash": "",
+    "aliasApplied": false,
+    "sourceEntry": "P-O.8.html?scenario=guest#signed-out",
+    "sourceLabel": "Signed out",
+    "linkText": "dataConfig",
+    "pass": true,
+    "clicked": true,
+    "destination": {
+     "pathname": "wireframes/WF-038.html",
+     "search": "",
+     "hash": "",
+     "heading": "Build realistic synthetic datasets for your work.",
+     "back": {
+      "hash": "#signed-out",
+      "search": "?scenario=guest",
+      "pathname": "/03_design/prototypes/P-O.8.html",
+      "heading": "Signed out",
+      "restored": true
+     }
+    },
+    "errors": []
+   },
+   {
+    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-039.html?role=member&scenario=leave-run#members",
+    "expectedFinalHash": "#members",
+    "aliasApplied": false,
+    "sourceEntry": "P-O.8.html?scenario=closure-run&role=member#closure-review",
+    "sourceLabel": "Active generation before closure",
+    "linkText": "Organization",
+    "pass": true,
+    "clicked": true,
+    "destination": {
+     "pathname": "wireframes/WF-039.html",
+     "search": "?role=member&scenario=leave-run",
+     "hash": "#members",
+     "heading": "Members",
+     "back": {
+      "hash": "#closure-review",
+      "search": "?scenario=closure-run&role=member",
+      "pathname": "/03_design/prototypes/P-O.8.html",
+      "heading": "Active generation",
+      "restored": true
+     }
+    },
+    "errors": []
+   },
+   {
+    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-039.html#transfer",
+    "expectedFinalHash": "#transfer",
+    "aliasApplied": false,
+    "sourceEntry": "P-O.8.html?scenario=closure-owner#closure-review",
+    "sourceLabel": "Transfer prerequisite",
+    "linkText": "Review ownership transfer",
+    "pass": true,
+    "clicked": true,
+    "destination": {
+     "pathname": "wireframes/WF-039.html",
+     "search": "",
+     "hash": "#transfer",
+     "heading": "Transfer organization ownership",
+     "back": {
+      "hash": "#closure-review",
+      "search": "?scenario=closure-owner",
+      "pathname": "/03_design/prototypes/P-O.8.html",
+      "heading": "Ownership transfer required",
+      "restored": true
+     }
+    },
+    "errors": []
+   }
+  ],
+  "buttons": [
+   {
+    "name": "I27 account type → organization registration",
+    "source": "P-I.8.html?scenario=base#account-type",
+    "from": {
+     "heading": "Choose your account type",
+     "hash": "#account-type"
+    },
+    "expected": "../wireframes/WF-038.html#register",
+    "actual": {
+     "pathname": "/03_design/wireframes/WF-038.html",
+     "search": "",
+     "hash": "#register",
+     "heading": "Create your organization account"
+    },
+    "pass": true,
+    "errors": []
+   },
+   {
+    "name": "I33 site invitation sign-in → invitation",
+    "source": "P-I.8.html?scenario=site-invite#login",
+    "from": {
+     "heading": "Sign in to dataConfig",
+     "hash": "#login"
+    },
+    "expected": "../wireframes/WF-036.html?scenario=invite-valid#invite/demo",
+    "actual": {
+     "pathname": "/03_design/wireframes/WF-036.html",
+     "search": "?scenario=invite-valid",
+     "hash": "#invite/demo",
+     "heading": "Join Banking Validation"
+    },
+    "pass": true,
+    "errors": []
+   },
+   {
+    "name": "O1 organization switch → member home",
+    "source": "P-O.8.html?scenario=base#organizations",
+    "from": {
+     "heading": "My organizations",
+     "hash": "#organizations"
+    },
+    "expected": "../wireframes/WF-038.html?scenario=home-member#home",
+    "actual": {
+     "pathname": "/03_design/wireframes/WF-038.html",
+     "search": "?scenario=home-member",
+     "hash": "#home",
+     "heading": "Deloitte — XYZ Team"
+    },
+    "pass": true,
+    "errors": []
+   }
+  ]
+ },
+ "preflightBlocked": {
+  "pass": true,
+  "data": {
+   "heading": "Review generation request",
+   "notices": [
+    "Preflight check failed. Return to versions and review the request."
+   ],
+   "approveCheckbox": {
+    "disabled": true,
+    "checked": false
+   },
+   "generate": {
+    "disabled": true,
+    "text": "Generate Data"
+   },
+   "format": {
+    "disabled": true
+   },
+   "seed": {
+    "disabled": true
+   },
+   "returnButtons": [
+    {
+     "text": "Return to versions",
+     "disabled": false
+    }
+   ],
+   "buttons": [
+    {
+     "id": "collapse",
+     "text": "",
+     "disabled": false
+    },
+    {
+     "id": "",
+     "text": "Northstar OutfittersORG-N5M8 · Owner",
+     "disabled": false
+    },
+    {
+     "id": "",
+     "text": "Help",
+     "disabled": false
+    },
+    {
+     "id": "profile",
+     "text": "Alex M.",
+     "disabled": false
+    },
+    {
+     "id": "wb-start-run",
+     "text": "Generate Data",
+     "disabled": true
+    },
+    {
+     "id": "",
+     "text": "Return to versions",
+     "disabled": false
+    }
+   ]
+  },
+  "errors": []
+ },
+ "previewEight": {
+  "pass": true,
+  "data": {
+   "heading": "Dataset details",
+   "message": "Showing 8 rows (maximum 25).",
+   "headers": [
+    "ORDER_ID",
+    "CUSTOMER_ID",
+    "SUBTOTAL",
+    "DISCOUNT"
+   ],
+   "rowCount": 8,
+   "rows": [
+    [
+     "10001",
+     "1001",
+     "99.99",
+     "10.00"
+    ],
+    [
+     "10002",
+     "1002",
+     "100.00",
+     "10.00"
+    ],
+    [
+     "10003",
+     "1003",
+     "100.01",
+     "10.00"
+    ],
+    [
+     "10004",
+     "1004",
+     "123.00",
+     "12.30"
+    ],
+    [
+     "10005",
+     "1005",
+     "124.00",
+     "12.40"
+    ],
+    [
+     "10006",
+     "1006",
+     "125.00",
+     "12.50"
+    ],
+    [
+     "10007",
+     "1007",
+     "126.00",
+     "12.60"
+    ],
+    [
+     "10008",
+     "1008",
+     "127.00",
+     "12.70"
+    ]
+   ],
+   "previewText": "Orders · Preview\nClose preview\n\nShowing 8 rows (maximum 25).\n\nORDER_ID\tCUSTOMER_ID\tSUBTOTAL\tDISCOUNT\n10001\t1001\t99.99\t10.00\n10002\t1002\t100.00\t10.00\n10003\t1003\t100.01\t10.00\n10004\t1004\t123.00\t12.30\n10005\t1005\t124.00\t12.40\n10006\t1006\t125.00\t12.50\n10007\t1007\t126.00\t12.60\n10008\t1008\t127.00\t12.70"
+  },
+  "errors": []
+ },
+ "routes": {
+  "readAdminStates": {
+   "rel": "P-O.8.html?scenario=read&role=admin#states",
+   "before": {
+    "hash": "#states",
+    "search": "?scenario=read&role=admin",
+    "pathname": "/03_design/prototypes/P-O.8.html",
+    "heading": "Organization Sites and account",
+    "feedback": "",
+    "feedbackHidden": true,
+    "dialogOpen": false,
+    "dialogTitle": "",
+    "dialogButtons": [],
+    "bodyText": "Organization Sites and account P-O.8 · 148 registered state examples. Each link starts an independent walkthrough. FIND A PROTOTYPE EXAMPLE 148 matching examples Organization navigation and access Organization home My organizations Active run switch guard Lost Site access Restricted workspace access (no active organization) Find and create organization Sites Sites · Owner Administrator automatic Read Member · no Sites Duplicate names Loading Sites List error and retry Create a Site Site creation error Uncertain creation Membership changed before submission Download denied (Read-only entitlement) Site overview and collaboration Retail QA · Owner Explicit Editor · Retail QA Administrator automatic Read Owner automatic Read Empty Site Loading overview Overview error and retry Site member directory and management Editor directory Automatic Read directory restricted Invite members · Owner Invite members · Editor Copy link fallback Recipient Site invitation Review & join as current organization member Existing Site member Sign in / verification required Wrong account Missing organization membership Expired link Revoked link Used link Inviter no longer authorized Changed access Deleted Site Site settings and deletion Site settings Settings error Review Site deletion Active generation blocks deletion Deletion failed Uncertain deletion Administrator settings denied Copy and replicate shared resources Choose saved version and eligible destination No eligible destination Capacity exceeded Included file missing Changed selection Uncertain copy Permission changed Independent imported snapshot Replicate Draft Replication failed Replication access changed Configurations and authoring Configurations Versions and lineage Configuration details Read-only configuration Choose configuration start Start from template Import schema Start from scratch Synthetic Replacement Transformed sample approval Privacy gate failed Flagged privacy pass Calibration profile Structure Relationships Data Rules Distributions & Behavior Generation Preferences Stale save Review configuration Stale approval Independent replica Draft Generation and retained data Resolved run preflight Preflight blocked Generation entitlement blocked Storage blocked Credits blocked Progress Clarification Unknown status Check-All failed Package failure Cancelled run Accepted results Datasets Dataset details Preview empty Preview eight rows Unsupported preview Integrity failure History Account and session Account Edit profile Notification preferences Notifications Access loss on notification Sign out Active run sign-out Signed out Usage, billing and closure Usage Storage at 80% Storage at 90% Full storage Organization billing Revoked billing link Verify identity Active generation before closure Transfer prerequisite Closure review Uncertain closure Retention eligibility Help and support Help Search results No results Search unavailable Help topic Signed-out Help Account access Verify reply address Expired verification Describe issue Review request Request received Unknown submission status Request rejected Related item removed Request unavailable Reply failed Update during review Check reply status My support requests Find your request Request details Resolved request Closed request Reply Review reply Feedback Security or privacy report Signed-out security report",
+    "activeId": null,
+    "activeTag": "BODY",
+    "activeName": null
+   },
+   "errors": []
+  },
+  "readAdminSiteSettings": {
+   "rel": "P-O.8.html?scenario=read&role=admin#site-settings",
+   "before": {
+    "hash": "#site-settings",
+    "search": "?scenario=read&role=admin",
+    "pathname": "/03_design/prototypes/P-O.8.html",
+    "heading": "Site settings",
+    "feedback": "",
+    "feedbackHidden": true,
+    "dialogOpen": false,
+    "dialogTitle": "",
+    "dialogButtons": [],
+    "bodyText": "Site settings Northstar Outfitters · Retail QA · ST-004821 Site settings unavailable Automatic administrative Read does not allow Site settings or deletion. Only the current Site Owner can change this Site. Return to overview",
+    "activeId": null,
+    "activeTag": "BODY",
+    "activeName": null
+   },
+   "errors": [],
+   "afterClick": {
+    "hash": "#site/ST-004821/overview",
+    "search": "?scenario=read&role=admin",
+    "pathname": "/03_design/prototypes/P-O.8.html",
+    "heading": "Retail QA",
+    "feedback": "",
+    "feedbackHidden": true,
+    "dialogOpen": false,
+    "dialogTitle": "",
+    "dialogButtons": [],
+    "bodyText": "Retail QA Shared Site · Northstar Outfitters Read Automatic administrative Read Site overview Validate checkout totals, discounts and order data before release. OWNING ORGANIZATION Northstar Outfitters SITE OWNER (MANAGES THIS SITE) Marina Patel YOUR ORGANIZATION ROLE Administrator CREATED BY Marina Patel SITE ID ST-004821 Read access applies to this Site only. You can view shared inventory; editing and Site management are unavailable. Download availability follows your current permissions. Automatic administrative Read comes from your organization role, not Site membership; it does not grant editing or Site management. 1 Configurations 1 Datasets Prototype-only simulation",
+    "activeId": "app",
+    "activeTag": "MAIN",
+    "activeName": null
+   }
+  },
+  "guestHome": {
+   "rel": "P-O.8.html?scenario=guest#home",
+   "before": {
+    "hash": "#signed-out",
+    "search": "?scenario=guest",
+    "pathname": "/03_design/prototypes/P-O.8.html",
+    "heading": "Signed out",
+    "feedback": "",
+    "feedbackHidden": true,
+    "dialogOpen": false,
+    "dialogTitle": "",
+    "dialogButtons": [],
+    "bodyText": "Signed out Your session has ended. Sign in to return to authorized work. Sign in Help Report a security or privacy issue",
+    "activeId": null,
+    "activeTag": "BODY",
+    "activeName": null
+   },
+   "errors": []
+  },
+  "restrictedHome": {
+   "rel": "P-O.8.html?scenario=restricted#home",
+   "before": {
+    "hash": "#sites",
+    "search": "?scenario=restricted",
+    "pathname": "/03_design/prototypes/P-O.8.html",
+    "heading": "Find or create an organization",
+    "feedback": "",
+    "feedbackHidden": true,
+    "dialogOpen": false,
+    "dialogTitle": "",
+    "dialogButtons": [],
+    "bodyText": "Find or create an organization Join an organization to access its Sites. No active organization Find or create organization",
+    "activeId": null,
+    "activeTag": "BODY",
+    "activeName": null
+   },
+   "errors": []
+  },
+  "guestSites": {
+   "rel": "P-O.8.html?scenario=guest#sites",
+   "before": {
+    "hash": "#signed-out",
+    "search": "?scenario=guest",
+    "pathname": "/03_design/prototypes/P-O.8.html",
+    "heading": "Signed out",
+    "feedback": "",
+    "feedbackHidden": true,
+    "dialogOpen": false,
+    "dialogTitle": "",
+    "dialogButtons": [],
+    "bodyText": "Signed out Your session has ended. Sign in to return to authorized work. Sign in Help Report a security or privacy issue",
+    "activeId": null,
+    "activeTag": "BODY",
+    "activeName": null
+   },
+   "errors": []
+  },
+  "bareSites": {
+   "rel": "P-O.8.html#sites",
+   "before": {
+    "hash": "#sites",
+    "search": "",
+    "pathname": "/03_design/prototypes/P-O.8.html",
+    "heading": "Sites",
+    "feedback": "",
+    "feedbackHidden": true,
+    "dialogOpen": false,
+    "dialogTitle": "",
+    "dialogButtons": [],
+    "bodyText": "Sites Shared workspaces in Northstar Outfitters Create Site SEARCH SITES YOUR ACCESS All access Owner Edit Read Clear filters 3 Sites SITE NAME OWNING ORGANIZATION SITE OWNER YOUR ACCESS Retail QA ST-004821 · Validate checkout totals, discounts and order data before release. Northstar Outfitters You Owner Seasonal QA ST-004822 · Test promotional campaigns and seasonal sales. Northstar Outfitters Jordan Lee Edit Inventory Testing ST-004823 · Review stock movement and product catalog scenarios. Northstar Outfitters Marina Patel Read Automatic administrative Read",
+    "activeId": null,
+    "activeTag": "BODY",
+    "activeName": null
+   },
+   "errors": []
+  },
+  "bareHelpDetail": {
+   "rel": "P-O.8.html#help-detail",
+   "before": {
+    "hash": "#help-detail",
+    "search": "",
+    "pathname": "/03_design/prototypes/P-O.8.html",
+    "heading": "Support request SR-K7M4Q",
+    "feedback": "",
+    "feedbackHidden": true,
+    "dialogOpen": false,
+    "dialogTitle": "",
+    "dialogButtons": [],
+    "bodyText": "Support request SR-K7M4Q Awaiting your reply · Last update Dec 19, 2026 You · Dec 19, 7:24 PM ZIP verification failed twice. Customer Success · Dec 19, 7:42 PM Did verification fail again after you selected Retry verification? Reply Back",
+    "activeId": "ux-page-heading",
+    "activeTag": "H1",
+    "activeName": null
+   },
+   "errors": []
+  },
+  "individualBareSites": {
+   "rel": "P-I.8.html#sites",
+   "before": {
+    "hash": "#sites",
+    "search": "",
+    "pathname": "/03_design/prototypes/P-I.8.html",
+    "heading": "Build realistic synthetic datasets for your work.",
+    "feedback": "",
+    "feedbackHidden": true,
+    "dialogOpen": false,
+    "dialogTitle": "",
+    "dialogButtons": [],
+    "bodyText": "Build realistic synthetic datasets for your work. Define reusable configurations, generate data for testing and analysis, and retrieve saved results whenever you need them. Get Started Sign in Configure Choose tables, relationships and business rules. Generate Review your exact version and approve a generation request. Reuse Download retained datasets or create a new version. Open beta uses credits for generation.",
+    "activeId": null,
+    "activeTag": "BODY",
+    "activeName": null
+   },
+   "errors": []
+  },
+  "individualLogoutHome": {
+   "afterLogout": {
+    "search": "?scenario=base",
+    "hash": "#login",
+    "heading": "Sign in to dataConfig"
+   },
+   "afterHome": {
+    "search": "?scenario=base",
+    "hash": "#home",
+    "heading": "Build realistic synthetic datasets for your work."
+   },
+   "errors": []
+  }
+ },
+ "closureReview": {
+  "individualBase": {
+   "rel": "P-I.8.html#closure-review",
+   "before": {
+    "hash": "#closure",
+    "search": "",
+    "pathname": "/03_design/prototypes/P-I.8.html",
+    "heading": "Close account",
+    "feedback": "",
+    "feedbackHidden": true,
+    "dialogOpen": false,
+    "dialogTitle": "",
+    "dialogButtons": [],
+    "bodyText": "Back Close account Permanently close your Individual account. Verify your identity Confirm your identity before reviewing account closure. Signed-in account verification is required. This desktop example uses an illustrative reauthentication step. PASSWORD (REQUIRED) Cancel Verify identity",
+    "activeId": "app",
+    "activeTag": "MAIN",
+    "activeName": null
+   },
+   "errors": []
+  },
+  "individualScenario": {
+   "rel": "P-I.8.html?scenario=closure-review#closure-review",
+   "before": {
+    "hash": "#closure-review",
+    "search": "?scenario=closure-review",
+    "pathname": "/03_design/prototypes/P-I.8.html",
+    "heading": "Review account closure",
+    "feedback": "",
+    "feedbackHidden": true,
+    "dialogOpen": false,
+    "dialogTitle": "",
+    "dialogButtons": [],
+    "bodyText": "Back Review account closure This action is permanent. Access ends immediately after confirmed closure. What will be deleted Your Individual account and private profile data Personal configurations and all versions Personal datasets and ZIP files Generation History, deletion records, execution and validation details Lifetime usage statistics Retail QA — individually owned Site and all its contents Deletion completes within 30 calendar days, including applicable backups and replicas. You cannot undo or restore this account. TYPE DELETE TO CONFIRM Cancel Permanently Close Account",
+    "activeId": "acct-close-cancel",
+    "activeTag": "BUTTON",
+    "activeName": null
+   },
+   "errors": []
+  },
+  "organizationBase": {
+   "rel": "P-O.8.html#closure-review",
+   "before": {
+    "hash": "#closure-review",
+    "search": "",
+    "pathname": "/03_design/prototypes/P-O.8.html",
+    "heading": "Close account",
+    "feedback": "",
+    "feedbackHidden": true,
+    "dialogOpen": false,
+    "dialogTitle": "",
+    "dialogButtons": [],
+    "bodyText": "← Back Close account Verify your identity before account closure. Verify identity Complete the illustrative reauthentication step. PASSWORD (REQUIRED) Cancel Verify identity",
+    "activeId": null,
+    "activeTag": "BODY",
+    "activeName": null
+   },
+   "errors": []
+  },
+  "organizationScenario": {
+   "rel": "P-O.8.html?scenario=closure-ready&role=member#closure-review",
+   "before": {
+    "hash": "#closure-review",
+    "search": "?scenario=closure-ready&role=member",
+    "pathname": "/03_design/prototypes/P-O.8.html",
+    "heading": "Review account closure",
+    "feedback": "",
+    "feedbackHidden": true,
+    "dialogOpen": false,
+    "dialogTitle": "",
+    "dialogButtons": [],
+    "bodyText": "← Back Review account closure Permanently close your organization account. What will be deleted Your account and private account profile Personal account settings and applicable private account data Your account access credentials Access ends immediately after confirmation. Applicable private data, backups and replicas are purged within 30 calendar days. What the organization keeps Organization Sites, configurations, datasets and contribution history remain. Each Site you manage passes to its longest-serving remaining Site member, or to the Organization Owner if no Site members remain. TYPE DELETE TO CONFIRM Cancel Permanently close account",
+    "activeId": null,
+    "activeTag": "BUTTON",
+    "activeName": null
+   },
+   "errors": []
+  }
+ },
+ "qa02": {
+  "before": {
+   "hash": "#site-invite",
+   "heading": "Continue to your Site invitation",
+   "prompt": "Continue to your Site invitation Sign in with your matching verified organization account. The link remains available while you verify your identity. Sign in or register",
+   "orgContext": "dataConfig Northstar Outfitters ORG-N5M8 · Owner Sites Organization home Organization My organizations Help",
+   "organizationLink": {
+    "text": "Organization",
+    "href": "../wireframes/WF-039.html?role=owner#members"
+   }
+  },
+  "after": {
+   "pathname": "wireframes/WF-039.html",
+   "search": "?role=owner",
+   "hash": "#members",
+   "heading": "Members"
+  },
+  "errors": []
+ },
+ "profile": {
+  "checks": [
+   {
+    "name": "1 profile form renders",
+    "pass": true,
+    "detail": {
+     "hash": "#account-profile",
+     "heading": "Edit profile",
+     "dirty": false,
+     "promptOpen": false,
+     "dialogOpen": false,
+     "openDialogs": 0,
+     "dialogTitle": "",
+     "dialogButtons": [],
+     "first": "Alex",
+     "last": "Morgan",
+     "activeId": null,
+     "activeName": null,
+     "activeTag": "BODY",
+     "activeText": "Skip to main content\n  \n    \n      dataConfig\n      \n    \n  ",
+     "formPresent": true
+    }
+   },
+   {
+    "name": "2 not dirty initially",
+    "pass": true,
+    "detail": false
+   },
+   {
+    "name": "3 dirty after edit",
+    "pass": true,
+    "detail": true
+   },
+   {
+    "name": "4 discard modal opens",
+    "pass": true,
+    "detail": "Discard unsaved changes?"
+   },
+   {
+    "name": "5 modal has keep/discard",
+    "pass": true,
+    "detail": [
+     {
+      "id": "sheet-close",
+      "text": ""
+     },
+     {
+      "id": "discard-keep",
+      "text": "Keep editing"
+     },
+     {
+      "id": "discard-discard",
+      "text": "Discard changes"
+     }
+    ]
+   },
+   {
+    "name": "6 no duplicate modal",
+    "pass": true,
+    "detail": {
+     "openDialogs": 1,
+     "buttons": [
+      {
+       "id": "sheet-close",
+       "text": ""
+      },
+      {
+       "id": "discard-keep",
+       "text": "Keep editing"
+      },
+      {
+       "id": "discard-discard",
+       "text": "Discard changes"
+      }
+     ]
+    }
+   },
+   {
+    "name": "7 route unchanged while modal open",
+    "pass": true,
+    "detail": "#account-profile"
+   },
+   {
+    "name": "8 still dirty while modal open",
+    "pass": true,
+    "detail": true
+   },
+   {
+    "name": "9 keep closes modal",
+    "pass": true,
+    "detail": false
+   },
+   {
+    "name": "10 keep preserves dirty/draft",
+    "pass": true,
+    "detail": {
+     "dirty": true,
+     "first": "Changed"
+    }
+   },
+   {
+    "name": "11 keep restores hash",
+    "pass": true,
+    "detail": "#account-profile"
+   },
+   {
+    "name": "12 dirty clears on restore",
+    "pass": true,
+    "detail": false
+   },
+   {
+    "name": "13 second modal opens",
+    "pass": true,
+    "detail": "Discard unsaved changes?"
+   },
+   {
+    "name": "14 discard navigates to account",
+    "pass": true,
+    "detail": "#account"
+   },
+   {
+    "name": "15 discard clears dirty",
+    "pass": true,
+    "detail": false
+   },
+   {
+    "name": "16 navigation works after discard",
+    "pass": true,
+    "detail": "#home"
+   }
+  ],
+  "trace": {
+   "initial": {
+    "hash": "#account-profile",
+    "heading": "Edit profile",
+    "dirty": false,
+    "promptOpen": false,
+    "dialogOpen": false,
+    "openDialogs": 0,
+    "dialogTitle": "",
+    "dialogButtons": [],
+    "first": "Alex",
+    "last": "Morgan",
+    "activeId": null,
+    "activeName": null,
+    "activeTag": "BODY",
+    "activeText": "Skip to main content\n  \n    \n      dataConfig\n      \n    \n  ",
+    "formPresent": true
+   },
+   "dirty": {
+    "hash": "#account-profile",
+    "heading": "Edit profile",
+    "dirty": true,
+    "promptOpen": false,
+    "dialogOpen": false,
+    "openDialogs": 0,
+    "dialogTitle": "",
+    "dialogButtons": [],
+    "first": "Changed",
+    "last": "Morgan",
+    "activeId": null,
+    "activeName": "first",
+    "activeTag": "INPUT",
+    "activeText": "",
+    "formPresent": true
+   },
+   "discardModal": {
+    "hash": "#account-profile",
+    "heading": "Edit profile",
+    "dirty": true,
+    "promptOpen": true,
+    "dialogOpen": true,
+    "openDialogs": 1,
+    "dialogTitle": "Discard unsaved changes?",
+    "dialogButtons": [
+     {
+      "id": "sheet-close",
+      "text": ""
+     },
+     {
+      "id": "discard-keep",
+      "text": "Keep editing"
+     },
+     {
+      "id": "discard-discard",
+      "text": "Discard changes"
+     }
+    ],
+    "first": "Changed",
+    "last": "Morgan",
+    "activeId": "discard-keep",
+    "activeName": null,
+    "activeTag": "BUTTON",
+    "activeText": "Keep editing",
+    "formPresent": true
+   },
+   "duplicateAttempt": {
+    "hash": "#account-profile",
+    "heading": "Edit profile",
+    "dirty": true,
+    "promptOpen": true,
+    "dialogOpen": true,
+    "openDialogs": 1,
+    "dialogTitle": "Discard unsaved changes?",
+    "dialogButtons": [
+     {
+      "id": "sheet-close",
+      "text": ""
+     },
+     {
+      "id": "discard-keep",
+      "text": "Keep editing"
+     },
+     {
+      "id": "discard-discard",
+      "text": "Discard changes"
+     }
+    ],
+    "first": "Changed",
+    "last": "Morgan",
+    "activeId": "discard-keep",
+    "activeName": null,
+    "activeTag": "BUTTON",
+    "activeText": "Keep editing",
+    "formPresent": true
+   },
+   "keep": {
+    "hash": "#account-profile",
+    "heading": "Edit profile",
+    "dirty": true,
+    "promptOpen": false,
+    "dialogOpen": false,
+    "openDialogs": 0,
+    "dialogTitle": "Discard unsaved changes?",
+    "dialogButtons": [
+     {
+      "id": "sheet-close",
+      "text": ""
+     },
+     {
+      "id": "discard-keep",
+      "text": "Keep editing"
+     },
+     {
+      "id": "discard-discard",
+      "text": "Discard changes"
+     }
+    ],
+    "first": "Changed",
+    "last": "Morgan",
+    "activeId": null,
+    "activeName": null,
+    "activeTag": "BUTTON",
+    "activeText": "Cancel",
+    "formPresent": true
+   },
+   "keepFocus": {
+    "activeId": null,
+    "activeName": null,
+    "activeTag": "BUTTON",
+    "activeText": "Cancel"
+   },
+   "restoredDraft": {
+    "hash": "#account-profile",
+    "heading": "Edit profile",
+    "dirty": false,
+    "promptOpen": false,
+    "dialogOpen": false,
+    "openDialogs": 0,
+    "dialogTitle": "Discard unsaved changes?",
+    "dialogButtons": [
+     {
+      "id": "sheet-close",
+      "text": ""
+     },
+     {
+      "id": "discard-keep",
+      "text": "Keep editing"
+     },
+     {
+      "id": "discard-discard",
+      "text": "Discard changes"
+     }
+    ],
+    "first": "Alex",
+    "last": "Morgan",
+    "activeId": null,
+    "activeName": "first",
+    "activeTag": "INPUT",
+    "activeText": "",
+    "formPresent": true
+   },
+   "secondModal": {
+    "hash": "#account-profile",
+    "heading": "Edit profile",
+    "dirty": true,
+    "promptOpen": true,
+    "dialogOpen": true,
+    "openDialogs": 1,
+    "dialogTitle": "Discard unsaved changes?",
+    "dialogButtons": [
+     {
+      "id": "sheet-close",
+      "text": ""
+     },
+     {
+      "id": "discard-keep",
+      "text": "Keep editing"
+     },
+     {
+      "id": "discard-discard",
+      "text": "Discard changes"
+     }
+    ],
+    "first": "Changed2",
+    "last": "Morgan",
+    "activeId": "discard-keep",
+    "activeName": null,
+    "activeTag": "BUTTON",
+    "activeText": "Keep editing",
+    "formPresent": true
+   },
+   "discarded": {
+    "hash": "#account",
+    "heading": "Account",
+    "dirty": false,
+    "promptOpen": false,
+    "dialogOpen": false,
+    "openDialogs": 0,
+    "dialogTitle": "",
+    "dialogButtons": [],
+    "first": null,
+    "last": null,
+    "activeId": "app",
+    "activeName": null,
+    "activeTag": "MAIN",
+    "activeText": "← BackAccountManage your organization account and private pr",
+    "formPresent": false
+   },
+   "afterDiscardNavigation": {
+    "hash": "#home",
+    "heading": "Northstar Outfitters",
+    "dirty": false,
+    "promptOpen": false,
+    "dialogOpen": false,
+    "openDialogs": 0,
+    "dialogTitle": "",
+    "dialogButtons": [],
+    "first": null,
+    "last": null,
+    "activeId": "app",
+    "activeName": null,
+    "activeTag": "MAIN",
+    "activeText": "Northstar OutfittersOrganization homeNorthstar OutfittersORG",
+    "formPresent": false
+   },
+   "escape": {
+    "kind": "escape",
+    "opened": {
+     "hash": "#account-profile",
+     "heading": "Edit profile",
+     "dirty": true,
+     "promptOpen": true,
+     "dialogOpen": true,
+     "openDialogs": 1,
+     "dialogTitle": "Discard unsaved changes?",
+     "dialogButtons": [
+      {
+       "id": "sheet-close",
+       "text": ""
+      },
+      {
+       "id": "discard-keep",
+       "text": "Keep editing"
+      },
+      {
+       "id": "discard-discard",
+       "text": "Discard changes"
+      }
+     ],
+     "first": "EscapeDraft",
+     "last": "Morgan",
+     "activeId": "discard-keep",
+     "activeName": null,
+     "activeTag": "BUTTON",
+     "activeText": "Keep editing",
+     "formPresent": true
+    },
+    "afterDismiss": {
+     "hash": "#account-profile",
+     "heading": "Edit profile",
+     "dirty": true,
+     "promptOpen": true,
+     "dialogOpen": false,
+     "openDialogs": 0,
+     "dialogTitle": "Discard unsaved changes?",
+     "dialogButtons": [
+      {
+       "id": "sheet-close",
+       "text": ""
+      },
+      {
+       "id": "discard-keep",
+       "text": "Keep editing"
+      },
+      {
+       "id": "discard-discard",
+       "text": "Discard changes"
+      }
+     ],
+     "first": "EscapeDraft",
+     "last": "Morgan",
+     "activeId": null,
+     "activeName": null,
+     "activeTag": "BUTTON",
+     "activeText": "Cancel",
+     "formPresent": true
+    },
+    "afterCancelAgain": {
+     "hash": "#account-profile",
+     "heading": "Edit profile",
+     "dirty": true,
+     "promptOpen": true,
+     "dialogOpen": false,
+     "openDialogs": 0,
+     "dialogTitle": "Discard unsaved changes?",
+     "dialogButtons": [
+      {
+       "id": "sheet-close",
+       "text": ""
+      },
+      {
+       "id": "discard-keep",
+       "text": "Keep editing"
+      },
+      {
+       "id": "discard-discard",
+       "text": "Discard changes"
+      }
+     ],
+     "first": "EscapeDraft",
+     "last": "Morgan",
+     "activeId": null,
+     "activeName": null,
+     "activeTag": "BUTTON",
+     "activeText": "Cancel",
+     "formPresent": true
+    },
+    "afterHash": {
+     "hash": "#account-profile",
+     "heading": "Edit profile",
+     "dirty": true,
+     "promptOpen": true,
+     "dialogOpen": false,
+     "openDialogs": 0,
+     "dialogTitle": "Discard unsaved changes?",
+     "dialogButtons": [
+      {
+       "id": "sheet-close",
+       "text": ""
+      },
+      {
+       "id": "discard-keep",
+       "text": "Keep editing"
+      },
+      {
+       "id": "discard-discard",
+       "text": "Discard changes"
+      }
+     ],
+     "first": "EscapeDraft",
+     "last": "Morgan",
+     "activeId": null,
+     "activeName": null,
+     "activeTag": "BUTTON",
+     "activeText": "Cancel",
+     "formPresent": true
+    },
+    "errors": []
+   },
+   "close": {
+    "kind": "close",
+    "opened": {
+     "hash": "#account-profile",
+     "heading": "Edit profile",
+     "dirty": true,
+     "promptOpen": true,
+     "dialogOpen": true,
+     "openDialogs": 1,
+     "dialogTitle": "Discard unsaved changes?",
+     "dialogButtons": [
+      {
+       "id": "sheet-close",
+       "text": ""
+      },
+      {
+       "id": "discard-keep",
+       "text": "Keep editing"
+      },
+      {
+       "id": "discard-discard",
+       "text": "Discard changes"
+      }
+     ],
+     "first": "EscapeDraft",
+     "last": "Morgan",
+     "activeId": "discard-keep",
+     "activeName": null,
+     "activeTag": "BUTTON",
+     "activeText": "Keep editing",
+     "formPresent": true
+    },
+    "afterDismiss": {
+     "hash": "#account-profile",
+     "heading": "Edit profile",
+     "dirty": true,
+     "promptOpen": true,
+     "dialogOpen": false,
+     "openDialogs": 0,
+     "dialogTitle": "Discard unsaved changes?",
+     "dialogButtons": [
+      {
+       "id": "sheet-close",
+       "text": ""
+      },
+      {
+       "id": "discard-keep",
+       "text": "Keep editing"
+      },
+      {
+       "id": "discard-discard",
+       "text": "Discard changes"
+      }
+     ],
+     "first": "EscapeDraft",
+     "last": "Morgan",
+     "activeId": null,
+     "activeName": null,
+     "activeTag": "BUTTON",
+     "activeText": "Cancel",
+     "formPresent": true
+    },
+    "afterCancelAgain": {
+     "hash": "#account-profile",
+     "heading": "Edit profile",
+     "dirty": true,
+     "promptOpen": true,
+     "dialogOpen": false,
+     "openDialogs": 0,
+     "dialogTitle": "Discard unsaved changes?",
+     "dialogButtons": [
+      {
+       "id": "sheet-close",
+       "text": ""
+      },
+      {
+       "id": "discard-keep",
+       "text": "Keep editing"
+      },
+      {
+       "id": "discard-discard",
+       "text": "Discard changes"
+      }
+     ],
+     "first": "EscapeDraft",
+     "last": "Morgan",
+     "activeId": null,
+     "activeName": null,
+     "activeTag": "BUTTON",
+     "activeText": "Cancel",
+     "formPresent": true
+    },
+    "afterHash": {
+     "hash": "#account-profile",
+     "heading": "Edit profile",
+     "dirty": true,
+     "promptOpen": true,
+     "dialogOpen": false,
+     "openDialogs": 0,
+     "dialogTitle": "Discard unsaved changes?",
+     "dialogButtons": [
+      {
+       "id": "sheet-close",
+       "text": ""
+      },
+      {
+       "id": "discard-keep",
+       "text": "Keep editing"
+      },
+      {
+       "id": "discard-discard",
+       "text": "Discard changes"
+      }
+     ],
+     "first": "EscapeDraft",
+     "last": "Morgan",
+     "activeId": null,
+     "activeName": null,
+     "activeTag": "BUTTON",
+     "activeText": "Cancel",
+     "formPresent": true
+    },
+    "errors": []
+   },
+   "beforeUnload": {
+    "defaultPrevented": true,
+    "returnValue": false,
+    "dispatched": false
+   }
+  },
+  "errors": [],
+  "escape": {
+   "kind": "escape",
+   "opened": {
+    "hash": "#account-profile",
+    "heading": "Edit profile",
+    "dirty": true,
+    "promptOpen": true,
+    "dialogOpen": true,
+    "openDialogs": 1,
+    "dialogTitle": "Discard unsaved changes?",
+    "dialogButtons": [
+     {
+      "id": "sheet-close",
+      "text": ""
+     },
+     {
+      "id": "discard-keep",
+      "text": "Keep editing"
+     },
+     {
+      "id": "discard-discard",
+      "text": "Discard changes"
+     }
+    ],
+    "first": "EscapeDraft",
+    "last": "Morgan",
+    "activeId": "discard-keep",
+    "activeName": null,
+    "activeTag": "BUTTON",
+    "activeText": "Keep editing",
+    "formPresent": true
+   },
+   "afterDismiss": {
+    "hash": "#account-profile",
+    "heading": "Edit profile",
+    "dirty": true,
+    "promptOpen": true,
+    "dialogOpen": false,
+    "openDialogs": 0,
+    "dialogTitle": "Discard unsaved changes?",
+    "dialogButtons": [
+     {
+      "id": "sheet-close",
+      "text": ""
+     },
+     {
+      "id": "discard-keep",
+      "text": "Keep editing"
+     },
+     {
+      "id": "discard-discard",
+      "text": "Discard changes"
+     }
+    ],
+    "first": "EscapeDraft",
+    "last": "Morgan",
+    "activeId": null,
+    "activeName": null,
+    "activeTag": "BUTTON",
+    "activeText": "Cancel",
+    "formPresent": true
+   },
+   "afterCancelAgain": {
+    "hash": "#account-profile",
+    "heading": "Edit profile",
+    "dirty": true,
+    "promptOpen": true,
+    "dialogOpen": false,
+    "openDialogs": 0,
+    "dialogTitle": "Discard unsaved changes?",
+    "dialogButtons": [
+     {
+      "id": "sheet-close",
+      "text": ""
+     },
+     {
+      "id": "discard-keep",
+      "text": "Keep editing"
+     },
+     {
+      "id": "discard-discard",
+      "text": "Discard changes"
+     }
+    ],
+    "first": "EscapeDraft",
+    "last": "Morgan",
+    "activeId": null,
+    "activeName": null,
+    "activeTag": "BUTTON",
+    "activeText": "Cancel",
+    "formPresent": true
+   },
+   "afterHash": {
+    "hash": "#account-profile",
+    "heading": "Edit profile",
+    "dirty": true,
+    "promptOpen": true,
+    "dialogOpen": false,
+    "openDialogs": 0,
+    "dialogTitle": "Discard unsaved changes?",
+    "dialogButtons": [
+     {
+      "id": "sheet-close",
+      "text": ""
+     },
+     {
+      "id": "discard-keep",
+      "text": "Keep editing"
+     },
+     {
+      "id": "discard-discard",
+      "text": "Discard changes"
+     }
+    ],
+    "first": "EscapeDraft",
+    "last": "Morgan",
+    "activeId": null,
+    "activeName": null,
+    "activeTag": "BUTTON",
+    "activeText": "Cancel",
+    "formPresent": true
+   },
+   "errors": []
+  },
+  "close": {
+   "kind": "close",
+   "opened": {
+    "hash": "#account-profile",
+    "heading": "Edit profile",
+    "dirty": true,
+    "promptOpen": true,
+    "dialogOpen": true,
+    "openDialogs": 1,
+    "dialogTitle": "Discard unsaved changes?",
+    "dialogButtons": [
+     {
+      "id": "sheet-close",
+      "text": ""
+     },
+     {
+      "id": "discard-keep",
+      "text": "Keep editing"
+     },
+     {
+      "id": "discard-discard",
+      "text": "Discard changes"
+     }
+    ],
+    "first": "EscapeDraft",
+    "last": "Morgan",
+    "activeId": "discard-keep",
+    "activeName": null,
+    "activeTag": "BUTTON",
+    "activeText": "Keep editing",
+    "formPresent": true
+   },
+   "afterDismiss": {
+    "hash": "#account-profile",
+    "heading": "Edit profile",
+    "dirty": true,
+    "promptOpen": true,
+    "dialogOpen": false,
+    "openDialogs": 0,
+    "dialogTitle": "Discard unsaved changes?",
+    "dialogButtons": [
+     {
+      "id": "sheet-close",
+      "text": ""
+     },
+     {
+      "id": "discard-keep",
+      "text": "Keep editing"
+     },
+     {
+      "id": "discard-discard",
+      "text": "Discard changes"
+     }
+    ],
+    "first": "EscapeDraft",
+    "last": "Morgan",
+    "activeId": null,
+    "activeName": null,
+    "activeTag": "BUTTON",
+    "activeText": "Cancel",
+    "formPresent": true
+   },
+   "afterCancelAgain": {
+    "hash": "#account-profile",
+    "heading": "Edit profile",
+    "dirty": true,
+    "promptOpen": true,
+    "dialogOpen": false,
+    "openDialogs": 0,
+    "dialogTitle": "Discard unsaved changes?",
+    "dialogButtons": [
+     {
+      "id": "sheet-close",
+      "text": ""
+     },
+     {
+      "id": "discard-keep",
+      "text": "Keep editing"
+     },
+     {
+      "id": "discard-discard",
+      "text": "Discard changes"
+     }
+    ],
+    "first": "EscapeDraft",
+    "last": "Morgan",
+    "activeId": null,
+    "activeName": null,
+    "activeTag": "BUTTON",
+    "activeText": "Cancel",
+    "formPresent": true
+   },
+   "afterHash": {
+    "hash": "#account-profile",
+    "heading": "Edit profile",
+    "dirty": true,
+    "promptOpen": true,
+    "dialogOpen": false,
+    "openDialogs": 0,
+    "dialogTitle": "Discard unsaved changes?",
+    "dialogButtons": [
+     {
+      "id": "sheet-close",
+      "text": ""
+     },
+     {
+      "id": "discard-keep",
+      "text": "Keep editing"
+     },
+     {
+      "id": "discard-discard",
+      "text": "Discard changes"
+     }
+    ],
+    "first": "EscapeDraft",
+    "last": "Morgan",
+    "activeId": null,
+    "activeName": null,
+    "activeTag": "BUTTON",
+    "activeText": "Cancel",
+    "formPresent": true
+   },
+   "errors": []
+  }
+ },
+ "individualProfile": {
+  "initial": {
+   "hash": "#profile",
+   "search": "?scenario=base",
+   "pathname": "/03_design/prototypes/P-I.8.html",
+   "heading": "Profile and settings",
+   "feedback": "",
+   "feedbackHidden": true,
+   "dialogOpen": false,
+   "dialogTitle": "",
+   "dialogButtons": [],
+   "bodyText": "Back Profile and settings Update your name and private industry context. Identity FIRST NAME (REQUIRED) LAST NAME (REQUIRED) EMAIL (READ-ONLY) VERIFICATION Verified ACCOUNT TYPE Individual SIGN-IN Email and password Which industries do you work in? All selections are equally weighted. Choose as many as apply, or leave them blank. INDUSTRY 1 Choose or search an industry Add another industry WHAT DOES YOUR BUSINESS DO, OR WHAT ARE YOU BUILDING? (OPTIONAL) Example: describe your project and the kind of data you need. Avoid personal data and confidential details. Cancel Save changes Private profile Your industry choices have equal priority. Updating this context helps future recommendations and does not rewrite existing configurations, author attribution or Site permissions. Clear optional context",
+   "activeId": "profile",
+   "activeTag": "BUTTON",
+   "activeName": null,
+   "first": "Alex"
+  },
+  "dirty": {
+   "hash": "#profile",
+   "search": "?scenario=base",
+   "pathname": "/03_design/prototypes/P-I.8.html",
+   "heading": "Profile and settings",
+   "feedback": "",
+   "feedbackHidden": true,
+   "dialogOpen": false,
+   "dialogTitle": "",
+   "dialogButtons": [],
+   "bodyText": "Back Profile and settings Update your name and private industry context. Identity FIRST NAME (REQUIRED) LAST NAME (REQUIRED) EMAIL (READ-ONLY) VERIFICATION Verified ACCOUNT TYPE Individual SIGN-IN Email and password Which industries do you work in? All selections are equally weighted. Choose as many as apply, or leave them blank. INDUSTRY 1 Choose or search an industry Add another industry WHAT DOES YOUR BUSINESS DO, OR WHAT ARE YOU BUILDING? (OPTIONAL) Example: describe your project and the kind of data you need. Avoid personal data and confidential details. Cancel Save changes Private profile Your industry choices have equal priority. Updating this context helps future recommendations and does not rewrite existing configurations, author attribution or Site permissions. Clear optional context",
+   "activeId": "acct-first",
+   "activeTag": "INPUT",
+   "activeName": null,
+   "first": "Changed"
+  },
+  "prompt": {
+   "hash": "#profile",
+   "search": "?scenario=base",
+   "pathname": "/03_design/prototypes/P-I.8.html",
+   "heading": "Profile and settings",
+   "feedback": "",
+   "feedbackHidden": true,
+   "dialogOpen": true,
+   "dialogTitle": "Discard unsaved changes?",
+   "dialogButtons": [
+    {
+     "id": "sheet-close",
+     "text": ""
+    },
+    {
+     "id": "acct-keep",
+     "text": "Keep editing"
+    },
+    {
+     "id": "acct-discard",
+     "text": "Discard changes"
+    }
+   ],
+   "bodyText": "Back Profile and settings Update your name and private industry context. Identity FIRST NAME (REQUIRED) LAST NAME (REQUIRED) EMAIL (READ-ONLY) VERIFICATION Verified ACCOUNT TYPE Individual SIGN-IN Email and password Which industries do you work in? All selections are equally weighted. Choose as many as apply, or leave them blank. INDUSTRY 1 Choose or search an industry Add another industry WHAT DOES YOUR BUSINESS DO, OR WHAT ARE YOU BUILDING? (OPTIONAL) Example: describe your project and the kind of data you need. Avoid personal data and confidential details. Cancel Save changes Private profile Your industry choices have equal priority. Updating this context helps future recommendations and does not rewrite existing configurations, author attribution or Site permissions. Clear optional context",
+   "activeId": "acct-keep",
+   "activeTag": "BUTTON",
+   "activeName": null,
+   "first": "Changed"
+  },
+  "kept": {
+   "hash": "#profile",
+   "search": "?scenario=base",
+   "pathname": "/03_design/prototypes/P-I.8.html",
+   "heading": "Profile and settings",
+   "feedback": "",
+   "feedbackHidden": true,
+   "dialogOpen": false,
+   "dialogTitle": "Discard unsaved changes?",
+   "dialogButtons": [
+    {
+     "id": "sheet-close",
+     "text": ""
+    },
+    {
+     "id": "acct-keep",
+     "text": "Keep editing"
+    },
+    {
+     "id": "acct-discard",
+     "text": "Discard changes"
+    }
+   ],
+   "bodyText": "Back Profile and settings Update your name and private industry context. Identity FIRST NAME (REQUIRED) LAST NAME (REQUIRED) EMAIL (READ-ONLY) VERIFICATION Verified ACCOUNT TYPE Individual SIGN-IN Email and password Which industries do you work in? All selections are equally weighted. Choose as many as apply, or leave them blank. INDUSTRY 1 Choose or search an industry Add another industry WHAT DOES YOUR BUSINESS DO, OR WHAT ARE YOU BUILDING? (OPTIONAL) Example: describe your project and the kind of data you need. Avoid personal data and confidential details. Cancel Save changes Private profile Your industry choices have equal priority. Updating this context helps future recommendations and does not rewrite existing configurations, author attribution or Site permissions. Clear optional context",
+   "activeId": "acct-profile-cancel",
+   "activeTag": "BUTTON",
+   "activeName": null,
+   "first": "Changed"
+  },
+  "prompt2": {
+   "hash": "#profile",
+   "search": "?scenario=base",
+   "pathname": "/03_design/prototypes/P-I.8.html",
+   "heading": "Profile and settings",
+   "feedback": "",
+   "feedbackHidden": true,
+   "dialogOpen": true,
+   "dialogTitle": "Discard unsaved changes?",
+   "dialogButtons": [
+    {
+     "id": "sheet-close",
+     "text": ""
+    },
+    {
+     "id": "acct-keep",
+     "text": "Keep editing"
+    },
+    {
+     "id": "acct-discard",
+     "text": "Discard changes"
+    }
+   ],
+   "bodyText": "Back Profile and settings Update your name and private industry context. Identity FIRST NAME (REQUIRED) LAST NAME (REQUIRED) EMAIL (READ-ONLY) VERIFICATION Verified ACCOUNT TYPE Individual SIGN-IN Email and password Which industries do you work in? All selections are equally weighted. Choose as many as apply, or leave them blank. INDUSTRY 1 Choose or search an industry Add another industry WHAT DOES YOUR BUSINESS DO, OR WHAT ARE YOU BUILDING? (OPTIONAL) Example: describe your project and the kind of data you need. Avoid personal data and confidential details. Cancel Save changes Private profile Your industry choices have equal priority. Updating this context helps future recommendations and does not rewrite existing configurations, author attribution or Site permissions. Clear optional context",
+   "activeId": "acct-keep",
+   "activeTag": "BUTTON",
+   "activeName": null,
+   "first": "Changed"
+  },
+  "discarded": {
+   "hash": "#account",
+   "search": "?scenario=base",
+   "pathname": "/03_design/prototypes/P-I.8.html",
+   "heading": "Account",
+   "feedback": "",
+   "feedbackHidden": true,
+   "dialogOpen": false,
+   "dialogTitle": "Discard unsaved changes?",
+   "dialogButtons": [
+    {
+     "id": "sheet-close",
+     "text": ""
+    },
+    {
+     "id": "acct-keep",
+     "text": "Keep editing"
+    },
+    {
+     "id": "acct-discard",
+     "text": "Discard changes"
+    }
+   ],
+   "bodyText": "Back Account Manage your Personal account and preferences. Your profile Edit profile NAME Alex Morgan EMAIL alex@example.com VERIFICATION Verified ACCOUNT TYPE Individual SIGN-IN METHOD Email and password Account security Password Reset the password associated with your login email. Reset password Account updates Read updates about your account and work. Notifications Notification preferences Manage optional in-app updates. Essential account messages remain available. Preferences Session Sign out securely. Saved Drafts remain available after sign-in. Sign out Usage and billing Usage Credits, storage and lifetime activity. View usage Billing Account billing information. View billing Close account This permanently closes your account and removes applicable private resources. Review the details before you confirm. Close account",
+   "activeId": "app",
+   "activeTag": "MAIN",
+   "activeName": null,
+   "first": null
+  },
+  "errors": []
+ }
+}
