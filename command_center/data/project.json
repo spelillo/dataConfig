@@ -972,6 +972,96 @@
           "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/039-v9-handoff.md"
         },
         {
+          "type": "file",
+          "name": "040-pre-doc.md",
+          "path": "03_design/040-pre-doc.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/040-pre-doc.md"
+        },
+        {
+          "type": "file",
+          "name": "040-partA-independent-assessment-report.md",
+          "path": "03_design/040-partA-independent-assessment-report.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/040-partA-independent-assessment-report.md"
+        },
+        {
+          "type": "file",
+          "name": "040-partA-browser-coverage-inventory.md",
+          "path": "03_design/040-partA-browser-coverage-inventory.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/040-partA-browser-coverage-inventory.md"
+        },
+        {
+          "type": "file",
+          "name": "040-partA-screenshot-evidence-index.md",
+          "path": "03_design/040-partA-screenshot-evidence-index.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/040-partA-screenshot-evidence-index.md"
+        },
+        {
+          "type": "file",
+          "name": "040-partA-scorecard-A1-hillclimb.md",
+          "path": "03_design/040-partA-scorecard-A1-hillclimb.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/040-partA-scorecard-A1-hillclimb.md"
+        },
+        {
+          "type": "file",
+          "name": "040-partA-scorecard-A2-ux-heuristics.md",
+          "path": "03_design/040-partA-scorecard-A2-ux-heuristics.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/040-partA-scorecard-A2-ux-heuristics.md"
+        },
+        {
+          "type": "file",
+          "name": "040-partA-scorecard-A3-design-everyday-things.md",
+          "path": "03_design/040-partA-scorecard-A3-design-everyday-things.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/040-partA-scorecard-A3-design-everyday-things.md"
+        },
+        {
+          "type": "file",
+          "name": "040-partA-scorecard-A4-steve-jobs-design-review.md",
+          "path": "03_design/040-partA-scorecard-A4-steve-jobs-design-review.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/040-partA-scorecard-A4-steve-jobs-design-review.md"
+        },
+        {
+          "type": "file",
+          "name": "040-partA-scorecard-A5-refactoring-ui.md",
+          "path": "03_design/040-partA-scorecard-A5-refactoring-ui.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/040-partA-scorecard-A5-refactoring-ui.md"
+        },
+        {
+          "type": "file",
+          "name": "040-partA-cross-prototype-assessment.md",
+          "path": "03_design/040-partA-cross-prototype-assessment.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/040-partA-cross-prototype-assessment.md"
+        },
+        {
+          "type": "file",
+          "name": "040-partA-functional-simplicity-assessment.md",
+          "path": "03_design/040-partA-functional-simplicity-assessment.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/040-partA-functional-simplicity-assessment.md"
+        },
+        {
+          "type": "file",
+          "name": "040-partA-v9-deferred-register.md",
+          "path": "03_design/040-partA-v9-deferred-register.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/040-partA-v9-deferred-register.md"
+        },
+        {
+          "type": "file",
+          "name": "040-partA-remediation-recommendations.md",
+          "path": "03_design/040-partA-remediation-recommendations.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/040-partA-remediation-recommendations.md"
+        },
+        {
+          "type": "file",
+          "name": "040-partA-checkpoint.md",
+          "path": "03_design/040-partA-checkpoint.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/040-partA-checkpoint.md"
+        },
+        {
+          "type": "file",
+          "name": "040-partB-handoff.md",
+          "path": "03_design/040-partB-handoff.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/040-partB-handoff.md"
+        },
+        {
           "type": "folder",
           "name": "design-systems",
           "path": "03_design/design-systems",
