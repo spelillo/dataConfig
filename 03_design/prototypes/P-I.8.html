@@ -25,15 +25,164 @@
 </style>
 
 <style>
-/* A.5: refactoring-ui visual refinement baseline */
-:root{--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--radius:10px;--shadow:0 1px 2px rgba(0,0,0,.06),0 4px 12px rgba(0,0,0,.04)}
-h1{font-size:22px;line-height:1.25;letter-spacing:-.01em;margin:0 0 8px}
-h2{font-size:18px;line-height:1.3;margin:0 0 6px}
-h3{font-size:15px;line-height:1.35;margin:0 0 4px}
-p{line-height:1.55}
-button,.btn{border-radius:var(--radius)}
-.panel,section.panel{border-radius:var(--radius);box-shadow:var(--shadow)}
-:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+/* A.5: refactoring-ui visual foundation — applied system, not unused variables.
+   Constrained scales for spacing, type, color, and shadows. Design in grayscale
+   first via ink/600/400 text levels; color added last as semantic accent only.
+   Every rule below targets rendered classes and elements, never an unused token. */
+
+/* ---------- Scales ---------- */
+:root {
+  /* Spacing: 4, 8, 16, 24, 32, 48, 64 */
+  --s-1: 4px; --s-2: 8px; --s-4: 16px; --s-6: 24px; --s-8: 32px; --s-12: 48px; --s-16: 64px;
+  /* Type: 12, 14, 16, 18, 20, 24, 30, 36 (modular ~1.2) */
+  --text-xs: 12px; --text-sm: 14px; --text-base: 16px; --text-lg: 18px; --text-xl: 20px;
+  --text-2xl: 24px; --text-3xl: 30px; --text-4xl: 36px;
+  /* Weights */
+  --fw-normal: 400; --fw-medium: 500; --fw-semibold: 600; --fw-bold: 700;
+  /* Line heights: tight headings, relaxed body */
+  --lh-tight: 1.2; --lh-normal: 1.5; --lh-relaxed: 1.75;
+  /* Color: tinted grays, darkest is ink not black; brand accent added last */
+  --ink: #111827;
+  --ink-600: #4b5563;
+  --ink-400: #9ca3af;
+  --line: #e5e7eb;
+  --line-strong: #d1d5db;
+  --surface: #ffffff;
+  --surface-muted: #f9fafb;
+  --brand: #2563eb;
+  --brand-bg: #eff6ff;
+  --brand-border: #bfdbfe;
+  --success: #15803d;
+  --success-bg: #f0fdf4;
+  --success-border: #bbf7d0;
+  --warning: #b45309;
+  --warning-bg: #fffbeb;
+  --warning-border: #fed7aa;
+  --error: #b91c1c;
+  --error-bg: #fef2f2;
+  --error-border: #fecaca;
+  /* Shadows: transparent dark, never opaque gray; elevation by purpose */
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.07);
+  --shadow-lg: 0 10px 15px rgba(0,0,0,0.08);
+  --shadow-xl: 0 20px 25px rgba(0,0,0,0.10);
+  --radius: 10px;
+}
+
+/* ---------- Typography ---------- */
+body{font:400 14px/1.5 Inter,Arial,sans-serif;color:var(--ink)}
+h1,h2,h3,h4{font-family:'Cal Sans',Inter,sans-serif;font-weight:400;letter-spacing:-0.55px;margin:0}
+h1{font-size:36px;line-height:var(--lh-tight);margin-bottom:var(--s-4)}
+h2{font-size:23px;line-height:var(--lh-tight);margin-bottom:var(--s-2)}
+h3{font-size:18px;line-height:var(--lh-tight);margin-bottom:var(--s-2)}
+p{color:var(--ink-600);line-height:var(--lh-relaxed);margin:0 0 var(--s-4) 0}
+.stack > p,.panel > p,.welcome037 > p,.acct037 > p,.help037 > p,.a-welcome > p,.a-products p,.acct-mail p,.acct-message p{max-width:65ch}
+.text-xs{font-size:var(--text-xs)}
+.text-sm{font-size:var(--text-sm)}
+.text-base{font-size:var(--text-base)}
+.text-lg{font-size:var(--text-lg)}
+.text-xl{font-size:var(--text-xl)}
+.text-2xl{font-size:var(--text-2xl)}
+.text-3xl{font-size:var(--text-3xl)}
+.fw-normal{font-weight:var(--fw-normal)}
+.fw-medium{font-weight:var(--fw-medium)}
+.fw-semibold{font-weight:var(--fw-semibold)}
+.fw-bold{font-weight:var(--fw-bold)}
+.leading-tight{line-height:var(--lh-tight)}
+.leading-normal{line-height:var(--lh-normal)}
+.leading-relaxed{line-height:var(--lh-relaxed)}
+.text-ink{color:var(--ink)}
+.text-ink-600{color:var(--ink-600)}
+.text-ink-400{color:var(--ink-400)}
+.max-w-prose{max-width:65ch}
+
+/* ---------- Spacing ---------- */
+.p-1{padding:var(--s-1)}.p-2{padding:var(--s-2)}.p-4{padding:var(--s-4)}.p-6{padding:var(--s-6)}
+.p-8{padding:var(--s-8)}.p-12{padding:var(--s-12)}.p-16{padding:var(--s-16)}
+.pt-4{padding-top:var(--s-4)}.pb-4{padding-bottom:var(--s-4)}
+.gap-2{gap:var(--s-2)}.gap-4{gap:var(--s-4)}.gap-6{gap:var(--s-6)}.gap-8{gap:var(--s-8)}
+.mt-4{margin-top:var(--s-4)}.mb-4{margin-bottom:var(--s-4)}.mt-6{margin-top:var(--s-6)}
+.mb-6{margin-bottom:var(--s-6)}.mt-8{margin-top:var(--s-8)}.mb-8{margin-bottom:var(--s-8)}
+.mt-12{margin-top:var(--s-12)}.mb-12{margin-bottom:var(--s-12)}
+
+/* ---------- Surfaces, borders, depth ---------- */
+.panel,.card{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-sm);min-width:0}
+.surface-muted{background:var(--surface-muted)}
+.shadow-sm{box-shadow:var(--shadow-sm)}
+.shadow-md{box-shadow:var(--shadow-md)}
+.shadow-lg{box-shadow:var(--shadow-lg)}
+.shadow-xl{box-shadow:var(--shadow-xl)}
+.stack{display:grid;align-content:start;gap:var(--s-4)}
+.gap-2{/* covered above */}
+
+/* ---------- Labels de-emphasized, values emphasized ---------- */
+label{display:grid;gap:var(--s-1);font-size:var(--text-sm);font-weight:var(--fw-semibold);color:var(--ink-600);text-transform:uppercase;letter-spacing:0.04em}
+dt{font-size:var(--text-xs);font-weight:var(--fw-semibold);color:var(--ink-400);text-transform:uppercase;letter-spacing:0.04em}
+dd{font-size:var(--text-base);font-weight:var(--fw-medium);color:var(--ink);margin:0 0 var(--s-2) 0}
+
+/* ---------- Buttons: primary filled, secondary outline, tertiary text ---------- */
+button,.btn,.primary,.outline,.danger,.link{
+  border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);
+  padding:9px 13px;min-height:39px;cursor:pointer;font:550 13px/1.35 Inter,Arial,sans-serif;
+  text-decoration:none;transition:background 0.16s,border-color 0.16s;
+}
+button:hover,.outline:hover{background:var(--surface-muted)}
+.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.primary:hover{background:#1d4ed8}
+.outline{border-color:var(--line-strong);color:var(--ink)}
+.outline:hover{border-color:var(--brand);background:var(--brand-bg)}
+.danger{background:var(--error);border-color:var(--error);color:#fff}
+.danger:hover{background:#991b1b}
+.link{border:0;background:transparent;padding:4px 0;min-height:auto;color:var(--brand);font-weight:550}
+.link:hover{text-decoration:underline;text-underline-offset:3px}
+:disabled{opacity:0.55;cursor:not-allowed}
+
+/* ---------- Forms and inputs ---------- */
+input:not([type='checkbox'],[type='radio'],[type='range']),textarea,select{
+  border:1px solid #d1d5db;border-radius:var(--radius);padding:10px 12px;width:100%;min-width:0;
+  background:var(--surface);font-size:14px;color:var(--ink);min-height:42px;
+}
+input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-color:var(--brand)}
+[aria-invalid='true']{border-color:var(--error);box-shadow:inset 0 0 0 1px var(--error)}
+.error,.notice.error{color:var(--error)}
+.notice{display:block;padding:13px 16px;border-radius:9px;background:var(--brand-bg);color:#1e40af;font-size:13px;line-height:1.6}
+.notice.error{background:var(--error-bg);color:var(--error)}
+.notice.success{background:var(--success-bg);color:var(--success)}
+
+/* ---------- Tables ---------- */
+table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}
+th,td{padding:14px 16px;border-bottom:1px solid var(--line)}
+th{background:var(--surface-muted);color:var(--ink-400);font-weight:var(--fw-semibold);font-size:var(--text-xs);text-transform:uppercase;letter-spacing:0.04em}
+tbody tr:last-child td{border-bottom:0}
+
+/* ---------- Badges ---------- */
+.badge{display:inline-flex;align-items:center;gap:5px;background:var(--surface-muted);color:var(--ink-600);
+  padding:4px 9px;border-radius:6px;font-size:var(--text-xs);font-weight:var(--fw-semibold)}
+.badge.success{background:var(--success-bg);color:var(--success)}
+
+/* ---------- Dialog / sheet ---------- */
+dialog{border:1px solid var(--line);border-radius:var(--radius);padding:25px;width:560px;max-width:90vw;max-height:88dvh;
+  color:var(--ink);box-shadow:var(--shadow-xl);background:var(--surface)}
+dialog::backdrop{background:#11182752}
+#sheet-close{border:0;padding:4px;min-height:32px;width:32px;background:transparent;cursor:pointer}
+
+/* ---------- Shell ---------- */
+#rail{background:#fafafa;border-right:1px solid var(--line)}
+#rail nav a,#rail nav button,#rail .help{display:flex;align-items:center;gap:var(--s-2);justify-content:flex-start;
+  height:44px;color:var(--ink-600);font-weight:500;padding:0 13px;width:100%;margin-bottom:4px;border-radius:var(--radius)}
+#rail nav .active{background:var(--brand-bg);color:var(--brand);font-weight:600}
+#topbar{border-bottom:1px solid var(--line);padding:0 34px;font-weight:550}
+#app{max-width:1192px;width:calc(100%-80px);margin:34px auto 56px;outline:0}
+.skip{position:fixed;left:12px;top:-100px;z-index:30}
+.skip:focus{top:10px}
+
+/* ---------- State-specific treatment ---------- */
+.empty-state{text-align:center;padding:var(--s-16) var(--s-8);max-width:65ch;margin:auto}
+.empty-state p{max-width:55ch;margin:8px auto 20px}
+.loading-state{text-align:center;padding:var(--s-12)}
+.error-state{text-align:center;padding:var(--s-12)}
+.state-actions{display:flex;gap:var(--s-2);flex-wrap:wrap;align-items:center}
 </style>
 </head>
   <body>
@@ -139,7 +288,7 @@ function closeModal() {
 function modal(title, html) {
   closeModal();
   sheet.innerHTML =
-    '<div class="between" style="margin-bottom:18px"><h2 id="sheet-title">' +
+    '<div class="between mb-6"><h2 id="sheet-title">' +
     esc(title) +
     '</h2><button id="sheet-close" aria-label="Close" onclick="closeModal()">' +
     icon('close') +
@@ -875,7 +1024,7 @@ window.closeModal = closeModal;
     mount(
       'Choose your account type',
       'Get started with the workspace that fits your work.',
-      `<div class="a-grid"><button class="panel a-choice" id="a-individual">${icon('user')}<h2>Individual</h2><p class="muted">A private personal workspace and optional shared Sites. No organization membership required.</p><span>Choose Individual ${icon('arrow')}</span></button><button class="panel a-choice" id="a-organization">${icon('users')}<h2>Organization</h2><p class="muted">Join or create an organization and collaborate in its Sites.</p><span>Choose Organization ${icon('arrow')}</span></button></div><p class="a-foot" style="margin-top:18px">Already have an account? <button id="a-login" class="link">Sign in</button></p>`,
+      `<div class="a-grid"><button class="panel a-choice" id="a-individual">${icon('user')}<h2>Individual</h2><p class="muted">A private personal workspace and optional shared Sites. No organization membership required.</p><span>Choose Individual ${icon('arrow')}</span></button><button class="panel a-choice" id="a-organization">${icon('users')}<h2>Organization</h2><p class="muted">Join or create an organization and collaborate in its Sites.</p><span>Choose Organization ${icon('arrow')}</span></button></div><p class="a-foot mt-6">Already have an account? <button id="a-login" class="link">Sign in</button></p>`,
       true,
     );
     bind('a-individual', () => {
@@ -904,7 +1053,7 @@ window.closeModal = closeModal;
       'Start with Beta credits and a private Personal workspace.',
       `<section class="panel stack">${external ? `<div class="notice" role="status">Continue with ${esc(provider)}. Review or edit the available identity details. Your password is managed by the provider. <button type="button" id="a-use-email" class="link">Use email and password instead</button></div>` : `${providerButtons('Continue')}<div class="a-or">or use email</div>`}
     <div class="a-pair"><label>First name (required)<input id="a-first" required autocomplete="given-name" value="${esc(current.first)}"></label><label>Last name (required)<input id="a-last" required autocomplete="family-name" value="${esc(current.last)}"></label></div><label>Email (required)<input id="a-email" type="email" required autocomplete="email" value="${esc(current.email)}"></label>${external ? '' : passwordField('a-password', true)}
-    <p id="a-register-error" class="error" role="alert" hidden></p>${btn('a-register', 'Create account', 'primary')}<button id="a-type" class="link">Change account type</button></section><p class="a-foot" style="margin-top:14px">Already registered? <button id="a-login" class="link">Sign in</button></p>`,
+    <p id="a-register-error" class="error" role="alert" hidden></p>${btn('a-register', 'Create account', 'primary')}<button id="a-type" class="link">Change account type</button></section><p class="a-foot mt-4">Already registered? <button id="a-login" class="link">Sign in</button></p>`,
     );
     if (!external) bindPassword('a-password', true);
     for (const [id, which] of [
@@ -1051,7 +1200,7 @@ window.closeModal = closeModal;
     mount(
       'Sign in to dataConfig',
       'Access your saved configurations, datasets and Sites.',
-      `<section class="panel stack">${providerButtons('Sign in')}<div class="a-or">or use email</div><div class="notice between"><div>Demo only<br><strong>${demoEmail}</strong> · <code>${demoPassword}</code></div><button id="fill-demo">Fill demo</button></div><label>Email (required)<input id="a-login-email" type="email" required autocomplete="email" value=""></label>${passwordField('a-login-password')}<p id="a-login-error" class="error" role="alert" ${failure ? '' : 'hidden'}>${failure ? 'Your email or password could not be verified. Try again or reset your password.' : ''}</p>${btn('a-sign-in', 'Sign in', 'primary')}<button id="a-forgot" class="link">Forgot your password?</button></section><p class="a-foot" style="margin-top:15px">New to dataConfig? <button id="a-start" class="link">Get Started</button></p>`,
+      `<section class="panel stack">${providerButtons('Sign in')}<div class="a-or">or use email</div><div class="notice between"><div>Demo only<br><strong>${demoEmail}</strong> · <code>${demoPassword}</code></div><button id="fill-demo">Fill demo</button></div><label>Email (required)<input id="a-login-email" type="email" required autocomplete="email" value=""></label>${passwordField('a-login-password')}<p id="a-login-error" class="error" role="alert" ${failure ? '' : 'hidden'}>${failure ? 'Your email or password could not be verified. Try again or reset your password.' : ''}</p>${btn('a-sign-in', 'Sign in', 'primary')}<button id="a-forgot" class="link">Forgot your password?</button></section><p class="a-foot mt-4">New to dataConfig? <button id="a-start" class="link">Get Started</button></p>`,
     );
     if (failure) {
       error(
