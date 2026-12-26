@@ -5,9 +5,8 @@
  * Session 038 Part 1 — focused A.4 headless-DOM assertions for P-I.7.html.
  *
  * Supplementary source/DOM surrogate, NOT browser/rendered-design acceptance.
- * Requires a jsdom install: defaults to /tmp/domtest/node_modules/jsdom
- * (temporary, uncommitted) or set JSDOM_PATH=/path/to/node_modules/jsdom.
- * Run: node 03_design/validation/test_a4_focus.js
+ * Requires jsdom available to Node. Example:
+ * NODE_PATH=/path/to/node_modules node 03_design/validation/test_a4_focus.js
  *
  * jsdom lacks native <dialog>.showModal()/close(); a minimal polyfill toggles
  * the open attribute so modal content can be asserted. Native focus/backdrop/
@@ -16,16 +15,7 @@
 
 const path = require('path');
 const fs = require('fs');
-
-const jsdomPath = process.env.JSDOM_PATH || '/tmp/domtest/node_modules/jsdom';
-let JSDOM;
-let VirtualConsole;
-try {
-  ({ JSDOM, VirtualConsole } = require(jsdomPath));
-} catch (e) {
-  console.error('jsdom not found at ' + jsdomPath + '. Set JSDOM_PATH to a jsdom install.');
-  process.exit(2);
-}
+const { JSDOM, VirtualConsole } = require('jsdom');
 
 const file = path.resolve(__dirname, '..', 'prototypes', 'P-I.7.html');
 const html = fs.readFileSync(file, 'utf8');

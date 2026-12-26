@@ -482,10 +482,10 @@ function usage(page) {
       short ? 'More credits needed' : scenario === 'storage-upload' ? 'Upload paused' : 'Generation paused',
       '<div class="stack"><p role="alert">' +
         (short
-          ? 'This request exceeds your remaining beta credits. Reduce the row count and check again. Your configuration is saved.'
+          ? 'You have 5% of your beta credits left. This request needs more than 5%. The exact shortfall is unknown. Reduce the row count and check again. Your configuration is saved.'
           : scenario === 'storage-upload'
-            ? 'This upload needs more space than you have available. Delete unneeded datasets to free up space, then try the upload again.'
-            : 'This generation needs more space than you have available. Delete unneeded datasets to free up space, then check capacity before generating again.') +
+            ? 'This upload needs more space than the 1 MB available. The exact shortfall is unknown. Delete unneeded datasets to free up space, then try the upload again.'
+            : 'This generation needs more space than the 1 MB available. The exact shortfall is unknown. Delete unneeded datasets to free up space, then check capacity before generating again.') +
         '</p><div class="actions"><button onclick="closeModal()">Cancel</button>' +
         (short ? '<a class="primary" href="../wireframes/WF-035.html#original/review">Adjust request</a>' : managePrimary) +
         '</div></div>',
@@ -1467,8 +1467,8 @@ window.closeModal = closeModal;
 })();
 
 </script>
-    <script src="../wireframes/WF-037-account.js"></script>
-    <script src="../wireframes/WF-037-help.js"></script>
+    <script src="P-I.7-account.js"></script>
+    <script src="P-I.7-help.js"></script>
     
 <script>
 /* A.2: shared orientation and accessible state navigation. No permission or routing changes. */
@@ -1689,12 +1689,6 @@ window.closeModal = closeModal;
     if (state.page === 'notifications' && e.target.id === 'acct-notification-filter')
       app.querySelector('#acct-notification-filter')?.focus();
   });
-  const syncAccountControls = () => {
-    const markAll = app.querySelector('#acct-mark-all');
-    if (markAll) markAll.disabled = app.querySelectorAll('.acct-message.unread').length === 0;
-  };
-  new MutationObserver(syncAccountControls).observe(app, { childList: true, subtree: true });
-  syncAccountControls();
 })();
 </script>
 <script>

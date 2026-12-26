@@ -107,7 +107,7 @@ const hashes = {
   '../prototypes/P-O.6-workbench.js': '31f0dba6feb30cda40d779f7535d4572e4ff377182a26a1e63646cb2489bdfd7',
   '../prototypes/P-I.6.html': '99db9d2a2866467bfb1885f51b20255b40db7e50fc67231e712a81e0133e54a5',
   '../prototypes/P-I.6.md': 'd8f6af3478615b5df6967afe81e96d0fbefa612272c1f35074275cfdf65a4f21',
-  '../prototypes/P-I.7.html': 'e51396e7d5839422bb5f631a326449e68544118e2577927330fb9f5a21b14b22',
+  '../prototypes/P-I.7.html': '3e6318ff4c284497199820215d57fb8bbcdfd201636110941342f1be77788966',
   '../prototypes/P-I.7.md': '37aa3206ae76b32b7d60050e39e952cd355199481316e2d0963fbb44936c8441',
   '../wireframes/WF-037-account.js': 'e7f7265d2621f8a9bf3d598aed8456b803c295cc04a1d9d1de7b97288e28c2d6',
   '../wireframes/WF-037-help.js': '2f5c91f2deee449d4d5e352381bbe16d1309a740037f1318209022dae81070ac',

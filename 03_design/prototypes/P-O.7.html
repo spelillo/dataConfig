@@ -1924,8 +1924,8 @@ window.closeModal = closeModal;
         panel(
           '<h2>Account security</h2><div class="between"><div><h3>Password</h3><p>Request a reset link at your verified email.</p></div>' +
             btn('reset-pass', 'Reset password') +
-            '</div><div class="between"><div><h3>Notification preferences</h3><p>Manage optional updates and account messages.</p></div>' +
-            b('Preferences', 'notifications-preferences') +
+            '</div><div class="between"><div><h3>Notifications</h3><p>Private updates and optional alerts.</p></div>' +
+            act(b('Notifications', 'notifications'), b('Preferences', 'notifications-preferences')) +
             '</div><div class="between"><div><h3>Session</h3><p>Sign out of this account.</p></div>' +
             b('Sign out', 'account-logout') +
             '</div>',
@@ -1945,8 +1945,7 @@ window.closeModal = closeModal;
         panel(
           '<h2>Usage and billing</h2>' +
             (member() ? b('View authorized usage', 'usage') : '<p>No organization usage available.</p>') +
-            (owner() ? b('View organization billing', 'billing') : '') +
-            b('Account notifications', 'notifications'),
+            (owner() ? b('View organization billing', 'billing') : ''),
         ) +
         panel(
           '<h2>Close account</h2><p>Permanently close your organization account after required checks.</p>' +
@@ -2058,24 +2057,25 @@ window.closeModal = closeModal;
       category: 'generation',
       time: 'Dec 21, 2026 at 10:04 AM',
       destination: 'sites',
-      scoped: true,
+      siteId: 'ST-004821',
     },
   ];
   function notifications(focusSelector) {
     state.accountRead ||= {};
     const visibleForScope = (n) =>
-      !n.scoped ||
+      !n.siteId ||
       (member() &&
-        organization() === 'Northstar Outfitters' &&
+        state.activeOrg === orgId &&
         scenario !== 'notifications-revoked' &&
-        !!currentSite()?.access);
+        state.sites.some(site => site.id === n.siteId && site.access && !site.deleted));
     const all = messages.filter((n) => visibleForScope(n) && preferences()[n.category] !== false);
-    const scopedHidden = messages.some((n) => n.scoped && !visibleForScope(n));
+    const scopedHidden = messages.some((n) => n.siteId && !visibleForScope(n));
     const unread = all.filter((n) => !state.accountRead[n.id]).length;
     const list = all.filter((n) => notificationFilter === 'All' || !state.accountRead[n.id]);
     frame(
       'Notifications',
       unread + ' unread · private account updates',
+      (runActive() ? act(b('Return to run', 'run-progress')) : '') +
       (scenario === 'notifications-revoked' && scopedHidden
         ? notice('A Site update was removed because Site access is no longer available.')
         : '') +
@@ -2137,6 +2137,10 @@ window.closeModal = closeModal;
           if (!visibleForScope(n)) {
             toast('This update is no longer available.');
             return notifications('#notification-filter');
+          }
+          if (runActive()) {
+            toast('Open this update after the run ends. Its read status has not changed.');
+            return;
           }
           state.accountRead[n.id] = true;
           go(n.destination);
@@ -2618,6 +2622,7 @@ window.closeModal = closeModal;
   const choose = (key) => {
     const next = () => {
       reset();
+      if (key === 'resume-run') return navigate('run-progress');
       if (key === 'cancelled') return safeReturn();
       if (key === 'feedback' && !signed()) {
         toast('Sign in to give feedback.');
@@ -3077,11 +3082,14 @@ window.closeModal = closeModal;
           }
         });
     }
+    if (signed() && state.runActive && state.runSite) {
+      app.querySelector('.help040 header')?.insertAdjacentHTML('beforeend', btn('Return to run', 'resume-run'));
+    }
     app.querySelectorAll('[data-help]').forEach(
       (b) =>
         (b.onclick = () => {
           const key = b.dataset.help;
-          if (['support', 'feedback', 'report'].includes(key)) return choose(key);
+          if (['support', 'feedback', 'report', 'resume-run'].includes(key)) return choose(key);
           if (key.startsWith('topic-')) {
             query = key.slice(6);
             return navigate('help-topic');
