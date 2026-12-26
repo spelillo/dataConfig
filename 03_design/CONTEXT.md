@@ -27,3 +27,7 @@ Start with the [Design roadmap](roadmap.md), [customer journey inventory](user-f
 ## Session 037 · Closed — A.3 source complete (V6; Stage 03 active)
 
 [Session record](037-session-closeout.md). V6 individual (P-I.6, 94 states / 9 groups / 41 routes) and organization (P-O.6, 148 states / 11 groups / 64 routes) prototypes contain A.3 Design of Everyday Things source corrections. Browser rendering, rendered accessibility-tree checks, screenshots, formal usability scoring, comprehensive regression testing and CEO acceptance deferred to V9 (see `037-v9-deferred-register.md`). Session closure is not A.3 acceptance; Stage 03 remains active. Approved progression: V4 (A.1, Session 035), V5 (A.2, Session 036), V6 (A.3, Session 037), V7 (A.4, Session 038), V8 (A.5, Session 039), V9 (holistic testing, remediation and acceptance, Session 040). V9 testing follows A.4 and A.5. Stage 04 remains pending.
+
+## Session 039 · Closed under 03-R2 — A.5 source complete (V8)
+
+[Formal closeout](039-session-closeout.md) records CEO closure on December 25, 2026. [P-I.8](prototypes/P-I.8.md) and [P-O.8](prototypes/P-O.8.md) are the provisional working baselines at `259335d`. All five skills are source-implemented; final rendered and functional acceptance is pending. [Session 040 handoff](039-v9-handoff.md) and [31 deferred findings](039-v9-deferred-register.md) supersede earlier testing-sequence guidance. Session 040 Parts A–D are planned, not started. Stage 04 remains pending.
