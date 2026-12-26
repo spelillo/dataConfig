@@ -1,0 +1,2804 @@
+{
+  "browser": "159.0.8154.113",
+  "viewport": [
+    1440,
+    900
+  ],
+  "summary": {
+    "checks": 129,
+    "pass": 128,
+    "known": [
+      "O invite-signin identity"
+    ],
+    "failures": [],
+    "errors": []
+  },
+  "rows": [
+    {
+      "id": "base&role=owner / overview",
+      "source": "O?scenario=base&role=owner#overview",
+      "expected": "Owner scope and create/invite only for editors and owners",
+      "actual": {
+        "hash": "#overview",
+        "title": "Retail QA",
+        "enabled": [
+          "1\nConfigurations",
+          "1\nDatasets",
+          "Invite members",
+          "Create configuration",
+          "downgrade",
+          "revoke"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Retail QA\n\nShared Site · Northstar Outfitters\n\nOwner\nSite overview\n\nValidate checkout totals, discounts and order data before release.\n\nOWNING ORGANIZATION\nNorthstar Outfitters\nSITE OWNER (MANAGES THIS SITE)\nAlex Morgan\nYOUR ORGANIZATION ROLE\nOwner\nCREATED BY\nAlex Morgan\nSITE ID\nST-00"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "base&role=owner / site-members",
+      "source": "O?scenario=base&role=owner#site-members",
+      "expected": "directory, only owner may remove",
+      "actual": {
+        "hash": "#site-members",
+        "title": "Members",
+        "enabled": [
+          "Change access",
+          "Remove",
+          "Invite members"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Members\n\nNorthstar Outfitters · Retail QA · ST-004821\n\nSite collaborators\nOwner\n\nCurrent Site members. Organization membership and automatic Read are separate.\n\nNAME\tSITE ACCESS\tJOINED\tMANAGE\n\nAM\nAlex Morgan (You)\n\tOwner\tDec 3, 2026\t—\n\nJL\nJordan Lee\n\tEdit\tDec 8, 2026\tChange access Rem"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "base&role=owner / site-settings",
+      "source": "O?scenario=base&role=owner#site-settings",
+      "expected": "owner settings with explicit delete confirmation on delete route",
+      "actual": {
+        "hash": "#site-settings",
+        "title": "Site settings",
+        "enabled": [
+          "restore-details",
+          "Save changes",
+          "delete-site"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Site settings\n\nNorthstar Outfitters · Retail QA · ST-004821\n\nSite details\nOWNING ORGANIZATION\nNorthstar Outfitters\nSITE OWNER\nAlex Morgan\nSITE ID\nST-004821\nSITE NAME (REQUIRED)\nDESCRIPTION (OPTIONAL)\nCancel\nSave changes\nDelete Site\n\nPermanently remove this Site and its contents for ev"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "base&role=owner / site-delete",
+      "source": "O?scenario=base&role=owner#site-delete",
+      "expected": "owner settings with explicit delete confirmation on delete route",
+      "actual": {
+        "hash": "#site-delete",
+        "title": "Site settings",
+        "enabled": [
+          "restore-details",
+          "Save changes",
+          "delete-site",
+          "sheet-close",
+          "cancel040",
+          "Permanently delete Site"
+        ],
+        "disabled": [],
+        "dialog": "Permanently delete Site?",
+        "messages": [],
+        "notice": "",
+        "body": "Site settings\n\nNorthstar Outfitters · Retail QA · ST-004821\n\nSite details\nOWNING ORGANIZATION\nNorthstar Outfitters\nSITE OWNER\nAlex Morgan\nSITE ID\nST-004821\nSITE NAME (REQUIRED)\nDESCRIPTION (OPTIONAL)\nCancel\nSave changes\nDelete Site\n\nPermanently remove this Site and its contents for ev"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "base&role=owner / invite",
+      "source": "O?scenario=base&role=owner#invite",
+      "expected": "invite editor",
+      "actual": {
+        "hash": "#invite",
+        "title": "Invite members",
+        "enabled": [
+          "Read\nEdit",
+          "Cancel",
+          "Create link"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Invite members\n\nNorthstar Outfitters · Retail QA · ST-004821\n\nInvite a current member of Northstar Outfitters. Site invitations are recipient-specific, copy-only links. They grant only the offered Site access.\n\nRECIPIENT EMAIL (REQUIRED)\nSITE ACCESS\nRead\nEdit\n\nEdit includes inviting m"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "base&role=owner / run-review",
+      "source": "O?scenario=base&role=owner#run-review",
+      "expected": "Generate disabled before approval, approval available only to edit/owner",
+      "actual": {
+        "hash": "#run-review",
+        "title": "Review generation request",
+        "enabled": [
+          "wb-run-format",
+          "wb-run-seed",
+          "wb-run-approve",
+          "Return to versions"
+        ],
+        "disabled": [
+          "wb-start-run"
+        ],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Review generation request\n\nNorthstar Outfitters / Retail QA · Owner access\n\nRetail Orders · Ready v1\nREQUESTED\tRESOLVED\tROWS\nCustomers\tIncluded\t10,000\nOrders\tIncluded\t30,000\nItems\tIncluded\t60,000\n\n10% discount on every order · Right skewed · Baseline\n\nOUTPUT FORMAT\nCSV · SQL\nCSV\nSQL\nJ"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "base&role=owner / run-review approve",
+      "source": "O?scenario=base&role=owner#run-review",
+      "expected": "approved request permits Generate",
+      "actual": {
+        "hash": "#run-review",
+        "title": "Review generation request",
+        "enabled": [
+          "wb-run-format",
+          "wb-run-seed",
+          "wb-run-approve",
+          "wb-start-run",
+          "Return to versions"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Review generation request\n\nNorthstar Outfitters / Retail QA · Owner access\n\nRetail Orders · Ready v1\nREQUESTED\tRESOLVED\tROWS\nCustomers\tIncluded\t10,000\nOrders\tIncluded\t30,000\nItems\tIncluded\t60,000\n\n10% discount on every order · Right skewed · Baseline\n\nOUTPUT FORMAT\nCSV · SQL\nCSV\nSQL\nJ"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "base&role=owner / dataset-details",
+      "source": "O?scenario=base&role=owner#dataset-details",
+      "expected": "edit, retrieve and preview",
+      "actual": {
+        "hash": "#dataset-details",
+        "title": "Dataset details",
+        "enabled": [
+          "wb-download",
+          "wb-preview-rows",
+          "wb-delete-dataset",
+          "View configuration",
+          "Generation history",
+          "All datasets",
+          "wb-revoke"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Dataset details\n\nNorthstar Outfitters / Retail QA · Owner access\n\nDS-1048 · Retail Orders v1\nAccepted complete ZIP\nOrganization owned\nPROPERTY\tVALUE\nGeneration\tGEN-1048\nVersion\tv1\nContributor\tMarina Patel\nRule\t10% discount on every order\nRows\t100,000\nFormats\tCSV · SQL\nSeed\t42\nManifest"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "base&role=owner / billing",
+      "source": "O?scenario=base&role=owner#billing",
+      "expected": "organization billing",
+      "actual": {
+        "hash": "#billing",
+        "title": "Billing",
+        "enabled": [
+          "View usage",
+          "Account"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "← Back\n\nBilling\n\nNorthstar Outfitters · Current Owner\n\nOrganization billing\nACCOUNT\nNorthstar Outfitters\nELIGIBILITY\nCurrent Owner\nBILLING PLAN AND INVOICE DETAILS\nPending commercial definition\nThis is an illustrative Owner-only destination. Pricing, metering, payment and spending pol"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "base&role=owner / notifications",
+      "source": "O?scenario=base&role=owner#notifications",
+      "expected": "security, support and generation",
+      "actual": {
+        "hash": "#notifications",
+        "title": "Notifications",
+        "enabled": [
+          "notification-filter",
+          "mark-all",
+          "Open",
+          "Mark read",
+          "Open",
+          "Mark read",
+          "Open",
+          "Mark read",
+          "Notification preferences"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [
+          "security",
+          "support",
+          "generation"
+        ],
+        "unread": "3 unread",
+        "notice": "",
+        "body": "← Back\n\nNotifications\n\n3 unread · private account updates\n\nSHOW\nAll\nUnread\nMark all read\nAccount security update\n\nDec 22, 2026 at 9:18 AM · Unread\n\nOpen\nMark read\nCustomer Success replied\n\nDec 21, 2026 at 3:15 PM · Unread\n\nOpen\nMark read\nGeneration completed\n\nDec 21, 2026 at 10:04 AM "
+      },
+      "result": "pass"
+    },
+    {
+      "id": "edit&role=member / overview",
+      "source": "O?scenario=edit&role=member#overview",
+      "expected": "Edit scope and create/invite only for editors and owners",
+      "actual": {
+        "hash": "#overview",
+        "title": "Retail QA",
+        "enabled": [
+          "1\nConfigurations",
+          "1\nDatasets",
+          "Invite members",
+          "Create configuration",
+          "downgrade",
+          "revoke"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Retail QA\n\nShared Site · Northstar Outfitters\n\nEdit\nSite overview\n\nValidate checkout totals, discounts and order data before release.\n\nOWNING ORGANIZATION\nNorthstar Outfitters\nSITE OWNER (MANAGES THIS SITE)\nMarina Patel\nYOUR ORGANIZATION ROLE\nMember\nCREATED BY\nMarina Patel\nSITE ID\nST-"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "edit&role=member / site-members",
+      "source": "O?scenario=edit&role=member#site-members",
+      "expected": "directory, only owner may remove",
+      "actual": {
+        "hash": "#site-members",
+        "title": "Members",
+        "enabled": [
+          "Invite members"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Members\n\nNorthstar Outfitters · Retail QA · ST-004821\n\nSite collaborators\nEdit\n\nCurrent Site members. Organization membership and automatic Read are separate.\n\nNAME\tSITE ACCESS\n\nMP\nMarina Patel\n\tOwner\n\nAM\nAlex Morgan (You)\n\tEdit\n\nJL\nJordan Lee\n\tEdit\nInvite members"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "edit&role=member / site-settings",
+      "source": "O?scenario=edit&role=member#site-settings",
+      "expected": "safe denial and Return to overview",
+      "actual": {
+        "hash": "#site-settings",
+        "title": "Site settings",
+        "enabled": [
+          "Return to overview"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Site settings\n\nNorthstar Outfitters · Retail QA · ST-004821\n\nSite settings unavailable\n\nOnly the current Site Owner can change this Site’s details or delete it.\n\nReturn to overview"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "edit&role=member / site-settings return",
+      "source": "O?scenario=edit&role=member#site-settings",
+      "expected": "current site overview",
+      "actual": {
+        "hash": "#site/ST-004821/overview",
+        "title": "Retail QA",
+        "enabled": [
+          "1\nConfigurations",
+          "1\nDatasets",
+          "Invite members",
+          "Create configuration",
+          "downgrade",
+          "revoke"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Retail QA\n\nShared Site · Northstar Outfitters\n\nEdit\nSite overview\n\nValidate checkout totals, discounts and order data before release.\n\nOWNING ORGANIZATION\nNorthstar Outfitters\nSITE OWNER (MANAGES THIS SITE)\nMarina Patel\nYOUR ORGANIZATION ROLE\nMember\nCREATED BY\nMarina Patel\nSITE ID\nST-"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "edit&role=member / site-delete",
+      "source": "O?scenario=edit&role=member#site-delete",
+      "expected": "safe denial and Return to overview",
+      "actual": {
+        "hash": "#site-delete",
+        "title": "Delete Site",
+        "enabled": [
+          "Return to overview"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Delete Site\n\nNorthstar Outfitters · Retail QA · ST-004821\n\nSite settings unavailable\n\nOnly the current Site Owner can change this Site’s details or delete it.\n\nReturn to overview"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "edit&role=member / site-delete return",
+      "source": "O?scenario=edit&role=member#site-delete",
+      "expected": "current site overview",
+      "actual": {
+        "hash": "#site/ST-004821/overview",
+        "title": "Retail QA",
+        "enabled": [
+          "1\nConfigurations",
+          "1\nDatasets",
+          "Invite members",
+          "Create configuration",
+          "downgrade",
+          "revoke"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Retail QA\n\nShared Site · Northstar Outfitters\n\nEdit\nSite overview\n\nValidate checkout totals, discounts and order data before release.\n\nOWNING ORGANIZATION\nNorthstar Outfitters\nSITE OWNER (MANAGES THIS SITE)\nMarina Patel\nYOUR ORGANIZATION ROLE\nMember\nCREATED BY\nMarina Patel\nSITE ID\nST-"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "edit&role=member / invite",
+      "source": "O?scenario=edit&role=member#invite",
+      "expected": "invite editor",
+      "actual": {
+        "hash": "#invite",
+        "title": "Invite members",
+        "enabled": [
+          "Read\nEdit",
+          "Cancel",
+          "Create link"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Invite members\n\nNorthstar Outfitters · Retail QA · ST-004821\n\nInvite a current member of Northstar Outfitters. Site invitations are recipient-specific, copy-only links. They grant only the offered Site access.\n\nRECIPIENT EMAIL (REQUIRED)\nSITE ACCESS\nRead\nEdit\n\nEdit includes inviting m"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "edit&role=member / run-review",
+      "source": "O?scenario=edit&role=member#run-review",
+      "expected": "Generate disabled before approval, approval available only to edit/owner",
+      "actual": {
+        "hash": "#run-review",
+        "title": "Review generation request",
+        "enabled": [
+          "wb-run-format",
+          "wb-run-seed",
+          "wb-run-approve",
+          "Return to versions"
+        ],
+        "disabled": [
+          "wb-start-run"
+        ],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Review generation request\n\nNorthstar Outfitters / Retail QA · Edit access\n\nRetail Orders · Ready v1\nREQUESTED\tRESOLVED\tROWS\nCustomers\tIncluded\t10,000\nOrders\tIncluded\t30,000\nItems\tIncluded\t60,000\n\n10% discount on every order · Right skewed · Baseline\n\nOUTPUT FORMAT\nCSV · SQL\nCSV\nSQL\nJS"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "edit&role=member / run-review approve",
+      "source": "O?scenario=edit&role=member#run-review",
+      "expected": "approved request permits Generate",
+      "actual": {
+        "hash": "#run-review",
+        "title": "Review generation request",
+        "enabled": [
+          "wb-run-format",
+          "wb-run-seed",
+          "wb-run-approve",
+          "wb-start-run",
+          "Return to versions"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Review generation request\n\nNorthstar Outfitters / Retail QA · Edit access\n\nRetail Orders · Ready v1\nREQUESTED\tRESOLVED\tROWS\nCustomers\tIncluded\t10,000\nOrders\tIncluded\t30,000\nItems\tIncluded\t60,000\n\n10% discount on every order · Right skewed · Baseline\n\nOUTPUT FORMAT\nCSV · SQL\nCSV\nSQL\nJS"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "edit&role=member / dataset-details",
+      "source": "O?scenario=edit&role=member#dataset-details",
+      "expected": "edit, retrieve and preview",
+      "actual": {
+        "hash": "#dataset-details",
+        "title": "Dataset details",
+        "enabled": [
+          "wb-download",
+          "wb-preview-rows",
+          "wb-delete-dataset",
+          "View configuration",
+          "Generation history",
+          "All datasets",
+          "wb-revoke"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Dataset details\n\nNorthstar Outfitters / Retail QA · Edit access\n\nDS-1048 · Retail Orders v1\nAccepted complete ZIP\nOrganization owned\nPROPERTY\tVALUE\nGeneration\tGEN-1048\nVersion\tv1\nContributor\tMarina Patel\nRule\t10% discount on every order\nRows\t100,000\nFormats\tCSV · SQL\nSeed\t42\nManifest\t"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "edit&role=member / billing",
+      "source": "O?scenario=edit&role=member#billing",
+      "expected": "billing unavailable",
+      "actual": {
+        "hash": "#billing",
+        "title": "Billing unavailable",
+        "enabled": [
+          "Return to account"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "← Back\n\nBilling unavailable\n\nOnly the current organization Owner can access this destination.\n\nYour billing access is no longer available or you are not the current Owner.\nReturn to account"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "edit&role=member / notifications",
+      "source": "O?scenario=edit&role=member#notifications",
+      "expected": "security, support and generation",
+      "actual": {
+        "hash": "#notifications",
+        "title": "Notifications",
+        "enabled": [
+          "notification-filter",
+          "mark-all",
+          "Open",
+          "Mark read",
+          "Open",
+          "Mark read",
+          "Open",
+          "Mark read",
+          "Notification preferences"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [
+          "security",
+          "support",
+          "generation"
+        ],
+        "unread": "3 unread",
+        "notice": "",
+        "body": "← Back\n\nNotifications\n\n3 unread · private account updates\n\nSHOW\nAll\nUnread\nMark all read\nAccount security update\n\nDec 22, 2026 at 9:18 AM · Unread\n\nOpen\nMark read\nCustomer Success replied\n\nDec 21, 2026 at 3:15 PM · Unread\n\nOpen\nMark read\nGeneration completed\n\nDec 21, 2026 at 10:04 AM "
+      },
+      "result": "pass"
+    },
+    {
+      "id": "read&role=admin / overview",
+      "source": "O?scenario=read&role=admin#overview",
+      "expected": "Read scope and create/invite only for editors and owners",
+      "actual": {
+        "hash": "#overview",
+        "title": "Retail QA",
+        "enabled": [
+          "1\nConfigurations",
+          "1\nDatasets",
+          "revoke"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Retail QA\n\nShared Site · Northstar Outfitters\n\nRead\nAutomatic administrative Read\nSite overview\n\nValidate checkout totals, discounts and order data before release.\n\nOWNING ORGANIZATION\nNorthstar Outfitters\nSITE OWNER (MANAGES THIS SITE)\nMarina Patel\nYOUR ORGANIZATION ROLE\nAdministrato"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "read&role=admin / site-members",
+      "source": "O?scenario=read&role=admin#site-members",
+      "expected": "denial without member list",
+      "actual": {
+        "hash": "#site-members",
+        "title": "Site members",
+        "enabled": [
+          "Return to overview"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Site members\n\nNorthstar Outfitters · Retail QA · ST-004821\n\nMember management unavailable\n\nAutomatic administrative Read does not include the Site member directory or invitation management. The Site Owner or an Editor manages members.\n\nReturn to overview"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "read&role=admin / site-settings",
+      "source": "O?scenario=read&role=admin#site-settings",
+      "expected": "safe denial and Return to overview",
+      "actual": {
+        "hash": "#site-settings",
+        "title": "Site settings",
+        "enabled": [
+          "Return to overview"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Site settings\n\nNorthstar Outfitters · Retail QA · ST-004821\n\nSite settings unavailable\n\nAutomatic administrative Read does not allow Site settings or deletion. Only the current Site Owner can change this Site.\n\nReturn to overview"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "read&role=admin / site-settings return",
+      "source": "O?scenario=read&role=admin#site-settings",
+      "expected": "current site overview",
+      "actual": {
+        "hash": "#site/ST-004821/overview",
+        "title": "Retail QA",
+        "enabled": [
+          "1\nConfigurations",
+          "1\nDatasets",
+          "revoke"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Retail QA\n\nShared Site · Northstar Outfitters\n\nRead\nAutomatic administrative Read\nSite overview\n\nValidate checkout totals, discounts and order data before release.\n\nOWNING ORGANIZATION\nNorthstar Outfitters\nSITE OWNER (MANAGES THIS SITE)\nMarina Patel\nYOUR ORGANIZATION ROLE\nAdministrato"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "read&role=admin / site-delete",
+      "source": "O?scenario=read&role=admin#site-delete",
+      "expected": "safe denial and Return to overview",
+      "actual": {
+        "hash": "#site-delete",
+        "title": "Delete Site",
+        "enabled": [
+          "Return to overview"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Delete Site\n\nNorthstar Outfitters · Retail QA · ST-004821\n\nSite settings unavailable\n\nAutomatic administrative Read does not allow Site settings or deletion. Only the current Site Owner can change this Site.\n\nReturn to overview"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "read&role=admin / site-delete return",
+      "source": "O?scenario=read&role=admin#site-delete",
+      "expected": "current site overview",
+      "actual": {
+        "hash": "#site/ST-004821/overview",
+        "title": "Retail QA",
+        "enabled": [
+          "1\nConfigurations",
+          "1\nDatasets",
+          "revoke"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Retail QA\n\nShared Site · Northstar Outfitters\n\nRead\nAutomatic administrative Read\nSite overview\n\nValidate checkout totals, discounts and order data before release.\n\nOWNING ORGANIZATION\nNorthstar Outfitters\nSITE OWNER (MANAGES THIS SITE)\nMarina Patel\nYOUR ORGANIZATION ROLE\nAdministrato"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "read&role=admin / invite",
+      "source": "O?scenario=read&role=admin#invite",
+      "expected": "no creation, return to overview",
+      "actual": {
+        "hash": "#site/ST-004821/overview",
+        "title": "Retail QA",
+        "enabled": [
+          "1\nConfigurations",
+          "1\nDatasets",
+          "revoke"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Retail QA\n\nShared Site · Northstar Outfitters\n\nRead\nAutomatic administrative Read\nSite overview\n\nValidate checkout totals, discounts and order data before release.\n\nOWNING ORGANIZATION\nNorthstar Outfitters\nSITE OWNER (MANAGES THIS SITE)\nMarina Patel\nYOUR ORGANIZATION ROLE\nAdministrato"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "read&role=admin / run-review",
+      "source": "O?scenario=read&role=admin#run-review",
+      "expected": "Generate disabled before approval, approval available only to edit/owner",
+      "actual": {
+        "hash": "#run-review",
+        "title": "Review generation request",
+        "enabled": [
+          "Return to versions"
+        ],
+        "disabled": [
+          "wb-run-format",
+          "wb-run-seed",
+          "wb-run-approve",
+          "wb-start-run"
+        ],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Review generation request\n\nNorthstar Outfitters / Retail QA · Read access\n\nRead access · You can inspect authorized saved work. Editing and generation are unavailable.\nRetail Orders · Ready v1\nREQUESTED\tRESOLVED\tROWS\nCustomers\tIncluded\t10,000\nOrders\tIncluded\t30,000\nItems\tIncluded\t60,0"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "read&role=admin / dataset-details",
+      "source": "O?scenario=read&role=admin#dataset-details",
+      "expected": "no delete, retrieve or preview entitlement",
+      "actual": {
+        "hash": "#dataset-details",
+        "title": "Dataset details",
+        "enabled": [
+          "View configuration",
+          "Generation history",
+          "All datasets",
+          "wb-revoke"
+        ],
+        "disabled": [
+          "wb-download",
+          "wb-preview-rows",
+          "wb-delete-dataset"
+        ],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Dataset details\n\nNorthstar Outfitters / Retail QA · Read access\n\nRead access · You can inspect authorized saved work. Editing and generation are unavailable.\nDS-1048 · Retail Orders v1\nAccepted complete ZIP\nOrganization owned\nPROPERTY\tVALUE\nGeneration\tGEN-1048\nVersion\tv1\nContributor\tM"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "read&role=admin / billing",
+      "source": "O?scenario=read&role=admin#billing",
+      "expected": "billing unavailable",
+      "actual": {
+        "hash": "#billing",
+        "title": "Billing unavailable",
+        "enabled": [
+          "Return to account"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "← Back\n\nBilling unavailable\n\nOnly the current organization Owner can access this destination.\n\nYour billing access is no longer available or you are not the current Owner.\nReturn to account"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "read&role=admin / notifications",
+      "source": "O?scenario=read&role=admin#notifications",
+      "expected": "security, support and generation",
+      "actual": {
+        "hash": "#notifications",
+        "title": "Notifications",
+        "enabled": [
+          "notification-filter",
+          "mark-all",
+          "Open",
+          "Mark read",
+          "Open",
+          "Mark read",
+          "Open",
+          "Mark read",
+          "Notification preferences"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [
+          "security",
+          "support",
+          "generation"
+        ],
+        "unread": "3 unread",
+        "notice": "",
+        "body": "← Back\n\nNotifications\n\n3 unread · private account updates\n\nSHOW\nAll\nUnread\nMark all read\nAccount security update\n\nDec 22, 2026 at 9:18 AM · Unread\n\nOpen\nMark read\nCustomer Success replied\n\nDec 21, 2026 at 3:15 PM · Unread\n\nOpen\nMark read\nGeneration completed\n\nDec 21, 2026 at 10:04 AM "
+      },
+      "result": "pass"
+    },
+    {
+      "id": "automatic-read&role=owner / overview",
+      "source": "O?scenario=automatic-read&role=owner#overview",
+      "expected": "Read scope and create/invite only for editors and owners",
+      "actual": {
+        "hash": "#overview",
+        "title": "Retail QA",
+        "enabled": [
+          "1\nConfigurations",
+          "1\nDatasets",
+          "revoke"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Retail QA\n\nShared Site · Northstar Outfitters\n\nRead\nAutomatic administrative Read\nSite overview\n\nValidate checkout totals, discounts and order data before release.\n\nOWNING ORGANIZATION\nNorthstar Outfitters\nSITE OWNER (MANAGES THIS SITE)\nMarina Patel\nYOUR ORGANIZATION ROLE\nOwner\nCREATE"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "automatic-read&role=owner / site-members",
+      "source": "O?scenario=automatic-read&role=owner#site-members",
+      "expected": "denial without member list",
+      "actual": {
+        "hash": "#site-members",
+        "title": "Site members",
+        "enabled": [
+          "Return to overview"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Site members\n\nNorthstar Outfitters · Retail QA · ST-004821\n\nMember management unavailable\n\nAutomatic administrative Read does not include the Site member directory or invitation management. The Site Owner or an Editor manages members.\n\nReturn to overview"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "automatic-read&role=owner / site-settings",
+      "source": "O?scenario=automatic-read&role=owner#site-settings",
+      "expected": "safe denial and Return to overview",
+      "actual": {
+        "hash": "#site-settings",
+        "title": "Site settings",
+        "enabled": [
+          "Return to overview"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Site settings\n\nNorthstar Outfitters · Retail QA · ST-004821\n\nSite settings unavailable\n\nAutomatic administrative Read does not allow Site settings or deletion. Only the current Site Owner can change this Site.\n\nReturn to overview"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "automatic-read&role=owner / site-settings return",
+      "source": "O?scenario=automatic-read&role=owner#site-settings",
+      "expected": "current site overview",
+      "actual": {
+        "hash": "#site/ST-004821/overview",
+        "title": "Retail QA",
+        "enabled": [
+          "1\nConfigurations",
+          "1\nDatasets",
+          "revoke"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Retail QA\n\nShared Site · Northstar Outfitters\n\nRead\nAutomatic administrative Read\nSite overview\n\nValidate checkout totals, discounts and order data before release.\n\nOWNING ORGANIZATION\nNorthstar Outfitters\nSITE OWNER (MANAGES THIS SITE)\nMarina Patel\nYOUR ORGANIZATION ROLE\nOwner\nCREATE"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "automatic-read&role=owner / site-delete",
+      "source": "O?scenario=automatic-read&role=owner#site-delete",
+      "expected": "safe denial and Return to overview",
+      "actual": {
+        "hash": "#site-delete",
+        "title": "Delete Site",
+        "enabled": [
+          "Return to overview"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Delete Site\n\nNorthstar Outfitters · Retail QA · ST-004821\n\nSite settings unavailable\n\nAutomatic administrative Read does not allow Site settings or deletion. Only the current Site Owner can change this Site.\n\nReturn to overview"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "automatic-read&role=owner / site-delete return",
+      "source": "O?scenario=automatic-read&role=owner#site-delete",
+      "expected": "current site overview",
+      "actual": {
+        "hash": "#site/ST-004821/overview",
+        "title": "Retail QA",
+        "enabled": [
+          "1\nConfigurations",
+          "1\nDatasets",
+          "revoke"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Retail QA\n\nShared Site · Northstar Outfitters\n\nRead\nAutomatic administrative Read\nSite overview\n\nValidate checkout totals, discounts and order data before release.\n\nOWNING ORGANIZATION\nNorthstar Outfitters\nSITE OWNER (MANAGES THIS SITE)\nMarina Patel\nYOUR ORGANIZATION ROLE\nOwner\nCREATE"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "automatic-read&role=owner / invite",
+      "source": "O?scenario=automatic-read&role=owner#invite",
+      "expected": "no creation, return to overview",
+      "actual": {
+        "hash": "#site/ST-004821/overview",
+        "title": "Retail QA",
+        "enabled": [
+          "1\nConfigurations",
+          "1\nDatasets",
+          "revoke"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Retail QA\n\nShared Site · Northstar Outfitters\n\nRead\nAutomatic administrative Read\nSite overview\n\nValidate checkout totals, discounts and order data before release.\n\nOWNING ORGANIZATION\nNorthstar Outfitters\nSITE OWNER (MANAGES THIS SITE)\nMarina Patel\nYOUR ORGANIZATION ROLE\nOwner\nCREATE"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "automatic-read&role=owner / run-review",
+      "source": "O?scenario=automatic-read&role=owner#run-review",
+      "expected": "Generate disabled before approval, approval available only to edit/owner",
+      "actual": {
+        "hash": "#run-review",
+        "title": "Review generation request",
+        "enabled": [
+          "Return to versions"
+        ],
+        "disabled": [
+          "wb-run-format",
+          "wb-run-seed",
+          "wb-run-approve",
+          "wb-start-run"
+        ],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Review generation request\n\nNorthstar Outfitters / Retail QA · Read access\n\nRead access · You can inspect authorized saved work. Editing and generation are unavailable.\nRetail Orders · Ready v1\nREQUESTED\tRESOLVED\tROWS\nCustomers\tIncluded\t10,000\nOrders\tIncluded\t30,000\nItems\tIncluded\t60,0"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "automatic-read&role=owner / dataset-details",
+      "source": "O?scenario=automatic-read&role=owner#dataset-details",
+      "expected": "no delete, retrieve or preview entitlement",
+      "actual": {
+        "hash": "#dataset-details",
+        "title": "Dataset details",
+        "enabled": [
+          "View configuration",
+          "Generation history",
+          "All datasets",
+          "wb-revoke"
+        ],
+        "disabled": [
+          "wb-download",
+          "wb-preview-rows",
+          "wb-delete-dataset"
+        ],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Dataset details\n\nNorthstar Outfitters / Retail QA · Read access\n\nRead access · You can inspect authorized saved work. Editing and generation are unavailable.\nDS-1048 · Retail Orders v1\nAccepted complete ZIP\nOrganization owned\nPROPERTY\tVALUE\nGeneration\tGEN-1048\nVersion\tv1\nContributor\tM"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "automatic-read&role=owner / billing",
+      "source": "O?scenario=automatic-read&role=owner#billing",
+      "expected": "organization billing",
+      "actual": {
+        "hash": "#billing",
+        "title": "Billing",
+        "enabled": [
+          "View usage",
+          "Account"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "← Back\n\nBilling\n\nNorthstar Outfitters · Current Owner\n\nOrganization billing\nACCOUNT\nNorthstar Outfitters\nELIGIBILITY\nCurrent Owner\nBILLING PLAN AND INVOICE DETAILS\nPending commercial definition\nThis is an illustrative Owner-only destination. Pricing, metering, payment and spending pol"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "automatic-read&role=owner / notifications",
+      "source": "O?scenario=automatic-read&role=owner#notifications",
+      "expected": "security, support and generation",
+      "actual": {
+        "hash": "#notifications",
+        "title": "Notifications",
+        "enabled": [
+          "notification-filter",
+          "mark-all",
+          "Open",
+          "Mark read",
+          "Open",
+          "Mark read",
+          "Open",
+          "Mark read",
+          "Notification preferences"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [
+          "security",
+          "support",
+          "generation"
+        ],
+        "unread": "3 unread",
+        "notice": "",
+        "body": "← Back\n\nNotifications\n\n3 unread · private account updates\n\nSHOW\nAll\nUnread\nMark all read\nAccount security update\n\nDec 22, 2026 at 9:18 AM · Unread\n\nOpen\nMark read\nCustomer Success replied\n\nDec 21, 2026 at 3:15 PM · Unread\n\nOpen\nMark read\nGeneration completed\n\nDec 21, 2026 at 10:04 AM "
+      },
+      "result": "pass"
+    },
+    {
+      "id": "member-empty&role=member / overview",
+      "source": "O?scenario=member-empty&role=member#overview",
+      "expected": "site unavailable, no details or open dialog",
+      "actual": {
+        "hash": "#access-lost",
+        "title": "Site unavailable",
+        "enabled": [
+          "Return to Sites"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Site unavailable\n\nYour current access has changed.\n\nAccess is no longer available\n\nReturn to Sites to open an authorized workspace. Protected previews, downloads and actions are cleared.\n\nReturn to Sites"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "member-empty&role=member / site-members",
+      "source": "O?scenario=member-empty&role=member#site-members",
+      "expected": "site unavailable, no details or open dialog",
+      "actual": {
+        "hash": "#access-lost",
+        "title": "Site unavailable",
+        "enabled": [
+          "Return to Sites"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Site unavailable\n\nYour current access has changed.\n\nAccess is no longer available\n\nReturn to Sites to open an authorized workspace. Protected previews, downloads and actions are cleared.\n\nReturn to Sites"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "member-empty&role=member / site-settings",
+      "source": "O?scenario=member-empty&role=member#site-settings",
+      "expected": "site unavailable, no details or open dialog",
+      "actual": {
+        "hash": "#access-lost",
+        "title": "Site unavailable",
+        "enabled": [
+          "Return to Sites"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Site unavailable\n\nYour current access has changed.\n\nAccess is no longer available\n\nReturn to Sites to open an authorized workspace. Protected previews, downloads and actions are cleared.\n\nReturn to Sites"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "member-empty&role=member / site-delete",
+      "source": "O?scenario=member-empty&role=member#site-delete",
+      "expected": "site unavailable, no details or open dialog",
+      "actual": {
+        "hash": "#access-lost",
+        "title": "Site unavailable",
+        "enabled": [
+          "Return to Sites"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Site unavailable\n\nYour current access has changed.\n\nAccess is no longer available\n\nReturn to Sites to open an authorized workspace. Protected previews, downloads and actions are cleared.\n\nReturn to Sites"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "member-empty&role=member / invite",
+      "source": "O?scenario=member-empty&role=member#invite",
+      "expected": "site unavailable, no details or open dialog",
+      "actual": {
+        "hash": "#access-lost",
+        "title": "Site unavailable",
+        "enabled": [
+          "Return to Sites"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Site unavailable\n\nYour current access has changed.\n\nAccess is no longer available\n\nReturn to Sites to open an authorized workspace. Protected previews, downloads and actions are cleared.\n\nReturn to Sites"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "member-empty&role=member / run-review",
+      "source": "O?scenario=member-empty&role=member#run-review",
+      "expected": "site unavailable, no details or open dialog",
+      "actual": {
+        "hash": "#access-lost",
+        "title": "Site unavailable",
+        "enabled": [
+          "Return to Sites"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Site unavailable\n\nYour current access has changed.\n\nAccess is no longer available\n\nReturn to Sites to open an authorized workspace. Protected previews, downloads and actions are cleared.\n\nReturn to Sites"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "member-empty&role=member / dataset-details",
+      "source": "O?scenario=member-empty&role=member#dataset-details",
+      "expected": "site unavailable, no details or open dialog",
+      "actual": {
+        "hash": "#access-lost",
+        "title": "Site unavailable",
+        "enabled": [
+          "Return to Sites"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Site unavailable\n\nYour current access has changed.\n\nAccess is no longer available\n\nReturn to Sites to open an authorized workspace. Protected previews, downloads and actions are cleared.\n\nReturn to Sites"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "member-empty&role=member / billing",
+      "source": "O?scenario=member-empty&role=member#billing",
+      "expected": "billing unavailable",
+      "actual": {
+        "hash": "#billing",
+        "title": "Billing unavailable",
+        "enabled": [
+          "Return to account"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "← Back\n\nBilling unavailable\n\nOnly the current organization Owner can access this destination.\n\nYour billing access is no longer available or you are not the current Owner.\nReturn to account"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "member-empty&role=member / notifications",
+      "source": "O?scenario=member-empty&role=member#notifications",
+      "expected": "only account-level messages",
+      "actual": {
+        "hash": "#notifications",
+        "title": "Notifications",
+        "enabled": [
+          "notification-filter",
+          "mark-all",
+          "Open",
+          "Mark read",
+          "Open",
+          "Mark read",
+          "Notification preferences"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [
+          "security",
+          "support"
+        ],
+        "unread": "2 unread",
+        "notice": "",
+        "body": "← Back\n\nNotifications\n\n2 unread · private account updates\n\nSHOW\nAll\nUnread\nMark all read\nAccount security update\n\nDec 22, 2026 at 9:18 AM · Unread\n\nOpen\nMark read\nCustomer Success replied\n\nDec 21, 2026 at 3:15 PM · Unread\n\nOpen\nMark read\nNotification preferences"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "lost&role=member / overview",
+      "source": "O?scenario=lost&role=member#overview",
+      "expected": "site unavailable, no details or open dialog",
+      "actual": {
+        "hash": "#access-lost",
+        "title": "Site unavailable",
+        "enabled": [
+          "Return to Sites"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Site unavailable\n\nYour current access has changed.\n\nAccess is no longer available\n\nReturn to Sites to open an authorized workspace. Protected previews, downloads and actions are cleared.\n\nReturn to Sites"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "lost&role=member / site-members",
+      "source": "O?scenario=lost&role=member#site-members",
+      "expected": "site unavailable, no details or open dialog",
+      "actual": {
+        "hash": "#access-lost",
+        "title": "Site unavailable",
+        "enabled": [
+          "Return to Sites"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Site unavailable\n\nYour current access has changed.\n\nAccess is no longer available\n\nReturn to Sites to open an authorized workspace. Protected previews, downloads and actions are cleared.\n\nReturn to Sites"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "lost&role=member / site-settings",
+      "source": "O?scenario=lost&role=member#site-settings",
+      "expected": "site unavailable, no details or open dialog",
+      "actual": {
+        "hash": "#access-lost",
+        "title": "Site unavailable",
+        "enabled": [
+          "Return to Sites"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Site unavailable\n\nYour current access has changed.\n\nAccess is no longer available\n\nReturn to Sites to open an authorized workspace. Protected previews, downloads and actions are cleared.\n\nReturn to Sites"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "lost&role=member / site-delete",
+      "source": "O?scenario=lost&role=member#site-delete",
+      "expected": "site unavailable, no details or open dialog",
+      "actual": {
+        "hash": "#access-lost",
+        "title": "Site unavailable",
+        "enabled": [
+          "Return to Sites"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Site unavailable\n\nYour current access has changed.\n\nAccess is no longer available\n\nReturn to Sites to open an authorized workspace. Protected previews, downloads and actions are cleared.\n\nReturn to Sites"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "lost&role=member / invite",
+      "source": "O?scenario=lost&role=member#invite",
+      "expected": "site unavailable, no details or open dialog",
+      "actual": {
+        "hash": "#access-lost",
+        "title": "Site unavailable",
+        "enabled": [
+          "Return to Sites"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Site unavailable\n\nYour current access has changed.\n\nAccess is no longer available\n\nReturn to Sites to open an authorized workspace. Protected previews, downloads and actions are cleared.\n\nReturn to Sites"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "lost&role=member / run-review",
+      "source": "O?scenario=lost&role=member#run-review",
+      "expected": "site unavailable, no details or open dialog",
+      "actual": {
+        "hash": "#access-lost",
+        "title": "Site unavailable",
+        "enabled": [
+          "Return to Sites"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Site unavailable\n\nYour current access has changed.\n\nAccess is no longer available\n\nReturn to Sites to open an authorized workspace. Protected previews, downloads and actions are cleared.\n\nReturn to Sites"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "lost&role=member / dataset-details",
+      "source": "O?scenario=lost&role=member#dataset-details",
+      "expected": "site unavailable, no details or open dialog",
+      "actual": {
+        "hash": "#access-lost",
+        "title": "Site unavailable",
+        "enabled": [
+          "Return to Sites"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Site unavailable\n\nYour current access has changed.\n\nAccess is no longer available\n\nReturn to Sites to open an authorized workspace. Protected previews, downloads and actions are cleared.\n\nReturn to Sites"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "lost&role=member / billing",
+      "source": "O?scenario=lost&role=member#billing",
+      "expected": "billing unavailable",
+      "actual": {
+        "hash": "#billing",
+        "title": "Billing unavailable",
+        "enabled": [
+          "Return to account"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "← Back\n\nBilling unavailable\n\nOnly the current organization Owner can access this destination.\n\nYour billing access is no longer available or you are not the current Owner.\nReturn to account"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "lost&role=member / notifications",
+      "source": "O?scenario=lost&role=member#notifications",
+      "expected": "only account-level messages",
+      "actual": {
+        "hash": "#notifications",
+        "title": "Notifications",
+        "enabled": [
+          "notification-filter",
+          "mark-all",
+          "Open",
+          "Mark read",
+          "Open",
+          "Mark read",
+          "Notification preferences"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [
+          "security",
+          "support"
+        ],
+        "unread": "2 unread",
+        "notice": "",
+        "body": "← Back\n\nNotifications\n\n2 unread · private account updates\n\nSHOW\nAll\nUnread\nMark all read\nAccount security update\n\nDec 22, 2026 at 9:18 AM · Unread\n\nOpen\nMark read\nCustomer Success replied\n\nDec 21, 2026 at 3:15 PM · Unread\n\nOpen\nMark read\nNotification preferences"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "restricted / overview",
+      "source": "O?scenario=restricted#overview",
+      "expected": "site unavailable, no details or open dialog",
+      "actual": {
+        "hash": "#access-lost",
+        "title": "Site unavailable",
+        "enabled": [
+          "Return to Sites"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Site unavailable\n\nYour current access has changed.\n\nAccess is no longer available\n\nReturn to Sites to open an authorized workspace. Protected previews, downloads and actions are cleared.\n\nReturn to Sites"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "restricted / site-members",
+      "source": "O?scenario=restricted#site-members",
+      "expected": "site unavailable, no details or open dialog",
+      "actual": {
+        "hash": "#access-lost",
+        "title": "Site unavailable",
+        "enabled": [
+          "Return to Sites"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Site unavailable\n\nYour current access has changed.\n\nAccess is no longer available\n\nReturn to Sites to open an authorized workspace. Protected previews, downloads and actions are cleared.\n\nReturn to Sites"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "restricted / site-settings",
+      "source": "O?scenario=restricted#site-settings",
+      "expected": "site unavailable, no details or open dialog",
+      "actual": {
+        "hash": "#access-lost",
+        "title": "Site unavailable",
+        "enabled": [
+          "Return to Sites"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Site unavailable\n\nYour current access has changed.\n\nAccess is no longer available\n\nReturn to Sites to open an authorized workspace. Protected previews, downloads and actions are cleared.\n\nReturn to Sites"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "restricted / site-delete",
+      "source": "O?scenario=restricted#site-delete",
+      "expected": "site unavailable, no details or open dialog",
+      "actual": {
+        "hash": "#access-lost",
+        "title": "Site unavailable",
+        "enabled": [
+          "Return to Sites"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Site unavailable\n\nYour current access has changed.\n\nAccess is no longer available\n\nReturn to Sites to open an authorized workspace. Protected previews, downloads and actions are cleared.\n\nReturn to Sites"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "restricted / invite",
+      "source": "O?scenario=restricted#invite",
+      "expected": "site unavailable, no details or open dialog",
+      "actual": {
+        "hash": "#access-lost",
+        "title": "Site unavailable",
+        "enabled": [
+          "Return to Sites"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Site unavailable\n\nYour current access has changed.\n\nAccess is no longer available\n\nReturn to Sites to open an authorized workspace. Protected previews, downloads and actions are cleared.\n\nReturn to Sites"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "restricted / run-review",
+      "source": "O?scenario=restricted#run-review",
+      "expected": "site unavailable, no details or open dialog",
+      "actual": {
+        "hash": "#access-lost",
+        "title": "Site unavailable",
+        "enabled": [
+          "Return to Sites"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Site unavailable\n\nYour current access has changed.\n\nAccess is no longer available\n\nReturn to Sites to open an authorized workspace. Protected previews, downloads and actions are cleared.\n\nReturn to Sites"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "restricted / dataset-details",
+      "source": "O?scenario=restricted#dataset-details",
+      "expected": "site unavailable, no details or open dialog",
+      "actual": {
+        "hash": "#access-lost",
+        "title": "Site unavailable",
+        "enabled": [
+          "Return to Sites"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Site unavailable\n\nYour current access has changed.\n\nAccess is no longer available\n\nReturn to Sites to open an authorized workspace. Protected previews, downloads and actions are cleared.\n\nReturn to Sites"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "restricted / billing",
+      "source": "O?scenario=restricted#billing",
+      "expected": "billing unavailable",
+      "actual": {
+        "hash": "#billing",
+        "title": "Billing unavailable",
+        "enabled": [
+          "Return to account"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "← Back\n\nBilling unavailable\n\nOnly the current organization Owner can access this destination.\n\nYour billing access is no longer available or you are not the current Owner.\nReturn to account"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "restricted / notifications",
+      "source": "O?scenario=restricted#notifications",
+      "expected": "only account-level messages",
+      "actual": {
+        "hash": "#notifications",
+        "title": "Notifications",
+        "enabled": [
+          "notification-filter",
+          "mark-all",
+          "Open",
+          "Mark read",
+          "Open",
+          "Mark read",
+          "Notification preferences"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [
+          "security",
+          "support"
+        ],
+        "unread": "2 unread",
+        "notice": "",
+        "body": "← Back\n\nNotifications\n\n2 unread · private account updates\n\nSHOW\nAll\nUnread\nMark all read\nAccount security update\n\nDec 22, 2026 at 9:18 AM · Unread\n\nOpen\nMark read\nCustomer Success replied\n\nDec 21, 2026 at 3:15 PM · Unread\n\nOpen\nMark read\nNotification preferences"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "guest / overview",
+      "source": "O?scenario=guest#overview",
+      "expected": "signed-out, no account or workspace content",
+      "actual": {
+        "hash": "#signed-out",
+        "title": "Signed out",
+        "enabled": [
+          "Help",
+          "Report a security or privacy issue"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Signed out\n\nYour session has ended.\n\nSign in to return to authorized work.\n\nSign in\nHelp\nReport a security or privacy issue"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "guest / site-members",
+      "source": "O?scenario=guest#site-members",
+      "expected": "signed-out, no account or workspace content",
+      "actual": {
+        "hash": "#signed-out",
+        "title": "Signed out",
+        "enabled": [
+          "Help",
+          "Report a security or privacy issue"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Signed out\n\nYour session has ended.\n\nSign in to return to authorized work.\n\nSign in\nHelp\nReport a security or privacy issue"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "guest / site-settings",
+      "source": "O?scenario=guest#site-settings",
+      "expected": "signed-out, no account or workspace content",
+      "actual": {
+        "hash": "#signed-out",
+        "title": "Signed out",
+        "enabled": [
+          "Help",
+          "Report a security or privacy issue"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Signed out\n\nYour session has ended.\n\nSign in to return to authorized work.\n\nSign in\nHelp\nReport a security or privacy issue"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "guest / site-delete",
+      "source": "O?scenario=guest#site-delete",
+      "expected": "signed-out, no account or workspace content",
+      "actual": {
+        "hash": "#signed-out",
+        "title": "Signed out",
+        "enabled": [
+          "Help",
+          "Report a security or privacy issue"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Signed out\n\nYour session has ended.\n\nSign in to return to authorized work.\n\nSign in\nHelp\nReport a security or privacy issue"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "guest / invite",
+      "source": "O?scenario=guest#invite",
+      "expected": "signed-out, no account or workspace content",
+      "actual": {
+        "hash": "#signed-out",
+        "title": "Signed out",
+        "enabled": [
+          "Help",
+          "Report a security or privacy issue"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Signed out\n\nYour session has ended.\n\nSign in to return to authorized work.\n\nSign in\nHelp\nReport a security or privacy issue"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "guest / run-review",
+      "source": "O?scenario=guest#run-review",
+      "expected": "signed-out, no account or workspace content",
+      "actual": {
+        "hash": "#signed-out",
+        "title": "Signed out",
+        "enabled": [
+          "Help",
+          "Report a security or privacy issue"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Signed out\n\nYour session has ended.\n\nSign in to return to authorized work.\n\nSign in\nHelp\nReport a security or privacy issue"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "guest / dataset-details",
+      "source": "O?scenario=guest#dataset-details",
+      "expected": "signed-out, no account or workspace content",
+      "actual": {
+        "hash": "#signed-out",
+        "title": "Signed out",
+        "enabled": [
+          "Help",
+          "Report a security or privacy issue"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Signed out\n\nYour session has ended.\n\nSign in to return to authorized work.\n\nSign in\nHelp\nReport a security or privacy issue"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "guest / billing",
+      "source": "O?scenario=guest#billing",
+      "expected": "signed-out, no account or workspace content",
+      "actual": {
+        "hash": "#signed-out",
+        "title": "Signed out",
+        "enabled": [
+          "Help",
+          "Report a security or privacy issue"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Signed out\n\nYour session has ended.\n\nSign in to return to authorized work.\n\nSign in\nHelp\nReport a security or privacy issue"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "guest / notifications",
+      "source": "O?scenario=guest#notifications",
+      "expected": "signed-out, no account or workspace content",
+      "actual": {
+        "hash": "#signed-out",
+        "title": "Signed out",
+        "enabled": [
+          "Help",
+          "Report a security or privacy issue"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Signed out\n\nYour session has ended.\n\nSign in to return to authorized work.\n\nSign in\nHelp\nReport a security or privacy issue"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "V9-10 index",
+      "source": "O?scenario=read&role=admin#states",
+      "expected": "registry remains available",
+      "actual": {
+        "hash": "#states",
+        "title": "Organization Sites and account",
+        "enabled": [
+          "ux-state-search"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Organization Sites and account\n\nP-O.8 · 148 registered state examples. Each link starts an independent walkthrough.\n\nFIND A PROTOTYPE EXAMPLE\n\n148 matching examples\n\nOrganization navigation and access\nOrganization home\nMy organizations\nActive run switch guard\nLost Site access\nRestrict"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "I V9-11",
+      "source": "I#closure-review",
+      "expected": "verify identity before closure review",
+      "actual": {
+        "hash": "#closure",
+        "title": "Close account",
+        "enabled": [
+          "acct-back",
+          "acct-verify-password",
+          "acct-close-cancel",
+          "acct-verify"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Back\nClose account\n\nPermanently close your Individual account.\n\nVerify your identity\n\nConfirm your identity before reviewing account closure.\n\nSigned-in account verification is required. This desktop example uses an illustrative reauthentication step.\nPASSWORD (REQUIRED)\nCancel\nVerify"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "I after sign out / notifications",
+      "source": "I?scenario=base#logout",
+      "expected": "#login without private content",
+      "actual": {
+        "hash": "#login",
+        "title": "Sign in to dataConfig",
+        "enabled": [
+          "a-google",
+          "a-microsoft",
+          "fill-demo",
+          "a-login-email",
+          "a-login-password",
+          "a-login-password-show",
+          "a-sign-in",
+          "a-forgot",
+          "a-start"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "Signed out.",
+        "body": "Sign in to dataConfig\n\nAccess your saved configurations, datasets and Sites.\n\nG\nSign in with Google\n▦\nSign in with Microsoft\nor use email\nDemo only\nalex@example.com · Demo123!\nFill demo\nEMAIL (REQUIRED)\nPASSWORD (REQUIRED)\nShow\nSign in\nForgot your password?\n\nNew to dataConfig? Get Sta"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "I after sign out / billing",
+      "source": "I?scenario=base#logout",
+      "expected": "#login without private content",
+      "actual": {
+        "hash": "#login",
+        "title": "Sign in to dataConfig",
+        "enabled": [
+          "a-google",
+          "a-microsoft",
+          "fill-demo",
+          "a-login-email",
+          "a-login-password",
+          "a-login-password-show",
+          "a-sign-in",
+          "a-forgot",
+          "a-start"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "Signed out.",
+        "body": "Sign in to dataConfig\n\nAccess your saved configurations, datasets and Sites.\n\nG\nSign in with Google\n▦\nSign in with Microsoft\nor use email\nDemo only\nalex@example.com · Demo123!\nFill demo\nEMAIL (REQUIRED)\nPASSWORD (REQUIRED)\nShow\nSign in\nForgot your password?\n\nNew to dataConfig? Get Sta"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "I after sign out / profile",
+      "source": "I?scenario=base#logout",
+      "expected": "#login without private content",
+      "actual": {
+        "hash": "#login",
+        "title": "Sign in to dataConfig",
+        "enabled": [
+          "a-google",
+          "a-microsoft",
+          "fill-demo",
+          "a-login-email",
+          "a-login-password",
+          "a-login-password-show",
+          "a-sign-in",
+          "a-forgot",
+          "a-start"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "Signed out.",
+        "body": "Sign in to dataConfig\n\nAccess your saved configurations, datasets and Sites.\n\nG\nSign in with Google\n▦\nSign in with Microsoft\nor use email\nDemo only\nalex@example.com · Demo123!\nFill demo\nEMAIL (REQUIRED)\nPASSWORD (REQUIRED)\nShow\nSign in\nForgot your password?\n\nNew to dataConfig? Get Sta"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "I after sign out / help-detail",
+      "source": "I?scenario=base#logout",
+      "expected": "#help-find without private content",
+      "actual": {
+        "hash": "#help-find",
+        "title": "Find your request",
+        "enabled": [
+          "Cancel",
+          "Send verification link",
+          "Get support",
+          "Give feedback",
+          "Report a security or privacy issue",
+          "Find your request"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "Signed out.",
+        "body": "Find your request\n\nVerify a reachable reply address to proceed. Identification is limited to the selected support task.\n\nREQUEST REFERENCE (REQUIRED)\nREPLY EMAIL (REQUIRED)\nA single-use expiring link checks contactability.\nCancel\nSend verification link\nContact us\n\nChoose the appropria"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "I after sign out / help-requests",
+      "source": "I?scenario=base#logout",
+      "expected": "#help-find without private content",
+      "actual": {
+        "hash": "#help-find",
+        "title": "Find your request",
+        "enabled": [
+          "Cancel",
+          "Send verification link",
+          "Get support",
+          "Give feedback",
+          "Report a security or privacy issue",
+          "Find your request"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "Signed out.",
+        "body": "Find your request\n\nVerify a reachable reply address to proceed. Identification is limited to the selected support task.\n\nREQUEST REFERENCE (REQUIRED)\nREPLY EMAIL (REQUIRED)\nA single-use expiring link checks contactability.\nCancel\nSend verification link\nContact us\n\nChoose the appropria"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "I after sign out / help-reply",
+      "source": "I?scenario=base#logout",
+      "expected": "#help-find without private content",
+      "actual": {
+        "hash": "#help-find",
+        "title": "Find your request",
+        "enabled": [
+          "Cancel",
+          "Send verification link",
+          "Get support",
+          "Give feedback",
+          "Report a security or privacy issue",
+          "Find your request"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "Signed out.",
+        "body": "Find your request\n\nVerify a reachable reply address to proceed. Identification is limited to the selected support task.\n\nREQUEST REFERENCE (REQUIRED)\nREPLY EMAIL (REQUIRED)\nA single-use expiring link checks contactability.\nCancel\nSend verification link\nContact us\n\nChoose the appropria"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "I unread filter",
+      "source": "I?scenario=base#notifications",
+      "expected": "only unread entries",
+      "actual": {
+        "hash": "#notifications",
+        "title": "Notifications",
+        "enabled": [
+          "acct-back",
+          "acct-notification-filter",
+          "acct-mark-all",
+          "Open",
+          "Mark read",
+          "Open",
+          "Mark read"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [
+          "n1",
+          "n2"
+        ],
+        "unread": "2 unread",
+        "notice": "",
+        "body": "Back\nNotifications\n\n2 unread · Private authorized updates\n\nSHOW\nAll\nUnread\nMark all read\nGeneration completed\n\nDec 21, 2026 at 10:04 AM · Unread\n\nOpen\nMark read\nSupport replied\n\nDec 20, 2026 at 2:12 PM · Unread\n\nOpen\nMark read"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "I mark all",
+      "source": "I?scenario=base#notifications",
+      "expected": "empty unread list and disabled bulk action",
+      "actual": {
+        "hash": "#notifications",
+        "title": "Notifications",
+        "enabled": [
+          "acct-back",
+          "acct-notification-filter"
+        ],
+        "disabled": [
+          "acct-mark-all"
+        ],
+        "dialog": "",
+        "messages": [],
+        "unread": "0 unread",
+        "notice": "",
+        "body": "Back\nNotifications\n\n0 unread · Private authorized updates\n\nSHOW\nAll\nUnread\nMark all read\nYou’re all caught up\n\nAuthorized updates will appear here."
+      },
+      "result": "pass"
+    },
+    {
+      "id": "I all filter",
+      "source": "I?scenario=base#notifications",
+      "expected": "three retained messages",
+      "actual": {
+        "hash": "#notifications",
+        "title": "Notifications",
+        "enabled": [
+          "acct-back",
+          "acct-notification-filter",
+          "Open",
+          "Mark unread",
+          "Open",
+          "Mark unread",
+          "Open",
+          "Mark unread"
+        ],
+        "disabled": [
+          "acct-mark-all"
+        ],
+        "dialog": "",
+        "messages": [
+          "n1",
+          "n2",
+          "n3"
+        ],
+        "unread": "0 unread",
+        "notice": "",
+        "body": "Back\nNotifications\n\n0 unread · Private authorized updates\n\nSHOW\nAll\nUnread\nMark all read\nGeneration completed\n\nDec 21, 2026 at 10:04 AM · Read\n\nOpen\nMark unread\nSupport replied\n\nDec 20, 2026 at 2:12 PM · Read\n\nOpen\nMark unread\nSite access updated\n\nDec 19, 2026 at 9:28 AM · Read\n\nOpen\n"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "I generation opt-out",
+      "source": "I?scenario=base#notification-preferences",
+      "expected": "remove only generation",
+      "actual": {
+        "hash": "#notifications",
+        "title": "Notifications",
+        "enabled": [
+          "acct-back",
+          "acct-notification-filter",
+          "acct-mark-all",
+          "Open",
+          "Mark read",
+          "Open",
+          "Mark unread"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [
+          "n2",
+          "n3"
+        ],
+        "unread": "1 unread",
+        "notice": "Preferences saved.",
+        "body": "Back\nNotifications\n\n1 unread · Private authorized updates\n\nSHOW\nAll\nUnread\nMark all read\nSupport replied\n\nDec 20, 2026 at 2:12 PM · Unread\n\nOpen\nMark read\nSite access updated\n\nDec 19, 2026 at 9:28 AM · Read\n\nOpen\nMark unread"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "I held while running",
+      "source": "I?scenario=notifications-active#notifications",
+      "expected": "no navigation or read-state change, run notice",
+      "actual": {
+        "hash": "#notifications",
+        "title": "Notifications",
+        "enabled": [
+          "acct-back",
+          "acct-notification-filter",
+          "acct-mark-all",
+          "Open",
+          "Mark read",
+          "Open",
+          "Mark read",
+          "Open",
+          "Mark unread"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [
+          "n1",
+          "n2",
+          "n3"
+        ],
+        "unread": "2 unread",
+        "notice": "Keep the active run open. This destination can be opened after the run ends.",
+        "body": "Back\nNotifications\n\n2 unread · Private authorized updates\n\nSHOW\nAll\nUnread\nMark all read\nGeneration completed\n\nDec 21, 2026 at 10:04 AM · Unread\n\nOpen\nMark read\nSupport replied\n\nDec 20, 2026 at 2:12 PM · Unread\n\nOpen\nMark read\nSite access updated\n\nDec 19, 2026 at 9:28 AM · Read\n\nOpen\n"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "O V9-11",
+      "source": "O#closure-review",
+      "expected": "verify identity before closure review",
+      "actual": {
+        "hash": "#closure-review",
+        "title": "Close account",
+        "enabled": [
+          "Cancel",
+          "Verify identity"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "← Back\n\nClose account\n\nVerify your identity before account closure.\n\nVerify identity\n\nComplete the illustrative reauthentication step.\n\nPASSWORD (REQUIRED)\nCancel\nVerify identity"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "O after sign out / notifications",
+      "source": "O?scenario=base#account-logout",
+      "expected": "#signed-out without private content",
+      "actual": {
+        "hash": "#signed-out",
+        "title": "Signed out",
+        "enabled": [
+          "Help",
+          "Report a security or privacy issue"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "Signed out.",
+        "body": "Signed out\n\nYour session has ended.\n\nSign in to return to authorized work.\n\nSign in\nHelp\nReport a security or privacy issue"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "O after sign out / billing",
+      "source": "O?scenario=base#account-logout",
+      "expected": "#signed-out without private content",
+      "actual": {
+        "hash": "#signed-out",
+        "title": "Signed out",
+        "enabled": [
+          "Help",
+          "Report a security or privacy issue"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "Signed out.",
+        "body": "Signed out\n\nYour session has ended.\n\nSign in to return to authorized work.\n\nSign in\nHelp\nReport a security or privacy issue"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "O after sign out / account-profile",
+      "source": "O?scenario=base#account-logout",
+      "expected": "#signed-out without private content",
+      "actual": {
+        "hash": "#signed-out",
+        "title": "Signed out",
+        "enabled": [
+          "Help",
+          "Report a security or privacy issue"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "Signed out.",
+        "body": "Signed out\n\nYour session has ended.\n\nSign in to return to authorized work.\n\nSign in\nHelp\nReport a security or privacy issue"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "O after sign out / help-detail",
+      "source": "O?scenario=base#account-logout",
+      "expected": "#help-find without private content",
+      "actual": {
+        "hash": "#help-find",
+        "title": "Find your request",
+        "enabled": [
+          "Cancel",
+          "Send verification link",
+          "Get support",
+          "Report a security or privacy issue",
+          "Find your request"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "Signed out.",
+        "body": "Find your request\n\nVerify a reachable reply address to proceed. Identification is limited to the selected support task.\n\nREQUEST REFERENCE (REQUIRED)\nREPLY EMAIL (REQUIRED)\nA single-use expiring link checks contactability.\nCancel\nSend verification link\nContact us\n\nChoose the appropria"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "O after sign out / help-requests",
+      "source": "O?scenario=base#account-logout",
+      "expected": "#help-find without private content",
+      "actual": {
+        "hash": "#help-find",
+        "title": "Find your request",
+        "enabled": [
+          "Cancel",
+          "Send verification link",
+          "Get support",
+          "Report a security or privacy issue",
+          "Find your request"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "Signed out.",
+        "body": "Find your request\n\nVerify a reachable reply address to proceed. Identification is limited to the selected support task.\n\nREQUEST REFERENCE (REQUIRED)\nREPLY EMAIL (REQUIRED)\nA single-use expiring link checks contactability.\nCancel\nSend verification link\nContact us\n\nChoose the appropria"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "O after sign out / help-reply",
+      "source": "O?scenario=base#account-logout",
+      "expected": "#help-find without private content",
+      "actual": {
+        "hash": "#help-find",
+        "title": "Find your request",
+        "enabled": [
+          "Cancel",
+          "Send verification link",
+          "Get support",
+          "Report a security or privacy issue",
+          "Find your request"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "Signed out.",
+        "body": "Find your request\n\nVerify a reachable reply address to proceed. Identification is limited to the selected support task.\n\nREQUEST REFERENCE (REQUIRED)\nREPLY EMAIL (REQUIRED)\nA single-use expiring link checks contactability.\nCancel\nSend verification link\nContact us\n\nChoose the appropria"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "O unread filter",
+      "source": "O?scenario=base#notifications",
+      "expected": "only unread entries",
+      "actual": {
+        "hash": "#notifications",
+        "title": "Notifications",
+        "enabled": [
+          "notification-filter",
+          "mark-all",
+          "Open",
+          "Mark read",
+          "Open",
+          "Mark read",
+          "Open",
+          "Mark read",
+          "Notification preferences"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [
+          "security",
+          "support",
+          "generation"
+        ],
+        "unread": "3 unread",
+        "notice": "",
+        "body": "← Back\n\nNotifications\n\n3 unread · private account updates\n\nSHOW\nAll\nUnread\nMark all read\nAccount security update\n\nDec 22, 2026 at 9:18 AM · Unread\n\nOpen\nMark read\nCustomer Success replied\n\nDec 21, 2026 at 3:15 PM · Unread\n\nOpen\nMark read\nGeneration completed\n\nDec 21, 2026 at 10:04 AM "
+      },
+      "result": "pass"
+    },
+    {
+      "id": "O mark all",
+      "source": "O?scenario=base#notifications",
+      "expected": "empty unread list and disabled bulk action",
+      "actual": {
+        "hash": "#notifications",
+        "title": "Notifications",
+        "enabled": [
+          "notification-filter",
+          "Notification preferences"
+        ],
+        "disabled": [
+          "mark-all"
+        ],
+        "dialog": "",
+        "messages": [],
+        "unread": "0 unread",
+        "notice": "",
+        "body": "← Back\n\nNotifications\n\n0 unread · private account updates\n\nSHOW\nAll\nUnread\nMark all read\nYou’re all caught up.\nNotification preferences"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "O all filter",
+      "source": "O?scenario=base#notifications",
+      "expected": "three retained messages",
+      "actual": {
+        "hash": "#notifications",
+        "title": "Notifications",
+        "enabled": [
+          "notification-filter",
+          "Open",
+          "Mark unread",
+          "Open",
+          "Mark unread",
+          "Open",
+          "Mark unread",
+          "Notification preferences"
+        ],
+        "disabled": [
+          "mark-all"
+        ],
+        "dialog": "",
+        "messages": [
+          "security",
+          "support",
+          "generation"
+        ],
+        "unread": "0 unread",
+        "notice": "",
+        "body": "← Back\n\nNotifications\n\n0 unread · private account updates\n\nSHOW\nAll\nUnread\nMark all read\nAccount security update\n\nDec 22, 2026 at 9:18 AM · Read\n\nOpen\nMark unread\nCustomer Success replied\n\nDec 21, 2026 at 3:15 PM · Read\n\nOpen\nMark unread\nGeneration completed\n\nDec 21, 2026 at 10:04 AM "
+      },
+      "result": "pass"
+    },
+    {
+      "id": "O generation opt-out",
+      "source": "O?scenario=base#notifications-preferences",
+      "expected": "remove only generation",
+      "actual": {
+        "hash": "#notifications",
+        "title": "Notifications",
+        "enabled": [
+          "notification-filter",
+          "mark-all",
+          "Open",
+          "Mark read",
+          "Open",
+          "Mark read",
+          "Notification preferences"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [
+          "security",
+          "support"
+        ],
+        "unread": "2 unread",
+        "notice": "Preferences saved.",
+        "body": "← Back\n\nNotifications\n\n2 unread · private account updates\n\nSHOW\nAll\nUnread\nMark all read\nAccount security update\n\nDec 22, 2026 at 9:18 AM · Unread\n\nOpen\nMark read\nCustomer Success replied\n\nDec 21, 2026 at 3:15 PM · Unread\n\nOpen\nMark read\nNotification preferences"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "O held while running",
+      "source": "O?scenario=active-run#notifications",
+      "expected": "no navigation or read-state change, run notice",
+      "actual": {
+        "hash": "#notifications",
+        "title": "Notifications",
+        "enabled": [
+          "Return to run",
+          "notification-filter",
+          "mark-all",
+          "Open",
+          "Mark read",
+          "Open",
+          "Mark read",
+          "Open",
+          "Mark read",
+          "Notification preferences"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [
+          "security",
+          "support",
+          "generation"
+        ],
+        "unread": "3 unread",
+        "notice": "Open this update after the run ends. Its read status has not changed.",
+        "body": "← Back\n\nNotifications\n\n3 unread · private account updates\n\nReturn to run\nSHOW\nAll\nUnread\nMark all read\nAccount security update\n\nDec 22, 2026 at 9:18 AM · Unread\n\nOpen\nMark read\nCustomer Success replied\n\nDec 21, 2026 at 3:15 PM · Unread\n\nOpen\nMark read\nGeneration completed\n\nDec 21, 202"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "I revoked open n1",
+      "source": "I?scenario=notifications-revoked#notifications",
+      "expected": "selected update removed on open, count recalculated, access notice",
+      "actual": {
+        "hash": "#notifications",
+        "title": "Notifications",
+        "enabled": [
+          "acct-back",
+          "acct-notification-filter",
+          "acct-mark-all",
+          "Open",
+          "Mark read",
+          "Open",
+          "Mark unread"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [
+          "n2",
+          "n3"
+        ],
+        "unread": "1 unread",
+        "notice": "This update is no longer available.",
+        "body": "Back\nNotifications\n\n1 unread · Private authorized updates\n\nSHOW\nAll\nUnread\nMark all read\nSupport replied\n\nDec 20, 2026 at 2:12 PM · Unread\n\nOpen\nMark read\nSite access updated\n\nDec 19, 2026 at 9:28 AM · Read\n\nOpen\nMark unread"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "I revoked revisit n1",
+      "source": "I?scenario=notifications-revoked#notifications",
+      "expected": "removed update remains absent",
+      "actual": {
+        "hash": "#notifications",
+        "title": "Notifications",
+        "enabled": [
+          "acct-back",
+          "acct-notification-filter",
+          "acct-mark-all",
+          "Open",
+          "Mark read",
+          "Open",
+          "Mark unread"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [
+          "n2",
+          "n3"
+        ],
+        "unread": "1 unread",
+        "notice": "This update is no longer available.",
+        "body": "Back\nNotifications\n\n1 unread · Private authorized updates\n\nSHOW\nAll\nUnread\nMark all read\nSupport replied\n\nDec 20, 2026 at 2:12 PM · Unread\n\nOpen\nMark read\nSite access updated\n\nDec 19, 2026 at 9:28 AM · Read\n\nOpen\nMark unread"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "I revoked open n2",
+      "source": "I?scenario=notifications-revoked#notifications",
+      "expected": "selected update removed on open, count recalculated, access notice",
+      "actual": {
+        "hash": "#notifications",
+        "title": "Notifications",
+        "enabled": [
+          "acct-back",
+          "acct-notification-filter",
+          "acct-mark-all",
+          "Open",
+          "Mark read",
+          "Open",
+          "Mark unread"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [
+          "n1",
+          "n3"
+        ],
+        "unread": "1 unread",
+        "notice": "This update is no longer available.",
+        "body": "Back\nNotifications\n\n1 unread · Private authorized updates\n\nSHOW\nAll\nUnread\nMark all read\nGeneration completed\n\nDec 21, 2026 at 10:04 AM · Unread\n\nOpen\nMark read\nSite access updated\n\nDec 19, 2026 at 9:28 AM · Read\n\nOpen\nMark unread"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "I revoked revisit n2",
+      "source": "I?scenario=notifications-revoked#notifications",
+      "expected": "removed update remains absent",
+      "actual": {
+        "hash": "#notifications",
+        "title": "Notifications",
+        "enabled": [
+          "acct-back",
+          "acct-notification-filter",
+          "acct-mark-all",
+          "Open",
+          "Mark read",
+          "Open",
+          "Mark unread"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [
+          "n1",
+          "n3"
+        ],
+        "unread": "1 unread",
+        "notice": "This update is no longer available.",
+        "body": "Back\nNotifications\n\n1 unread · Private authorized updates\n\nSHOW\nAll\nUnread\nMark all read\nGeneration completed\n\nDec 21, 2026 at 10:04 AM · Unread\n\nOpen\nMark read\nSite access updated\n\nDec 19, 2026 at 9:28 AM · Read\n\nOpen\nMark unread"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "I revoked open n3",
+      "source": "I?scenario=notifications-revoked#notifications",
+      "expected": "selected update removed on open, count recalculated, access notice",
+      "actual": {
+        "hash": "#notifications",
+        "title": "Notifications",
+        "enabled": [
+          "acct-back",
+          "acct-notification-filter",
+          "acct-mark-all",
+          "Open",
+          "Mark read",
+          "Open",
+          "Mark read"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [
+          "n1",
+          "n2"
+        ],
+        "unread": "2 unread",
+        "notice": "This update is no longer available.",
+        "body": "Back\nNotifications\n\n2 unread · Private authorized updates\n\nSHOW\nAll\nUnread\nMark all read\nGeneration completed\n\nDec 21, 2026 at 10:04 AM · Unread\n\nOpen\nMark read\nSupport replied\n\nDec 20, 2026 at 2:12 PM · Unread\n\nOpen\nMark read"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "I revoked revisit n3",
+      "source": "I?scenario=notifications-revoked#notifications",
+      "expected": "removed update remains absent",
+      "actual": {
+        "hash": "#notifications",
+        "title": "Notifications",
+        "enabled": [
+          "acct-back",
+          "acct-notification-filter",
+          "acct-mark-all",
+          "Open",
+          "Mark read",
+          "Open",
+          "Mark read"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [
+          "n1",
+          "n2"
+        ],
+        "unread": "2 unread",
+        "notice": "This update is no longer available.",
+        "body": "Back\nNotifications\n\n2 unread · Private authorized updates\n\nSHOW\nAll\nUnread\nMark all read\nGeneration completed\n\nDec 21, 2026 at 10:04 AM · Unread\n\nOpen\nMark read\nSupport replied\n\nDec 20, 2026 at 2:12 PM · Unread\n\nOpen\nMark read"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "I retry",
+      "source": "I?scenario=notifications-error#notifications",
+      "expected": "three updates after recovery",
+      "actual": {
+        "hash": "#notifications",
+        "title": "Notifications",
+        "enabled": [
+          "acct-back",
+          "acct-notification-filter",
+          "acct-mark-all",
+          "Open",
+          "Mark read",
+          "Open",
+          "Mark read",
+          "Open",
+          "Mark unread"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [
+          "n1",
+          "n2",
+          "n3"
+        ],
+        "unread": "2 unread",
+        "notice": "",
+        "body": "Back\nNotifications\n\n2 unread · Private authorized updates\n\nSHOW\nAll\nUnread\nMark all read\nGeneration completed\n\nDec 21, 2026 at 10:04 AM · Unread\n\nOpen\nMark read\nSupport replied\n\nDec 20, 2026 at 2:12 PM · Unread\n\nOpen\nMark read\nSite access updated\n\nDec 19, 2026 at 9:28 AM · Read\n\nOpen\n"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "I loading",
+      "source": "I?scenario=notifications-loading#notifications",
+      "expected": "three updates after loading",
+      "actual": {
+        "hash": "#notifications",
+        "title": "Notifications",
+        "enabled": [
+          "acct-back",
+          "acct-notification-filter",
+          "acct-mark-all",
+          "Open",
+          "Mark read",
+          "Open",
+          "Mark read",
+          "Open",
+          "Mark unread"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [
+          "n1",
+          "n2",
+          "n3"
+        ],
+        "unread": "2 unread",
+        "notice": "",
+        "body": "Back\nNotifications\n\n2 unread · Private authorized updates\n\nSHOW\nAll\nUnread\nMark all read\nGeneration completed\n\nDec 21, 2026 at 10:04 AM · Unread\n\nOpen\nMark read\nSupport replied\n\nDec 20, 2026 at 2:12 PM · Unread\n\nOpen\nMark read\nSite access updated\n\nDec 19, 2026 at 9:28 AM · Read\n\nOpen\n"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "O revoked",
+      "source": "O?scenario=notifications-revoked#notifications",
+      "expected": "only account updates and explicit removal notice",
+      "actual": {
+        "hash": "#notifications",
+        "title": "Notifications",
+        "enabled": [
+          "notification-filter",
+          "mark-all",
+          "Open",
+          "Mark read",
+          "Open",
+          "Mark read",
+          "Notification preferences"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [
+          "security",
+          "support"
+        ],
+        "unread": "2 unread",
+        "notice": "",
+        "body": "← Back\n\nNotifications\n\n2 unread · private account updates\n\nA Site update was removed because Site access is no longer available.\nSHOW\nAll\nUnread\nMark all read\nAccount security update\n\nDec 22, 2026 at 9:18 AM · Unread\n\nOpen\nMark read\nCustomer Success replied\n\nDec 21, 2026 at 3:15 PM · "
+      },
+      "result": "pass"
+    },
+    {
+      "id": "O loss during preview",
+      "source": "O?scenario=base#dataset-details",
+      "expected": "no retained dataset or preview after loss",
+      "actual": {
+        "hash": "#access-lost",
+        "title": "Site unavailable",
+        "enabled": [
+          "Return to Sites"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Site unavailable\n\nYour current access has changed.\n\nAccess is no longer available\n\nReturn to Sites to open an authorized workspace. Protected previews, downloads and actions are cleared.\n\nReturn to Sites"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "O loss then notification list",
+      "source": "O?scenario=base#dataset-details",
+      "expected": "scoped item excluded",
+      "actual": {
+        "hash": "#notifications",
+        "title": "Notifications",
+        "enabled": [
+          "notification-filter",
+          "mark-all",
+          "Open",
+          "Mark read",
+          "Open",
+          "Mark read",
+          "Notification preferences"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [
+          "security",
+          "support"
+        ],
+        "unread": "2 unread",
+        "notice": "",
+        "body": "← Back\n\nNotifications\n\n2 unread · private account updates\n\nSHOW\nAll\nUnread\nMark all read\nAccount security update\n\nDec 22, 2026 at 9:18 AM · Unread\n\nOpen\nMark read\nCustomer Success replied\n\nDec 21, 2026 at 3:15 PM · Unread\n\nOpen\nMark read\nNotification preferences"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "O loss then prior route",
+      "source": "O?scenario=base#dataset-details",
+      "expected": "no stale dataset",
+      "actual": {
+        "hash": "#access-lost",
+        "title": "Site unavailable",
+        "enabled": [
+          "Return to Sites"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Site unavailable\n\nYour current access has changed.\n\nAccess is no longer available\n\nReturn to Sites to open an authorized workspace. Protected previews, downloads and actions are cleared.\n\nReturn to Sites"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "O downgrade to Read",
+      "source": "O?scenario=edit&role=member#overview",
+      "expected": "retrieval, preview and delete disabled",
+      "actual": {
+        "hash": "#dataset-details",
+        "title": "Dataset details",
+        "enabled": [
+          "View configuration",
+          "Generation history",
+          "All datasets",
+          "wb-revoke"
+        ],
+        "disabled": [
+          "wb-download",
+          "wb-preview-rows",
+          "wb-delete-dataset"
+        ],
+        "dialog": "",
+        "messages": [],
+        "notice": "Your access changed to Read.",
+        "body": "Dataset details\n\nNorthstar Outfitters / Retail QA · Read access\n\nRead access · You can inspect authorized saved work. Editing and generation are unavailable.\nDS-1048 · Retail Orders v1\nAccepted complete ZIP\nOrganization owned\nPROPERTY\tVALUE\nGeneration\tGEN-1048\nVersion\tv1\nContributor\tM"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "O billing revoked",
+      "source": "O?scenario=revoked-billing#billing",
+      "expected": "billing unavailable",
+      "actual": {
+        "hash": "#billing",
+        "title": "Billing unavailable",
+        "enabled": [
+          "Return to account"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "← Back\n\nBilling unavailable\n\nOnly the current organization Owner can access this destination.\n\nYour billing access is no longer available or you are not the current Owner.\nReturn to account"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "invite-wrong",
+      "source": "O?scenario=invite-wrong#site-invite",
+      "expected": "generic denial with no site name or acceptance option",
+      "actual": {
+        "hash": "#site-invite",
+        "title": "Site invitation unavailable",
+        "enabled": [
+          "Return to Sites"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Site invitation unavailable\n\nA valid link and current organization membership are required.\n\nUse the correct organization account.\n\nReturn to Sites\nSwitch account"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "invite-not-member",
+      "source": "O?scenario=invite-not-member#site-invite",
+      "expected": "generic denial with no site name or acceptance option",
+      "actual": {
+        "hash": "#site-invite",
+        "title": "Site invitation unavailable",
+        "enabled": [
+          "Return to Sites"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Site invitation unavailable\n\nA valid link and current organization membership are required.\n\nThis invitation cannot be accepted. Ask the Site Owner for a new link if appropriate.\n\nReturn to Sites"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "invite-expired",
+      "source": "O?scenario=invite-expired#site-invite",
+      "expected": "generic denial with no site name or acceptance option",
+      "actual": {
+        "hash": "#site-invite",
+        "title": "Site invitation unavailable",
+        "enabled": [
+          "Return to Sites"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Site invitation unavailable\n\nA valid link and current organization membership are required.\n\nThis invitation cannot be accepted. Ask the Site Owner for a new link if appropriate.\n\nReturn to Sites"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "invite-revoked",
+      "source": "O?scenario=invite-revoked#site-invite",
+      "expected": "generic denial with no site name or acceptance option",
+      "actual": {
+        "hash": "#site-invite",
+        "title": "Site invitation unavailable",
+        "enabled": [
+          "Return to Sites"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Site invitation unavailable\n\nA valid link and current organization membership are required.\n\nThis invitation cannot be accepted. Ask the Site Owner for a new link if appropriate.\n\nReturn to Sites"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "invite-used",
+      "source": "O?scenario=invite-used#site-invite",
+      "expected": "generic denial with no site name or acceptance option",
+      "actual": {
+        "hash": "#site-invite",
+        "title": "Site invitation unavailable",
+        "enabled": [
+          "Return to Sites"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Site invitation unavailable\n\nA valid link and current organization membership are required.\n\nThis invitation cannot be accepted. Ask the Site Owner for a new link if appropriate.\n\nReturn to Sites"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "invite-inviter-revoked",
+      "source": "O?scenario=invite-inviter-revoked#site-invite",
+      "expected": "generic denial with no site name or acceptance option",
+      "actual": {
+        "hash": "#site-invite",
+        "title": "Site invitation unavailable",
+        "enabled": [
+          "Return to Sites"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Site invitation unavailable\n\nA valid link and current organization membership are required.\n\nThis invitation cannot be accepted. Ask the Site Owner for a new link if appropriate.\n\nReturn to Sites"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "invite-changed",
+      "source": "O?scenario=invite-changed#site-invite",
+      "expected": "generic denial with no site name or acceptance option",
+      "actual": {
+        "hash": "#site-invite",
+        "title": "Site invitation unavailable",
+        "enabled": [
+          "Return to Sites"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Site invitation unavailable\n\nA valid link and current organization membership are required.\n\nThis invitation cannot be accepted. Ask the Site Owner for a new link if appropriate.\n\nReturn to Sites"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "invite-deleted",
+      "source": "O?scenario=invite-deleted#site-invite",
+      "expected": "generic denial with no site name or acceptance option",
+      "actual": {
+        "hash": "#site-invite",
+        "title": "Site invitation unavailable",
+        "enabled": [
+          "Return to Sites"
+        ],
+        "disabled": [],
+        "dialog": "",
+        "messages": [],
+        "notice": "",
+        "body": "Site invitation unavailable\n\nA valid link and current organization membership are required.\n\nThis invitation cannot be accepted. Ask the Site Owner for a new link if appropriate.\n\nReturn to Sites"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "O guest identity",
+      "source": "O?scenario=guest#site-invite",
+      "expected": "sign-in prompt, no Owner identity or link",
+      "actual": {
+        "title": "Continue to your Site invitation",
+        "ownerLabel": false,
+        "destination": null
+      },
+      "result": "pass"
+    },
+    {
+      "id": "O invite-signin identity",
+      "source": "O?scenario=invite-signin#site-invite",
+      "expected": "sign-in prompt, no Owner identity or link",
+      "actual": {
+        "title": "Continue to your Site invitation",
+        "ownerLabel": true,
+        "destination": {
+          "file": "WF-039.html",
+          "query": "?role=owner",
+          "hash": "#members",
+          "heading": "Members"
+        }
+      },
+      "result": "known QA-02"
+    }
+  ]
+}

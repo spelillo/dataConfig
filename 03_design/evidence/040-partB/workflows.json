@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T17:47:10.603Z",
+ "generatedAt": "2026-12-26T19:29:34.908Z",
  "browser": "159.0.8154.113",
  "clipboard": {
   "I76": {
@@ -326,7 +326,7 @@
  "navigation": {
   "I": [
    {
-    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-035.html",
+    "target": "wireframes/WF-035.html",
     "expectedFinalHash": "",
     "aliasApplied": false,
     "sourceEntry": "?scenario=base&view=0-0#usage",
@@ -350,7 +350,7 @@
     "errors": []
    },
    {
-    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-036.html",
+    "target": "wireframes/WF-036.html",
     "expectedFinalHash": "",
     "aliasApplied": false,
     "sourceEntry": "?scenario=base&view=0-0#usage",
@@ -374,7 +374,7 @@
     "errors": []
    },
    {
-    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-036.html#sites",
+    "target": "wireframes/WF-036.html#sites",
     "expectedFinalHash": "#sites",
     "aliasApplied": false,
     "sourceEntry": "?scenario=base&view=0-0#usage",
@@ -398,7 +398,7 @@
     "errors": []
    },
    {
-    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-036.html#datasets",
+    "target": "wireframes/WF-036.html#datasets",
     "expectedFinalHash": "#datasets",
     "aliasApplied": false,
     "sourceEntry": "?scenario=base&view=0-0#usage",
@@ -422,7 +422,7 @@
     "errors": []
    },
    {
-    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-035.html#original/review",
+    "target": "wireframes/WF-035.html#original/review",
     "expectedFinalHash": "#run/review",
     "aliasApplied": true,
     "sourceEntry": "?scenario=shortfall&view=0-7#usage",
@@ -446,7 +446,7 @@
     "errors": []
    },
    {
-    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-035.html#start/choose",
+    "target": "wireframes/WF-035.html#start/choose",
     "expectedFinalHash": "#start/choose",
     "aliasApplied": false,
     "sourceEntry": "?scenario=base&view=2-0#dashboard",
@@ -470,7 +470,7 @@
     "errors": []
    },
    {
-    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-035.html?example=returning#editor/3",
+    "target": "wireframes/WF-035.html?example=returning#editor/3",
     "expectedFinalHash": "#editor/3",
     "aliasApplied": false,
     "sourceEntry": "?scenario=base&view=2-0#dashboard",
@@ -494,7 +494,7 @@
     "errors": []
    },
    {
-    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-035.html?example=mixed#list",
+    "target": "wireframes/WF-035.html?example=mixed#list",
     "expectedFinalHash": "#list",
     "aliasApplied": false,
     "sourceEntry": "?scenario=base&view=2-0#dashboard",
@@ -518,7 +518,7 @@
     "errors": []
    },
    {
-    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-036.html#details/DS-1050",
+    "target": "wireframes/WF-036.html#details/DS-1050",
     "expectedFinalHash": "#details/DS-1050",
     "aliasApplied": false,
     "sourceEntry": "?scenario=base&view=2-0#dashboard",
@@ -542,7 +542,7 @@
     "errors": []
    },
    {
-    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-036.html#details/DS-1049",
+    "target": "wireframes/WF-036.html#details/DS-1049",
     "expectedFinalHash": "#details/DS-1049",
     "aliasApplied": false,
     "sourceEntry": "?scenario=base&view=2-0#dashboard",
@@ -566,7 +566,7 @@
     "errors": []
    },
    {
-    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-036.html#details/DS-1048",
+    "target": "wireframes/WF-036.html#details/DS-1048",
     "expectedFinalHash": "#details/DS-1048",
     "aliasApplied": false,
     "sourceEntry": "?scenario=base&view=2-0#dashboard",
@@ -590,7 +590,7 @@
     "errors": []
    },
    {
-    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-036.html#details/DS-1047",
+    "target": "wireframes/WF-036.html#details/DS-1047",
     "expectedFinalHash": "#details/DS-1047",
     "aliasApplied": false,
     "sourceEntry": "?scenario=base&view=2-0#dashboard",
@@ -614,7 +614,7 @@
     "errors": []
    },
    {
-    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-035.html?example=first-save#editor/3",
+    "target": "wireframes/WF-035.html?example=first-save#editor/3",
     "expectedFinalHash": "#editor/3",
     "aliasApplied": false,
     "sourceEntry": "?scenario=first-save&view=2-2#dashboard",
@@ -638,7 +638,7 @@
     "errors": []
    },
    {
-    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-035.html?example=save-failed#editor/3",
+    "target": "wireframes/WF-035.html?example=save-failed#editor/3",
     "expectedFinalHash": "#editor/3",
     "aliasApplied": false,
     "sourceEntry": "?scenario=save-failed&view=2-3#dashboard",
@@ -662,7 +662,7 @@
     "errors": []
    },
    {
-    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-035.html?example=inventory-draft#editor/3",
+    "target": "wireframes/WF-035.html?example=inventory-draft#editor/3",
     "expectedFinalHash": "#editor/3",
     "aliasApplied": false,
     "sourceEntry": "?scenario=recent&view=2-4#dashboard",
@@ -686,7 +686,7 @@
     "errors": []
    },
    {
-    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-035.html?example=run#run/review",
+    "target": "wireframes/WF-035.html?example=run#run/review",
     "expectedFinalHash": "#run/review",
     "aliasApplied": false,
     "sourceEntry": "?scenario=recent&view=2-4#dashboard",
@@ -710,7 +710,7 @@
     "errors": []
    },
    {
-    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-035.html?example=run#run/clarify",
+    "target": "wireframes/WF-035.html?example=run#run/clarify",
     "expectedFinalHash": "#run/clarify",
     "aliasApplied": false,
     "sourceEntry": "?scenario=clarify&view=2-5#dashboard",
@@ -734,7 +734,7 @@
     "errors": []
    },
    {
-    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-036.html#history/GEN-1045",
+    "target": "wireframes/WF-036.html#history/GEN-1045",
     "expectedFinalHash": "#history/GEN-1045",
     "aliasApplied": false,
     "sourceEntry": "?scenario=stopped&view=2-6#dashboard",
@@ -758,7 +758,7 @@
     "errors": []
    },
    {
-    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-034.html",
+    "target": "wireframes/WF-034.html",
     "expectedFinalHash": "",
     "aliasApplied": false,
     "sourceEntry": "?scenario=empty-after&view=2-7#dashboard",
@@ -782,7 +782,7 @@
     "errors": []
    },
    {
-    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-035.html?example=run#run/progress",
+    "target": "wireframes/WF-035.html?example=run#run/progress",
     "expectedFinalHash": "#run/progress",
     "aliasApplied": false,
     "sourceEntry": "?scenario=base&view=3-1#active-run",
@@ -808,7 +808,7 @@
   ],
   "O": [
    {
-    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-039.html?role=owner#members",
+    "target": "wireframes/WF-039.html?role=owner#members",
     "expectedFinalHash": "#members",
     "aliasApplied": false,
     "sourceEntry": "P-O.8.html?scenario=base#home",
@@ -832,7 +832,7 @@
     "errors": []
    },
    {
-    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-039.html?role=owner&scenario=leave-run#members",
+    "target": "wireframes/WF-039.html?role=owner&scenario=leave-run#members",
     "expectedFinalHash": "#members",
     "aliasApplied": false,
     "sourceEntry": "P-O.8.html?scenario=active-run#switch-run",
@@ -856,7 +856,7 @@
     "errors": []
    },
    {
-    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-038.html?scenario=restricted-empty#restricted",
+    "target": "wireframes/WF-038.html?scenario=restricted-empty#restricted",
     "expectedFinalHash": "#restricted",
     "aliasApplied": false,
     "sourceEntry": "P-O.8.html?scenario=restricted#sites",
@@ -880,7 +880,7 @@
     "errors": []
    },
    {
-    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-039.html?role=administrator#members",
+    "target": "wireframes/WF-039.html?role=administrator#members",
     "expectedFinalHash": "#members",
     "aliasApplied": false,
     "sourceEntry": "P-O.8.html?scenario=read&role=admin#sites",
@@ -904,7 +904,7 @@
     "errors": []
    },
    {
-    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-039.html?role=member#members",
+    "target": "wireframes/WF-039.html?role=member#members",
     "expectedFinalHash": "#members",
     "aliasApplied": false,
     "sourceEntry": "P-O.8.html?scenario=member-empty&role=member#sites",
@@ -928,7 +928,7 @@
     "errors": []
    },
    {
-    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-038.html#login",
+    "target": "wireframes/WF-038.html#login",
     "expectedFinalHash": "#login",
     "aliasApplied": false,
     "sourceEntry": "P-O.8.html?scenario=invite-signin#site-invite",
@@ -952,7 +952,7 @@
     "errors": []
    },
    {
-    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-038.html",
+    "target": "wireframes/WF-038.html",
     "expectedFinalHash": "",
     "aliasApplied": false,
     "sourceEntry": "P-O.8.html?scenario=guest#signed-out",
@@ -976,7 +976,7 @@
     "errors": []
    },
    {
-    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-039.html?role=member&scenario=leave-run#members",
+    "target": "wireframes/WF-039.html?role=member&scenario=leave-run#members",
     "expectedFinalHash": "#members",
     "aliasApplied": false,
     "sourceEntry": "P-O.8.html?scenario=closure-run&role=member#closure-review",
@@ -1000,7 +1000,7 @@
     "errors": []
    },
    {
-    "target": "http://127.0.0.1:58141/03_design/wireframes/WF-039.html#transfer",
+    "target": "wireframes/WF-039.html#transfer",
     "expectedFinalHash": "#transfer",
     "aliasApplied": false,
     "sourceEntry": "P-O.8.html?scenario=closure-owner#closure-review",
@@ -1027,6 +1027,11 @@
   "buttons": [
    {
     "name": "I27 account type → organization registration",
+    "back": {
+     "url": true,
+     "heading": true
+    },
+    "expectedHeading": "Create your organization account",
     "source": "P-I.8.html?scenario=base#account-type",
     "from": {
      "heading": "Choose your account type",
@@ -1044,6 +1049,11 @@
    },
    {
     "name": "I33 site invitation sign-in → invitation",
+    "back": {
+     "url": true,
+     "heading": true
+    },
+    "expectedHeading": "Join Banking Validation",
     "source": "P-I.8.html?scenario=site-invite#login",
     "from": {
      "heading": "Sign in to dataConfig",
@@ -1061,6 +1071,11 @@
    },
    {
     "name": "O1 organization switch → member home",
+    "back": {
+     "url": true,
+     "heading": true
+    },
+    "expectedHeading": "Deloitte — XYZ Team",
     "source": "P-O.8.html?scenario=base#organizations",
     "from": {
      "heading": "My organizations",
@@ -2494,6 +2509,146 @@
    "activeName": null,
    "first": null
   },
+  "dismissals": [
+   {
+    "method": "Escape",
+    "dismissed": {
+     "hash": "#profile",
+     "search": "?scenario=base",
+     "pathname": "/03_design/prototypes/P-I.8.html",
+     "heading": "Profile and settings",
+     "feedback": "",
+     "feedbackHidden": true,
+     "dialogOpen": false,
+     "dialogTitle": "Discard unsaved changes?",
+     "dialogButtons": [
+      {
+       "id": "sheet-close",
+       "text": ""
+      },
+      {
+       "id": "acct-keep",
+       "text": "Keep editing"
+      },
+      {
+       "id": "acct-discard",
+       "text": "Discard changes"
+      }
+     ],
+     "bodyText": "Back Profile and settings Update your name and private industry context. Identity FIRST NAME (REQUIRED) LAST NAME (REQUIRED) EMAIL (READ-ONLY) VERIFICATION Verified ACCOUNT TYPE Individual SIGN-IN Email and password Which industries do you work in? All selections are equally weighted. Choose as many as apply, or leave them blank. INDUSTRY 1 Choose or search an industry Add another industry WHAT DOES YOUR BUSINESS DO, OR WHAT ARE YOU BUILDING? (OPTIONAL) Example: describe your project and the kind of data you need. Avoid personal data and confidential details. Cancel Save changes Private profile Your industry choices have equal priority. Updating this context helps future recommendations and does not rewrite existing configurations, author attribution or Site permissions. Clear optional context",
+     "activeId": "acct-profile-cancel",
+     "activeTag": "BUTTON",
+     "activeName": null,
+     "first": "Changed"
+    },
+    "reopened": {
+     "hash": "#profile",
+     "search": "?scenario=base",
+     "pathname": "/03_design/prototypes/P-I.8.html",
+     "heading": "Profile and settings",
+     "feedback": "",
+     "feedbackHidden": true,
+     "dialogOpen": true,
+     "dialogTitle": "Discard unsaved changes?",
+     "dialogButtons": [
+      {
+       "id": "sheet-close",
+       "text": ""
+      },
+      {
+       "id": "acct-keep",
+       "text": "Keep editing"
+      },
+      {
+       "id": "acct-discard",
+       "text": "Discard changes"
+      }
+     ],
+     "bodyText": "Back Profile and settings Update your name and private industry context. Identity FIRST NAME (REQUIRED) LAST NAME (REQUIRED) EMAIL (READ-ONLY) VERIFICATION Verified ACCOUNT TYPE Individual SIGN-IN Email and password Which industries do you work in? All selections are equally weighted. Choose as many as apply, or leave them blank. INDUSTRY 1 Choose or search an industry Add another industry WHAT DOES YOUR BUSINESS DO, OR WHAT ARE YOU BUILDING? (OPTIONAL) Example: describe your project and the kind of data you need. Avoid personal data and confidential details. Cancel Save changes Private profile Your industry choices have equal priority. Updating this context helps future recommendations and does not rewrite existing configurations, author attribution or Site permissions. Clear optional context",
+     "activeId": "acct-keep",
+     "activeTag": "BUTTON",
+     "activeName": null,
+     "first": "Changed"
+    },
+    "pass": true
+   },
+   {
+    "method": "Close",
+    "dismissed": {
+     "hash": "#profile",
+     "search": "?scenario=base",
+     "pathname": "/03_design/prototypes/P-I.8.html",
+     "heading": "Profile and settings",
+     "feedback": "",
+     "feedbackHidden": true,
+     "dialogOpen": false,
+     "dialogTitle": "Discard unsaved changes?",
+     "dialogButtons": [
+      {
+       "id": "sheet-close",
+       "text": ""
+      },
+      {
+       "id": "acct-keep",
+       "text": "Keep editing"
+      },
+      {
+       "id": "acct-discard",
+       "text": "Discard changes"
+      }
+     ],
+     "bodyText": "Back Profile and settings Update your name and private industry context. Identity FIRST NAME (REQUIRED) LAST NAME (REQUIRED) EMAIL (READ-ONLY) VERIFICATION Verified ACCOUNT TYPE Individual SIGN-IN Email and password Which industries do you work in? All selections are equally weighted. Choose as many as apply, or leave them blank. INDUSTRY 1 Choose or search an industry Add another industry WHAT DOES YOUR BUSINESS DO, OR WHAT ARE YOU BUILDING? (OPTIONAL) Example: describe your project and the kind of data you need. Avoid personal data and confidential details. Cancel Save changes Private profile Your industry choices have equal priority. Updating this context helps future recommendations and does not rewrite existing configurations, author attribution or Site permissions. Clear optional context",
+     "activeId": "acct-profile-cancel",
+     "activeTag": "BUTTON",
+     "activeName": null,
+     "first": "Changed"
+    },
+    "reopened": {
+     "hash": "#profile",
+     "search": "?scenario=base",
+     "pathname": "/03_design/prototypes/P-I.8.html",
+     "heading": "Profile and settings",
+     "feedback": "",
+     "feedbackHidden": true,
+     "dialogOpen": true,
+     "dialogTitle": "Discard unsaved changes?",
+     "dialogButtons": [
+      {
+       "id": "sheet-close",
+       "text": ""
+      },
+      {
+       "id": "acct-keep",
+       "text": "Keep editing"
+      },
+      {
+       "id": "acct-discard",
+       "text": "Discard changes"
+      }
+     ],
+     "bodyText": "Back Profile and settings Update your name and private industry context. Identity FIRST NAME (REQUIRED) LAST NAME (REQUIRED) EMAIL (READ-ONLY) VERIFICATION Verified ACCOUNT TYPE Individual SIGN-IN Email and password Which industries do you work in? All selections are equally weighted. Choose as many as apply, or leave them blank. INDUSTRY 1 Choose or search an industry Add another industry WHAT DOES YOUR BUSINESS DO, OR WHAT ARE YOU BUILDING? (OPTIONAL) Example: describe your project and the kind of data you need. Avoid personal data and confidential details. Cancel Save changes Private profile Your industry choices have equal priority. Updating this context helps future recommendations and does not rewrite existing configurations, author attribution or Site permissions. Clear optional context",
+     "activeId": "acct-keep",
+     "activeTag": "BUTTON",
+     "activeName": null,
+     "first": "Changed"
+    },
+    "pass": true
+   }
+  ],
   "errors": []
+ },
+ "checks": {
+  "navigation": true,
+  "preflight": true,
+  "preview": true,
+  "V9_10": true,
+  "V9_11": true,
+  "V9_12": true,
+  "profile": true,
+  "individual": true,
+  "QA_01": false,
+  "QA_02": false,
+  "QA_03": false,
+  "noErrors": true
  }
 }

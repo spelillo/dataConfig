@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T17:37:54.185Z",
+ "generatedAt": "2026-12-26T18:00:23.444Z",
  "browser": "159.0.8154.113",
  "playwright": "1.62.1",
  "source": {
@@ -56,6 +56,7 @@
     "groups": 9,
     "links": 94
    },
+   "inventoryMatches": true,
    "statesRendered": 94,
    "headingsPresent": 94,
    "emptyRegions": 0,
@@ -1771,6 +1772,7 @@
     "groups": 11,
     "links": 148
    },
+   "inventoryMatches": true,
    "statesRendered": 148,
    "headingsPresent": 148,
    "emptyRegions": 0,

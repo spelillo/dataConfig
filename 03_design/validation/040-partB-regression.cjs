@@ -65,9 +65,7 @@ function sourceChecks() {
   const rows = files.map((rel) => {
     let baselineHash = null;
     try {
-      baselineHash = cp
-        .execFileSync("git", ["show", baseline + ":" + rel], { cwd: root, encoding: "utf8" })
-        .toString();
+      baselineHash = cp.execFileSync("git", ["show", baseline + ":" + rel], { cwd: root, encoding: "utf8" }).toString();
       baselineHash = crypto.createHash("sha256").update(baselineHash).digest("hex");
     } catch {}
     const current = sha256(path.join(root, rel));
@@ -175,6 +173,15 @@ async function inspect(page, url, entryHref, label) {
           await page.close();
         }),
       );
+      const baselineRows = JSON.parse(fs.readFileSync(path.join(outDir, "..", "040-validation", t + ".json"), "utf8"));
+      const inventoryMatches =
+        rows.length === (t === "I" ? 94 : 148) &&
+        rows.length === baselineRows.length &&
+        rows.every(
+          (r, i) =>
+            new URL(r.entryHref, protoUrl).href === new URL(baselineRows[i].entry[0], protoUrl).href &&
+            r.heading === baselineRows[i].heading,
+        );
       const failures = rows.filter(
         (r) =>
           r.errors.length ||
@@ -189,6 +196,7 @@ async function inspect(page, url, entryHref, label) {
           groups: registry.groups,
           links: entries.length,
         },
+        inventoryMatches,
         statesRendered: rows.length,
         headingsPresent: rows.filter((r) => !!r.heading).length,
         emptyRegions: rows.filter((r) => r.region === "empty").length,
@@ -245,5 +253,11 @@ async function inspect(page, url, entryHref, label) {
       failures: result.prototypes.O.failures.length,
     },
   };
+  if (
+    !summary.baselineUnchanged ||
+    Object.values(result.prototypes).some((r) => !r.inventoryMatches || r.failures.length) ||
+    Object.values(result.source.validators).some((r) => r.failed)
+  )
+    process.exitCode = 1;
   console.log(JSON.stringify(summary, null, 2));
 })();

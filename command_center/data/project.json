@@ -1098,6 +1098,36 @@
           "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/040-partB-handoff.md"
         },
         {
+          "type": "file",
+          "name": "040-partB-validation.md",
+          "path": "03_design/040-partB-validation.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/040-partB-validation.md"
+        },
+        {
+          "type": "file",
+          "name": "040-partB-access.md",
+          "path": "03_design/040-partB-access.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/040-partB-access.md"
+        },
+        {
+          "type": "file",
+          "name": "040-partB-findings.md",
+          "path": "03_design/040-partB-findings.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/040-partB-findings.md"
+        },
+        {
+          "type": "file",
+          "name": "040-partB-v9-deferred-register.md",
+          "path": "03_design/040-partB-v9-deferred-register.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/040-partB-v9-deferred-register.md"
+        },
+        {
+          "type": "file",
+          "name": "040-partC-handoff.md",
+          "path": "03_design/040-partC-handoff.md",
+          "url": "https://raw.githubusercontent.com/spelillo/dataConfig/main/03_design/040-partC-handoff.md"
+        },
+        {
           "type": "folder",
           "name": "design-systems",
           "path": "03_design/design-systems",

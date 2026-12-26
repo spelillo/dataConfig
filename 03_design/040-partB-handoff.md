@@ -11,7 +11,11 @@
 
 ---
 
-## Current Part A result
+## Part B execution record
+
+The [completed testing](040-partB-validation.md), [current register](040-partB-v9-deferred-register.md) and [Part C handoff](040-partC-handoff.md) supersede the planning instructions below. P-289 and P-290 close V9-10 and V9-11. Design acceptance remains withheld. The original planning checklist included release gates that still apply before acceptance.
+
+## Earlier Part A result
 
 **Assessment complete. Acceptance withheld.** The [rendered A.1–A.5 report](040-partA-rendered-report.md) supersedes the earlier source-only conclusions below. All [94 individual](040-partA-I.md) and [148 organization](040-partA-O.md) entries received visual review. See [browser validation](040-partA-validation.md), [entry evidence](evidence/040-validation/README.md) and [independent QA](040-partA-independent-QA.md).
 

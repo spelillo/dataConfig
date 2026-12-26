@@ -1,0 +1,1347 @@
+{
+  "chrome": "159.0.8154.113",
+  "playwright": "1.62.1",
+  "viewport": "1440x900",
+  "transport": "loopback HTTP",
+  "passed": 21,
+  "total": 21,
+  "scope": "Isolated desktop V8 fixture transitions only. No backend, persistence, concurrent updates, real delivery, reload, network interruption or exhaustive navigation checks. Entry IDs reference the Part A manifest.",
+  "records": [
+    {
+      "id": "I25",
+      "goal": "Keep the run through Help and return to progress",
+      "entry": "?scenario=base&view=3-1#active-run",
+      "steps": [
+        {
+          "action": "Entry",
+          "route": "?scenario=base&view=3-1#active-run",
+          "heading": "Generation in progress",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Help during generation Alex M. Generation in progress Retail Orders · v2 Generating rows. Opening Help keeps this run active. Get help View generation progress",
+          "disabled": []
+        },
+        {
+          "action": "Click Get help",
+          "route": "?scenario=base&view=3-1#help",
+          "heading": "Generation in progress",
+          "focus": "BUTTON",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Help during generation Alex M. Generation in progress Retail Orders · v2 Generating rows. Opening Help keeps this run active. Get help View generation progress",
+          "disabled": []
+        },
+        {
+          "action": "Visible Return to progress",
+          "route": "?scenario=base&view=3-1#help",
+          "heading": "Help",
+          "focus": "app",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Help Alex M. Retail Orders · Generation in progress Return to progress Cancel generation Return to Help during generation Help Find guidance or contact the appropriate team. SEARCH HELP Search Browse help topics Getting started Workbench Datasets Sites Usage Contact us Choose the appropriate destination. Get support Give feedback Report a security or privacy issue My support requests",
+          "disabled": []
+        },
+        {
+          "action": "Click #stop037",
+          "route": "?scenario=base&view=3-1#help",
+          "heading": "Help",
+          "focus": "sheet-close",
+          "dialog": "Cancel generation? This run cannot resume. No partial dataset will be delivered. Keep running Cancel generation",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Help Alex M. Retail Orders · Generation in progress Return to progress Cancel generation Return to Help during generation Help Find guidance or contact the appropriate team. SEARCH HELP Search Browse help topics Getting started Workbench Datasets Sites Usage Contact us Choose the appropriate destination. Get support Give feedback Report a security or privacy issue My support requests Cancel generation? This run cannot resume. No partial dataset will be delivered. Keep running Cancel generation",
+          "disabled": []
+        },
+        {
+          "action": "Click Keep running",
+          "route": "?scenario=base&view=3-1#help",
+          "heading": "Help",
+          "focus": "stop037",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Help Alex M. Retail Orders · Generation in progress Return to progress Cancel generation Return to Help during generation Help Find guidance or contact the appropriate team. SEARCH HELP Search Browse help topics Getting started Workbench Datasets Sites Usage Contact us Choose the appropriate destination. Get support Give feedback Report a security or privacy issue My support requests",
+          "disabled": []
+        },
+        {
+          "action": "Visible Return to progress",
+          "route": "?scenario=base&view=3-1#help",
+          "heading": "Help",
+          "focus": "stop037",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Help Alex M. Retail Orders · Generation in progress Return to progress Cancel generation Return to Help during generation Help Find guidance or contact the appropriate team. SEARCH HELP Search Browse help topics Getting started Workbench Datasets Sites Usage Contact us Choose the appropriate destination. Get support Give feedback Report a security or privacy issue My support requests",
+          "disabled": []
+        },
+        {
+          "action": "Click a[href=\"#active-run\"]",
+          "route": "?scenario=base&view=3-1#active-run",
+          "heading": "Help",
+          "focus": "A",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Help Alex M. Retail Orders · Generation in progress Return to progress Cancel generation Return to Help during generation Help Find guidance or contact the appropriate team. SEARCH HELP Search Browse help topics Getting started Workbench Datasets Sites Usage Contact us Choose the appropriate destination. Get support Give feedback Report a security or privacy issue My support requests",
+          "disabled": []
+        },
+        {
+          "action": "Visible Generating rows",
+          "route": "?scenario=base&view=3-1#active-run",
+          "heading": "Generation in progress",
+          "focus": "app",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Help during generation Alex M. Generation in progress Retail Orders · v2 Generating rows. Opening Help keeps this run active. Get help View generation progress",
+          "disabled": []
+        },
+        {
+          "action": "Exit",
+          "route": "?scenario=base&view=3-1#active-run",
+          "heading": "Generation in progress",
+          "focus": "app",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Help during generation Alex M. Generation in progress Retail Orders · v2 Generating rows. Opening Help keeps this run active. Get help View generation progress",
+          "disabled": []
+        }
+      ],
+      "errors": [],
+      "pass": true
+    },
+    {
+      "id": "I25",
+      "goal": "Confirm cancellation without losing a support draft",
+      "entry": "?scenario=base&view=3-1#active-run",
+      "steps": [
+        {
+          "action": "Entry",
+          "route": "?scenario=base&view=3-1#active-run",
+          "heading": "Generation in progress",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Help during generation Alex M. Generation in progress Retail Orders · v2 Generating rows. Opening Help keeps this run active. Get help View generation progress",
+          "disabled": []
+        },
+        {
+          "action": "Click Get help",
+          "route": "?scenario=base&view=3-1#help",
+          "heading": "Generation in progress",
+          "focus": "BUTTON",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Help during generation Alex M. Generation in progress Retail Orders · v2 Generating rows. Opening Help keeps this run active. Get help View generation progress",
+          "disabled": []
+        },
+        {
+          "action": "Click Get support",
+          "route": "?scenario=base&view=3-1#help-support",
+          "heading": "Help",
+          "focus": "BUTTON",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Help Alex M. Retail Orders · Generation in progress Return to progress Cancel generation Return to Help during generation Help Find guidance or contact the appropriate team. SEARCH HELP Search Browse help topics Getting started Workbench Datasets Sites Usage Contact us Choose the appropriate destination. Get support Give feedback Report a security or privacy issue My support requests",
+          "disabled": []
+        },
+        {
+          "action": "Click #stop037",
+          "route": "?scenario=base&view=3-1#help-support",
+          "heading": "1 of 2 · Describe the issue",
+          "focus": "sheet-close",
+          "dialog": "Cancel generation? This run cannot resume. No partial dataset will be delivered. Keep running Cancel generation",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Describe issue Alex M. Retail Orders · Generation in progress Return to progress Cancel generation 1 of 2 · Describe the issue Customer Success Leave out passwords, access codes, private links, customer records and file contents. VERIFIED REPLY EMAIL CATEGORY (REQUIRED) Account access Workbench Generation Datasets and downloads Sites and permissions Usage Other SUBJECT (REQUIRED) DESCRIPTION (REQUIRED) Describe what happened, what you expected and what you tried. RELATED ITEM (OPTIONAL) None Dataset DS-1042 Run RN-1024 A reference provides no additional workspace access. Cancel Review request Contact us Choose the appropriate destination. Get support Give feedback Report a security or privacy issue My support requests Cancel generation? This run cannot resume. No partial dataset will be delivered. Keep running Cancel generation",
+          "disabled": []
+        },
+        {
+          "action": "Click #confirm037",
+          "route": "?scenario=base&view=3-1#help-support",
+          "heading": "1 of 2 · Describe the issue",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Describe issue Alex M. 1 of 2 · Describe the issue Customer Success Leave out passwords, access codes, private links, customer records and file contents. VERIFIED REPLY EMAIL CATEGORY (REQUIRED) Account access Workbench Generation Datasets and downloads Sites and permissions Usage Other SUBJECT (REQUIRED) DESCRIPTION (REQUIRED) Describe what happened, what you expected and what you tried. RELATED ITEM (OPTIONAL) None Dataset DS-1042 Run RN-1024 A reference provides no additional workspace access. Cancel Review request Contact us Choose the appropriate destination. Get support Give feedback Report a security or privacy issue My support requests Generation cancelled. Your support draft is still here.",
+          "disabled": []
+        },
+        {
+          "action": "Visible Generation cancelled",
+          "route": "?scenario=base&view=3-1#help-support",
+          "heading": "1 of 2 · Describe the issue",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Describe issue Alex M. 1 of 2 · Describe the issue Customer Success Leave out passwords, access codes, private links, customer records and file contents. VERIFIED REPLY EMAIL CATEGORY (REQUIRED) Account access Workbench Generation Datasets and downloads Sites and permissions Usage Other SUBJECT (REQUIRED) DESCRIPTION (REQUIRED) Describe what happened, what you expected and what you tried. RELATED ITEM (OPTIONAL) None Dataset DS-1042 Run RN-1024 A reference provides no additional workspace access. Cancel Review request Contact us Choose the appropriate destination. Get support Give feedback Report a security or privacy issue My support requests Generation cancelled. Your support draft is still here.",
+          "disabled": []
+        },
+        {
+          "action": "Exit",
+          "route": "?scenario=base&view=3-1#help-support",
+          "heading": "1 of 2 · Describe the issue",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Describe issue Alex M. 1 of 2 · Describe the issue Customer Success Leave out passwords, access codes, private links, customer records and file contents. VERIFIED REPLY EMAIL CATEGORY (REQUIRED) Account access Workbench Generation Datasets and downloads Sites and permissions Usage Other SUBJECT (REQUIRED) DESCRIPTION (REQUIRED) Describe what happened, what you expected and what you tried. RELATED ITEM (OPTIONAL) None Dataset DS-1042 Run RN-1024 A reference provides no additional workspace access. Cancel Review request Contact us Choose the appropriate destination. Get support Give feedback Report a security or privacy issue My support requests Generation cancelled. Your support draft is still here.",
+          "disabled": []
+        }
+      ],
+      "errors": [],
+      "pass": true
+    },
+    {
+      "id": "I54",
+      "goal": "Explicit stop and sign out reaches sign in",
+      "entry": "?scenario=logout-active&view=6-13#logout",
+      "steps": [
+        {
+          "action": "Entry",
+          "route": "?scenario=logout-active&view=6-13#logout",
+          "heading": "Sign out",
+          "focus": "acct-logout-cancel",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Sign out Alex M. Back Sign out Review your current session before signing out. A generation is still running Signing out stops this run. You can reopen the saved configuration, but this run can’t resume. Keep running Stop run and sign out",
+          "disabled": []
+        },
+        {
+          "action": "Visible A generation is still running",
+          "route": "?scenario=logout-active&view=6-13#logout",
+          "heading": "Sign out",
+          "focus": "acct-logout-cancel",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Sign out Alex M. Back Sign out Review your current session before signing out. A generation is still running Signing out stops this run. You can reopen the saved configuration, but this run can’t resume. Keep running Stop run and sign out",
+          "disabled": []
+        },
+        {
+          "action": "Click Stop run and sign out",
+          "route": "?scenario=logout-active&view=6-13#login",
+          "heading": "Sign out",
+          "focus": "acct-logout-confirm",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Sign out Alex M. Back Sign out Review your current session before signing out. A generation is still running Signing out stops this run. You can reopen the saved configuration, but this run can’t resume. Keep running Stop run and sign out Run stopped. Signed out (simulation).",
+          "disabled": []
+        },
+        {
+          "action": "Visible Sign in to dataConfig",
+          "route": "?scenario=logout-active&view=6-13#login",
+          "heading": "Sign in to dataConfig",
+          "focus": "app",
+          "text": "Skip to main content dataConfig Help Sign in to dataConfig Access your saved configurations, datasets and Sites. G Sign in with Google ▦ Sign in with Microsoft or use email Demo only alex@example.com · Demo123! Fill demo EMAIL (REQUIRED) PASSWORD (REQUIRED) Show Sign in Forgot your password? New to dataConfig? Get Started Run stopped. Signed out (simulation).",
+          "disabled": []
+        },
+        {
+          "action": "Exit",
+          "route": "?scenario=logout-active&view=6-13#login",
+          "heading": "Sign in to dataConfig",
+          "focus": "app",
+          "text": "Skip to main content dataConfig Help Sign in to dataConfig Access your saved configurations, datasets and Sites. G Sign in with Google ▦ Sign in with Microsoft or use email Demo only alex@example.com · Demo123! Fill demo EMAIL (REQUIRED) PASSWORD (REQUIRED) Show Sign in Forgot your password? New to dataConfig? Get Started Run stopped. Signed out (simulation).",
+          "disabled": []
+        }
+      ],
+      "errors": [],
+      "pass": true
+    },
+    {
+      "id": "I57",
+      "goal": "Dismiss stop, then confirm it and reach gated closure review",
+      "entry": "?scenario=closure-active&view=7-2#closure-active",
+      "steps": [
+        {
+          "action": "Entry",
+          "route": "?scenario=closure-active&view=7-2#closure-active",
+          "heading": "Stop or finish generation",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Active generation before closure Alex M. Back Stop or finish generation Account closure requires any active generation to end first. Generation in progress Cancel account closure to finish the run, or explicitly stop the current run before continuing. No partial output can be retrieved. Keep running Stop run",
+          "disabled": []
+        },
+        {
+          "action": "Click #acct-stop-run",
+          "route": "?scenario=closure-active&view=7-2#closure-active",
+          "heading": "Stop or finish generation",
+          "focus": "acct-stop-cancel",
+          "dialog": "Stop this generation? The run cannot resume after confirmation. A new run would require review and approval. Keep running Stop run",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Active generation before closure Alex M. Back Stop or finish generation Account closure requires any active generation to end first. Generation in progress Cancel account closure to finish the run, or explicitly stop the current run before continuing. No partial output can be retrieved. Keep running Stop run Stop this generation? The run cannot resume after confirmation. A new run would require review and approval. Keep running Stop run",
+          "disabled": []
+        },
+        {
+          "action": "Click #acct-stop-cancel",
+          "route": "?scenario=closure-active&view=7-2#closure-active",
+          "heading": "Stop or finish generation",
+          "focus": "acct-stop-run",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Active generation before closure Alex M. Back Stop or finish generation Account closure requires any active generation to end first. Generation in progress Cancel account closure to finish the run, or explicitly stop the current run before continuing. No partial output can be retrieved. Keep running Stop run",
+          "disabled": []
+        },
+        {
+          "action": "Visible Generation in progress",
+          "route": "?scenario=closure-active&view=7-2#closure-active",
+          "heading": "Stop or finish generation",
+          "focus": "acct-stop-run",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Active generation before closure Alex M. Back Stop or finish generation Account closure requires any active generation to end first. Generation in progress Cancel account closure to finish the run, or explicitly stop the current run before continuing. No partial output can be retrieved. Keep running Stop run",
+          "disabled": []
+        },
+        {
+          "action": "Click #acct-stop-run",
+          "route": "?scenario=closure-active&view=7-2#closure-active",
+          "heading": "Stop or finish generation",
+          "focus": "acct-stop-cancel",
+          "dialog": "Stop this generation? The run cannot resume after confirmation. A new run would require review and approval. Keep running Stop run",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Active generation before closure Alex M. Back Stop or finish generation Account closure requires any active generation to end first. Generation in progress Cancel account closure to finish the run, or explicitly stop the current run before continuing. No partial output can be retrieved. Keep running Stop run Stop this generation? The run cannot resume after confirmation. A new run would require review and approval. Keep running Stop run",
+          "disabled": []
+        },
+        {
+          "action": "Click #acct-stop-confirm",
+          "route": "?scenario=closure-active&view=7-2#closure-review",
+          "heading": "Stop or finish generation",
+          "focus": "acct-stop-run",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Active generation before closure Alex M. Back Stop or finish generation Account closure requires any active generation to end first. Generation in progress Cancel account closure to finish the run, or explicitly stop the current run before continuing. No partial output can be retrieved. Keep running Stop run",
+          "disabled": []
+        },
+        {
+          "action": "Visible Review account closure",
+          "route": "?scenario=closure-active&view=7-2#closure-review",
+          "heading": "Review account closure",
+          "focus": "acct-close-cancel",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Review closure Alex M. Back Review account closure This action is permanent. Access ends immediately after confirmed closure. What will be deleted Your Individual account and private profile data Personal configurations and all versions Personal datasets and ZIP files Generation History, deletion records, execution and validation details Lifetime usage statistics Retail QA — individually owned Site and all its contents Deletion completes within 30 calendar days, including applicable backups and replicas. You cannot undo or restore this account. TYPE DELETE TO CONFIRM Cancel Permanently Close Account",
+          "disabled": [
+            "Permanently Close Account"
+          ]
+        },
+        {
+          "action": "Disabled #acct-close-final",
+          "route": "?scenario=closure-active&view=7-2#closure-review",
+          "heading": "Review account closure",
+          "focus": "acct-close-cancel",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Review closure Alex M. Back Review account closure This action is permanent. Access ends immediately after confirmed closure. What will be deleted Your Individual account and private profile data Personal configurations and all versions Personal datasets and ZIP files Generation History, deletion records, execution and validation details Lifetime usage statistics Retail QA — individually owned Site and all its contents Deletion completes within 30 calendar days, including applicable backups and replicas. You cannot undo or restore this account. TYPE DELETE TO CONFIRM Cancel Permanently Close Account",
+          "disabled": [
+            "Permanently Close Account"
+          ]
+        },
+        {
+          "action": "Exit",
+          "route": "?scenario=closure-active&view=7-2#closure-review",
+          "heading": "Review account closure",
+          "focus": "acct-close-cancel",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Review closure Alex M. Back Review account closure This action is permanent. Access ends immediately after confirmed closure. What will be deleted Your Individual account and private profile data Personal configurations and all versions Personal datasets and ZIP files Generation History, deletion records, execution and validation details Lifetime usage statistics Retail QA — individually owned Site and all its contents Deletion completes within 30 calendar days, including applicable backups and replicas. You cannot undo or restore this account. TYPE DELETE TO CONFIRM Cancel Permanently Close Account",
+          "disabled": [
+            "Permanently Close Account"
+          ]
+        }
+      ],
+      "errors": [],
+      "pass": true
+    },
+    {
+      "id": "I60",
+      "goal": "Reconcile uncertain simulated closure before permitting another attempt",
+      "entry": "?scenario=closure-unknown&view=7-5#closure-review",
+      "steps": [
+        {
+          "action": "Entry",
+          "route": "?scenario=closure-unknown&view=7-5#closure-review",
+          "heading": "Review account closure",
+          "focus": "acct-close-cancel",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Review closure Alex M. Back Review account closure This action is permanent. Access ends immediately after confirmed closure. What will be deleted Your Individual account and private profile data Personal configurations and all versions Personal datasets and ZIP files Generation History, deletion records, execution and validation details Lifetime usage statistics Retail QA — individually owned Site and all its contents Deletion completes within 30 calendar days, including applicable backups and replicas. You cannot undo or restore this account. TYPE DELETE TO CONFIRM Cancel Permanently Close Account",
+          "disabled": [
+            "Permanently Close Account"
+          ]
+        },
+        {
+          "action": "Disabled #acct-close-final",
+          "route": "?scenario=closure-unknown&view=7-5#closure-review",
+          "heading": "Review account closure",
+          "focus": "acct-close-cancel",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Review closure Alex M. Back Review account closure This action is permanent. Access ends immediately after confirmed closure. What will be deleted Your Individual account and private profile data Personal configurations and all versions Personal datasets and ZIP files Generation History, deletion records, execution and validation details Lifetime usage statistics Retail QA — individually owned Site and all its contents Deletion completes within 30 calendar days, including applicable backups and replicas. You cannot undo or restore this account. TYPE DELETE TO CONFIRM Cancel Permanently Close Account",
+          "disabled": [
+            "Permanently Close Account"
+          ]
+        },
+        {
+          "action": "Click #acct-close-final",
+          "route": "?scenario=closure-unknown&view=7-5#closure-review",
+          "heading": "Review account closure",
+          "focus": "BUTTON",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Review closure Alex M. Back Review account closure This action is permanent. Access ends immediately after confirmed closure. What will be deleted Your Individual account and private profile data Personal configurations and all versions Personal datasets and ZIP files Generation History, deletion records, execution and validation details Lifetime usage statistics Retail QA — individually owned Site and all its contents Deletion completes within 30 calendar days, including applicable backups and replicas. You cannot undo or restore this account. TYPE DELETE TO CONFIRM We couldn’t confirm closure. Check the original request before retrying. Cancel Permanently Close Account Check status",
+          "disabled": [
+            "Permanently Close Account"
+          ]
+        },
+        {
+          "action": "Visible Check status",
+          "route": "?scenario=closure-unknown&view=7-5#closure-review",
+          "heading": "Review account closure",
+          "focus": "BUTTON",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Review closure Alex M. Back Review account closure This action is permanent. Access ends immediately after confirmed closure. What will be deleted Your Individual account and private profile data Personal configurations and all versions Personal datasets and ZIP files Generation History, deletion records, execution and validation details Lifetime usage statistics Retail QA — individually owned Site and all its contents Deletion completes within 30 calendar days, including applicable backups and replicas. You cannot undo or restore this account. TYPE DELETE TO CONFIRM We couldn’t confirm closure. Check the original request before retrying. Cancel Permanently Close Account Check status",
+          "disabled": [
+            "Permanently Close Account"
+          ]
+        },
+        {
+          "action": "Disabled #acct-close-final",
+          "route": "?scenario=closure-unknown&view=7-5#closure-review",
+          "heading": "Review account closure",
+          "focus": "BUTTON",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Review closure Alex M. Back Review account closure This action is permanent. Access ends immediately after confirmed closure. What will be deleted Your Individual account and private profile data Personal configurations and all versions Personal datasets and ZIP files Generation History, deletion records, execution and validation details Lifetime usage statistics Retail QA — individually owned Site and all its contents Deletion completes within 30 calendar days, including applicable backups and replicas. You cannot undo or restore this account. TYPE DELETE TO CONFIRM We couldn’t confirm closure. Check the original request before retrying. Cancel Permanently Close Account Check status",
+          "disabled": [
+            "Permanently Close Account"
+          ]
+        },
+        {
+          "action": "Click Check status",
+          "route": "?scenario=closure-unknown&view=7-5#closure-review",
+          "heading": "Review account closure",
+          "focus": "acct-delete-word",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Review closure Alex M. Back Review account closure This action is permanent. Access ends immediately after confirmed closure. What will be deleted Your Individual account and private profile data Personal configurations and all versions Personal datasets and ZIP files Generation History, deletion records, execution and validation details Lifetime usage statistics Retail QA — individually owned Site and all its contents Deletion completes within 30 calendar days, including applicable backups and replicas. You cannot undo or restore this account. TYPE DELETE TO CONFIRM Closure was not accepted. Review the account again before confirming. Cancel Permanently Close Account",
+          "disabled": [
+            "Permanently Close Account"
+          ]
+        },
+        {
+          "action": "Visible Closure was not accepted",
+          "route": "?scenario=closure-unknown&view=7-5#closure-review",
+          "heading": "Review account closure",
+          "focus": "acct-delete-word",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Review closure Alex M. Back Review account closure This action is permanent. Access ends immediately after confirmed closure. What will be deleted Your Individual account and private profile data Personal configurations and all versions Personal datasets and ZIP files Generation History, deletion records, execution and validation details Lifetime usage statistics Retail QA — individually owned Site and all its contents Deletion completes within 30 calendar days, including applicable backups and replicas. You cannot undo or restore this account. TYPE DELETE TO CONFIRM Closure was not accepted. Review the account again before confirming. Cancel Permanently Close Account",
+          "disabled": [
+            "Permanently Close Account"
+          ]
+        },
+        {
+          "action": "Disabled #acct-close-final",
+          "route": "?scenario=closure-unknown&view=7-5#closure-review",
+          "heading": "Review account closure",
+          "focus": "acct-delete-word",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Review closure Alex M. Back Review account closure This action is permanent. Access ends immediately after confirmed closure. What will be deleted Your Individual account and private profile data Personal configurations and all versions Personal datasets and ZIP files Generation History, deletion records, execution and validation details Lifetime usage statistics Retail QA — individually owned Site and all its contents Deletion completes within 30 calendar days, including applicable backups and replicas. You cannot undo or restore this account. TYPE DELETE TO CONFIRM Closure was not accepted. Review the account again before confirming. Cancel Permanently Close Account",
+          "disabled": [
+            "Permanently Close Account"
+          ]
+        },
+        {
+          "action": "Exit",
+          "route": "?scenario=closure-unknown&view=7-5#closure-review",
+          "heading": "Review account closure",
+          "focus": "acct-delete-word",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Review closure Alex M. Back Review account closure This action is permanent. Access ends immediately after confirmed closure. What will be deleted Your Individual account and private profile data Personal configurations and all versions Personal datasets and ZIP files Generation History, deletion records, execution and validation details Lifetime usage statistics Retail QA — individually owned Site and all its contents Deletion completes within 30 calendar days, including applicable backups and replicas. You cannot undo or restore this account. TYPE DELETE TO CONFIRM Closure was not accepted. Review the account again before confirming. Cancel Permanently Close Account",
+          "disabled": [
+            "Permanently Close Account"
+          ]
+        }
+      ],
+      "errors": [],
+      "pass": true
+    },
+    {
+      "id": "I3",
+      "goal": "Retry failed inventory or usage load",
+      "entry": "?scenario=usage-error&view=0-3#usage",
+      "steps": [
+        {
+          "action": "Entry",
+          "route": "?scenario=usage-error&view=0-3#usage",
+          "heading": "Usage",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits Unavailable Personal / Usage Alex M. ← Dashboard Usage Your personal account excludes activity in shared Sites. Beta credits unavailable We couldn’t confirm your balance or storage. Your saved work is still available. Retry Manage datasets",
+          "disabled": []
+        },
+        {
+          "action": "Click Retry",
+          "route": "?scenario=usage-error&view=0-3#usage",
+          "heading": "Usage",
+          "focus": "app",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Usage Alex M. ← Dashboard Usage Your personal account excludes activity in shared Sites. Beta credits 72% remaining 28% used Beta credits cover generation. We check each request before you approve it. Downloads use no credits. View billing Current storage 28.2 MB of 100 MB 28.2% used 71.8 MB available Storage includes retained personal data. Download size can differ from storage used. Manage datasets Lifetime activity CONFIGURATIONS CREATED 6 DATASETS GENERATED 8 ROWS GENERATED 475,000 Includes deleted work. Versions, previews and repeat downloads don’t increase these totals.",
+          "disabled": []
+        },
+        {
+          "action": "Visible Current storage",
+          "route": "?scenario=usage-error&view=0-3#usage",
+          "heading": "Usage",
+          "focus": "app",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Usage Alex M. ← Dashboard Usage Your personal account excludes activity in shared Sites. Beta credits 72% remaining 28% used Beta credits cover generation. We check each request before you approve it. Downloads use no credits. View billing Current storage 28.2 MB of 100 MB 28.2% used 71.8 MB available Storage includes retained personal data. Download size can differ from storage used. Manage datasets Lifetime activity CONFIGURATIONS CREATED 6 DATASETS GENERATED 8 ROWS GENERATED 475,000 Includes deleted work. Versions, previews and repeat downloads don’t increase these totals.",
+          "disabled": []
+        },
+        {
+          "action": "Exit",
+          "route": "?scenario=usage-error&view=0-3#usage",
+          "heading": "Usage",
+          "focus": "app",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Usage Alex M. ← Dashboard Usage Your personal account excludes activity in shared Sites. Beta credits 72% remaining 28% used Beta credits cover generation. We check each request before you approve it. Downloads use no credits. View billing Current storage 28.2 MB of 100 MB 28.2% used 71.8 MB available Storage includes retained personal data. Download size can differ from storage used. Manage datasets Lifetime activity CONFIGURATIONS CREATED 6 DATASETS GENERATED 8 ROWS GENERATED 475,000 Includes deleted work. Versions, previews and repeat downloads don’t increase these totals.",
+          "disabled": []
+        }
+      ],
+      "errors": [],
+      "pass": true
+    },
+    {
+      "id": "I23",
+      "goal": "Retry failed inventory or usage load",
+      "entry": "?scenario=inventory-error&view=2-9#dashboard",
+      "steps": [
+        {
+          "action": "Entry",
+          "route": "?scenario=inventory-error&view=2-9#dashboard",
+          "heading": "Personal dashboard",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Dashboard New Configuration Alex M. Personal dashboard We couldn’t load your personal work. Try again to check your saved items. Retry Get help",
+          "disabled": []
+        },
+        {
+          "action": "Click Retry",
+          "route": "?scenario=inventory-error&view=2-9#dashboard",
+          "heading": "Welcome back, Alex",
+          "focus": "app",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Dashboard New Configuration Alex M. Welcome back, Alex CONFIGURATIONS 2 DATASETS 4 ROWS STORED 275,000 STORAGE USED 28.2 MB Continue Working Retail Orders · Draft v3 · Step 3 of 5 Last edited 10 minutes ago Resume Recent Configurations View all configurations CONFIGURATION VERSION STATUS LAST ACTIVITY ACTION Store Locations v1 Ready 1 hour ago Review & Generate Recent Datasets View all datasets SOURCE CONFIGURATION VERSION ROWS COMPLETED ACTION Retail Orders · DS-1050 v2 50,000 Dec 21, 4:30 PM Download ZIP Retail Orders · DS-1049 v2 100,000 Dec 21, 2:15 PM Download ZIP Retail Orders · DS-1048 v1 100,000 Dec 21, 10:04 AM Download ZIP Product Catalog · DS-1047 v1 25,000 Dec 18, 9:15 AM Download ZIP",
+          "disabled": []
+        },
+        {
+          "action": "Visible Continue Working",
+          "route": "?scenario=inventory-error&view=2-9#dashboard",
+          "heading": "Welcome back, Alex",
+          "focus": "app",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Dashboard New Configuration Alex M. Welcome back, Alex CONFIGURATIONS 2 DATASETS 4 ROWS STORED 275,000 STORAGE USED 28.2 MB Continue Working Retail Orders · Draft v3 · Step 3 of 5 Last edited 10 minutes ago Resume Recent Configurations View all configurations CONFIGURATION VERSION STATUS LAST ACTIVITY ACTION Store Locations v1 Ready 1 hour ago Review & Generate Recent Datasets View all datasets SOURCE CONFIGURATION VERSION ROWS COMPLETED ACTION Retail Orders · DS-1050 v2 50,000 Dec 21, 4:30 PM Download ZIP Retail Orders · DS-1049 v2 100,000 Dec 21, 2:15 PM Download ZIP Retail Orders · DS-1048 v1 100,000 Dec 21, 10:04 AM Download ZIP Product Catalog · DS-1047 v1 25,000 Dec 18, 9:15 AM Download ZIP",
+          "disabled": []
+        },
+        {
+          "action": "Exit",
+          "route": "?scenario=inventory-error&view=2-9#dashboard",
+          "heading": "Welcome back, Alex",
+          "focus": "app",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Dashboard New Configuration Alex M. Welcome back, Alex CONFIGURATIONS 2 DATASETS 4 ROWS STORED 275,000 STORAGE USED 28.2 MB Continue Working Retail Orders · Draft v3 · Step 3 of 5 Last edited 10 minutes ago Resume Recent Configurations View all configurations CONFIGURATION VERSION STATUS LAST ACTIVITY ACTION Store Locations v1 Ready 1 hour ago Review & Generate Recent Datasets View all datasets SOURCE CONFIGURATION VERSION ROWS COMPLETED ACTION Retail Orders · DS-1050 v2 50,000 Dec 21, 4:30 PM Download ZIP Retail Orders · DS-1049 v2 100,000 Dec 21, 2:15 PM Download ZIP Retail Orders · DS-1048 v1 100,000 Dec 21, 10:04 AM Download ZIP Product Catalog · DS-1047 v1 25,000 Dec 18, 9:15 AM Download ZIP",
+          "disabled": []
+        }
+      ],
+      "errors": [],
+      "pass": true
+    },
+    {
+      "id": "I7",
+      "goal": "Dismiss shortfall without leaving Usage",
+      "entry": "?scenario=shortfall&view=0-7#usage",
+      "steps": [
+        {
+          "action": "Entry",
+          "route": "?scenario=shortfall&view=0-7#usage",
+          "heading": "Usage",
+          "focus": "sheet-close",
+          "dialog": "More credits needed You have 5% of your beta credits left. This request needs more than 5%. The exact shortfall is unknown. Reduce the row count and check again. Your configuration is saved. Cancel Adjust request",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 5% Low credits Personal / Usage Alex M. ← Dashboard Usage Your personal account excludes activity in shared Sites. Beta credits 5% remaining Low credits 95% used Beta credits cover generation. We check each request before you approve it. Downloads use no credits. View billing Current storage 28.2 MB of 100 MB 28.2% used 71.8 MB available Storage includes retained personal data. Download size can differ from storage used. Manage datasets Lifetime activity CONFIGURATIONS CREATED 6 DATASETS GENERATED 8 ROWS GENERATED 475,000 Includes deleted work. Versions, previews and repeat downloads don’t increase these totals. More credits needed You have 5% of your beta credits left. This request needs more than 5%. The exact shortfall is unknown. Reduce the row count and check again. Your configuration is saved. Cancel Adjust request",
+          "disabled": []
+        },
+        {
+          "action": "Visible More credits needed",
+          "route": "?scenario=shortfall&view=0-7#usage",
+          "heading": "Usage",
+          "focus": "sheet-close",
+          "dialog": "More credits needed You have 5% of your beta credits left. This request needs more than 5%. The exact shortfall is unknown. Reduce the row count and check again. Your configuration is saved. Cancel Adjust request",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 5% Low credits Personal / Usage Alex M. ← Dashboard Usage Your personal account excludes activity in shared Sites. Beta credits 5% remaining Low credits 95% used Beta credits cover generation. We check each request before you approve it. Downloads use no credits. View billing Current storage 28.2 MB of 100 MB 28.2% used 71.8 MB available Storage includes retained personal data. Download size can differ from storage used. Manage datasets Lifetime activity CONFIGURATIONS CREATED 6 DATASETS GENERATED 8 ROWS GENERATED 475,000 Includes deleted work. Versions, previews and repeat downloads don’t increase these totals. More credits needed You have 5% of your beta credits left. This request needs more than 5%. The exact shortfall is unknown. Reduce the row count and check again. Your configuration is saved. Cancel Adjust request",
+          "disabled": []
+        },
+        {
+          "action": "Click Cancel",
+          "route": "?scenario=shortfall&view=0-7#usage",
+          "heading": "Usage",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 5% Low credits Personal / Usage Alex M. ← Dashboard Usage Your personal account excludes activity in shared Sites. Beta credits 5% remaining Low credits 95% used Beta credits cover generation. We check each request before you approve it. Downloads use no credits. View billing Current storage 28.2 MB of 100 MB 28.2% used 71.8 MB available Storage includes retained personal data. Download size can differ from storage used. Manage datasets Lifetime activity CONFIGURATIONS CREATED 6 DATASETS GENERATED 8 ROWS GENERATED 475,000 Includes deleted work. Versions, previews and repeat downloads don’t increase these totals.",
+          "disabled": []
+        },
+        {
+          "action": "Visible Current storage",
+          "route": "?scenario=shortfall&view=0-7#usage",
+          "heading": "Usage",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 5% Low credits Personal / Usage Alex M. ← Dashboard Usage Your personal account excludes activity in shared Sites. Beta credits 5% remaining Low credits 95% used Beta credits cover generation. We check each request before you approve it. Downloads use no credits. View billing Current storage 28.2 MB of 100 MB 28.2% used 71.8 MB available Storage includes retained personal data. Download size can differ from storage used. Manage datasets Lifetime activity CONFIGURATIONS CREATED 6 DATASETS GENERATED 8 ROWS GENERATED 475,000 Includes deleted work. Versions, previews and repeat downloads don’t increase these totals.",
+          "disabled": []
+        },
+        {
+          "action": "Exit",
+          "route": "?scenario=shortfall&view=0-7#usage",
+          "heading": "Usage",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 5% Low credits Personal / Usage Alex M. ← Dashboard Usage Your personal account excludes activity in shared Sites. Beta credits 5% remaining Low credits 95% used Beta credits cover generation. We check each request before you approve it. Downloads use no credits. View billing Current storage 28.2 MB of 100 MB 28.2% used 71.8 MB available Storage includes retained personal data. Download size can differ from storage used. Manage datasets Lifetime activity CONFIGURATIONS CREATED 6 DATASETS GENERATED 8 ROWS GENERATED 475,000 Includes deleted work. Versions, previews and repeat downloads don’t increase these totals.",
+          "disabled": []
+        }
+      ],
+      "errors": [],
+      "pass": true
+    },
+    {
+      "id": "I12",
+      "goal": "Dismiss shortfall without leaving Usage",
+      "entry": "?scenario=storage-generate&view=1-3#usage",
+      "steps": [
+        {
+          "action": "Entry",
+          "route": "?scenario=storage-generate&view=1-3#usage",
+          "heading": "Usage",
+          "focus": "sheet-close",
+          "dialog": "Generation paused This generation needs more space than the 1 MB available. The exact shortfall is unknown. Delete unneeded datasets to free up space, then check capacity before generating again. Cancel Manage datasets",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Usage Alex M. ← Dashboard Usage Your personal account excludes activity in shared Sites. Beta credits 72% remaining 28% used Beta credits cover generation. We check each request before you approve it. Downloads use no credits. View billing Current storage 99 MB of 100 MB 99% used 1 MB available Storage nearly full. Use Manage datasets to review and remove unneeded files before your next large request. Manage datasets Lifetime activity CONFIGURATIONS CREATED 6 DATASETS GENERATED 8 ROWS GENERATED 475,000 Includes deleted work. Versions, previews and repeat downloads don’t increase these totals. Generation paused This generation needs more space than the 1 MB available. The exact shortfall is unknown. Delete unneeded datasets to free up space, then check capacity before generating again. Cancel Manage datasets",
+          "disabled": []
+        },
+        {
+          "action": "Visible Generation paused",
+          "route": "?scenario=storage-generate&view=1-3#usage",
+          "heading": "Usage",
+          "focus": "sheet-close",
+          "dialog": "Generation paused This generation needs more space than the 1 MB available. The exact shortfall is unknown. Delete unneeded datasets to free up space, then check capacity before generating again. Cancel Manage datasets",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Usage Alex M. ← Dashboard Usage Your personal account excludes activity in shared Sites. Beta credits 72% remaining 28% used Beta credits cover generation. We check each request before you approve it. Downloads use no credits. View billing Current storage 99 MB of 100 MB 99% used 1 MB available Storage nearly full. Use Manage datasets to review and remove unneeded files before your next large request. Manage datasets Lifetime activity CONFIGURATIONS CREATED 6 DATASETS GENERATED 8 ROWS GENERATED 475,000 Includes deleted work. Versions, previews and repeat downloads don’t increase these totals. Generation paused This generation needs more space than the 1 MB available. The exact shortfall is unknown. Delete unneeded datasets to free up space, then check capacity before generating again. Cancel Manage datasets",
+          "disabled": []
+        },
+        {
+          "action": "Click Cancel",
+          "route": "?scenario=storage-generate&view=1-3#usage",
+          "heading": "Usage",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Usage Alex M. ← Dashboard Usage Your personal account excludes activity in shared Sites. Beta credits 72% remaining 28% used Beta credits cover generation. We check each request before you approve it. Downloads use no credits. View billing Current storage 99 MB of 100 MB 99% used 1 MB available Storage nearly full. Use Manage datasets to review and remove unneeded files before your next large request. Manage datasets Lifetime activity CONFIGURATIONS CREATED 6 DATASETS GENERATED 8 ROWS GENERATED 475,000 Includes deleted work. Versions, previews and repeat downloads don’t increase these totals.",
+          "disabled": []
+        },
+        {
+          "action": "Visible Current storage",
+          "route": "?scenario=storage-generate&view=1-3#usage",
+          "heading": "Usage",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Usage Alex M. ← Dashboard Usage Your personal account excludes activity in shared Sites. Beta credits 72% remaining 28% used Beta credits cover generation. We check each request before you approve it. Downloads use no credits. View billing Current storage 99 MB of 100 MB 99% used 1 MB available Storage nearly full. Use Manage datasets to review and remove unneeded files before your next large request. Manage datasets Lifetime activity CONFIGURATIONS CREATED 6 DATASETS GENERATED 8 ROWS GENERATED 475,000 Includes deleted work. Versions, previews and repeat downloads don’t increase these totals.",
+          "disabled": []
+        },
+        {
+          "action": "Exit",
+          "route": "?scenario=storage-generate&view=1-3#usage",
+          "heading": "Usage",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Usage Alex M. ← Dashboard Usage Your personal account excludes activity in shared Sites. Beta credits 72% remaining 28% used Beta credits cover generation. We check each request before you approve it. Downloads use no credits. View billing Current storage 99 MB of 100 MB 99% used 1 MB available Storage nearly full. Use Manage datasets to review and remove unneeded files before your next large request. Manage datasets Lifetime activity CONFIGURATIONS CREATED 6 DATASETS GENERATED 8 ROWS GENERATED 475,000 Includes deleted work. Versions, previews and repeat downloads don’t increase these totals.",
+          "disabled": []
+        }
+      ],
+      "errors": [],
+      "pass": true
+    },
+    {
+      "id": "I13",
+      "goal": "Dismiss shortfall without leaving Usage",
+      "entry": "?scenario=storage-upload&view=1-4#usage",
+      "steps": [
+        {
+          "action": "Entry",
+          "route": "?scenario=storage-upload&view=1-4#usage",
+          "heading": "Usage",
+          "focus": "sheet-close",
+          "dialog": "Upload paused This upload needs more space than the 1 MB available. The exact shortfall is unknown. Delete unneeded datasets to free up space, then try the upload again. Cancel Manage datasets",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Usage Alex M. ← Dashboard Usage Your personal account excludes activity in shared Sites. Beta credits 72% remaining 28% used Beta credits cover generation. We check each request before you approve it. Downloads use no credits. View billing Current storage 99 MB of 100 MB 99% used 1 MB available Storage nearly full. Use Manage datasets to review and remove unneeded files before your next large request. Manage datasets Lifetime activity CONFIGURATIONS CREATED 6 DATASETS GENERATED 8 ROWS GENERATED 475,000 Includes deleted work. Versions, previews and repeat downloads don’t increase these totals. Upload paused This upload needs more space than the 1 MB available. The exact shortfall is unknown. Delete unneeded datasets to free up space, then try the upload again. Cancel Manage datasets",
+          "disabled": []
+        },
+        {
+          "action": "Visible Upload paused",
+          "route": "?scenario=storage-upload&view=1-4#usage",
+          "heading": "Usage",
+          "focus": "sheet-close",
+          "dialog": "Upload paused This upload needs more space than the 1 MB available. The exact shortfall is unknown. Delete unneeded datasets to free up space, then try the upload again. Cancel Manage datasets",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Usage Alex M. ← Dashboard Usage Your personal account excludes activity in shared Sites. Beta credits 72% remaining 28% used Beta credits cover generation. We check each request before you approve it. Downloads use no credits. View billing Current storage 99 MB of 100 MB 99% used 1 MB available Storage nearly full. Use Manage datasets to review and remove unneeded files before your next large request. Manage datasets Lifetime activity CONFIGURATIONS CREATED 6 DATASETS GENERATED 8 ROWS GENERATED 475,000 Includes deleted work. Versions, previews and repeat downloads don’t increase these totals. Upload paused This upload needs more space than the 1 MB available. The exact shortfall is unknown. Delete unneeded datasets to free up space, then try the upload again. Cancel Manage datasets",
+          "disabled": []
+        },
+        {
+          "action": "Click Cancel",
+          "route": "?scenario=storage-upload&view=1-4#usage",
+          "heading": "Usage",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Usage Alex M. ← Dashboard Usage Your personal account excludes activity in shared Sites. Beta credits 72% remaining 28% used Beta credits cover generation. We check each request before you approve it. Downloads use no credits. View billing Current storage 99 MB of 100 MB 99% used 1 MB available Storage nearly full. Use Manage datasets to review and remove unneeded files before your next large request. Manage datasets Lifetime activity CONFIGURATIONS CREATED 6 DATASETS GENERATED 8 ROWS GENERATED 475,000 Includes deleted work. Versions, previews and repeat downloads don’t increase these totals.",
+          "disabled": []
+        },
+        {
+          "action": "Visible Current storage",
+          "route": "?scenario=storage-upload&view=1-4#usage",
+          "heading": "Usage",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Usage Alex M. ← Dashboard Usage Your personal account excludes activity in shared Sites. Beta credits 72% remaining 28% used Beta credits cover generation. We check each request before you approve it. Downloads use no credits. View billing Current storage 99 MB of 100 MB 99% used 1 MB available Storage nearly full. Use Manage datasets to review and remove unneeded files before your next large request. Manage datasets Lifetime activity CONFIGURATIONS CREATED 6 DATASETS GENERATED 8 ROWS GENERATED 475,000 Includes deleted work. Versions, previews and repeat downloads don’t increase these totals.",
+          "disabled": []
+        },
+        {
+          "action": "Exit",
+          "route": "?scenario=storage-upload&view=1-4#usage",
+          "heading": "Usage",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Usage Alex M. ← Dashboard Usage Your personal account excludes activity in shared Sites. Beta credits 72% remaining 28% used Beta credits cover generation. We check each request before you approve it. Downloads use no credits. View billing Current storage 99 MB of 100 MB 99% used 1 MB available Storage nearly full. Use Manage datasets to review and remove unneeded files before your next large request. Manage datasets Lifetime activity CONFIGURATIONS CREATED 6 DATASETS GENERATED 8 ROWS GENERATED 475,000 Includes deleted work. Versions, previews and repeat downloads don’t increase these totals.",
+          "disabled": []
+        }
+      ],
+      "errors": [],
+      "pass": true
+    },
+    {
+      "id": "I77",
+      "goal": "Check uncertain support request before retry",
+      "entry": "?scenario=send-unknown&view=8-12#help-receipt",
+      "steps": [
+        {
+          "action": "Entry",
+          "route": "?scenario=send-unknown&view=8-12#help-receipt",
+          "heading": "We couldn’t confirm receipt",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Request received Alex M. We couldn’t confirm receipt Check the original attempt before trying again. Check status Back to Help",
+          "disabled": []
+        },
+        {
+          "action": "Visible confirm receipt",
+          "route": "?scenario=send-unknown&view=8-12#help-receipt",
+          "heading": "We couldn’t confirm receipt",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Request received Alex M. We couldn’t confirm receipt Check the original attempt before trying again. Check status Back to Help",
+          "disabled": []
+        },
+        {
+          "action": "Click Check status",
+          "route": "?scenario=send-unknown&view=8-12#help-receipt",
+          "heading": "Support request received",
+          "focus": "H1",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Request received Alex M. Support request received Your submission was accepted by Customer Success. SR-K7M4Q Dec 19, 2026 at 7:24 PM EST Copy reference View request Return to task Back to Help",
+          "disabled": []
+        },
+        {
+          "action": "Visible Support request received",
+          "route": "?scenario=send-unknown&view=8-12#help-receipt",
+          "heading": "Support request received",
+          "focus": "H1",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Request received Alex M. Support request received Your submission was accepted by Customer Success. SR-K7M4Q Dec 19, 2026 at 7:24 PM EST Copy reference View request Return to task Back to Help",
+          "disabled": []
+        },
+        {
+          "action": "Exit",
+          "route": "?scenario=send-unknown&view=8-12#help-receipt",
+          "heading": "Support request received",
+          "focus": "H1",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Request received Alex M. Support request received Your submission was accepted by Customer Success. SR-K7M4Q Dec 19, 2026 at 7:24 PM EST Copy reference View request Return to task Back to Help",
+          "disabled": []
+        }
+      ],
+      "errors": [],
+      "pass": true
+    },
+    {
+      "id": "I83",
+      "goal": "Check uncertain reply without another Send command",
+      "entry": "?scenario=reply-unknown&view=8-18#help-reply-review",
+      "steps": [
+        {
+          "action": "Entry",
+          "route": "?scenario=reply-unknown&view=8-18#help-reply-review",
+          "heading": "Review reply",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Reply failed Alex M. Review reply Customer Success · SR-K7M4Q Yes, verification failed twice. Edit Cancel Send reply",
+          "disabled": []
+        },
+        {
+          "action": "Click Send reply",
+          "route": "?scenario=reply-unknown&view=8-18#help-reply-review",
+          "heading": "Review reply",
+          "focus": "BUTTON",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Reply failed Alex M. Review reply Customer Success · SR-K7M4Q Yes, verification failed twice. Edit Cancel Delivery is uncertain. Check this reply before retrying. Check status",
+          "disabled": []
+        },
+        {
+          "action": "Visible Delivery is uncertain",
+          "route": "?scenario=reply-unknown&view=8-18#help-reply-review",
+          "heading": "Review reply",
+          "focus": "BUTTON",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Reply failed Alex M. Review reply Customer Success · SR-K7M4Q Yes, verification failed twice. Edit Cancel Delivery is uncertain. Check this reply before retrying. Check status",
+          "disabled": []
+        },
+        {
+          "action": "Click Check status",
+          "route": "?scenario=reply-unknown&view=8-18#help-detail",
+          "heading": "Review reply",
+          "focus": "BUTTON",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Reply failed Alex M. Review reply Customer Success · SR-K7M4Q Yes, verification failed twice. Edit Cancel Delivery is uncertain. Check this reply before retrying. Check status",
+          "disabled": []
+        },
+        {
+          "action": "Visible In progress",
+          "route": "?scenario=reply-unknown&view=8-18#help-detail",
+          "heading": "Support request SR-K7M4Q",
+          "focus": "app",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Request unavailable Alex M. Support request SR-K7M4Q In progress · Last update Dec 19, 2026 You · Dec 19, 7:24 PM ZIP verification failed twice. Customer Success · Dec 19, 7:42 PM Did verification fail again after you selected Retry verification? You Yes, verification failed twice. Reply Back",
+          "disabled": []
+        },
+        {
+          "action": "Exit",
+          "route": "?scenario=reply-unknown&view=8-18#help-detail",
+          "heading": "Support request SR-K7M4Q",
+          "focus": "app",
+          "text": "Skip to main content dataConfig Dashboard Workbench Datasets Sites Help Beta credits 72% Personal / Request unavailable Alex M. Support request SR-K7M4Q In progress · Last update Dec 19, 2026 You · Dec 19, 7:24 PM ZIP verification failed twice. Customer Success · Dec 19, 7:42 PM Did verification fail again after you selected Retry verification? You Yes, verification failed twice. Reply Back",
+          "disabled": []
+        }
+      ],
+      "errors": [],
+      "pass": true
+    },
+    {
+      "id": "O2",
+      "goal": "Keep run blocks switch, confirmed cancellation releases chooser",
+      "entry": "?scenario=active-run#switch-run",
+      "steps": [
+        {
+          "action": "Entry",
+          "route": "?scenario=active-run#switch-run",
+          "heading": "Generation in progress",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner Sites Organization home Organization My organizations Help Northstar Outfitters / Active run switch guard Alex M. Generation in progress Resolve the active run before voluntarily switching organizations. Retail QA · Generation in progress Finish or explicitly confirm cancellation before you switch. Your saved configuration stays in its original Site. Return to run Cancel generation Prototype-only simulation",
+          "disabled": []
+        },
+        {
+          "action": "Click #switch-stop",
+          "route": "?scenario=active-run#switch-run",
+          "heading": "Generation in progress",
+          "focus": "keep-run",
+          "dialog": "Cancel generation? Confirm stopping the active run. Its saved configuration remains in its original Site. No partial data will be delivered. Keep running Confirm cancellation",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner Sites Organization home Organization My organizations Help Northstar Outfitters / Active run switch guard Alex M. Generation in progress Resolve the active run before voluntarily switching organizations. Retail QA · Generation in progress Finish or explicitly confirm cancellation before you switch. Your saved configuration stays in its original Site. Return to run Cancel generation Prototype-only simulation Cancel generation? Confirm stopping the active run. Its saved configuration remains in its original Site. No partial data will be delivered. Keep running Confirm cancellation",
+          "disabled": []
+        },
+        {
+          "action": "Click #keep-run",
+          "route": "?scenario=active-run#switch-run",
+          "heading": "Generation in progress",
+          "focus": "switch-stop",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner Sites Organization home Organization My organizations Help Northstar Outfitters / Active run switch guard Alex M. Generation in progress Resolve the active run before voluntarily switching organizations. Retail QA · Generation in progress Finish or explicitly confirm cancellation before you switch. Your saved configuration stays in its original Site. Return to run Cancel generation Prototype-only simulation",
+          "disabled": []
+        },
+        {
+          "action": "Visible Return to run",
+          "route": "?scenario=active-run#switch-run",
+          "heading": "Generation in progress",
+          "focus": "switch-stop",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner Sites Organization home Organization My organizations Help Northstar Outfitters / Active run switch guard Alex M. Generation in progress Resolve the active run before voluntarily switching organizations. Retail QA · Generation in progress Finish or explicitly confirm cancellation before you switch. Your saved configuration stays in its original Site. Return to run Cancel generation Prototype-only simulation",
+          "disabled": []
+        },
+        {
+          "action": "Click #switch-stop",
+          "route": "?scenario=active-run#switch-run",
+          "heading": "Generation in progress",
+          "focus": "keep-run",
+          "dialog": "Cancel generation? Confirm stopping the active run. Its saved configuration remains in its original Site. No partial data will be delivered. Keep running Confirm cancellation",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner Sites Organization home Organization My organizations Help Northstar Outfitters / Active run switch guard Alex M. Generation in progress Resolve the active run before voluntarily switching organizations. Retail QA · Generation in progress Finish or explicitly confirm cancellation before you switch. Your saved configuration stays in its original Site. Return to run Cancel generation Prototype-only simulation Cancel generation? Confirm stopping the active run. Its saved configuration remains in its original Site. No partial data will be delivered. Keep running Confirm cancellation",
+          "disabled": []
+        },
+        {
+          "action": "Click #confirm-stop",
+          "route": "?scenario=active-run#switch-run",
+          "heading": "Generation in progress",
+          "focus": "confirm-stop",
+          "dialog": "Cancel generation? Confirm stopping the active run. Its saved configuration remains in its original Site. No partial data will be delivered. Keep running Confirming…",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner Sites Organization home Organization My organizations Help Northstar Outfitters / Active run switch guard Alex M. Generation in progress Resolve the active run before voluntarily switching organizations. Retail QA · Generation in progress Finish or explicitly confirm cancellation before you switch. Your saved configuration stays in its original Site. Return to run Cancel generation Prototype-only simulation Cancel generation? Confirm stopping the active run. Its saved configuration remains in its original Site. No partial data will be delivered. Keep running Confirming…",
+          "disabled": [
+            "Confirming…"
+          ]
+        },
+        {
+          "action": "Visible My organizations",
+          "route": "?scenario=active-run#organizations",
+          "heading": "My organizations",
+          "focus": "app",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner Sites Organization home Organization My organizations Help Northstar Outfitters / My organizations Alex M. My organizations Work in one organization at a time. Northstar Outfitters ORG-N5M8 · Owner Active Deloitte — XYZ Team ORG-X7K2 · Member Switch Generation cancelled. You can now switch.",
+          "disabled": []
+        },
+        {
+          "action": "Exit",
+          "route": "?scenario=active-run#organizations",
+          "heading": "My organizations",
+          "focus": "app",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner Sites Organization home Organization My organizations Help Northstar Outfitters / My organizations Alex M. My organizations Work in one organization at a time. Northstar Outfitters ORG-N5M8 · Owner Active Deloitte — XYZ Team ORG-X7K2 · Member Switch Generation cancelled. You can now switch.",
+          "disabled": []
+        }
+      ],
+      "errors": [],
+      "pass": true
+    },
+    {
+      "id": "O105",
+      "goal": "Sign-out requires explicit cancellation before leaving",
+      "entry": "?scenario=logout-active#account-logout",
+      "steps": [
+        {
+          "action": "Entry",
+          "route": "?scenario=logout-active#account-logout",
+          "heading": "Sign out",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner Sites Organization home Organization My organizations Help Northstar Outfitters / Sign out Alex M. ← Back Sign out Review your current session. A generation is still running Finish the current generation or explicitly stop it before signing out. Return to run Stop run and sign out",
+          "disabled": []
+        },
+        {
+          "action": "Click #signout",
+          "route": "?scenario=logout-active#account-logout",
+          "heading": "Sign out",
+          "focus": "keep-run",
+          "dialog": "Stop this generation? Stopping ends the current generation. A new generation would require a separately approved request. Keep running Stop run",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner Sites Organization home Organization My organizations Help Northstar Outfitters / Sign out Alex M. ← Back Sign out Review your current session. A generation is still running Finish the current generation or explicitly stop it before signing out. Return to run Stop run and sign out Stop this generation? Stopping ends the current generation. A new generation would require a separately approved request. Keep running Stop run",
+          "disabled": []
+        },
+        {
+          "action": "Click #keep-run",
+          "route": "?scenario=logout-active#account-logout",
+          "heading": "Sign out",
+          "focus": "signout",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner Sites Organization home Organization My organizations Help Northstar Outfitters / Sign out Alex M. ← Back Sign out Review your current session. A generation is still running Finish the current generation or explicitly stop it before signing out. Return to run Stop run and sign out",
+          "disabled": []
+        },
+        {
+          "action": "Visible A generation is still running",
+          "route": "?scenario=logout-active#account-logout",
+          "heading": "Sign out",
+          "focus": "signout",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner Sites Organization home Organization My organizations Help Northstar Outfitters / Sign out Alex M. ← Back Sign out Review your current session. A generation is still running Finish the current generation or explicitly stop it before signing out. Return to run Stop run and sign out",
+          "disabled": []
+        },
+        {
+          "action": "Click #signout",
+          "route": "?scenario=logout-active#account-logout",
+          "heading": "Sign out",
+          "focus": "keep-run",
+          "dialog": "Stop this generation? Stopping ends the current generation. A new generation would require a separately approved request. Keep running Stop run",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner Sites Organization home Organization My organizations Help Northstar Outfitters / Sign out Alex M. ← Back Sign out Review your current session. A generation is still running Finish the current generation or explicitly stop it before signing out. Return to run Stop run and sign out Stop this generation? Stopping ends the current generation. A new generation would require a separately approved request. Keep running Stop run",
+          "disabled": []
+        },
+        {
+          "action": "Click #cancel-run",
+          "route": "?scenario=logout-active#signed-out",
+          "heading": "Sign out",
+          "focus": "signout",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner Sites Organization home Organization My organizations Help Northstar Outfitters / Sign out Alex M. ← Back Sign out Review your current session. A generation is still running Finish the current generation or explicitly stop it before signing out. Return to run Stop run and sign out Signed out.",
+          "disabled": []
+        },
+        {
+          "action": "Exit",
+          "route": "?scenario=logout-active#signed-out",
+          "heading": "Signed out",
+          "focus": "app",
+          "text": "Skip to main content data Config Help Signed out Your session has ended. Sign in to return to authorized work. Sign in Help Report a security or privacy issue Signed out.",
+          "disabled": []
+        }
+      ],
+      "errors": [],
+      "pass": true
+    },
+    {
+      "id": "O114",
+      "goal": "Active run blocks closure until explicit stop",
+      "entry": "?scenario=closure-run&role=member#closure-review",
+      "steps": [
+        {
+          "action": "Entry",
+          "route": "?scenario=closure-run&role=member#closure-review",
+          "heading": "Active generation",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Member Sites Organization home Organization My organizations Help Northstar Outfitters / Account closure Alex M. ← Back Active generation Finish or confirm cancellation before continuing account closure. Return to run Stop run",
+          "disabled": []
+        },
+        {
+          "action": "Click #closure-stop",
+          "route": "?scenario=closure-run&role=member#closure-review",
+          "heading": "Active generation",
+          "focus": "keep-run",
+          "dialog": "Stop this generation? Stopping ends the current generation. A new generation would require a separately approved request. Keep running Stop run",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Member Sites Organization home Organization My organizations Help Northstar Outfitters / Account closure Alex M. ← Back Active generation Finish or confirm cancellation before continuing account closure. Return to run Stop run Stop this generation? Stopping ends the current generation. A new generation would require a separately approved request. Keep running Stop run",
+          "disabled": []
+        },
+        {
+          "action": "Click #keep-run",
+          "route": "?scenario=closure-run&role=member#closure-review",
+          "heading": "Active generation",
+          "focus": "closure-stop",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Member Sites Organization home Organization My organizations Help Northstar Outfitters / Account closure Alex M. ← Back Active generation Finish or confirm cancellation before continuing account closure. Return to run Stop run",
+          "disabled": []
+        },
+        {
+          "action": "Visible Active generation",
+          "route": "?scenario=closure-run&role=member#closure-review",
+          "heading": "Active generation",
+          "focus": "closure-stop",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Member Sites Organization home Organization My organizations Help Northstar Outfitters / Account closure Alex M. ← Back Active generation Finish or confirm cancellation before continuing account closure. Return to run Stop run",
+          "disabled": []
+        },
+        {
+          "action": "Click #closure-stop",
+          "route": "?scenario=closure-run&role=member#closure-review",
+          "heading": "Active generation",
+          "focus": "keep-run",
+          "dialog": "Stop this generation? Stopping ends the current generation. A new generation would require a separately approved request. Keep running Stop run",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Member Sites Organization home Organization My organizations Help Northstar Outfitters / Account closure Alex M. ← Back Active generation Finish or confirm cancellation before continuing account closure. Return to run Stop run Stop this generation? Stopping ends the current generation. A new generation would require a separately approved request. Keep running Stop run",
+          "disabled": []
+        },
+        {
+          "action": "Click #cancel-run",
+          "route": "?scenario=closure-run&role=member#closure-review",
+          "heading": "Review account closure",
+          "focus": "BUTTON",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Member Sites Organization home Organization My organizations Help Northstar Outfitters / Account closure Alex M. ← Back Review account closure Permanently close your organization account. What will be deleted Your account and private account profile Personal account settings and applicable private account data Your account access credentials Access ends immediately after confirmation. Applicable private data, backups and replicas are purged within 30 calendar days. What the organization keeps Organization Sites, configurations, datasets and contribution history remain. Each Site you manage passes to its longest-serving remaining Site member, or to the Organization Owner if no Site members remain. TYPE DELETE TO CONFIRM Cancel Permanently close account Run cancellation confirmed.",
+          "disabled": [
+            "Permanently close account"
+          ]
+        },
+        {
+          "action": "Visible Type DELETE",
+          "route": "?scenario=closure-run&role=member#closure-review",
+          "heading": "Review account closure",
+          "focus": "BUTTON",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Member Sites Organization home Organization My organizations Help Northstar Outfitters / Account closure Alex M. ← Back Review account closure Permanently close your organization account. What will be deleted Your account and private account profile Personal account settings and applicable private account data Your account access credentials Access ends immediately after confirmation. Applicable private data, backups and replicas are purged within 30 calendar days. What the organization keeps Organization Sites, configurations, datasets and contribution history remain. Each Site you manage passes to its longest-serving remaining Site member, or to the Organization Owner if no Site members remain. TYPE DELETE TO CONFIRM Cancel Permanently close account Run cancellation confirmed.",
+          "disabled": [
+            "Permanently close account"
+          ]
+        },
+        {
+          "action": "Exit",
+          "route": "?scenario=closure-run&role=member#closure-review",
+          "heading": "Review account closure",
+          "focus": "BUTTON",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Member Sites Organization home Organization My organizations Help Northstar Outfitters / Account closure Alex M. ← Back Review account closure Permanently close your organization account. What will be deleted Your account and private account profile Personal account settings and applicable private account data Your account access credentials Access ends immediately after confirmation. Applicable private data, backups and replicas are purged within 30 calendar days. What the organization keeps Organization Sites, configurations, datasets and contribution history remain. Each Site you manage passes to its longest-serving remaining Site member, or to the Organization Owner if no Site members remain. TYPE DELETE TO CONFIRM Cancel Permanently close account Run cancellation confirmed.",
+          "disabled": [
+            "Permanently close account"
+          ]
+        }
+      ],
+      "errors": [],
+      "pass": true
+    },
+    {
+      "id": "O85",
+      "goal": "Return preserves progress, confirm cancellation ends delivery",
+      "entry": "?scenario=base#run-progress",
+      "steps": [
+        {
+          "action": "Entry",
+          "route": "?scenario=base#run-progress",
+          "heading": "Generation progress",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner All Sites Retail QA Overview Workbench Datasets Members Settings Organization home Organization My organizations Help Northstar Outfitters / Retail QA Shared Site · Owner / Generation progress Alex M. Generation progress Northstar Outfitters / Retail QA · Owner access GEN-1049 · Retail Orders v1 Generating In progress TABLE PROGRESS Customers Complete Orders 62% Items Waiting The run remains in this Site. Stay here, finish, or explicitly cancel before switching. Complete Check-All Cancel run Prototype-only simulation",
+          "disabled": []
+        },
+        {
+          "action": "Click #wb-cancel",
+          "route": "?scenario=base#run-progress",
+          "heading": "Generation progress",
+          "focus": "wb-keep",
+          "dialog": "Cancel generation? Cancel GEN-1049 for Retail QA. Saved configuration stays available. Wait for confirmed cancellation before switching. Return to run Confirm cancellation",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner All Sites Retail QA Overview Workbench Datasets Members Settings Organization home Organization My organizations Help Northstar Outfitters / Retail QA Shared Site · Owner / Generation progress Alex M. Generation progress Northstar Outfitters / Retail QA · Owner access GEN-1049 · Retail Orders v1 Generating In progress TABLE PROGRESS Customers Complete Orders 62% Items Waiting The run remains in this Site. Stay here, finish, or explicitly cancel before switching. Complete Check-All Cancel run Prototype-only simulation Cancel generation? Cancel GEN-1049 for Retail QA. Saved configuration stays available. Wait for confirmed cancellation before switching. Return to run Confirm cancellation",
+          "disabled": []
+        },
+        {
+          "action": "Click #wb-keep",
+          "route": "?scenario=base#run-progress",
+          "heading": "Generation progress",
+          "focus": "wb-cancel",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner All Sites Retail QA Overview Workbench Datasets Members Settings Organization home Organization My organizations Help Northstar Outfitters / Retail QA Shared Site · Owner / Generation progress Alex M. Generation progress Northstar Outfitters / Retail QA · Owner access GEN-1049 · Retail Orders v1 Generating In progress TABLE PROGRESS Customers Complete Orders 62% Items Waiting The run remains in this Site. Stay here, finish, or explicitly cancel before switching. Complete Check-All Cancel run Prototype-only simulation",
+          "disabled": []
+        },
+        {
+          "action": "Visible Complete Check-All",
+          "route": "?scenario=base#run-progress",
+          "heading": "Generation progress",
+          "focus": "wb-cancel",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner All Sites Retail QA Overview Workbench Datasets Members Settings Organization home Organization My organizations Help Northstar Outfitters / Retail QA Shared Site · Owner / Generation progress Alex M. Generation progress Northstar Outfitters / Retail QA · Owner access GEN-1049 · Retail Orders v1 Generating In progress TABLE PROGRESS Customers Complete Orders 62% Items Waiting The run remains in this Site. Stay here, finish, or explicitly cancel before switching. Complete Check-All Cancel run Prototype-only simulation",
+          "disabled": []
+        },
+        {
+          "action": "Click #wb-cancel",
+          "route": "?scenario=base#run-progress",
+          "heading": "Generation progress",
+          "focus": "wb-keep",
+          "dialog": "Cancel generation? Cancel GEN-1049 for Retail QA. Saved configuration stays available. Wait for confirmed cancellation before switching. Return to run Confirm cancellation",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner All Sites Retail QA Overview Workbench Datasets Members Settings Organization home Organization My organizations Help Northstar Outfitters / Retail QA Shared Site · Owner / Generation progress Alex M. Generation progress Northstar Outfitters / Retail QA · Owner access GEN-1049 · Retail Orders v1 Generating In progress TABLE PROGRESS Customers Complete Orders 62% Items Waiting The run remains in this Site. Stay here, finish, or explicitly cancel before switching. Complete Check-All Cancel run Prototype-only simulation Cancel generation? Cancel GEN-1049 for Retail QA. Saved configuration stays available. Wait for confirmed cancellation before switching. Return to run Confirm cancellation",
+          "disabled": []
+        },
+        {
+          "action": "Click #wb-stop",
+          "route": "?scenario=base#run-progress",
+          "heading": "Generation progress",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner All Sites Retail QA Overview Workbench Datasets Members Settings Organization home Organization My organizations Help Northstar Outfitters / Retail QA Shared Site · Owner / Generation progress Alex M. Generation progress Northstar Outfitters / Retail QA · Owner access GEN-1049 · Retail Orders v1 Cancelled Attention needed TABLE PROGRESS Customers Complete Orders 62% Items Waiting Cancellation confirmed. No partial delivery. Return to run settings Cancel run Prototype-only simulation",
+          "disabled": [
+            "Cancel run"
+          ]
+        },
+        {
+          "action": "Visible No partial delivery",
+          "route": "?scenario=base#run-progress",
+          "heading": "Generation progress",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner All Sites Retail QA Overview Workbench Datasets Members Settings Organization home Organization My organizations Help Northstar Outfitters / Retail QA Shared Site · Owner / Generation progress Alex M. Generation progress Northstar Outfitters / Retail QA · Owner access GEN-1049 · Retail Orders v1 Cancelled Attention needed TABLE PROGRESS Customers Complete Orders 62% Items Waiting Cancellation confirmed. No partial delivery. Return to run settings Cancel run Prototype-only simulation",
+          "disabled": [
+            "Cancel run"
+          ]
+        },
+        {
+          "action": "Disabled #wb-cancel",
+          "route": "?scenario=base#run-progress",
+          "heading": "Generation progress",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner All Sites Retail QA Overview Workbench Datasets Members Settings Organization home Organization My organizations Help Northstar Outfitters / Retail QA Shared Site · Owner / Generation progress Alex M. Generation progress Northstar Outfitters / Retail QA · Owner access GEN-1049 · Retail Orders v1 Cancelled Attention needed TABLE PROGRESS Customers Complete Orders 62% Items Waiting Cancellation confirmed. No partial delivery. Return to run settings Cancel run Prototype-only simulation",
+          "disabled": [
+            "Cancel run"
+          ]
+        },
+        {
+          "action": "Exit",
+          "route": "?scenario=base#run-progress",
+          "heading": "Generation progress",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner All Sites Retail QA Overview Workbench Datasets Members Settings Organization home Organization My organizations Help Northstar Outfitters / Retail QA Shared Site · Owner / Generation progress Alex M. Generation progress Northstar Outfitters / Retail QA · Owner access GEN-1049 · Retail Orders v1 Cancelled Attention needed TABLE PROGRESS Customers Complete Orders 62% Items Waiting Cancellation confirmed. No partial delivery. Return to run settings Cancel run Prototype-only simulation",
+          "disabled": [
+            "Cancel run"
+          ]
+        }
+      ],
+      "errors": [],
+      "pass": true
+    },
+    {
+      "id": "O86",
+      "goal": "Review again without automatic run authorization",
+      "entry": "?scenario=run-clarify#run-progress",
+      "steps": [
+        {
+          "action": "Entry",
+          "route": "?scenario=run-clarify#run-progress",
+          "heading": "Generation progress",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner All Sites Retail QA Overview Workbench Datasets Members Settings Organization home Organization My organizations Help Northstar Outfitters / Retail QA Shared Site · Owner / Generation progress Alex M. Generation progress Northstar Outfitters / Retail QA · Owner access GEN-1049 · Retail Orders v1 Clarification required In progress TABLE PROGRESS Customers Complete Orders 62% Items Waiting Resolve the ambiguous discount condition, then approve a revised request. Review revised request Cancel run Prototype-only simulation",
+          "disabled": []
+        },
+        {
+          "action": "Click Review revised request",
+          "route": "?scenario=run-clarify#site/ST-004821/run-review",
+          "heading": "Generation progress",
+          "focus": "wb-next",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner All Sites Retail QA Overview Workbench Datasets Members Settings Organization home Organization My organizations Help Northstar Outfitters / Retail QA Shared Site · Owner / Generation progress Alex M. Generation progress Northstar Outfitters / Retail QA · Owner access GEN-1049 · Retail Orders v1 Clarification required In progress TABLE PROGRESS Customers Complete Orders 62% Items Waiting Resolve the ambiguous discount condition, then approve a revised request. Review revised request Cancel run Prototype-only simulation",
+          "disabled": []
+        },
+        {
+          "action": "Disabled #wb-start-run",
+          "route": "?scenario=run-clarify#site/ST-004821/run-review",
+          "heading": "Review generation request",
+          "focus": "ux-page-heading",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner All Sites Retail QA Overview Workbench Datasets Members Settings Organization home Organization My organizations Help Northstar Outfitters / Retail QA Shared Site · Owner / Run settings Alex M. Review generation request Northstar Outfitters / Retail QA · Owner access Retail Orders · Ready v1 REQUESTED RESOLVED ROWS Customers Included 10,000 Orders Included 30,000 Items Included 60,000 10% discount on every order · Right skewed · Baseline OUTPUT FORMAT CSV · SQL CSV SQL JSON Excel SEED All requested formats include the same accepted rows in one ZIP. Preflight passed · workspace, version, dependencies, generation entitlement, illustrative credits and storage checked. I APPROVE THIS RESOLVED REQUEST AND ITS SCOPE. Generate Data Scope and eligibility Retail QA Northstar Outfitters · Contributor Alex Morgan Illustrative entitlement check. Organization administration alone grants no generation or spending privilege. Return to versions",
+          "disabled": [
+            "Generate Data"
+          ]
+        },
+        {
+          "action": "Exit",
+          "route": "?scenario=run-clarify#site/ST-004821/run-review",
+          "heading": "Review generation request",
+          "focus": "ux-page-heading",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner All Sites Retail QA Overview Workbench Datasets Members Settings Organization home Organization My organizations Help Northstar Outfitters / Retail QA Shared Site · Owner / Run settings Alex M. Review generation request Northstar Outfitters / Retail QA · Owner access Retail Orders · Ready v1 REQUESTED RESOLVED ROWS Customers Included 10,000 Orders Included 30,000 Items Included 60,000 10% discount on every order · Right skewed · Baseline OUTPUT FORMAT CSV · SQL CSV SQL JSON Excel SEED All requested formats include the same accepted rows in one ZIP. Preflight passed · workspace, version, dependencies, generation entitlement, illustrative credits and storage checked. I APPROVE THIS RESOLVED REQUEST AND ITS SCOPE. Generate Data Scope and eligibility Retail QA Northstar Outfitters · Contributor Alex Morgan Illustrative entitlement check. Organization administration alone grants no generation or spending privilege. Return to versions",
+          "disabled": [
+            "Generate Data"
+          ]
+        }
+      ],
+      "errors": [],
+      "pass": true
+    },
+    {
+      "id": "O90",
+      "goal": "Review again without automatic run authorization",
+      "entry": "?scenario=run-cancelled#run-progress",
+      "steps": [
+        {
+          "action": "Entry",
+          "route": "?scenario=run-cancelled#run-progress",
+          "heading": "Generation progress",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner All Sites Retail QA Overview Workbench Datasets Members Settings Organization home Organization My organizations Help Northstar Outfitters / Retail QA Shared Site · Owner / Generation progress Alex M. Generation progress Northstar Outfitters / Retail QA · Owner access GEN-1049 · Retail Orders v1 Cancelled Attention needed TABLE PROGRESS Customers Complete Orders 62% Items Waiting Cancellation confirmed. No partial delivery. Return to run settings Cancel run Prototype-only simulation",
+          "disabled": [
+            "Cancel run"
+          ]
+        },
+        {
+          "action": "Click Return to run settings",
+          "route": "?scenario=run-cancelled#site/ST-004821/run-review",
+          "heading": "Generation progress",
+          "focus": "wb-next",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner All Sites Retail QA Overview Workbench Datasets Members Settings Organization home Organization My organizations Help Northstar Outfitters / Retail QA Shared Site · Owner / Generation progress Alex M. Generation progress Northstar Outfitters / Retail QA · Owner access GEN-1049 · Retail Orders v1 Cancelled Attention needed TABLE PROGRESS Customers Complete Orders 62% Items Waiting Cancellation confirmed. No partial delivery. Return to run settings Cancel run Prototype-only simulation",
+          "disabled": [
+            "Cancel run"
+          ]
+        },
+        {
+          "action": "Disabled #wb-start-run",
+          "route": "?scenario=run-cancelled#site/ST-004821/run-review",
+          "heading": "Review generation request",
+          "focus": "ux-page-heading",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner All Sites Retail QA Overview Workbench Datasets Members Settings Organization home Organization My organizations Help Northstar Outfitters / Retail QA Shared Site · Owner / Run settings Alex M. Review generation request Northstar Outfitters / Retail QA · Owner access Retail Orders · Ready v1 REQUESTED RESOLVED ROWS Customers Included 10,000 Orders Included 30,000 Items Included 60,000 10% discount on every order · Right skewed · Baseline OUTPUT FORMAT CSV · SQL CSV SQL JSON Excel SEED All requested formats include the same accepted rows in one ZIP. Preflight passed · workspace, version, dependencies, generation entitlement, illustrative credits and storage checked. I APPROVE THIS RESOLVED REQUEST AND ITS SCOPE. Generate Data Scope and eligibility Retail QA Northstar Outfitters · Contributor Alex Morgan Illustrative entitlement check. Organization administration alone grants no generation or spending privilege. Return to versions",
+          "disabled": [
+            "Generate Data"
+          ]
+        },
+        {
+          "action": "Exit",
+          "route": "?scenario=run-cancelled#site/ST-004821/run-review",
+          "heading": "Review generation request",
+          "focus": "ux-page-heading",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner All Sites Retail QA Overview Workbench Datasets Members Settings Organization home Organization My organizations Help Northstar Outfitters / Retail QA Shared Site · Owner / Run settings Alex M. Review generation request Northstar Outfitters / Retail QA · Owner access Retail Orders · Ready v1 REQUESTED RESOLVED ROWS Customers Included 10,000 Orders Included 30,000 Items Included 60,000 10% discount on every order · Right skewed · Baseline OUTPUT FORMAT CSV · SQL CSV SQL JSON Excel SEED All requested formats include the same accepted rows in one ZIP. Preflight passed · workspace, version, dependencies, generation entitlement, illustrative credits and storage checked. I APPROVE THIS RESOLVED REQUEST AND ITS SCOPE. Generate Data Scope and eligibility Retail QA Northstar Outfitters · Contributor Alex Morgan Illustrative entitlement check. Organization administration alone grants no generation or spending privilege. Return to versions",
+          "disabled": [
+            "Generate Data"
+          ]
+        }
+      ],
+      "errors": [],
+      "pass": true
+    },
+    {
+      "id": "O87",
+      "goal": "Reconcile unknown status without starting another run",
+      "entry": "?scenario=run-unknown#run-progress",
+      "steps": [
+        {
+          "action": "Entry",
+          "route": "?scenario=run-unknown#run-progress",
+          "heading": "Generation progress",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner All Sites Retail QA Overview Workbench Datasets Members Settings Organization home Organization My organizations Help Northstar Outfitters / Retail QA Shared Site · Owner / Generation progress Alex M. Generation progress Northstar Outfitters / Retail QA · Owner access GEN-1049 · Retail Orders v1 Status unknown In progress TABLE PROGRESS Customers Complete Orders 62% Items Waiting Check current run status before starting another request. Check status Cancel run Prototype-only simulation",
+          "disabled": []
+        },
+        {
+          "action": "Click Check status",
+          "route": "?scenario=run-unknown#run-progress",
+          "heading": "Generation progress",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner All Sites Retail QA Overview Workbench Datasets Members Settings Organization home Organization My organizations Help Northstar Outfitters / Retail QA Shared Site · Owner / Generation progress Alex M. Generation progress Northstar Outfitters / Retail QA · Owner access GEN-1049 · Retail Orders v1 Generating In progress TABLE PROGRESS Customers Complete Orders 62% Items Waiting The run remains in this Site. Stay here, finish, or explicitly cancel before switching. Complete Check-All Cancel run Prototype-only simulation",
+          "disabled": []
+        },
+        {
+          "action": "Visible Generating",
+          "route": "?scenario=run-unknown#run-progress",
+          "heading": "Generation progress",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner All Sites Retail QA Overview Workbench Datasets Members Settings Organization home Organization My organizations Help Northstar Outfitters / Retail QA Shared Site · Owner / Generation progress Alex M. Generation progress Northstar Outfitters / Retail QA · Owner access GEN-1049 · Retail Orders v1 Generating In progress TABLE PROGRESS Customers Complete Orders 62% Items Waiting The run remains in this Site. Stay here, finish, or explicitly cancel before switching. Complete Check-All Cancel run Prototype-only simulation",
+          "disabled": []
+        },
+        {
+          "action": "Exit",
+          "route": "?scenario=run-unknown#run-progress",
+          "heading": "Generation progress",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner All Sites Retail QA Overview Workbench Datasets Members Settings Organization home Organization My organizations Help Northstar Outfitters / Retail QA Shared Site · Owner / Generation progress Alex M. Generation progress Northstar Outfitters / Retail QA · Owner access GEN-1049 · Retail Orders v1 Generating In progress TABLE PROGRESS Customers Complete Orders 62% Items Waiting The run remains in this Site. Stay here, finish, or explicitly cancel before switching. Complete Check-All Cancel run Prototype-only simulation",
+          "disabled": []
+        }
+      ],
+      "errors": [],
+      "pass": true
+    },
+    {
+      "id": "O88",
+      "goal": "Repair or retry on existing run, gate delivery on ZIP verification",
+      "entry": "?scenario=run-check-failed#run-progress",
+      "steps": [
+        {
+          "action": "Entry",
+          "route": "?scenario=run-check-failed#run-progress",
+          "heading": "Generation progress",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner All Sites Retail QA Overview Workbench Datasets Members Settings Organization home Organization My organizations Help Northstar Outfitters / Retail QA Shared Site · Owner / Generation progress Alex M. Generation progress Northstar Outfitters / Retail QA · Owner access GEN-1049 · Retail Orders v1 Check-All failed Attention needed TABLE PROGRESS Customers Complete Orders 62% Items Waiting Validation failed. No package is available. Repair and recheck. Repair and recheck Cancel run Prototype-only simulation",
+          "disabled": [
+            "Cancel run"
+          ]
+        },
+        {
+          "action": "Click Repair and recheck",
+          "route": "?scenario=run-check-failed#run-progress",
+          "heading": "Generation progress",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner All Sites Retail QA Overview Workbench Datasets Members Settings Organization home Organization My organizations Help Northstar Outfitters / Retail QA Shared Site · Owner / Generation progress Alex M. Generation progress Northstar Outfitters / Retail QA · Owner access GEN-1049 · Retail Orders v1 Repairing In progress TABLE PROGRESS Customers Complete Orders 62% Items Waiting The run remains in this Site. Stay here, finish, or explicitly cancel before switching. Complete Check-All Cancel run Prototype-only simulation",
+          "disabled": []
+        },
+        {
+          "action": "Visible Repairing",
+          "route": "?scenario=run-check-failed#run-progress",
+          "heading": "Generation progress",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner All Sites Retail QA Overview Workbench Datasets Members Settings Organization home Organization My organizations Help Northstar Outfitters / Retail QA Shared Site · Owner / Generation progress Alex M. Generation progress Northstar Outfitters / Retail QA · Owner access GEN-1049 · Retail Orders v1 Repairing In progress TABLE PROGRESS Customers Complete Orders 62% Items Waiting The run remains in this Site. Stay here, finish, or explicitly cancel before switching. Complete Check-All Cancel run Prototype-only simulation",
+          "disabled": []
+        },
+        {
+          "action": "Click Complete Check-All",
+          "route": "?scenario=run-check-failed#run-progress",
+          "heading": "Generation progress",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner All Sites Retail QA Overview Workbench Datasets Members Settings Organization home Organization My organizations Help Northstar Outfitters / Retail QA Shared Site · Owner / Generation progress Alex M. Generation progress Northstar Outfitters / Retail QA · Owner access GEN-1049 · Retail Orders v1 Check-All passed In progress TABLE PROGRESS Customers Complete Orders Complete Items Complete All rows passed Check-All. ZIP verification is required before delivery. Verify packaging Cancel run Prototype-only simulation",
+          "disabled": []
+        },
+        {
+          "action": "Click Verify packaging",
+          "route": "?scenario=run-check-failed#run-progress",
+          "heading": "Generation progress",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner All Sites Retail QA Overview Workbench Datasets Members Settings Organization home Organization My organizations Help Northstar Outfitters / Retail QA Shared Site · Owner / Generation progress Alex M. Generation progress Northstar Outfitters / Retail QA · Owner access GEN-1049 · Retail Orders v1 Packaging In progress TABLE PROGRESS Customers Complete Orders Complete Items Complete All rows passed Check-All. ZIP verification is required before delivery. Accept verified ZIP Cancel run Prototype-only simulation",
+          "disabled": []
+        },
+        {
+          "action": "Visible Accept verified ZIP",
+          "route": "?scenario=run-check-failed#run-progress",
+          "heading": "Generation progress",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner All Sites Retail QA Overview Workbench Datasets Members Settings Organization home Organization My organizations Help Northstar Outfitters / Retail QA Shared Site · Owner / Generation progress Alex M. Generation progress Northstar Outfitters / Retail QA · Owner access GEN-1049 · Retail Orders v1 Packaging In progress TABLE PROGRESS Customers Complete Orders Complete Items Complete All rows passed Check-All. ZIP verification is required before delivery. Accept verified ZIP Cancel run Prototype-only simulation",
+          "disabled": []
+        },
+        {
+          "action": "Click Accept verified ZIP",
+          "route": "?scenario=run-check-failed#site/ST-004821/results",
+          "heading": "Generation progress",
+          "focus": "wb-next",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner All Sites Retail QA Overview Workbench Datasets Members Settings Organization home Organization My organizations Help Northstar Outfitters / Retail QA Shared Site · Owner / Generation progress Alex M. Generation progress Northstar Outfitters / Retail QA · Owner access GEN-1049 · Retail Orders v1 Packaging In progress TABLE PROGRESS Customers Complete Orders Complete Items Complete All rows passed Check-All. ZIP verification is required before delivery. Accept verified ZIP Cancel run Prototype-only simulation",
+          "disabled": []
+        },
+        {
+          "action": "Visible Download ZIP",
+          "route": "?scenario=run-check-failed#site/ST-004821/results",
+          "heading": "Generation results",
+          "focus": "ux-page-heading",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner All Sites Retail QA Overview Workbench Datasets Members Settings Organization home Organization My organizations Help Northstar Outfitters / Retail QA Shared Site · Owner / Accepted results Alex M. Generation results Northstar Outfitters / Retail QA · Owner access DS-1049 · Retail Orders v1 Accepted complete ZIP Organization owned PROPERTY VALUE Generation GEN-1049 Version v1 Contributor Alex Morgan Rule 10% discount on every order Rows 100,000 Formats CSV Seed 42 Manifest Customers · Orders · Items Check-All passed · Package verified · All requested formats contain the same rows. Download ZIP Preview rows Delete dataset Lineage Retail QA · Northstar Outfitters Created by Alex Morgan View configuration Generation history All datasets Retrieval does not create a generation or credit event. Prototype-only simulation",
+          "disabled": []
+        },
+        {
+          "action": "Visible GEN-1049",
+          "route": "?scenario=run-check-failed#site/ST-004821/results",
+          "heading": "Generation results",
+          "focus": "ux-page-heading",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner All Sites Retail QA Overview Workbench Datasets Members Settings Organization home Organization My organizations Help Northstar Outfitters / Retail QA Shared Site · Owner / Accepted results Alex M. Generation results Northstar Outfitters / Retail QA · Owner access DS-1049 · Retail Orders v1 Accepted complete ZIP Organization owned PROPERTY VALUE Generation GEN-1049 Version v1 Contributor Alex Morgan Rule 10% discount on every order Rows 100,000 Formats CSV Seed 42 Manifest Customers · Orders · Items Check-All passed · Package verified · All requested formats contain the same rows. Download ZIP Preview rows Delete dataset Lineage Retail QA · Northstar Outfitters Created by Alex Morgan View configuration Generation history All datasets Retrieval does not create a generation or credit event. Prototype-only simulation",
+          "disabled": []
+        },
+        {
+          "action": "Exit",
+          "route": "?scenario=run-check-failed#site/ST-004821/results",
+          "heading": "Generation results",
+          "focus": "ux-page-heading",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner All Sites Retail QA Overview Workbench Datasets Members Settings Organization home Organization My organizations Help Northstar Outfitters / Retail QA Shared Site · Owner / Accepted results Alex M. Generation results Northstar Outfitters / Retail QA · Owner access DS-1049 · Retail Orders v1 Accepted complete ZIP Organization owned PROPERTY VALUE Generation GEN-1049 Version v1 Contributor Alex Morgan Rule 10% discount on every order Rows 100,000 Formats CSV Seed 42 Manifest Customers · Orders · Items Check-All passed · Package verified · All requested formats contain the same rows. Download ZIP Preview rows Delete dataset Lineage Retail QA · Northstar Outfitters Created by Alex Morgan View configuration Generation history All datasets Retrieval does not create a generation or credit event. Prototype-only simulation",
+          "disabled": []
+        }
+      ],
+      "errors": [],
+      "pass": true
+    },
+    {
+      "id": "O89",
+      "goal": "Repair or retry on existing run, gate delivery on ZIP verification",
+      "entry": "?scenario=run-packaging-failed#run-progress",
+      "steps": [
+        {
+          "action": "Entry",
+          "route": "?scenario=run-packaging-failed#run-progress",
+          "heading": "Generation progress",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner All Sites Retail QA Overview Workbench Datasets Members Settings Organization home Organization My organizations Help Northstar Outfitters / Retail QA Shared Site · Owner / Generation progress Alex M. Generation progress Northstar Outfitters / Retail QA · Owner access GEN-1049 · Retail Orders v1 Packaging failed Attention needed TABLE PROGRESS Customers Complete Orders 62% Items Waiting Accepted rows are retained locally. Retry package verification. Retry packaging Cancel run Prototype-only simulation",
+          "disabled": [
+            "Cancel run"
+          ]
+        },
+        {
+          "action": "Click Retry packaging",
+          "route": "?scenario=run-packaging-failed#run-progress",
+          "heading": "Generation progress",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner All Sites Retail QA Overview Workbench Datasets Members Settings Organization home Organization My organizations Help Northstar Outfitters / Retail QA Shared Site · Owner / Generation progress Alex M. Generation progress Northstar Outfitters / Retail QA · Owner access GEN-1049 · Retail Orders v1 Packaging In progress TABLE PROGRESS Customers Complete Orders Complete Items Complete All rows passed Check-All. ZIP verification is required before delivery. Accept verified ZIP Cancel run Prototype-only simulation",
+          "disabled": []
+        },
+        {
+          "action": "Visible Accept verified ZIP",
+          "route": "?scenario=run-packaging-failed#run-progress",
+          "heading": "Generation progress",
+          "focus": "BODY",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner All Sites Retail QA Overview Workbench Datasets Members Settings Organization home Organization My organizations Help Northstar Outfitters / Retail QA Shared Site · Owner / Generation progress Alex M. Generation progress Northstar Outfitters / Retail QA · Owner access GEN-1049 · Retail Orders v1 Packaging In progress TABLE PROGRESS Customers Complete Orders Complete Items Complete All rows passed Check-All. ZIP verification is required before delivery. Accept verified ZIP Cancel run Prototype-only simulation",
+          "disabled": []
+        },
+        {
+          "action": "Click Accept verified ZIP",
+          "route": "?scenario=run-packaging-failed#site/ST-004821/results",
+          "heading": "Generation progress",
+          "focus": "wb-next",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner All Sites Retail QA Overview Workbench Datasets Members Settings Organization home Organization My organizations Help Northstar Outfitters / Retail QA Shared Site · Owner / Generation progress Alex M. Generation progress Northstar Outfitters / Retail QA · Owner access GEN-1049 · Retail Orders v1 Packaging In progress TABLE PROGRESS Customers Complete Orders Complete Items Complete All rows passed Check-All. ZIP verification is required before delivery. Accept verified ZIP Cancel run Prototype-only simulation",
+          "disabled": []
+        },
+        {
+          "action": "Visible Download ZIP",
+          "route": "?scenario=run-packaging-failed#site/ST-004821/results",
+          "heading": "Generation results",
+          "focus": "ux-page-heading",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner All Sites Retail QA Overview Workbench Datasets Members Settings Organization home Organization My organizations Help Northstar Outfitters / Retail QA Shared Site · Owner / Accepted results Alex M. Generation results Northstar Outfitters / Retail QA · Owner access DS-1049 · Retail Orders v1 Accepted complete ZIP Organization owned PROPERTY VALUE Generation GEN-1049 Version v1 Contributor Alex Morgan Rule 10% discount on every order Rows 100,000 Formats CSV Seed 42 Manifest Customers · Orders · Items Check-All passed · Package verified · All requested formats contain the same rows. Download ZIP Preview rows Delete dataset Lineage Retail QA · Northstar Outfitters Created by Alex Morgan View configuration Generation history All datasets Retrieval does not create a generation or credit event. Prototype-only simulation",
+          "disabled": []
+        },
+        {
+          "action": "Visible GEN-1049",
+          "route": "?scenario=run-packaging-failed#site/ST-004821/results",
+          "heading": "Generation results",
+          "focus": "ux-page-heading",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner All Sites Retail QA Overview Workbench Datasets Members Settings Organization home Organization My organizations Help Northstar Outfitters / Retail QA Shared Site · Owner / Accepted results Alex M. Generation results Northstar Outfitters / Retail QA · Owner access DS-1049 · Retail Orders v1 Accepted complete ZIP Organization owned PROPERTY VALUE Generation GEN-1049 Version v1 Contributor Alex Morgan Rule 10% discount on every order Rows 100,000 Formats CSV Seed 42 Manifest Customers · Orders · Items Check-All passed · Package verified · All requested formats contain the same rows. Download ZIP Preview rows Delete dataset Lineage Retail QA · Northstar Outfitters Created by Alex Morgan View configuration Generation history All datasets Retrieval does not create a generation or credit event. Prototype-only simulation",
+          "disabled": []
+        },
+        {
+          "action": "Exit",
+          "route": "?scenario=run-packaging-failed#site/ST-004821/results",
+          "heading": "Generation results",
+          "focus": "ux-page-heading",
+          "text": "Skip to main content dataConfig Northstar Outfitters ORG-N5M8 · Owner All Sites Retail QA Overview Workbench Datasets Members Settings Organization home Organization My organizations Help Northstar Outfitters / Retail QA Shared Site · Owner / Accepted results Alex M. Generation results Northstar Outfitters / Retail QA · Owner access DS-1049 · Retail Orders v1 Accepted complete ZIP Organization owned PROPERTY VALUE Generation GEN-1049 Version v1 Contributor Alex Morgan Rule 10% discount on every order Rows 100,000 Formats CSV Seed 42 Manifest Customers · Orders · Items Check-All passed · Package verified · All requested formats contain the same rows. Download ZIP Preview rows Delete dataset Lineage Retail QA · Northstar Outfitters Created by Alex Morgan View configuration Generation history All datasets Retrieval does not create a generation or credit event. Prototype-only simulation",
+          "disabled": []
+        }
+      ],
+      "errors": [],
+      "pass": true
+    }
+  ]
+}
